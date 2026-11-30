@@ -1,3 +1,8 @@
+#:sdk Microsoft.NET.Sdk.Web
+#:property OutputType=Library
+#:property Nullable=disable
+#:property EnableDefaultItems=false
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
