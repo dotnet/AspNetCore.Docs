@@ -15,6 +15,7 @@ Depending on your company size and app requirements, many commercial licenses pr
 
 Name | Type | License Type | Documentation
 --- | --- | --- | ---
+[Abblix OIDC Server](https://github.com/Abblix/Oidc.Server) | Self host | [Source-available](https://github.com/Abblix/Oidc.Server/blob/develop/LICENSE.md) | [Getting started guide](https://www.abblix.com/en/docs/getting-started-guide)
 [ASP.NET Core Identity](authentication/identity.md) | Self host | [OSS (MIT)](https://github.com/dotnet/aspnetcore/blob/main/LICENSE.txt) | [Introduction to Identity on ASP.NET Core](authentication/identity.md)
 [Auth0](https://auth0.com/) | Managed | [Commercial](https://auth0.com/pricing) | [Get started](https://auth0.com/docs/get-started)
 [Duende IdentityServer](https://duendesoftware.com/products/identityserver) | Self host | [Commercial](https://duendesoftware.com/products/identityserver#pricing) | [ASP.NET Identity integration](https://docs.duendesoftware.com)
