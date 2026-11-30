@@ -4,7 +4,7 @@ ai-usage: ai-assisted
 description: Learn how to require HTTPS/TLS in an ASP.NET Core web app, and find troubleshooting steps for untrusted certificate issues.
 monikerRange: '>= aspnetcore-3.0'
 ms.custom: linux-related-content
-ms.date: 10/27/2026
+ms.date: 11/30/2026
 ---
 # Enforce HTTPS in ASP.NET Core
 
@@ -235,7 +235,7 @@ dotnet dev-certs https --help
 
 ## Set up developer certificate for Docker
 
-To configure the developer certificate for Docker, see [GitHub dotnet/aspnetcore.docs issue #6199](https://github.com/dotnet/AspNetCore.Docs/issues/6199) - _How to set up the dev certificate when using Docker in development_.
+For more information, see [Hosting ASP.NET Core images with Docker over HTTPS](docker-https.md).
 
 ## Linux-specific considerations
 
@@ -280,7 +280,52 @@ If you run `dotnet dev-certs` as a different user (for example, by using `sudo`)
 
 ### Trust the certificate from Windows Subsystem for Linux
 
-Run the trust command inside WSL. When WSL interop is enabled, it also attempts to add the public certificate to the Windows Current User Root certificate store. Check the command output for trust failures and any required Linux configuration.
+When running an ASP.NET Core app in the Windows Subsystem for Linux (WSL), browsers on Windows don't automatically trust the separate development certificate generated inside WSL. To prevent certificate warnings, share the same certificate across both environments.
+
+In a WSL terminal, run the following command to generate and trust the development certificate:
+
+```dotnetcli
+dotnet dev-certs https --trust
+```
+
+> [!NOTE]
+> The preceding command automatically registers the WSL development certificate in the Windows Current User certificate store.
+
+:::moniker-end
+
+:::moniker range=">= aspnetcore-9.0 < aspnetcore-10.0"
+
+### Trust the certificate from Windows Subsystem for Linux (ASP.NET Core 9.0)
+
+When running an ASP.NET Core app in the Windows Subsystem for Linux (WSL), browsers on Windows don't automatically trust the separate development certificate generated inside WSL. To prevent certificate warnings, share the same certificate across both environments.
+
+Export your trusted Windows development certificate and import it into your WSL distribution:
+
+1. In a Windows terminal, ensure the Windows certificate is trusted and export it to a `.pfx` file:
+
+   ```dotnetcli
+   dotnet dev-certs https -ep %USERPROFILE%\.aspnet\https\aspnetapp.pfx -p <password> --trust
+   ```
+
+   In the preceding command:
+
+   * Replace `%USERPROFILE%` with `$env:USERPROFILE` when using PowerShell.
+   * Replace `<password>` with a strong password to protect the exported certificate.
+
+1. In a WSL terminal, replace WSL's existing development certificate by importing the exported file:
+
+   ```dotnetcli
+   dotnet dev-certs https --clean --import /mnt/c/Users/<windows-username>/.aspnet/https/aspnetapp.pfx -p <password>
+   ```
+
+   In the preceding command:
+
+   * Replace `<windows-username>` with your Windows account username.
+   * Replace `<password>` with the strong password used in the previous step.
+
+1. Delete the exported `.pfx` file from `%USERPROFILE%\.aspnet\https\aspnetapp.pfx` on Windows so the private key file doesn't remain on disk.
+
+Following the preceding steps is a one-time process per certificate and per WSL distribution. If you regenerate or renew the development certificate on Windows, repeat the preceding steps.
 
 :::moniker-end
 
