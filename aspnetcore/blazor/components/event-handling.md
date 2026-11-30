@@ -1,8 +1,9 @@
 ---
 title: ASP.NET Core Blazor event handling
+ai-usage: ai-assisted
 description: Learn about Blazor's event handling features, including event argument types, event callbacks, and managing default browser events.
 monikerRange: '>= aspnetcore-3.1'
-ms.date: 07/02/2026
+ms.date: 11/30/2026
 ---
 # ASP.NET Core Blazor event handling
 
@@ -599,6 +600,21 @@ Alternatively, use a `foreach` loop with <xref:System.Linq.Enumerable.Range*?dis
     </p>
 }
 ```
+
+:::moniker range=">= aspnetcore-11.0"
+
+In .NET 11 or later, the BL0014 analyzer warns when a `for` loop iterator is used in component markup inside a lambda expression, such as an event handler, a callback passed to a child component, or `@bind`, or inside a <xref:Microsoft.AspNetCore.Components.RenderFragment> passed as child content. The following loop produces BL0014 because the lambda uses `i` directly:
+
+```razor
+@for (var i = 1; i < 4; i++)
+{
+    <button @onclick="@(e => UpdateHeading(e, i))">Button #@i</button>
+}
+```
+
+To resolve the warning, copy the iterator to a local variable inside the loop and use the local variable in the lambda, as shown by `buttonNumber` in the earlier example, or use a `foreach` loop.
+
+:::moniker-end
 
 ## EventCallback
 
