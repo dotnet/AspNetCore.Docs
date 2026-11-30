@@ -1197,14 +1197,6 @@ items:
             href: fundamentals/openapi/using-openapi-documents.md
           - name: OpenAPI tools
             href: fundamentals/openapi/openapi-tools.md
-          - name: Swagger / NSwag
-            items:
-              - name: Overview
-                href: tutorials/web-api-help-pages-using-swagger.md
-              - name: Get started with Swashbuckle
-                href: tutorials/getting-started-with-swashbuckle.md
-              - name: Get started with NSwag
-                href: tutorials/getting-started-with-NSwag.md
       - name: Controller-based APIs
         items:
         - name: Overview
