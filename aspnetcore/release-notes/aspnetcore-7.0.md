@@ -206,7 +206,7 @@ gRPC JSON transcoding is an extension for ASP.NET Core that creates RESTful JSON
 
 * Apps to call gRPC services with familiar HTTP concepts.
 * ASP.NET Core gRPC apps to support both gRPC and RESTful JSON APIs without replicating functionality.
-* Experimental support for generating OpenAPI from transcoded RESTful APIs by integrating with [Swashbuckle](../tutorials/getting-started-with-swashbuckle.md).
+* Experimental support for generating OpenAPI from transcoded RESTful APIs by integrating with [Swashbuckle](/previous-versions/aspnet/core/tutorials/getting-started-with-swashbuckle).
 
 For more information, see [gRPC JSON transcoding in ASP.NET Core gRPC apps](../grpc/json-transcoding.md?view=aspnetcore-7.0&preserve-view=true).
 

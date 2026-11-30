@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>netcoreapp3.1</TargetFramework>
+    <!-- Grpc.Tools 2.27 reads this property when selecting its bundled compiler. -->
+    <PROTOBUF_TOOLS_CPU Condition="$([MSBuild]::IsOSPlatform('Windows')) and '$(PROCESSOR_ARCHITECTURE)' == 'ARM64' and '$(PROTOBUF_TOOLS_CPU)' == ''">x86</PROTOBUF_TOOLS_CPU>
   </PropertyGroup>
 
   <ItemGroup>
