@@ -2,6 +2,7 @@
 title: Partial views in ASP.NET Core
 ai-usage: ai-assisted
 description: Discover how to use partial views to break up large markup files and reduce the duplication of common markup across web pages in ASP.NET Core apps.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/30/2026
 ---
 # Partial views in ASP.NET Core
@@ -10,11 +11,7 @@ By [Steve Smith](https://ardalis.com/), [Maher JENDOUBI](https://twitter.com/mah
 
 A partial view is a [Razor](razor.md) markup file (`.cshtml`) without a [`@page`](razor.md#page) directive that renders HTML output *within* another markup file's rendered output.
 
-:::moniker range=">= aspnetcore-2.1"
-
 The term *partial view* is used when developing either an MVC app, where markup files are called *views*, or a Razor Pages app, where markup files are called *pages*. This article generically refers to MVC views and Razor Pages pages as *markup files*.
-
-:::moniker-end
 
 [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/views/partial/samples) ([how to download](../../fundamentals/index.md#how-to-download-a-sample))
 
@@ -35,8 +32,6 @@ Don't use a partial view where complex rendering logic or code execution is requ
 
 ## Declare partial views
 
-:::moniker range=">= aspnetcore-2.0"
-
 A partial view is a `.cshtml` markup file without an [`@page`](razor.md#page) directive maintained within the *Views* folder (MVC) or *Pages* folder (Razor Pages).
 
 In ASP.NET Core MVC, a controller's <xref:Microsoft.AspNetCore.Mvc.ViewResult> is capable of returning either a view or a partial view. In Razor Pages, a <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageModel> can return a partial view represented as a <xref:Microsoft.AspNetCore.Mvc.PartialViewResult> object. Referencing and rendering partial views is described in the [Reference a partial view](#reference-a-partial-view) section.
@@ -45,76 +40,24 @@ Unlike MVC view or page rendering, a partial view doesn't run `_ViewStart.cshtml
 
 Partial view file names often begin with an underscore (`_`). This naming convention isn't required, but it helps to visually differentiate partial views from views and pages.
 
-:::moniker-end
-
-:::moniker range="< aspnetcore-2.0"
-
-A partial view is a `.cshtml` markup file maintained within the *Views* folder.
-
-A controller's <xref:Microsoft.AspNetCore.Mvc.ViewResult> is capable of returning either a view or a partial view. Referencing and rendering partial views is described in the [Reference a partial view](#reference-a-partial-view) section.
-
-Unlike MVC view rendering, a partial view doesn't run `_ViewStart.cshtml`. For more information on `_ViewStart.cshtml`, see [Layout in ASP.NET Core](layout.md).
-
-Partial view file names often begin with an underscore (`_`). This naming convention isn't required, but it helps to visually differentiate partial views from views.
-
-:::moniker-end
-
 ## Reference a partial view
-
-:::moniker range=">= aspnetcore-2.0"
 
 ### Use a partial view in a Razor Pages PageModel
 
-In ASP.NET Core 2.0 or 2.1, the following handler method renders the *\_AuthorPartialRP.cshtml* partial view to the response:
-
-```csharp
-public IActionResult OnGetPartial() =>
-    new PartialViewResult
-    {
-        ViewName = "_AuthorPartialRP",
-        ViewData = ViewData,
-    };
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-2.2"
-
-In ASP.NET Core 2.2 or later, a handler method can alternatively call the <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageBase.Partial*> method to produce a `PartialViewResult` object:
+A handler method can call the <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageBase.Partial*> method to produce a `PartialViewResult` object:
 
 [!code-csharp[](partial/samples/PartialViewsSample/Pages/DiscoveryRP.cshtml.cs?name=snippet_OnGetPartial)]
 
-:::moniker-end
-
 ### Use a partial view in a markup file
-
-:::moniker range=">= aspnetcore-2.1"
 
 Within a markup file, there are several ways to reference a partial view. We recommend that apps use one of the following asynchronous rendering approaches:
 
 * [Partial Tag Helper](#partial-tag-helper)
 * [Asynchronous HTML Helper](#asynchronous-html-helper)
 
-:::moniker-end
-
-:::moniker range="< aspnetcore-2.1"
-
-Within a markup file, there are two ways to reference a partial view:
-
-* [Asynchronous HTML Helper](#asynchronous-html-helper)
-* [Synchronous HTML Helper](#synchronous-html-helper)
-
-We recommend that apps use the [Asynchronous HTML Helper](#asynchronous-html-helper).
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-2.1"
-
 ### Partial Tag Helper
 
-The [Partial Tag Helper](tag-helpers/built-in/partial-tag-helper.md) requires ASP.NET Core 2.1 or later.
-
-The Partial Tag Helper renders content asynchronously and uses an HTML-like syntax:
+The [Partial Tag Helper](tag-helpers/built-in/partial-tag-helper.md) renders content asynchronously and uses an HTML-like syntax:
 
 ```cshtml
 <partial name="_PartialName" />
@@ -150,8 +93,6 @@ The following example references a partial view with a relative path:
 
 For more information, see [Partial Tag Helper in ASP.NET Core](tag-helpers/built-in/partial-tag-helper.md).
 
-:::moniker-end
-
 ### Asynchronous HTML Helper
 
 When using an HTML Helper, the best practice is to use <xref:Microsoft.AspNetCore.Mvc.Rendering.HtmlHelperPartialExtensions.PartialAsync*>. `PartialAsync` returns an <xref:Microsoft.AspNetCore.Html.IHtmlContent> type wrapped in a <xref:System.Threading.Tasks.Task`1>. The method is referenced by prefixing the awaited call with an `@` character:
@@ -168,8 +109,6 @@ When the file extension is present, the HTML Helper references a partial view th
 
 The following example references a partial view from the app root. Paths that start with a tilde-slash (`~/`) or a slash (`/`) refer to the app root:
 
-:::moniker range=">= aspnetcore-2.1"
-
 **Razor Pages**
 
 ```cshtml
@@ -178,8 +117,6 @@ The following example references a partial view from the app root. Paths that st
 ```
 
 **MVC**
-
-:::moniker-end
 
 ```cshtml
 @await Html.PartialAsync("~/Views/Folder/_PartialName.cshtml")
@@ -205,21 +142,15 @@ Since `RenderPartialAsync` streams rendered content, it provides better performa
 > [!IMPORTANT]
 > If you need to execute code, use a [view component](view-components.md) instead of a partial view.
 
-:::moniker range=">= aspnetcore-2.1"
-
 Calling `Partial` or `RenderPartial` results in a Visual Studio analyzer warning. For example, the presence of `Partial` yields the following warning message:
 
 > Use of IHtmlHelper.Partial may result in application deadlocks. Consider using &lt;partial&gt; Tag Helper or IHtmlHelper.PartialAsync.
 
 Replace calls to `@Html.Partial` with `@await Html.PartialAsync` or the [Partial Tag Helper](tag-helpers/built-in/partial-tag-helper.md). For more information on Partial Tag Helper migration, see [Migrate from an HTML Helper](tag-helpers/built-in/partial-tag-helper.md#migrate-from-an-html-helper).
 
-:::moniker-end
-
 ## Partial view discovery
 
 When a partial view is referenced by name without a file extension, the following locations are searched in the stated order:
-
-:::moniker range=">= aspnetcore-2.1"
 
 **Razor Pages**
 
@@ -231,24 +162,10 @@ When a partial view is referenced by name without a file extension, the followin
 
 **MVC**
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-2.0"
-
 1. `/Areas/<Area-Name>/Views/<Controller-Name>`
 1. `/Areas/<Area-Name>/Views/Shared`
 1. `/Views/Shared`
 1. `/Pages/Shared`
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-2.0"
-
-1. `/Areas/<Area-Name>/Views/<Controller-Name>`
-1. `/Areas/<Area-Name>/Views/Shared`
-1. `/Views/Shared`
-
-:::moniker-end
 
 The following conventions apply to partial view discovery:
 
@@ -275,8 +192,6 @@ You can pass a model into a partial view. The model can be a custom object. You 
 @await Html.PartialAsync("_PartialName", model)
 ```
 
-:::moniker range=">= aspnetcore-2.1"
-
 **Razor Pages**
 
 The following markup in the sample app is from the `Pages/ArticlesRP/ReadRP.cshtml` page. The page contains two partial views. The second partial view passes in a model and `ViewData` to the partial view. The `ViewDataDictionary` constructor overload is used to pass a new `ViewData` dictionary while retaining the existing `ViewData` dictionary.
@@ -292,8 +207,6 @@ The following markup in the sample app is from the `Pages/ArticlesRP/ReadRP.csht
 [!code-cshtml[](partial/samples/PartialViewsSample/Pages/ArticlesRP/_ArticleSectionRP.cshtml)]
 
 **MVC**
-
-:::moniker-end
 
 The following markup in the sample app shows the `Views/Articles/Read.cshtml` view. The view contains two partial views. The second partial view passes in a model and `ViewData` to the partial view. The `ViewDataDictionary` constructor overload is used to pass a new `ViewData` dictionary while retaining the existing `ViewData` dictionary.
 
@@ -330,20 +243,8 @@ The second partial view renders the article's sections:
 
 ## Related content
 
-:::moniker range=">= aspnetcore-2.1"
-
 * [Razor syntax reference for ASP.NET Core](razor.md)
 * [Tag Helpers in ASP.NET Core](tag-helpers/intro.md)
 * [Partial Tag Helper in ASP.NET Core](tag-helpers/built-in/partial-tag-helper.md)
 * [View components in ASP.NET Core](view-components.md)
 * [Areas in ASP.NET Core](../controllers/areas.md)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-2.1"
-
-* [Razor syntax reference for ASP.NET Core](razor.md)
-* [View components in ASP.NET Core](view-components.md)
-* [Areas in ASP.NET Core](../controllers/areas.md)
-
-:::moniker-end
