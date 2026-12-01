@@ -3,7 +3,7 @@ title: YARP Direct Forwarding
 ai-usage: ai-assisted
 content_well_notification: AI-contribution
 description: Learn how to use YARP Direct Forwarding to take a specific request and forward it to a specific destination.
-ms.date: 10/07/2026
+ms.date: 12/01/2026
 ms.topic: concept-article
 ---
 # YARP Direct Forwarding
@@ -148,28 +148,11 @@ Re-using a client for requests to the same destination is recommended for perfor
 
 #### Service discovery and a custom HTTP client
 
-When an app uses [.NET service discovery](/dotnet/core/extensions/service-discovery) (for example, in an Aspire app), call `AddHttpForwarderWithServiceDiscovery` instead of `AddHttpForwarder`. The default `MapForwarder` overloads then resolve service names such as `https://api` through the service discovery HTTP client factory.
+When an app uses [.NET service discovery](/dotnet/core/extensions/service-discovery) (for example, in an Aspire app), call <xref:Microsoft.Extensions.DependencyInjection.ServiceDiscoveryReverseProxyServiceCollectionExtensions.AddHttpForwarderWithServiceDiscovery*> instead of <xref:Microsoft.Extensions.DependencyInjection.ReverseProxyServiceCollectionExtensions.AddHttpForwarder*>. The default <xref:Microsoft.AspNetCore.Builder.DirectForwardingIEndpointRouteBuilderExtensions.MapForwarder*> overloads then resolve service names, such as `https://api`, through the service discovery HTTP client factory.
 
-A custom `HttpMessageInvoker` passed to `MapForwarder` or `SendAsync` replaces that factory, so service names aren't resolved and requests fail with a "No such host" error. To keep service discovery, wrap the inner handler with the `IServiceDiscoveryHttpMessageHandlerFactory` registered by `AddServiceDiscovery`:
+A custom <xref:System.Net.Http.HttpMessageInvoker> passed to <xref:Microsoft.Extensions.DependencyInjection.ReverseProxyServiceCollectionExtensions.AddHttpForwarder*> or <xref:System.Net.Http.HttpMessageInvoker.SendAsync*> replaces the HTTP client factory, so service names aren't resolved and requests fail with a "No such host" error. For correct service discovery, wrap the inner handler with the `IServiceDiscoveryHttpMessageHandlerFactory` registered by <xref:Microsoft.Extensions.DependencyInjection.ServiceDiscoveryServiceCollectionExtensions.AddServiceDiscovery*>:
 
-```csharp
-using Microsoft.Extensions.ServiceDiscovery.Http;
-
-builder.Services.AddServiceDiscovery();
-builder.Services.AddHttpForwarderWithServiceDiscovery();
-
-var app = builder.Build();
-
-var factory = app.Services.GetRequiredService<IServiceDiscoveryHttpMessageHandlerFactory>();
-var httpClient = new HttpMessageInvoker(factory.CreateHandler(new SocketsHttpHandler
-{
-    UseProxy = false,
-    AllowAutoRedirect = false,
-    ConnectTimeout = TimeSpan.FromSeconds(15),
-}));
-
-app.MapForwarder("/api/{**catch-all}", "https://api", ForwarderRequestConfig.Empty, HttpTransformer.Default, httpClient);
-```
+:::code language="csharp" source="direct-forwarding/snippets/11.0/Program.cs":::
 
 ### Transforms
 
