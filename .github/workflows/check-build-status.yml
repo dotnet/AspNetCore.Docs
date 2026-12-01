@@ -10,7 +10,9 @@ jobs:
   check-warnings:
     name: Learn warnings
     if: |
-      github.event.state == 'success' &&
+      github.event.sender.login == 'learn-build-service-prod[bot]' &&
+      (github.event.state == 'pending' || github.event.state == 'success' ||
+       github.event.state == 'failure' || github.event.state == 'error') &&
       github.event.context == 'OpenPublishing.Build' &&
       contains(github.event.branches.*.name, 'automation/regenerate-api-docs-main')
     runs-on: ubuntu-latest
@@ -18,6 +20,7 @@ jobs:
     steps:
       - name: Check validation status
         id: check
+        if: github.event.state == 'success'
         env:
           DESCRIPTION: ${{ github.event.description }}
         run: |
@@ -34,14 +37,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           SHA: ${{ github.event.sha }}
+          STATUS_STATE: ${{ github.event.state }}
           OUTCOME: ${{ steps.check.outcome }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          if [ "$OUTCOME" = "success" ]; then
-            state=success
-          else
-            state=failure
-          fi
+          case "$STATUS_STATE" in
+            pending)
+              state=pending
+              ;;
+            success)
+              if [ "$OUTCOME" = "success" ]; then
+                state=success
+              else
+                state=failure
+              fi
+              ;;
+            failure|error)
+              state=failure
+              ;;
+            *)
+              exit 1
+              ;;
+          esac
 
           gh api --method POST "repos/$REPOSITORY/statuses/$SHA" \
             --raw-field state="$state" \
