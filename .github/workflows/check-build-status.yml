@@ -15,47 +15,45 @@ jobs:
        github.event.state == 'failure' || github.event.state == 'error') &&
       github.event.context == 'OpenPublishing.Build' &&
       contains(github.event.branches.*.name, 'automation/regenerate-api-docs-main')
+    concurrency:
+      group: learn-warnings-${{ github.event.sha }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check validation status
-        id: check
-        if: github.event.state == 'success'
-        env:
-          DESCRIPTION: ${{ github.event.description }}
-        run: |
-          echo "Learn Build: $DESCRIPTION"
-          case "$DESCRIPTION" in
-            "Validation status: warnings"|"Validation status: errors")
-              exit 1
-              ;;
-          esac
-
       - name: Publish commit status
-        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           SHA: ${{ github.event.sha }}
-          STATUS_STATE: ${{ github.event.state }}
-          OUTCOME: ${{ steps.check.outcome }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          case "$STATUS_STATE" in
+          status=$(gh api --paginate "repos/$REPOSITORY/commits/$SHA/statuses?per_page=100" \
+            --jq '.[] | select(.context == "OpenPublishing.Build" and .creator.login == "learn-build-service-prod[bot]") | {state, description}' \
+            | jq -sc 'first // empty')
+          if [ -z "$status" ]; then
+            echo "No trusted OpenPublishing.Build status found for $SHA" >&2
+            exit 1
+          fi
+
+          status_state=$(jq -r '.state' <<< "$status")
+          description=$(jq -r '.description // ""' <<< "$status")
+          echo "Learn Build: $description"
+          case "$status_state" in
             pending)
               state=pending
               ;;
             success)
-              if [ "$OUTCOME" = "success" ]; then
-                state=success
-              else
-                state=failure
-              fi
+              case "$description" in
+                "Validation status: warnings"|"Validation status: errors") state=failure ;;
+                *) state=success ;;
+              esac
               ;;
             failure|error)
               state=failure
               ;;
             *)
+              echo "Unexpected OpenPublishing.Build state: $status_state" >&2
               exit 1
               ;;
           esac
