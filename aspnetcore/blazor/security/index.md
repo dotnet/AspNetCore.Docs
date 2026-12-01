@@ -3,7 +3,7 @@ title: ASP.NET Core Blazor authentication and authorization
 ai-usage: ai-assisted
 description: Learn about Blazor authentication and authorization scenarios.
 monikerRange: '>= aspnetcore-3.1'
-ms.date: 09/18/2026
+ms.date: 11/30/2026
 ---
 # ASP.NET Core Blazor authentication and authorization
 
@@ -1006,6 +1006,41 @@ Examples in the [Blazor samples GitHub repository (`dotnet/blazor-samples`)](htt
 
 You don't typically use <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> directly. Use the [`AuthorizeView` component](#authorizeview-component) or [`Task<AuthenticationState>`](#expose-the-authentication-state-as-a-cascading-parameter) approaches described later in this article. The main drawback to using <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> directly is that the component isn't notified automatically if the underlying authentication state data changes.
 
+:::moniker range=">= aspnetcore-11.0"
+
+In .NET 11 or later, the BL0013 analyzer warns when a component or class calls <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider.GetAuthenticationStateAsync*> on an <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> but doesn't subscribe to <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider.AuthenticationStateChanged> anywhere in the same type. Such code can keep using stale authentication state after the user signs in, signs out, or changes identity. To resolve the warning, use the `AuthorizeView` component or the cascading `Task<AuthenticationState>` parameter. If you must use <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> directly, subscribe to <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider.AuthenticationStateChanged>, update any cached state in the handler, and unsubscribe when the component or service is disposed:
+
+```razor
+@implements IDisposable
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<p>User: @userName</p>
+
+@code {
+    private string? userName;
+
+    protected override async Task OnInitializedAsync()
+    {
+        AuthenticationStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
+        await UpdateUserNameAsync(AuthenticationStateProvider.GetAuthenticationStateAsync());
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task) =>
+        _ = InvokeAsync(() => UpdateUserNameAsync(task));
+
+    private async Task UpdateUserNameAsync(Task<AuthenticationState> task)
+    {
+        var authState = await task;
+        userName = authState.User.Identity?.Name;
+        StateHasChanged();
+    }
+
+    public void Dispose() =>
+        AuthenticationStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
+}
+```
+
+:::moniker-end
 To implement a custom <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider>, see [ASP.NET Core Blazor authentication state](authentication-state.md), which includes guidance on implementing user authentication state change notifications.
 
 ## Obtain a user's claims principal data
