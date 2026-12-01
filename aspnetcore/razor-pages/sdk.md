@@ -56,7 +56,7 @@ The properties and items in the following table are used to configure inputs and
 | -------- | ----------- |
 | `RazorOutputPath` | The Razor output directory. |
 | `RazorCompileToolset` | Used to determine the toolset used to build the Razor assembly. Valid values are `Implicit`, `RazorSDK`, and `PrecompilationTool`. |
-| `EnableDefaultContentItems` | Defaults to `true`. When `true`, the Razor SDK implicitly includes `.cshtml` and `.razor` files as `Content` items. The Web SDK (`Microsoft.NET.Sdk.Web`) also includes files under *wwwroot* and configuration files such as *web.config* and *appsettings.json*. |
+| `EnableDefaultContentItems` | Defaults to `true`. When `true`, the Razor SDK implicitly includes `.cshtml` and `.razor` files as `Content` items. The Web SDK (`Microsoft.NET.Sdk.Web`) also includes files under `wwwroot` and configuration files, such as `web.config` and `appsettings.json`. |
 | `EnableDefaultRazorGenerateItems` | When `true`, includes `.cshtml` files from `Content` items in `RazorGenerate` items. |
 | `GenerateRazorTargetAssemblyInfo` | Not used in .NET 6 or later. |
 | `EnableDefaultRazorTargetAssemblyInfoAttributes` | Not used in .NET 6 or later. |
