@@ -304,24 +304,24 @@ Export your trusted Windows development certificate and import it into your WSL 
 1. In a Windows terminal, create the `%USERPROFILE%\.aspnet\https` directory if it doesn't already exist, then ensure the Windows certificate is trusted and export it to a `.pfx` file:
 
    ```dotnetcli
-   dotnet dev-certs https -ep %USERPROFILE%\.aspnet\https\aspnetapp.pfx -p <password> --trust
+   dotnet dev-certs https -ep "%USERPROFILE%\.aspnet\https\aspnetapp.pfx" -p "<password>" --trust
    ```
 
    In the preceding command:
 
    * Replace `%USERPROFILE%` with `$env:USERPROFILE` when using PowerShell.
-   * Replace `<password>` with a strong password to protect the exported certificate.
+   * Replace `<password>` with a strong password to protect the exported certificate. Quote and escape the password as required by your Windows shell.
 
 1. In a WSL terminal, replace WSL's existing development certificate by importing the exported file:
 
    ```dotnetcli
-   dotnet dev-certs https --clean --import /mnt/c/Users/<windows-username>/.aspnet/https/aspnetapp.pfx -p <password>
+   dotnet dev-certs https --clean --import "/mnt/c/Users/<windows-username>/.aspnet/https/aspnetapp.pfx" -p '<password>'
    ```
 
    In the preceding command:
 
    * Replace `<windows-username>` with your Windows account username.
-   * Replace `<password>` with the strong password used in the previous step.
+   * Replace `<password>` with the strong password used in the previous step. In Bash, escape each single quote in the password as `'\''`.
 
 1. Delete the exported `.pfx` file from `%USERPROFILE%\.aspnet\https\aspnetapp.pfx` on Windows so the private key file doesn't remain on disk.
 
