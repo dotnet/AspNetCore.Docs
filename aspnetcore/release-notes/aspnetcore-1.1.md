@@ -10,7 +10,7 @@ ASP.NET Core 1.1 includes the following new features:
 
 * [URL rewriting middleware](../fundamentals/url-rewriting.md)
 * [Response caching middleware](../performance/caching/middleware.md)
-* [View Components as Tag Helpers](../mvc/views/view-components.md#invoking-a-view-component-as-a-tag-helper)
+* [View Components as Tag Helpers](../mvc/views/view-components.md#invoke-a-view-component-as-a-tag-helper)
 * [Middleware as MVC filters](../mvc/controllers/filters.md#using-middleware-in-the-filter-pipeline)
 * [Cookie-based TempData provider](../fundamentals/app-state.md#tempdata)
 * [Azure App Service logging provider](../fundamentals/logging/index.md#azure-app-service)

@@ -2,6 +2,7 @@
 title: Razor syntax reference for ASP.NET Core
 ai-usage: ai-assisted
 description: Learn about Razor markup syntax for embedding server-based code into webpages.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/30/2026
 ---
 # Razor syntax reference for ASP.NET Core
@@ -40,8 +41,6 @@ HTML attributes and content containing email addresses don't treat the `@` symbo
 <a href="mailto:Support@contoso.com">Support@contoso.com</a>
 ```
 
-:::moniker range=">= aspnetcore-6.0"
-
 ### Scalable Vector Graphics (SVG)
 
 [SVG](https://developer.mozilla.org/docs/Web/SVG) [foreignObject](https://developer.mozilla.org/docs/Web/SVG/Reference/Element/foreignObject) elements are supported:
@@ -59,8 +58,6 @@ HTML attributes and content containing email addresses don't treat the `@` symbo
     </foreignObject>
 </svg>
 ```
-
-:::moniker-end
 
 ## Implicit Razor expressions
 
@@ -725,8 +722,6 @@ The `@page` directive has different effects depending on the type of the file wh
 * In a `.cshtml` file indicates that the file is a Razor Page. For more information, see [Custom routes](../../razor-pages/index.md#custom-routes) and [Razor Pages architecture and concepts in ASP.NET Core](../../razor-pages/index.md).
 * Specifies that a Razor component should handle requests directly. For more information, see [ASP.NET Core Blazor routing](../../blazor/fundamentals/routing.md).
 
-:::moniker range=">= aspnetcore-5.0"
-
 ### `@preservewhitespace`
 
 *This scenario only applies to Razor components (`.razor`).*
@@ -736,10 +731,6 @@ When set to `false` (default), whitespace in the rendered markup from Razor comp
 * Leading or trailing within an element.
 * Leading or trailing within a `RenderFragment` parameter. For example, child content passed to another component.
 * It precedes or follows a C# code block, such as `@if` or `@foreach`.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 ### `@rendermode`
 
@@ -778,8 +769,6 @@ In the component definition:
 
 For more information, including guidance on disabling prerendering with the directive/directive attribute, see [ASP.NET Core Blazor render modes](../../blazor/components/render-modes.md).
 
-:::moniker-end
-
 ### `@section`
 
 *This scenario only applies to MVC views and Razor Pages (`.cshtml`).*
@@ -796,15 +785,11 @@ The `@typeparam` directive declares a [generic type parameter](/dotnet/csharp/pr
 @typeparam TEntity
 ```
 
-:::moniker range=">= aspnetcore-6.0"
-
 Generic types with [`where`](/dotnet/csharp/language-reference/keywords/where-generic-type-constraint) type constraints are supported:
 
 ```razor
 @typeparam TEntity where TEntity : IEntity
 ```
-
-:::moniker-end
 
 For more information, see the following articles:
 
@@ -841,8 +826,6 @@ Data binding in components is accomplished with the `@bind` attribute. For more 
 
 Use the `@bind:culture` attribute with the [`@bind`](#bind) attribute to provide a <xref:System.Globalization.CultureInfo?displayProperty=fullName> for parsing and formatting a value. For more information, see [ASP.NET Core Blazor globalization and localization](../../blazor/globalization-localization.md#globalization).
 
-:::moniker range=">= aspnetcore-8.0"
-
 ### `@formname`
 
 *This scenario only applies to Razor components (`.razor`).*
@@ -853,8 +836,6 @@ Use the `@bind:culture` attribute with the [`@bind`](#bind) attribute to provide
 * A form is sourced from an external class library, commonly a NuGet package, for a component with multiple forms, and the app author doesn't control the source code of the library to set a different external form name than a name used by another form in the component.
 
 For more information and examples, see [ASP.NET Core Blazor forms overview](../../blazor/forms/index.md).
-
-:::moniker-end
 
 ### `@on{EVENT}`
 
@@ -1038,8 +1019,6 @@ C# Razor keywords must be double-escaped with `@(@C# Razor Keyword)` (for exampl
 
 ## Inspect the Razor C# class generated for a view
 
-::: moniker range=">= aspnetcore-5.0"
-
 The [Razor SDK](../../razor-pages/sdk.md) handles compilation of Razor files. By default, the generated code files aren't emitted. To enable emitting the code files, set the `EmitCompilerGeneratedFiles` directive in the project file (`.csproj`) to `true`:
 
 ```xml
@@ -1050,52 +1029,6 @@ The [Razor SDK](../../razor-pages/sdk.md) handles compilation of Razor files. By
 
 When building a 6.0 project (`net6.0`) in the `Debug` build configuration, the Razor SDK generates an `obj/Debug/net6.0/generated/` directory in the project root. Its subdirectory contains the emitted Razor page code files.
 
-::: moniker-end
-
-::: moniker range="< aspnetcore-5.0"
-
-The [Razor SDK](../../razor-pages/sdk.md) handles compilation of Razor files. When building a project, the Razor SDK generates an `obj/{BUILD CONFIGURATION}/{TARGET FRAMEWORK MONIKER}/Razor` directory in the project root. The directory structure within the `Razor` directory mirrors the project's directory structure.
-
-Consider the following directory structure in an ASP.NET Core Razor Pages 2.1 project:
-
-```
- Areas/
-   Admin/
-     Pages/
-       Index.cshtml
-       Index.cshtml.cs
- Pages/
-   Shared/
-     _Layout.cshtml
-   _ViewImports.cshtml
-   _ViewStart.cshtml
-   Index.cshtml
-   Index.cshtml.cs
-```
-
-Building the project in `Debug` configuration yields the following `obj` directory:
-
-```
- obj/
-   Debug/
-     netcoreapp2.1/
-       Razor/
-         Areas/
-           Admin/
-             Pages/
-               Index.g.cshtml.cs
-         Pages/
-           Shared/
-             _Layout.g.cshtml.cs
-           _ViewImports.g.cshtml.cs
-           _ViewStart.g.cshtml.cs
-           Index.g.cshtml.cs
-```
-
-To view the generated class for `Pages/Index.cshtml`, open `obj/Debug/netcoreapp2.1/Razor/Pages/Index.g.cshtml.cs`.
-
-::: moniker-end
-
 ## View lookups and case sensitivity
 
 The Razor view engine performs case-sensitive lookups for views. However, the underlying file system determines the actual lookup:
@@ -1103,7 +1036,7 @@ The Razor view engine performs case-sensitive lookups for views. However, the un
 * File based source:
   * On operating systems with case insensitive file systems (for example, Windows), physical file provider lookups are case insensitive. For example, `return View("Test")` results in matches for `/Views/Home/Test.cshtml`, `/Views/home/test.cshtml`, and any other casing variant.
   * On case-sensitive file systems (for example, Linux, OSX, and with `EmbeddedFileProvider`), lookups are case-sensitive. For example, `return View("Test")` specifically matches `/Views/Home/Test.cshtml`.
-* Precompiled views: With ASP.NET Core 2.0 or later, looking up precompiled views is case insensitive on all operating systems. The behavior is identical to physical file provider's behavior on Windows. If two precompiled views differ only in case, the result of lookup is non-deterministic.
+* Precompiled views: Looking up precompiled views is case insensitive on all operating systems. The behavior is identical to physical file provider's behavior on Windows. If two precompiled views differ only in case, the result of lookup is non-deterministic.
 
 Developers are encouraged to match the casing of file and directory names to the casing of:
 
