@@ -62,6 +62,7 @@ updates:
       - "aspnetcore/migration/**/samples"
       - "aspnetcore/release-notes/**/samples/**/*"
       - "aspnetcore/host-and-deploy/**/samples/**/*"
+      - "aspnetcore/host-and-deploy/**/samples"
       - "aspnetcore/grpc/**/samples/**/*"
       - "aspnetcore/test/**/samples/**/*"
       - "aspnetcore/razor-pages/**/samples/**/*"

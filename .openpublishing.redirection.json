@@ -2,68 +2,115 @@
     "redirections": [
         {
             "source_path": "aspnetcore/data/ef-mvc/advanced.md",
-            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/advanced",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/advanced"
         },
         {
             "source_path": "aspnetcore/data/ef-mvc/complex-data-model.md",
-            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/complex-data-model",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/complex-data-model"
         },
         {
             "source_path": "aspnetcore/data/ef-mvc/concurrency.md",
-            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/concurrency",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/concurrency"
         },
         {
             "source_path": "aspnetcore/data/ef-mvc/crud.md",
-            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/crud",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/crud"
         },
         {
             "source_path": "aspnetcore/data/ef-mvc/index.md",
-            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/index",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/index"
         },
         {
             "source_path": "aspnetcore/data/ef-mvc/inheritance.md",
-            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/inheritance",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/inheritance"
         },
         {
             "source_path": "aspnetcore/data/ef-mvc/intro.md",
-            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/intro",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/intro"
         },
         {
             "source_path": "aspnetcore/data/ef-mvc/migrations.md",
-            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/migrations",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/migrations"
         },
         {
             "source_path": "aspnetcore/data/ef-mvc/read-related-data.md",
-            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/read-related-data",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/read-related-data"
         },
         {
             "source_path": "aspnetcore/data/ef-mvc/sort-filter-page.md",
-            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/sort-filter-page",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/sort-filter-page"
         },
         {
             "source_path": "aspnetcore/data/ef-mvc/update-related-data.md",
-            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/update-related-data",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/data/ef-mvc/update-related-data"
         },
         {
             "source_path": "aspnetcore/migration/1x-to-2x/identity-2x.md",
-            "redirect_url": "/previous-versions/aspnet/core/migration/1x-to-2x/identity-2x",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/migration/1x-to-2x/identity-2x"
         },
         {
             "source_path": "aspnetcore/migration/1x-to-2x/index.md",
-            "redirect_url": "/previous-versions/aspnet/core/migration/1x-to-2x/index",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/migration/1x-to-2x/index"
+        },
+        {
+            "source_path": "aspnetcore/tutorials/getting-started-with-NSwag.md",
+            "redirect_url": "/previous-versions/aspnet/core/tutorials/getting-started-with-nswag"
+        },
+        {
+            "source_path": "aspnetcore/tutorials/getting-started-with-swashbuckle.md",
+            "redirect_url": "/previous-versions/aspnet/core/tutorials/getting-started-with-swashbuckle"
+        },
+        {
+            "source_path": "aspnetcore/tutorials/web-api-help-pages-using-swagger.md",
+            "redirect_url": "/previous-versions/aspnet/core/tutorials/web-api-help-pages-using-swagger"
+        },
+        {
+            "source_path": "aspnetcore/migration/20-to-21.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/20-to-21"
+        },
+        {
+            "source_path": "aspnetcore/migration/21-to-22.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/21-to-22"
+        },
+        {
+            "source_path": "aspnetcore/migration/22-to-30.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/22-to-30"
+        },
+        {
+            "source_path": "aspnetcore/migration/30-to-31.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/30-to-31"
+        },
+        {
+            "source_path": "aspnetcore/migration/31-to-50.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/31-to-50"
+        },
+        {
+            "source_path": "aspnetcore/migration/31-to-60.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/31-to-60"
+        },
+        {
+            "source_path": "aspnetcore/migration/50-to-60-samples.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/50-to-60-samples"
+        },
+        {
+            "source_path": "aspnetcore/migration/50-to-60.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/50-to-60"
+        },
+        {
+            "source_path": "aspnetcore/migration/60-to-70.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/60-to-70"
+        },
+        {
+            "source_path": "aspnetcore/migration/70-to-80.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/70-to-80"
+        },
+        {
+            "source_path": "aspnetcore/migration/80-to-90.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/80-to-90"
+        },
+        {
+            "source_path": "aspnetcore/migration/Logging-nonaspnetcore.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/logging-nonaspnetcore"
         },
         {
             "source_path": "aspnetcore/web-api/microsoft.dotnet-openapi.md",
@@ -79,8 +126,7 @@
         },
         {
             "source_path": "aspnetcore/security/authentication/2fa.md",
-            "redirect_url": "/previous-versions/aspnet/core/security/authentication/2fa",
-            "redirect_document_id": false
+            "redirect_url": "/previous-versions/aspnet/core/security/authentication/2fa"
         },
         {
             "source_path": "aspnetcore/security/authentication/samples.md",
@@ -1189,8 +1235,7 @@
         },
         {
             "source_path": "aspnetcore/grpc/json-transcoding-openapi.md",
-            "redirect_url": "/aspnet/core/release-notes/aspnetcore-11#grpc",
-            "redirect_document_id": false
+            "redirect_url": "/aspnet/core/release-notes/aspnetcore-11#grpc"
         },
         {
             "source_path": "aspnetcore/whats-new/dotnet-AspNetCore.Docs-2022-03-01.md",
@@ -1406,8 +1451,7 @@
         },
         {
             "source_path": "aspnetcore/fundamentals/handle-errors.md",
-            "redirect_url": "/aspnet/core/fundamentals/error-handling-api",
-            "redirect_document_id": false
+            "redirect_url": "/aspnet/core/fundamentals/error-handling-api"
         },
         {
             "source_path": "aspnetcore/fundamentals/map-static-files.md",
@@ -1415,19 +1459,19 @@
         },
         {
             "source_path": "aspnetcore/migration/60-70.md",
-            "redirect_url": "/aspnet/core/migration/60-to-70"
+            "redirect_url": "/previous-versions/aspnet/core/migration/60-to-70"
         },
         {
             "source_path": "aspnetcore/migration/70-80.md",
-            "redirect_url": "/aspnet/core/migration/70-to-80"
+            "redirect_url": "/previous-versions/aspnet/core/migration/70-to-80"
         },
         {
             "source_path": "aspnetcore/migration/80-90.md",
-            "redirect_url": "/aspnet/core/migration/80-to-90"
+            "redirect_url": "/previous-versions/aspnet/core/migration/80-to-90"
         },
         {
             "source_path": "aspnetcore/migration/20_21.md",
-            "redirect_url": "/aspnet/core/migration/20-to-21"
+            "redirect_url": "/previous-versions/aspnet/core/migration/20-to-21"
         },
         {
             "source_path": "aspnetcore/security/authorization/iard.md",
