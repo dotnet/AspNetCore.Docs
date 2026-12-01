@@ -3,7 +3,7 @@ title: ASP.NET Core Blazor globalization and localization
 ai-usage: ai-assisted
 description: Learn how to render globalized and localized content to users in different cultures and languages.
 monikerRange: '>= aspnetcore-3.1'
-ms.date: 11/20/2026
+ms.date: 12/01/2026
 ---
 # ASP.NET Core Blazor globalization and localization
 
