@@ -301,7 +301,7 @@ When running an ASP.NET Core app in the Windows Subsystem for Linux (WSL), brows
 
 Export your trusted Windows development certificate and import it into your WSL distribution:
 
-1. In a Windows terminal, ensure the Windows certificate is trusted and export it to a `.pfx` file:
+1. In a Windows terminal, create the `%USERPROFILE%\.aspnet\https` directory if it doesn't already exist, then ensure the Windows certificate is trusted and export it to a `.pfx` file:
 
    ```dotnetcli
    dotnet dev-certs https -ep %USERPROFILE%\.aspnet\https\aspnetapp.pfx -p <password> --trust
