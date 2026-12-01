@@ -71,14 +71,14 @@ When a file extension is present, the Tag Helper references a partial view that 
 
 The following example references a partial view from the app root. Paths that start with a tilde-slash (`~/`) or a slash (`/`) refer to the app root:
 
-**Razor Pages**
+**Razor Pages:**
 
 ```cshtml
 <partial name="~/Pages/Folder/_PartialName.cshtml" />
 <partial name="/Pages/Folder/_PartialName.cshtml" />
 ```
 
-**MVC**
+**MVC:**
 
 ```cshtml
 <partial name="~/Views/Folder/_PartialName.cshtml" />
