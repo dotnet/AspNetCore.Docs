@@ -12,7 +12,7 @@ To specify a page route, add route segments, or add parameters to a route, use t
 
 There are reserved words that can't be used as route segments or parameter names. For more information, see [Routing: Reserved routing names](../mvc/controllers/routing.md#reserved-routing-names).
 
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/razor-pages/razor-pages-conventions/samples/) ([how to download](../fundamentals/index.md#how-to-download-a-sample))
+[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/razor-pages/razor-pages-conventions/samples/6.x/) ([how to download](../fundamentals/index.md#how-to-download-a-sample))
 
 | Scenario | The sample demonstrates  |
 | -------- | --------------------------- |
@@ -83,7 +83,7 @@ In the preceding code:
 * The [PageRouteModel.Selectors](xref:Microsoft.AspNetCore.Mvc.ApplicationModels.PageRouteModel.Selectors) gets the count of selectors.
 * A new <xref:Microsoft.AspNetCore.Mvc.ApplicationModels.SelectorModel> is added which contains a <xref:Microsoft.AspNetCore.Mvc.ApplicationModels.AttributeRouteModel>
 
-Razor Pages options, such as adding <xref:Microsoft.AspNetCore.Mvc.RazorPages.RazorPagesOptions.Conventions>, are added when Razor Pages is added to the service collection. For an example, see the [sample app](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/razor-pages/razor-pages-conventions/samples/).
+Razor Pages options, such as adding <xref:Microsoft.AspNetCore.Mvc.RazorPages.RazorPagesOptions.Conventions>, are added when Razor Pages is added to the service collection. For an example, see the [sample app](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/razor-pages/razor-pages-conventions/samples/6.x/).
 
 [!code-csharp[](razor-pages-conventions/samples/6.x/SampleApp/Program.cs?name=snippet11&highlight=13,15,28,34,47-49)]
 
@@ -197,7 +197,7 @@ The `Contact` page can also be reached at `/`Contact1` via its default route.
 
 The sample app's custom route to the `Contact` page allows for an optional `text` route segment (`{text?}`). The page also includes this optional segment in its `@page` directive in case the visitor accesses the page at its `/Contact` route:
 
-[!code-cshtml[](razor-pages-conventions/samples/3.x/SampleApp/Pages/Contact.cshtml?highlight=1)]
+[!code-cshtml[](razor-pages-conventions/samples/6.x/SampleApp/Pages/Contact.cshtml?highlight=1)]
 
 Note that the URL generated for the **Contact** link in the rendered page reflects the updated route:
 
@@ -267,7 +267,7 @@ The sample app provides an example of using a [filter factory](../mvc/controller
 
 `AddHeaderWithFactory.cs`:
 
-[!code-csharp[](razor-pages-conventions/samples/3.x/SampleApp/Factories/AddHeaderWithFactory.cs?name=snippet1)]
+[!code-csharp[](razor-pages-conventions/samples/6.x/SampleApp/Factories/AddHeaderWithFactory.cs?name=snippet1)]
 
 Request the sample's About page at `localhost:5000/About` and inspect the headers to view the result:
 

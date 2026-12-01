@@ -44,18 +44,7 @@ Partial view file names often begin with an underscore (`_`). This naming conven
 
 ### Use a partial view in a Razor Pages PageModel
 
-In ASP.NET Core 2.0 or 2.1, the following handler method renders the *\_AuthorPartialRP.cshtml* partial view to the response:
-
-```csharp
-public IActionResult OnGetPartial() =>
-    new PartialViewResult
-    {
-        ViewName = "_AuthorPartialRP",
-        ViewData = ViewData,
-    };
-```
-
-In ASP.NET Core 2.2 or later, a handler method can alternatively call the <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageBase.Partial*> method to produce a `PartialViewResult` object:
+A handler method can call the <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageBase.Partial*> method to produce a `PartialViewResult` object:
 
 [!code-csharp[](partial/samples/PartialViewsSample/Pages/DiscoveryRP.cshtml.cs?name=snippet_OnGetPartial)]
 
@@ -68,9 +57,7 @@ Within a markup file, there are several ways to reference a partial view. We rec
 
 ### Partial Tag Helper
 
-The [Partial Tag Helper](tag-helpers/built-in/partial-tag-helper.md) requires ASP.NET Core 2.1 or later.
-
-The Partial Tag Helper renders content asynchronously and uses an HTML-like syntax:
+The [Partial Tag Helper](tag-helpers/built-in/partial-tag-helper.md) renders content asynchronously and uses an HTML-like syntax:
 
 ```cshtml
 <partial name="_PartialName" />
@@ -122,14 +109,14 @@ When the file extension is present, the HTML Helper references a partial view th
 
 The following example references a partial view from the app root. Paths that start with a tilde-slash (`~/`) or a slash (`/`) refer to the app root:
 
-**Razor Pages:**
+**Razor Pages**
 
 ```cshtml
 @await Html.PartialAsync("~/Pages/Folder/_PartialName.cshtml")
 @await Html.PartialAsync("/Pages/Folder/_PartialName.cshtml")
 ```
 
-**MVC:**
+**MVC**
 
 ```cshtml
 @await Html.PartialAsync("~/Views/Folder/_PartialName.cshtml")
@@ -165,7 +152,7 @@ Replace calls to `@Html.Partial` with `@await Html.PartialAsync` or the [Partial
 
 When a partial view is referenced by name without a file extension, the following locations are searched in the stated order:
 
-**Razor Pages:**
+**Razor Pages**
 
 1. Currently executing page's folder
 1. Directory graph above the page's folder
@@ -173,7 +160,7 @@ When a partial view is referenced by name without a file extension, the followin
 1. `/Pages/Shared`
 1. `/Views/Shared`
 
-**MVC:**
+**MVC**
 
 1. `/Areas/<Area-Name>/Views/<Controller-Name>`
 1. `/Areas/<Area-Name>/Views/Shared`
@@ -205,7 +192,7 @@ You can pass a model into a partial view. The model can be a custom object. You 
 @await Html.PartialAsync("_PartialName", model)
 ```
 
-**Razor Pages:**
+**Razor Pages**
 
 The following markup in the sample app is from the `Pages/ArticlesRP/ReadRP.cshtml` page. The page contains two partial views. The second partial view passes in a model and `ViewData` to the partial view. The `ViewDataDictionary` constructor overload is used to pass a new `ViewData` dictionary while retaining the existing `ViewData` dictionary.
 
@@ -219,7 +206,7 @@ The following markup in the sample app is from the `Pages/ArticlesRP/ReadRP.csht
 
 [!code-cshtml[](partial/samples/PartialViewsSample/Pages/ArticlesRP/_ArticleSectionRP.cshtml)]
 
-**MVC:**
+**MVC**
 
 The following markup in the sample app shows the `Views/Articles/Read.cshtml` view. The view contains two partial views. The second partial view passes in a model and `ViewData` to the partial view. The `ViewDataDictionary` constructor overload is used to pass a new `ViewData` dictionary while retaining the existing `ViewData` dictionary.
 

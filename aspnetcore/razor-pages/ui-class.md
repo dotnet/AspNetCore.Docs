@@ -160,7 +160,7 @@ When the app is published, the companion assets from all referenced projects and
 
 ## Related content
 
-* [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/razor-pages/ui-class/samples) ([how to download](../fundamentals/index.md#how-to-download-a-sample))
+* [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/razor-pages/ui-class/samples/7) ([how to download](../fundamentals/index.md#how-to-download-a-sample))
 
 * [Consume ASP.NET Core Razor components from a Razor class library (RCL)](../blazor/components/class-libraries.md)
 * [ASP.NET Core Blazor CSS isolation](../blazor/components/css-isolation.md#razor-class-library-rcl-support)
