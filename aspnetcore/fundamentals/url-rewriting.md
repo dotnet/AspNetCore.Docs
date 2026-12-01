@@ -242,7 +242,7 @@ For the fastest response:
 Apply Apache mod_rewrite rules with <xref:Microsoft.AspNetCore.Rewrite.ApacheModRewriteOptionsExtensions.AddApacheModRewrite*>. Make sure that the rules file is deployed with the app. For more information and examples of mod_rewrite rules, see [Apache mod_rewrite](https://httpd.apache.org/docs/2.4/rewrite/).
 
 > [!WARNING]
-> `AddApacheModRewrite` ignores the `RewriteEngine` directive, including `RewriteEngine off`, and imports and runs all `RewriteRule` entries in the file. Don't rely on `RewriteEngine off` to disable rules. Remove disabled rules from the file, or guard the `AddApacheModRewrite` call in C#.
+> <xref:Microsoft.AspNetCore.Rewrite.ApacheModRewriteOptionsExtensions.AddApacheModRewrite*> ignores the `RewriteEngine` directive, including `RewriteEngine off`, and imports and runs all `RewriteRule` entries in the file. Don't rely on `RewriteEngine off` to disable rules. Remove disabled rules from the file or guard the `AddApacheModRewrite` call in C#.
 
 A <xref:System.IO.StreamReader> is used to read the rules from the *ApacheModRewrite.txt* rules file:
 
