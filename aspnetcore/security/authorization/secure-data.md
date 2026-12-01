@@ -205,13 +205,13 @@ In this section, you update the Razor Pages and add an operations requirements c
 
 Review the `ContactOperations` class. This class contains the requirements the app supports:
 
-[!code-csharp[](secure-data/samples/final3/Authorization/ContactOperations.cs)]
+:::code language="csharp" source="secure-data/samples/final6/Authorization/ContactOperations.cs":::
 
 ### Create a base class for the Contacts Razor Pages
 
 Create a base class that contains the services used in the contacts Razor Pages. The base class puts the initialization code in one location:
 
-[!code-csharp[](secure-data/samples/final3/Pages/Contacts/DI_BasePageModel.cs)]
+:::code language="csharp" source="secure-data/samples/final6/Pages/Contacts/DI_BasePageModel.cs":::
 
 The preceding code:
 

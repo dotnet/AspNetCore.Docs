@@ -73,11 +73,7 @@ The fallback policy isn't combined with a named or default policy. For the decla
 
 Requirements supplied as endpoint metadata through <xref:Microsoft.AspNetCore.Authorization.IAuthorizationRequirementData> are added after policy selection. If no other authorization metadata produces a policy, these requirements are combined with the fallback policy when a fallback policy is configured.
 
-:::moniker range="== aspnetcore-10.0"
-
 In ASP.NET Core 10.0, attributes that implement <xref:Microsoft.AspNetCore.Authorization.IAuthorizationRequirementData> are only enforced on Minimal API and routed endpoints. For version and hosting model support, see [Custom authorization policies with \`IAuthorizationRequirementData\`](custom-authorization-policies-with-iauthorizationrequirementdata.md).
-
-:::moniker-end
 
 ## Requirements and policy registration
 
@@ -101,7 +97,7 @@ A policy is registered as part of the authorization service configuration in the
 
 ```csharp
 builder.Services.AddAuthorizationBuilder()
-    .AddPolicy("AtLeast21", policy => 
+    .AddPolicy("AtLeast21", policy =>
         policy.Requirements.Add(new MinimumAgeRequirement(21)));
 ```
 
