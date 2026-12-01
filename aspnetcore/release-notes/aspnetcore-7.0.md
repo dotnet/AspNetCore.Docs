@@ -98,7 +98,7 @@ In ASP.NET 7, binding query strings to an array of primitive types, string array
 
 Binding query strings or header values to an array of complex types is supported when the type has `TryParse` implemented. For more information, see [Bind arrays and string values from headers and query strings](../fundamentals/minimal-apis.md?view=aspnetcore-7.0&preserve-view=true#bindar).
 
-For more information, see [Add endpoint summary or description](../fundamentals/openapi/aspnetcore-openapi.md?view=aspnetcore-7.0&preserve-view=true#add-endpoint-summary-or-description).
+For more information, see [Summary and description](../fundamentals/openapi/include-metadata.md#summary-and-description).
 
 ### Bind the request body as a `Stream` or `PipeReader`
 
@@ -206,7 +206,7 @@ gRPC JSON transcoding is an extension for ASP.NET Core that creates RESTful JSON
 
 * Apps to call gRPC services with familiar HTTP concepts.
 * ASP.NET Core gRPC apps to support both gRPC and RESTful JSON APIs without replicating functionality.
-* Experimental support for generating OpenAPI from transcoded RESTful APIs by integrating with [Swashbuckle](../tutorials/getting-started-with-swashbuckle.md).
+* Experimental support for generating OpenAPI from transcoded RESTful APIs by integrating with [Swashbuckle](/previous-versions/aspnet/core/tutorials/getting-started-with-swashbuckle).
 
 For more information, see [gRPC JSON transcoding in ASP.NET Core gRPC apps](../grpc/json-transcoding.md?view=aspnetcore-7.0&preserve-view=true).
 
@@ -448,7 +448,7 @@ When .NET 6 was released last year, the HTML markup of the `_Host` page (`Pages/
 
 In .NET 7, the HTML markup has been recombined with the `_Host` page in project templates.
 
-Several additional changes were made to the Blazor project templates. It isn't feasible to list every change to the templates in the documentation. To migrate an app to .NET 7 in order to adopt all of the changes, see [Migrate from ASP.NET Core in .NET 6 to .NET 7](../migration/60-to-70.md#blazor).
+Several additional changes were made to the Blazor project templates. It isn't feasible to list every change to the templates in the documentation. To migrate an app to .NET 7 in order to adopt all of the changes, see [Migrate from ASP.NET Core in .NET 6 to .NET 7](/previous-versions/aspnet/core/migration/60-to-70#blazor).
 
 ### Experimental `QuickGrid` component
 
