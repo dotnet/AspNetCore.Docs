@@ -1,0 +1,49 @@
+name: Check for OPS warnings
+
+on:
+  status:
+
+permissions:
+  statuses: write
+
+jobs:
+  check-warnings:
+    name: Learn warnings
+    if: |
+      github.event.state == 'success' &&
+      github.event.context == 'OpenPublishing.Build' &&
+      contains(github.event.branches.*.name, 'automation/regenerate-api-docs-main')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check validation status
+        id: check
+        env:
+          DESCRIPTION: ${{ github.event.description }}
+        run: |
+          echo "Learn Build: $DESCRIPTION"
+          case "$DESCRIPTION" in
+            "Validation status: warnings"|"Validation status: errors")
+              exit 1
+              ;;
+          esac
+
+      - name: Publish commit status
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          SHA: ${{ github.event.sha }}
+          OUTCOME: ${{ steps.check.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$OUTCOME" = "success" ]; then
+            state=success
+          else
+            state=failure
+          fi
+
+          gh api --method POST "repos/$REPOSITORY/statuses/$SHA" \
+            --raw-field state="$state" \
+            --raw-field context="Learn warnings" \
+            --raw-field target_url="$RUN_URL" > /dev/null
