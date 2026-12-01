@@ -2,6 +2,7 @@
 title: Razor syntax reference for ASP.NET Core
 ai-usage: ai-assisted
 description: Learn about Razor markup syntax for embedding server-based code into webpages.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/30/2026
 ---
 # Razor syntax reference for ASP.NET Core
@@ -40,8 +41,6 @@ HTML attributes and content containing email addresses don't treat the `@` symbo
 <a href="mailto:Support@contoso.com">Support@contoso.com</a>
 ```
 
-:::moniker range=">= aspnetcore-6.0"
-
 ### Scalable Vector Graphics (SVG)
 
 [SVG](https://developer.mozilla.org/docs/Web/SVG) [foreignObject](https://developer.mozilla.org/docs/Web/SVG/Reference/Element/foreignObject) elements are supported:
@@ -59,8 +58,6 @@ HTML attributes and content containing email addresses don't treat the `@` symbo
     </foreignObject>
 </svg>
 ```
-
-:::moniker-end
 
 ## Implicit Razor expressions
 
@@ -725,8 +722,6 @@ The `@page` directive has different effects depending on the type of the file wh
 * In a `.cshtml` file indicates that the file is a Razor Page. For more information, see [Custom routes](../../razor-pages/index.md#custom-routes) and [Razor Pages architecture and concepts in ASP.NET Core](../../razor-pages/index.md).
 * Specifies that a Razor component should handle requests directly. For more information, see [ASP.NET Core Blazor routing](../../blazor/fundamentals/routing.md).
 
-:::moniker range=">= aspnetcore-5.0"
-
 ### `@preservewhitespace`
 
 *This scenario only applies to Razor components (`.razor`).*
@@ -736,10 +731,6 @@ When set to `false` (default), whitespace in the rendered markup from Razor comp
 * Leading or trailing within an element.
 * Leading or trailing within a `RenderFragment` parameter. For example, child content passed to another component.
 * It precedes or follows a C# code block, such as `@if` or `@foreach`.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 ### `@rendermode`
 
@@ -778,8 +769,6 @@ In the component definition:
 
 For more information, including guidance on disabling prerendering with the directive/directive attribute, see [ASP.NET Core Blazor render modes](../../blazor/components/render-modes.md).
 
-:::moniker-end
-
 ### `@section`
 
 *This scenario only applies to MVC views and Razor Pages (`.cshtml`).*
@@ -796,15 +785,11 @@ The `@typeparam` directive declares a [generic type parameter](/dotnet/csharp/pr
 @typeparam TEntity
 ```
 
-:::moniker range=">= aspnetcore-6.0"
-
 Generic types with [`where`](/dotnet/csharp/language-reference/keywords/where-generic-type-constraint) type constraints are supported:
 
 ```razor
 @typeparam TEntity where TEntity : IEntity
 ```
-
-:::moniker-end
 
 For more information, see the following articles:
 
@@ -841,8 +826,6 @@ Data binding in components is accomplished with the `@bind` attribute. For more 
 
 Use the `@bind:culture` attribute with the [`@bind`](#bind) attribute to provide a <xref:System.Globalization.CultureInfo?displayProperty=fullName> for parsing and formatting a value. For more information, see [ASP.NET Core Blazor globalization and localization](../../blazor/globalization-localization.md#globalization).
 
-:::moniker range=">= aspnetcore-8.0"
-
 ### `@formname`
 
 *This scenario only applies to Razor components (`.razor`).*
@@ -853,8 +836,6 @@ Use the `@bind:culture` attribute with the [`@bind`](#bind) attribute to provide
 * A form is sourced from an external class library, commonly a NuGet package, for a component with multiple forms, and the app author doesn't control the source code of the library to set a different external form name than a name used by another form in the component.
 
 For more information and examples, see [ASP.NET Core Blazor forms overview](../../blazor/forms/index.md).
-
-:::moniker-end
 
 ### `@on{EVENT}`
 

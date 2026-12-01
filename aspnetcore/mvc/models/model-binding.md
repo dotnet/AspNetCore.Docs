@@ -2,15 +2,13 @@
 title: Model Binding in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how model binding in ASP.NET Core works and how to customize its behavior.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/26/2026
 ---
 <!-- Note the use of inline moniker tags at the end of the file. -->
 # Model Binding in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
-
-:::moniker range=">= aspnetcore-8.0"
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains what model binding is, how it works, and how to customize its behavior.
 
@@ -105,16 +103,12 @@ If the default source is not correct, use one of the following attributes to spe
 * [`[FromBody]`](xref:Microsoft.AspNetCore.Mvc.FromBodyAttribute) - Gets values from the request body.
 * [`[FromHeader]`](xref:Microsoft.AspNetCore.Mvc.FromHeaderAttribute) - Gets values from HTTP headers.
 
-:::moniker-end
-
 :::moniker range=">= aspnetcore-11.0"
 
 > [!NOTE]
 > [C# union types](/dotnet/csharp/language-reference/builtin-types/union) are supported only with `[FromBody]`. The other binding sources—`[FromQuery]`, `[FromRoute]`, `[FromForm]`, and `[FromHeader]`—bind string values without JSON parsing, so they can't dispatch to a union case.
 
 :::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 These attributes:
 
@@ -727,22 +721,12 @@ If an instance of the type isn't registered in the dependency injection containe
 
 For nullable parameters, ensure that the parameter isn't `null` before accessing it.
 
-:::moniker-end
-:::moniker range=">= aspnetcore-10.0"
-
 ## Json+PipeReader deserialization in MVC
 
 [!INCLUDE [](~/includes/net10pipereader.md)]
-
-:::moniker-end
-:::moniker range=">= aspnetcore-8.0"
 
 ## Related content
 
 * [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/models/model-binding/samples) ([how to download](../../fundamentals/index.md#how-to-download-a-sample))
 * [Model validation in ASP.NET Core MVC](validation.md)
 * [Custom Model Binding in ASP.NET Core](../advanced/custom-model-binding.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/mvc/models/model-binding/includes/model-binding7.md)]
