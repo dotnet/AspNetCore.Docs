@@ -420,7 +420,7 @@ The feature includes built-in CSS styling that applies a pointer cursor to click
 
 By default, client-side prerendering on the server (`.Client` project in a Blazor Web App) persists the server's <xref:System.Globalization.CultureInfo.CurrentCulture> and <xref:System.Globalization.CultureInfo.CurrentUICulture> into component state and applies them on the client before satellite assemblies load.
 
-The server's culture is persisted when localization services are registered in the server project (<xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization%2A>). To turn the behavior on or off explicitly, set the `Components:UseCultureFromServer` configuration value to `true` or `false`. For example, in the server project's `appsettings.json` file:
+The server's culture is persisted when localization services are registered in the server project (<xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>). To turn the behavior on or off explicitly, set the `Components:UseCultureFromServer` configuration value to `true` or `false`. For example, in the server project's `appsettings.json` file:
 
 ```json
 {
