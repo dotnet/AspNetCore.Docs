@@ -2,12 +2,12 @@
 title: HTTP.sys web server implementation in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn about HTTP.sys, a web server for ASP.NET Core on Windows. Built on the HTTP.sys kernel-mode driver, HTTP.sys is an alternative to Kestrel that can be used for direct connection to the Internet without IIS.
-monikerRange: '>= aspnetcore-2.1'
-ms.date: 11/06/2026
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/14/2026
 ---
 # HTTP.sys web server implementation in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Tom Dykstra](https://github.com/tdykstra) and [Chris Ross](https://github.com/Tratcher)
 
@@ -96,7 +96,7 @@ HTTP.sys delegates to kernel mode authentication with the Kerberos authenticatio
 
 Channel binding tokens (CBT) tie Windows authentication to the underlying TLS channel, which helps mitigate NTLM relay and man-in-the-middle attacks.
 
-::: moniker-end
+:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -163,7 +163,7 @@ Apps that use asynchronous I/O and that may have more than one write outstanding
 
 Call the <xref:Microsoft.AspNetCore.Hosting.WebHostBuilderHttpSysExtensions.UseHttpSys*> extension method when building the host, specifying any required <xref:Microsoft.AspNetCore.Server.HttpSys.HttpSysOptions>. The following example sets options to their default values:
 
-:::code language="csharp" source="~/fundamentals/servers/httpsys/samples/8.x/SampleApp/Program.cs" id="snippet_1" highlight="8-16":::
+:::code language="csharp" source="~/fundamentals/servers/httpsys/samples/SampleApp/Program.cs" id="snippet_1" highlight="8-16":::
 
 Additional HTTP.sys configuration is handled through [registry settings](https://support.microsoft.com/help/820129/http-sys-registry-settings-for-windows).
 
@@ -198,7 +198,7 @@ An exception is thrown if the app attempts to configure the limit on a request a
 
 If the app should override <xref:Microsoft.AspNetCore.Server.HttpSys.HttpSysOptions.MaxRequestBodySize> per-request, use the <xref:Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>:
 
-:::code language="csharp" source="~/fundamentals/servers/httpsys/samples/8.x/SampleApp/Program.cs" id="snippet_12" highlight="3-4":::
+:::code language="csharp" source="~/fundamentals/servers/httpsys/samples/SampleApp/Program.cs" id="snippet_12" highlight="3-4":::
 
 If using Visual Studio, make sure the app isn't configured to run IIS or IIS Express.
 
@@ -233,13 +233,13 @@ In Visual Studio, the default launch profile is for IIS Express. To run the proj
 
    The following code example shows how to use <xref:Microsoft.AspNetCore.Server.HttpSys.HttpSysOptions.UrlPrefixes> with the server's local IP address `10.0.0.4` on port 443:
 
-   :::code language="csharp" source="~/fundamentals/servers/httpsys/samples/8.x/SampleApp/Program.cs" id="snippet_11" highlight="5":::
+   :::code language="csharp" source="~/fundamentals/servers/httpsys/samples/SampleApp/Program.cs" id="snippet_11" highlight="5":::
 
    An advantage of `UrlPrefixes` is that an error message is generated immediately for improperly formatted prefixes.
 
    The settings in `UrlPrefixes` override `UseUrls`/`urls`/`ASPNETCORE_URLS` settings. Therefore, an advantage of `UseUrls`, `urls`, and the `ASPNETCORE_URLS` environment variable is that it's easier to switch between Kestrel and HTTP.sys.
 
-   HTTP.sys recognizes two types of wild cards in URL prefixes:   
+   HTTP.sys recognizes two types of wild cards in URL prefixes:
 
    * `*` is a *weak binding*, also known as a *fallback binding*. If the URL prefix is `http://*:5000`, and something else is bound to port 5000, this binding won't be used.
    * `+` is a *strong binding*. If the URL prefix is `http://+:5000`, this binding will be used before other port 5000 bindings.
@@ -315,9 +315,9 @@ In Visual Studio, the default launch profile is for IIS Express. To run the proj
    * An online random GUID generator provides the `appid` value.
 
    ```console
-   netsh http add sslcert 
-       ipport=10.0.0.4:443 
-       certhash=b66ee04419d4ee37464ab8785ff02449980eae10 
+   netsh http add sslcert
+       ipport=10.0.0.4:443
+       certhash=b66ee04419d4ee37464ab8785ff02449980eae10
        appid="{00001111-aaaa-2222-bbbb-3333cccc4444}"
    ```
 
@@ -360,8 +360,6 @@ When processing a request with both a `Content-Length` header and a `Transfer-En
 
 ## Inspect TLS and request properties
 
-<!-- UPDATE 11.0 - Remove prerelease language -->
-
 HTTP.sys exposes request features for inspecting TLS information. Availability depends on the request, the Windows version, and the HTTP.sys configuration.
 
 ### Get the negotiated TLS cipher suite
@@ -378,14 +376,13 @@ First call the method with an empty span to obtain the required buffer size, the
 
 :::code language="csharp" source="httpsys/snippets/11.0/HttpSysFeatureExamples.cs" id="snippet_client_hello":::
 
-
 :::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
 ### Query other native request properties
 
-<xref:Microsoft.AspNetCore.Server.HttpSys.IHttpSysRequestPropertyFeature.TryGetRequestProperty*> exposes [`HttpQueryRequestProperty`](/windows/win32/api/http/nf-http-httpqueryrequestproperty) for arbitrary native request properties.
+<xref:Microsoft.AspNetCore.Server.HttpSys.IHttpSysRequestPropertyFeature.TryGetRequestProperty*> exposes [`HttpQueryRequestProperty`](/windows/win32/http/http/nf-http-httpqueryrequestproperty) for arbitrary native request properties.
 
 * `propertyId` identifies a value from the native [`HTTP_REQUEST_PROPERTY`](/windows/win32/api/http/ne-http-http_request_property) enumeration.
 * `qualifier` contains optional property-specific bytes. An empty span is passed to Windows as a null pointer.
@@ -396,14 +393,13 @@ The following example queries the TLS ClientHello property through the general-p
 
 :::code language="csharp" source="httpsys/snippets/11.0/HttpSysFeatureExamples.cs" id="snippet_request_property":::
 
-
 ### Get channel binding tokens
 
 <xref:Microsoft.AspNetCore.Http.Features.ITlsConnectionFeature.TryGetChannelBindingBytes*> provides access to TLS channel binding bytes:
 
 :::code language="csharp" source="httpsys/snippets/11.0/HttpSysFeatureExamples.cs" id="snippet_channel_binding":::
 
-HTTP.sys supports `ChannelBindingKind.Endpoint`, corresponding to the `tls-server-end-point` binding defined by [RFC 5929](https://datatracker.ietf.org/doc/html/rfc5929). Other binding kinds return `false`. An unavailable token also returns `false`. CBT exposure requires `Medium` or `Strict` [authentication hardening](#enable-channel-binding-token-cbt-hardening) to be applied by HTTP.sys.
+HTTP.sys supports <xref:System.Security.Authentication.ExtendedProtection.ChannelBindingKind.Endpoint?displayProperty=nameWithType>, corresponding to the `tls-server-end-point` binding defined by [RFC 5929](https://datatracker.ietf.org/doc/html/rfc5929). Other binding kinds return `false`. An unavailable token also returns `false`. CBT exposure requires `Medium` or `Strict` [authentication hardening](#enable-channel-binding-token-cbt-hardening) to be applied by HTTP.sys.
 
 Retrieving CBT bytes doesn't by itself authenticate a request or enforce `Strict` hardening. The returned bytes contain the Windows `SEC_CHANNEL_BINDINGS` structure and its binding data, not just a certificate hash.
 
@@ -413,27 +409,25 @@ Retrieving CBT bytes doesn't by itself authenticate a request or enforce `Strict
 
 <a name="ihsrtf8"></a>
 
-## Get detailed timing information with IHttpSysRequestTimingFeature
-<!--
-<xref:Microsoft.AspNetCore.Server.HttpSys.IHttpSysRequestTimingFeature> 
--->
-[IHttpSysRequestTimingFeature](/dotnet/api/microsoft.aspnetcore.server.httpsys.ihttpsysrequesttimingfeature)  provides detailed timing information for requests:
+## Get detailed timing information with `IHttpSysRequestTimingFeature`
 
-* Timestamps are obtained using [QueryPerformanceCounter](/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter).
-* The timestamp frequency can be obtained via [QueryPerformanceFrequency](/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency).
-* The index of the timing can be cast to [HttpSysRequestTimingType](/dotnet/api/microsoft.aspnetcore.server.httpsys.httpsysrequesttimingtype) to know what the timing represents.
+<xref:Microsoft.AspNetCore.Server.HttpSys.IHttpSysRequestTimingFeature> provides detailed timing information for requests:
+
+* Timestamps are obtained using [`QueryPerformanceCounter`](/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter).
+* The timestamp frequency can be obtained via [`QueryPerformanceFrequency`](/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency).
+* The index of the timing can be cast to <xref:Microsoft.AspNetCore.Server.HttpSys.HttpSysRequestTimingType> to know what the timing represents.
 * The value may be 0 if the timing isn't available for the current request.
 * Requires Windows 10 version 2004, Windows Server 2022, or later.
 
-:::code language="csharp" source="~/fundamentals/request-features/samples/8.x/IHttpSysRequestTimingFeature/Program.cs" id="snippet_WithTimestamps":::
+:::code language="csharp" source="~/fundamentals/request-features/samples/IHttpSysRequestTimingFeature/Program.cs" id="snippet_WithTimestamps":::
 
-[IHttpSysRequestTimingFeature.TryGetTimestamp](xref:Microsoft.AspNetCore.Server.HttpSys.IHttpSysRequestTimingFeature.TryGetTimestamp*) retrieves the timestamp for the provided timing type:
+<xref:Microsoft.AspNetCore.Server.HttpSys.IHttpSysRequestTimingFeature.TryGetTimestamp*?displayProperty=nameWithType> retrieves the timestamp for the provided timing type:
 
-:::code language="csharp" source="~/fundamentals/request-features/samples/8.x/IHttpSysRequestTimingFeature/Program.cs" id="snippet_WithTryGetTimestamp":::
+:::code language="csharp" source="~/fundamentals/request-features/samples/IHttpSysRequestTimingFeature/Program.cs" id="snippet_WithTryGetTimestamp":::
 
 <xref:Microsoft.AspNetCore.Server.HttpSys.IHttpSysRequestTimingFeature.TryGetElapsedTime*?displayProperty=nameWithType> yields the elapsed time between two specified timings:
 
-:::code language="csharp" source="~/fundamentals/request-features/samples/8.x/IHttpSysRequestTimingFeature/Program.cs" id="snippet_WithTryGetElapsedTime":::
+:::code language="csharp" source="~/fundamentals/request-features/samples/IHttpSysRequestTimingFeature/Program.cs" id="snippet_WithTryGetElapsedTime":::
 
 ## Advanced HTTP/2 features to support gRPC
 
@@ -459,9 +453,6 @@ For information about how to get traces from HTTP.sys, see [HTTP.sys Manageabili
 [!INCLUDE[](includes/memory-eviction2.md)]
 
 :::moniker-end
-
-[!INCLUDE [httpsys5-7](~/fundamentals/servers/httpsys/includes/httpsys5-7.md)]
-[!INCLUDE [httpsys8-9](~/fundamentals/servers/httpsys/includes/httpsys8-9.md)]
 
 ## Related content
 

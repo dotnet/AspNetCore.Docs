@@ -2,7 +2,7 @@
 title: Using DisplayTemplates and EditorTemplates
 ai-usage: ai-assisted
 description: How to use DisplayTemplates and EditorTemplates in ASP.NET Core.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/22/2022
 ---
 

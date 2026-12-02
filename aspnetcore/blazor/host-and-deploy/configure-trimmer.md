@@ -1,12 +1,12 @@
 ---
 title: Configure the Trimmer for ASP.NET Core Blazor
 description: Learn how to control the Intermediate Language (IL) Trimmer when building a Blazor app.
-monikerRange: '>= aspnetcore-5.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Configure the Trimmer for ASP.NET Core Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to control the Intermediate Language (IL) Trimmer when building a Blazor app.
 
@@ -138,20 +138,13 @@ The component is modified to use the `StringTuple` type:
 
 Because custom types defined in non-trimmable assemblies aren't trimmed by Blazor when an app is published, the component works as designed after the app is published.
 
-:::moniker range=">= aspnetcore-10.0"
 
 If you prefer to use framework types in spite of our recommendation, use either of the following approaches:
 
 * [Preserve the type as a dynamic dependency](#preserve-the-type-as-a-dynamic-dependency)
 * [Use a Root Descriptor](#use-a-root-descriptor)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
-
-If you prefer to use framework types in spite of our recommendation, [preserve the type as a dynamic dependency](#preserve-the-type-as-a-dynamic-dependency).
-
-:::moniker-end
 
 ### Preserve the type as a dynamic dependency
 
@@ -171,7 +164,6 @@ Add a [`[DynamicDependency]` attribute](xref:System.Diagnostics.CodeAnalysis.Dyn
 private List<Tuple<string, string>> items = [];
 ```
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Use a Root Descriptor
 
@@ -199,21 +191,7 @@ Add a `TrimmerRootDescriptor` item to the app's project file&Dagger; referencing
 
 &Dagger;The project file is either the project file of the Blazor WebAssembly app or the project file of the `.Client` project of a Blazor Web App (.NET 8 or later).
 
-:::moniker-end
 
-:::moniker range="= aspnetcore-8.0"
-
-### Workaround in .NET 8
-
-As a workaround in .NET 8, you can add the `_ExtraTrimmerArgs` MSBuild property set to `--keep-metadata parametername` in the app's project file to preserve parameter names during trimming:
-
-```xml
-<PropertyGroup>
-  <_ExtraTrimmerArgs>--keep-metadata parametername</_ExtraTrimmerArgs>
-</PropertyGroup>
-```
-
-:::moniker-end
 
 ## Related content
 

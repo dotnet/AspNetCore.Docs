@@ -1,12 +1,12 @@
 ---
 title: JavaScript JSImport/JSExport interop with ASP.NET Core Blazor
 description: Learn how to interact with JavaScript in client-side components using JavaScript `[JSImport]`/`[JSExport]` interop.
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # JavaScript `[JSImport]`/`[JSExport]` interop with ASP.NET Core Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to interact with JavaScript (JS) in client-side components using JavaScript (JS) `[JSImport]`/`[JSExport]` interop API. For additional information and examples, see [JavaScript \`\[JSImport\]\`/\`\[JSExport\]\` interop in .NET WebAssembly](../../client-side/dotnet-interop/index.md).
 
@@ -86,7 +86,6 @@ In the following `CallJavaScript1` component:
 
 `CallJavaScript1.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/call-javascript-1"
@@ -113,35 +112,7 @@ In the following `CallJavaScript1` component:
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/call-javascript-1"
-@using System.Runtime.InteropServices.JavaScript
-
-<h1>
-    JS <code>[JSImport]</code>/<code>[JSExport]</code> Interop 
-    (Call JS Example 1)
-</h1>
-
-@(message is not null ? message : string.Empty)
-
-@code {
-    private string? message;
-
-    protected override async Task OnInitializedAsync()
-    {
-        await JSHost.ImportAsync("CallJavaScript1", 
-            "../Pages/CallJavaScript1.razor.js");
-
-        message = GetWelcomeMessage();
-    }
-}
-```
-
-:::moniker-end
 
 > [!NOTE]
 > Include a conditional check in code with <xref:System.OperatingSystem.IsBrowser*?displayProperty=nameWithType> to ensure that the JS interop is only called by a component rendered on the client. This is important for libraries/NuGet packages that target server-side components, which can't execute the code provided by this JS interop API.
@@ -152,7 +123,6 @@ In the following example, `getMessage` is a JS function that returns a `string` 
 
 `CallJavaScript1.razor.cs`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 using System.Runtime.InteropServices.JavaScript;
@@ -170,27 +140,7 @@ public partial class CallJavaScript1
 
 The app's namespace for the preceding `CallJavaScript1` partial class is `BlazorSample`. The component's namespace is `BlazorSample.Components.Pages`. If using the preceding component in a local test app, update the namespace to match the app. For example, the namespace is `ContosoApp.Components.Pages` if the app's namespace is `ContosoApp`. For more information, see [ASP.NET Core Razor components](../components/index.md#partial-class-support).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```csharp
-using System.Runtime.InteropServices.JavaScript;
-using System.Runtime.Versioning;
-
-namespace BlazorSample.Pages;
-
-[SupportedOSPlatform("browser")]
-public partial class CallJavaScript1
-{
-    [JSImport("getMessage", "CallJavaScript1")]
-    internal static partial string GetWelcomeMessage();
-}
-```
-
-The app's namespace for the preceding `CallJavaScript1` partial class is `BlazorSample`. The component's namespace is `BlazorSample.Pages`. If using the preceding component in a local test app, update the namespace to match the app. For example, the namespace is `ContosoApp.Pages` if the app's namespace is `ContosoApp`. For more information, see [ASP.NET Core Razor components](../components/index.md#partial-class-support).
-
-:::moniker-end
 
 In the imported method signature, you can use .NET types for parameters and return values, which are marshalled automatically by the runtime. Use <xref:System.Runtime.InteropServices.JavaScript.JSMarshalAsAttribute`1> to control how the imported method parameters are marshalled. For example, you might choose to marshal a `long` as <xref:System.Runtime.InteropServices.JavaScript.JSType.Number?displayProperty=nameWithType> or <xref:System.Runtime.InteropServices.JavaScript.JSType.BigInt?displayProperty=nameWithType>. You can pass <xref:System.Action>/<xref:System.Func`1> callbacks as parameters, which are marshalled as callable JS functions. You can pass both JS and managed object references, and they are marshaled as proxy objects, keeping the object alive across the boundary until the proxy is garbage collected. You can also import and export asynchronous methods with a <xref:System.Threading.Tasks.Task> result, which are marshaled as [JS promises](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise). Most of the marshalled types work in both directions, as parameters and as return values, on both imported and exported methods, which are covered in the [Call .NET from JavaScript](#call-net-from-javascript) section later in this article.
 
@@ -237,7 +187,6 @@ The following `CallDotNet1` component calls JS that directly interacts with the 
 
 `CallDotNet1.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/call-dotnet-1"
@@ -267,38 +216,7 @@ The following `CallDotNet1` component calls JS that directly interacts with the 
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/call-dotnet-1"
-@using System.Runtime.InteropServices.JavaScript
-
-<h1>
-    JS <code>[JSImport]</code>/<code>[JSExport]</code> Interop 
-    (Call .NET Example 1)
-</h1>
-
-<p>
-    <span id="result">.NET method not executed yet</span>
-</p>
-
-@code {
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            await JSHost.ImportAsync("CallDotNet1", 
-                "../Pages/CallDotNet1.razor.js");
-
-            SetWelcomeMessage();
-        }
-    }
-}
-```
-
-:::moniker-end
 
 To export a .NET method so that it can be called from JS, use the [`[JSExport]` attribute](xref:System.Runtime.InteropServices.JavaScript.JSExportAttribute).
 
@@ -309,7 +227,6 @@ In the following example:
 
 `CallDotNet1.razor.cs`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 using System.Runtime.InteropServices.JavaScript;
@@ -350,50 +267,7 @@ export async function setMessage() {
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```csharp
-using System.Runtime.InteropServices.JavaScript;
-using System.Runtime.Versioning;
-
-namespace BlazorSample.Pages;
-
-[SupportedOSPlatform("browser")]
-public partial class CallDotNet1
-{
-    [JSImport("setMessage", "CallDotNet1")]
-    internal static partial void SetWelcomeMessage();
-
-    [JSExport]
-    internal static string GetMessageFromDotnet() => "Olá do Blazor!";
-}
-```
-
-The app's namespace for the preceding `CallDotNet1` partial class is `BlazorSample`. The component's namespace is `BlazorSample.Pages`. If using the preceding component in a local test app, update the app's namespace to match the app. For example, the component namespace is `ContosoApp.Pages` if the app's namespace is `ContosoApp`. For more information, see [ASP.NET Core Razor components](../components/index.md#partial-class-support).
-
-In the following example, a JS function named `setMessage` is imported from a collocated JS file.
-
-The `setMessage` method:
-
-* Calls `globalThis.getDotnetRuntime(0)` to expose the WebAssembly .NET runtime instance for calling exported .NET methods.
-* Obtains the app assembly's JS exports. The name of the app's assembly in the following example is `BlazorSample`.
-* Calls the `BlazorSample.Pages.CallDotNet1.GetMessageFromDotnet` method from the exports (`exports`). The returned value, which is the welcome message, is assigned to the `CallDotNet1` component's `<span>` text. The app's namespace is `BlazorSample`, and the `CallDotNet1` component's namespace is `BlazorSample.Pages`.
-
-`CallDotNet1.razor.js`:
-
-```javascript
-export async function setMessage() {
-  const { getAssemblyExports } = await globalThis.getDotnetRuntime(0);
-  var exports = await getAssemblyExports("BlazorSample.dll");
-
-  document.getElementById("result").innerText = 
-    exports.BlazorSample.Pages.CallDotNet1.GetMessageFromDotnet();
-}
-```
-
-:::moniker-end
 
 > [!NOTE]
 > Calling `getAssemblyExports` to obtain the exports can occur in a [JavaScript initializer](../fundamentals/startup.md#javascript-initializers) for availability across the app.
@@ -481,7 +355,6 @@ if (OperatingSystem.IsBrowser())
 
 `CallJavaScript2.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/call-javascript-2"
@@ -505,36 +378,10 @@ if (OperatingSystem.IsBrowser())
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/call-javascript-2"
-@using BlazorSample.JavaScriptInterop
-
-<h1>
-    JS <code>[JSImport]</code>/<code>[JSExport]</code> Interop 
-    (Call JS Example 2)
-</h1>
-
-@(message is not null ? message : string.Empty)
-
-@code {
-    private string? message;
-
-    protected override void OnInitialized()
-    {
-        message = Interop.GetWelcomeMessage();
-    }
-}
-```
-
-:::moniker-end
 
 `CallDotNet2.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/call-dotnet-2"
@@ -561,35 +408,7 @@ if (OperatingSystem.IsBrowser())
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/call-dotnet-2"
-@using BlazorSample.JavaScriptInterop
-
-<h1>
-    JS <code>[JSImport]</code>/<code>[JSExport]</code> Interop  
-    (Call .NET Example 2)
-</h1>
-
-<p>
-    <span id="result">.NET method not executed</span>
-</p>
-
-@code {
-    protected override void OnAfterRender(bool firstRender)
-    {
-        if (firstRender)
-        {
-            Interop.SetWelcomeMessage();
-        }
-    }
-}
-```
-
-:::moniker-end
 
 > [!IMPORTANT]
 > In this section's example, JS interop is used to mutate a DOM element *purely for demonstration purposes* after the component is rendered in [`OnAfterRender`](../components/lifecycle.md#after-component-render-onafterrenderasync). Typically, you should only mutate the DOM with JS when the object doesn't interact with Blazor. The approach shown in this section is similar to cases where a third-party JS library is used in a Razor component, where the component interacts with the JS library via JS interop, the third-party JS library interacts with part of the DOM, and Blazor isn't involved directly with the DOM updates to that part of the DOM. For more information, see [ASP.NET Core Blazor JavaScript interoperability (JS interop)](index.md#interaction-with-the-dom).

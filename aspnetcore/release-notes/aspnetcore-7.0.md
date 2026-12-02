@@ -94,11 +94,11 @@ For more information, see [Filters in Minimal API apps](../fundamentals/minimal-
 
 In ASP.NET 7, binding query strings to an array of primitive types, string arrays, and [StringValues](/dotnet/api/microsoft.extensions.primitives.stringvalues) is supported:
 
-[!code-csharp[](~/fundamentals/minimal-apis/bindingArrays/samples/7.0/todo/Program.cs?name=snippet_bqs2pa)]
+[!code-csharp[](~/fundamentals/minimal-apis/bindingArrays/samples/todo/Program.cs?name=snippet_bqs2pa)]
 
-Binding query strings or header values to an array of complex types is supported when the type has `TryParse` implemented. For more information, see [Bind arrays and string values from headers and query strings](../fundamentals/minimal-apis.md?view=aspnetcore-7.0&preserve-view=true#bindar).
+Binding query strings or header values to an array of complex types is supported when the type has `TryParse` implemented. For more information, see [Bind arrays and string values from headers and query strings](../fundamentals/minimal-apis/parameter-binding.md?view=aspnetcore-7.0&preserve-view=true#bindar).
 
-For more information, see [Add endpoint summary or description](../fundamentals/openapi/aspnetcore-openapi.md?view=aspnetcore-7.0&preserve-view=true#add-endpoint-summary-or-description).
+For more information, see [Summary and description](../fundamentals/openapi/include-metadata.md#summary-and-description).
 
 ### Bind the request body as a `Stream` or `PipeReader`
 
@@ -109,13 +109,13 @@ The request body can bind as a [`Stream`](/dotnet/api/system.io.stream) or [`Pip
 
 For example, the data might be enqueued to [Azure Queue storage](/azure/storage/queues/storage-queues-introduction) or stored in [Azure Blob storage](/azure/storage/blobs/storage-blobs-introduction).
 
-For more information, see [Bind the request body as a `Stream` or `PipeReader`](../fundamentals/minimal-apis.md#rbs)
+For more information, see [Bind the request body as a `Stream` or `PipeReader`](../fundamentals/minimal-apis/parameter-binding.md#rbs)
 
 ### New Results.Stream overloads
 
 We introduced new [`Results.Stream`](/dotnet/api/microsoft.aspnetcore.http.results.stream?view=aspnetcore-7.0&preserve-view=true) overloads to accommodate scenarios that need access to the underlying HTTP response stream without buffering. These overloads also improve cases where an API streams data to the HTTP response stream, like from Azure Blob Storage. The following example uses [ImageSharp](https://sixlabors.com/products/imagesharp) to return a reduced size of the specified image:
 
-[!code-csharp[](~/fundamentals/minimal-apis/resultsStream/samples/7.0/ResultsStreamSample/Program.cs?name=snippet)]
+[!code-csharp[](~/fundamentals/minimal-apis/resultsStream/samples/ResultsStreamSample/Program.cs?name=snippet)]
 
 For more information, see [Stream examples](../fundamentals/minimal-apis.md?view=aspnetcore-7.0&preserve-view=true#stream7)
 
@@ -176,7 +176,7 @@ For more information, see [OpenAPI in Minimal API apps](../fundamentals/openapi/
 
 Minimal APIs now support file upload with `IFormFile` and `IFormFileCollection`. The following code uses <xref:Microsoft.AspNetCore.Http.IFormFile> and <xref:Microsoft.AspNetCore.Http.IFormFileCollection> to upload file:
 
-:::code language="csharp" source="~/fundamentals/minimal-apis/iformFile/samples/7.0/MinimalApi/Program.cs" :::
+:::code language="csharp" source="~/fundamentals/minimal-apis/iformFile/samples/MinimalApi/Program.cs" :::
 
 Authenticated file upload requests are supported using an [Authorization header](https://developer.mozilla.org/docs/Web/HTTP/Headers/Authorization), a [client certificate](../security/authentication/certauth.md), or a cookie header.
 
@@ -184,7 +184,7 @@ There is no built-in support for [antiforgery](/aspnet/core/security/anti-reques
 
 ### `[AsParameters]` attribute enables parameter binding for argument lists
 
-The [`[AsParameters]` attribute](xref:Microsoft.AspNetCore.Http.AsParametersAttribute) enables parameter binding for argument lists. For more information, see [Parameter binding for argument lists with `[AsParameters]`](../fundamentals/minimal-apis.md?view=aspnetcore-7.0&preserve-view=true#asparam7).
+The [`[AsParameters]` attribute](xref:Microsoft.AspNetCore.Http.AsParametersAttribute) enables parameter binding for argument lists. For more information, see [Parameter binding for argument lists with `[AsParameters]`](../fundamentals/minimal-apis/parameter-binding.md?view=aspnetcore-7.0&preserve-view=true#asparam7).
 
 ## Minimal APIs and API controllers
 
@@ -206,7 +206,7 @@ gRPC JSON transcoding is an extension for ASP.NET Core that creates RESTful JSON
 
 * Apps to call gRPC services with familiar HTTP concepts.
 * ASP.NET Core gRPC apps to support both gRPC and RESTful JSON APIs without replicating functionality.
-* Experimental support for generating OpenAPI from transcoded RESTful APIs by integrating with [Swashbuckle](../tutorials/getting-started-with-swashbuckle.md).
+* Experimental support for generating OpenAPI from transcoded RESTful APIs by integrating with [Swashbuckle](/previous-versions/aspnet/core/tutorials/getting-started-with-swashbuckle).
 
 For more information, see [gRPC JSON transcoding in ASP.NET Core gRPC apps](../grpc/json-transcoding.md?view=aspnetcore-7.0&preserve-view=true).
 
@@ -434,7 +434,7 @@ For more information, see [Developers targeting browser-wasm can use Web Crypto 
 
 You can now inject services into custom validation attributes. Blazor sets up the `ValidationContext` so that it can be used as a service provider.
 
-For more information, see [ASP.NET Core Blazor forms validation](../blazor/forms/validation.md?view=aspnetcore-7.0&preserve-view=true#inject-services-into-a-custom-validation-attribute).
+For more information, see [Resolve services in a validation attribute](../fundamentals/validation.md#resolve-services-in-a-validation-attribute).
 
 ### `Input*` components outside of an `EditContext`/`EditForm`
 
@@ -448,7 +448,7 @@ When .NET 6 was released last year, the HTML markup of the `_Host` page (`Pages/
 
 In .NET 7, the HTML markup has been recombined with the `_Host` page in project templates.
 
-Several additional changes were made to the Blazor project templates. It isn't feasible to list every change to the templates in the documentation. To migrate an app to .NET 7 in order to adopt all of the changes, see [Migrate from ASP.NET Core in .NET 6 to .NET 7](../migration/60-to-70.md#blazor).
+Several additional changes were made to the Blazor project templates. It isn't feasible to list every change to the templates in the documentation. To migrate an app to .NET 7 in order to adopt all of the changes, see [Migrate from ASP.NET Core in .NET 6 to .NET 7](/previous-versions/aspnet/core/migration/60-to-70#blazor).
 
 ### Experimental `QuickGrid` component
 
@@ -686,7 +686,7 @@ services.AddW3CLogging(logging =>
 });
 ```
 
-For more information, see [W3CLogger options](../fundamentals/w3c-logger/index.md#w3clogger-options-1).
+For more information, see [W3CLogger options](../fundamentals/w3c-logger/index.md#w3clogger-options).
 
 ### Request decompression
 

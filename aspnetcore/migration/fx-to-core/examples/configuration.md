@@ -1,6 +1,7 @@
 ---
 title: Migrate configuration to ASP.NET Core
 description: Learn how to migrate configuration from an ASP.NET MVC project to an ASP.NET Core MVC project.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 12/30/2025
 ms.sfi.ropc: t
 ---

@@ -1,7 +1,7 @@
 ---
 title: Logging and diagnostics in ASP.NET Core SignalR
 description: Learn how to gather diagnostics from your ASP.NET Core SignalR app.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: devx-track-csharp, signalr, linux-related-content
 ms.date: 10/07/2026
 ---
@@ -87,17 +87,10 @@ Once you've configured the verbosity, the logs will be written to the Browser Co
 
 If you want to send logs to a custom logging system, you can provide a JavaScript object implementing the `ILogger` interface. The only method that needs to be implemented is `log`, which takes the level of the event and the message associated with the event. For example:
 
-:::moniker range=">= aspnetcore-3.0"
 
 [!code-typescript[](diagnostics/3.x/custom-logger.ts?highlight=3-7,13)]
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-3.0"
-
-[!code-typescript[](diagnostics/2.x/custom-logger.ts?highlight=3-7,13)]
-
-:::moniker-end
 
 ## .NET client logging
 
@@ -151,14 +144,14 @@ The SignalR ActivitySource named `Microsoft.AspNetCore.SignalR.Server` emits eve
 The following example uses the [Aspire dashboard](/dotnet/aspire/fundamentals/dashboard/overview?tabs=bash#use-the-dashboard-with-aspire-projects) and the [OpenTelemetry](https://www.nuget.org/packages/OpenTelemetry.Extensions.Hosting) packages:
 
 ```xml
-<PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.9.0" />
-<PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.9.0" />
-<PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.9.0" />
+<PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.20.1" />
+<PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.20.1" />
+<PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.20.2" />
 ```
 
 Add the following startup code to the `Program.cs` file:
 
-[!code-csharp[](~/signalr/diagnostics/samples/9.x/SignalRChatTraceExample/Program.cs?name=snippet_trace_signalr_server&highlight=1,10-23)]
+[!code-csharp[](~/signalr/diagnostics/samples/SignalRChatTraceExample/Program.cs?name=snippet_trace_signalr_server&highlight=1,10-23)]
 
 The following example output is from the Aspire Dashboard:
 

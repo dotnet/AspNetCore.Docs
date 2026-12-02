@@ -2,7 +2,7 @@
 title: Build a Blazor movie database app (Part 2 - Add and scaffold a model)
 ai-usage: ai-assisted
 description: This part of the Blazor movie database app tutorial explains how to add a movie class to the app and scaffold the database and UI from the movie class.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/15/2026
 zone_pivot_groups: tooling
 ---
@@ -451,29 +451,6 @@ Add a movie to the database. In the following example, the classic sci-fi movie 
 
 When you select the **:::no-loc text="Create":::** button, the movie data is posted to the server and saved in the database. 
 
-:::moniker range=">= aspnetcore-9.0 < aspnetcore-10.0"
-
-:::zone pivot="vs"
-
-In .NET 9, the Visual Studio debugger may break with a <xref:Microsoft.AspNetCore.Components.NavigationException> on the line that navigates back to the `Index` page:
-
-![Debugger regression: A navigation exception is thrown on the NavigateTo call.](~/blazor/tutorials/movie-database-app/part-2/_static/debugger_regression.png)
-
-To resolve this problem:
-
-1. Deselect the checkbox for **Break when this exception type is user-handled**.
-2. Select the **Continue** button in the menu bar to continue execution.
-
-The exception isn't thrown when a <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> method is executed throughout the rest of the tutorial series.
-
-In .NET 10 or later:
-
-* Updates to the way that <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> manages navigation never result in a <xref:Microsoft.AspNetCore.Components.NavigationException>.
-* The Visual Studio debugger doesn't break when processing <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> calls with a valid endpoint.
-
-:::zone-end
-
-:::moniker-end
 
 When the app returns to the `Index` page, the added entity appears:
 

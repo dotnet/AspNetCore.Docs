@@ -2,7 +2,7 @@
 title: ASP.NET Core SignalR configuration
 ai-usage: ai-assisted
 description: Learn how to configure ASP.NET Core SignalR apps, including allowed transports, logging levels, timeout intervals, and serialization.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/02/2026
 
 # customer intent: As an ASP.NET developer, I want to configure ASP.NET Core SignalR, so I can specify my preferences for client and server options.
@@ -14,15 +14,13 @@ This article describes how to configure client and server options for ASP.NET Co
 
 For Blazor SignalR guidance, which adds to or supersedes the guidance in this article, see [ASP.NET Core Blazor SignalR guidance](../blazor/fundamentals/signalr.md).
 
-:::moniker range=">= aspnetcore-8.0"
-
 ## Configure serialization for encoding messages
 
 ASP.NET Core SignalR supports two protocols for encoding messages: [JSON](https://www.json.org/json-en.html) and [MessagePack](https://msgpack.org/index.html). Each protocol has serialization configuration options.
 
 ### JSON serialization options
 
-JSON serialization can be configured on the server by using the <xref:Microsoft.Extensions.DependencyInjection.JsonProtocolDependencyInjectionExtensions.AddJsonProtocol*> extension method. `AddJsonProtocol` can be added after the <xref:Microsoft.Extensions.DependencyInjection.SignalRDependencyInjectionExtensions.AddSignalR*> method in `Startup.ConfigureServices`. The `AddJsonProtocol` method takes a delegate that receives an `options` object. The <xref:Microsoft.AspNetCore.SignalR.JsonHubProtocolOptions.PayloadSerializerOptions> property on that object is a `System.Text.Json` <xref:System.Text.Json.JsonSerializerOptions> object that can be used to configure serialization of arguments and return values. For more information, see the [System.Text.Json documentation](xref:System.Text.Json).
+JSON serialization can be configured on the server by using the <xref:Microsoft.Extensions.DependencyInjection.JsonProtocolDependencyInjectionExtensions.AddJsonProtocol*> extension method. `AddJsonProtocol` can be added after the <xref:Microsoft.Extensions.DependencyInjection.SignalRDependencyInjectionExtensions.AddSignalR*> method in `Startup.ConfigureServices`. The `AddJsonProtocol` method takes a delegate that receives an `options` object. The <xref:Microsoft.AspNetCore.SignalR.JsonHubProtocolOptions.PayloadSerializerOptions> property on that object is a [System.Text.Json JsonSerializerOptions](xref:System.Text.Json.JsonSerializerOptions) object that can be used to configure serialization of arguments and return values. For more information, see <xref:System.Text.Json> and [How to write .NET objects as JSON](/dotnet/standard/serialization/system-text-json/how-to).
 
 For example, to configure the serializer to not change the casing of property names, rather than the default [camel case](https://wikipedia.org/wiki/Camel_case) names, use the following code in the _Program.cs_ file:
 
@@ -49,10 +47,6 @@ var connection = new HubConnectionBuilder()
 
 > [!NOTE]
 > It's not possible to configure JSON serialization in the JavaScript client at this time.
-
-#### Switch to Newtonsoft.Json
-
-If your app requires features in the [Newtonsoft.Json](https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.NewtonsoftJson) package that aren't supported in `System.Text.Json`, see [Switch to Newtonsoft.Json](../migration/22-to-30.md#switch-to-newtonsoftjson).
 
 ### MessagePack serialization options
 
@@ -112,7 +106,7 @@ When increasing this limit or setting it to `null` (unlimited), consider the fol
 
 Use `HttpConnectionDispatcherOptions` to configure advanced settings related to transports and memory buffer management. These options are configured by passing a delegate to the <xref:Microsoft.AspNetCore.Builder.HubEndpointRouteBuilderExtensions.MapHub*> method in `Program.cs`.
 
-[!code-csharp[](~/signalr/configuration/samples/6.x/Program.cs?highlight=24-30)]
+[!code-csharp[](~/signalr/configuration/samples/Program.cs?highlight=24-30)]
 
 The following table describes options for configuring ASP.NET Core SignalR's advanced HTTP options.
 
@@ -129,7 +123,6 @@ The following table describes options for configuring ASP.NET Core SignalR's adv
 | `CloseOnAuthenticationExpiration` | `false` | Controls authentication expiration tracking, which closes connections when a token expires. |
 | `AllowStatefulReconnects` | `false` | Allows a client that negotiates stateful reconnect to resume a connection with the same connection ID after a temporary network interruption. For more information, see [Configure stateful reconnect](#configure-stateful-reconnect). |
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -143,7 +136,6 @@ The following advanced HTTP options configure SignalR *authentication refresh*, 
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 #### Configure Long Polling transport
 
@@ -413,9 +405,9 @@ You can opt in to stateful reconnect at both the server hub endpoint and the cli
       .withStatefulReconnect({ bufferSize: 1000 });  // Optional, defaults to 100,000
    const connection = builder.build();
    ```
-  
+
    The `bufferSize` setting is optional with a default size of 100,000 bytes.
-  
+
 * On the .NET client, update the code to enable the `WithStatefulReconnect` option:
 
    ```csharp
@@ -485,7 +477,7 @@ let connection = new signalR.HubConnectionBuilder()
     .withUrl("/chathub", {
         // "Foo: Bar" will not be sent with WebSockets or Server-Sent Events requests
         headers: { "Foo": "Bar" },
-        transport: signalR.HttpTransportType.LongPolling 
+        transport: signalR.HttpTransportType.LongPolling
     })
     .build();
 ```
@@ -519,19 +511,3 @@ HubConnection hubConnection = HubConnectionBuilder.create("https://example.com/c
 * [ASP.NET Core SignalR .NET client](dotnet-client.md)
 * [Use MessagePack Hub Protocol in SignalR for ASP.NET Core](messagepackhubprotocol.md)
 * [ASP.NET Core SignalR supported platforms](supported-platforms.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration2.1.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration2.2.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration3.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration3.1.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration5.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration6.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration7.md)]

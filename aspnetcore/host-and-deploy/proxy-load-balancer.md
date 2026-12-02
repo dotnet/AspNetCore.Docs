@@ -52,6 +52,16 @@ Forwarded headers middleware [default settings](#forwarded-headers-middleware-op
 * The forwarded headers are named [`X-Forwarded-For`](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/X-Forwarded-For), [`X-Forwarded-Proto`](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/X-Forwarded-Proto), [`X-Forwarded-Host`](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/X-Forwarded-Host) and `X-Forwarded-Prefix`.
 * The `ForwardedHeaders` value is `ForwardedHeaders.None`. The desired forwarders must be set here to enable the middleware.
 
+:::moniker-end
+
+:::moniker range=">= aspnetcore-12.0"
+
+If either trusted proxy list contains entries, the middleware ignores forwarded headers when a connection has no remote IP address. This change can affect Unix domain sockets, named pipes, and other non-IP transports. For migration guidance, including how to configure trusted non-IP and mixed-transport deployments, see [Forwarded headers ignored when proxy has no IP address](../breaking-changes/12/forwarded-headers-non-ip-transports.md).
+
+:::moniker-end
+
+:::moniker range=">= aspnetcore-6.0"
+
 Not all network appliances add the `X-Forwarded-For` and `X-Forwarded-Proto` headers without additional configuration. Consult your appliance manufacturer's guidance if proxied requests don't contain these headers when they reach the app. If the appliance uses different header names than `X-Forwarded-For` and `X-Forwarded-Proto`, set the <xref:Microsoft.AspNetCore.Builder.ForwardedHeadersOptions.ForwardedForHeaderName> and <xref:Microsoft.AspNetCore.Builder.ForwardedHeadersOptions.ForwardedProtoHeaderName> options to match the header names used by the appliance. For more information, see [forwarded headers middleware options](#forwarded-headers-middleware-options) and [Configuration for a proxy that uses different header names](#configuration-for-a-proxy-that-uses-different-header-names).
 
 ## IIS/IIS Express and ASP.NET Core Module
@@ -135,7 +145,7 @@ app.UseRouting();
 ```
 
 > [!NOTE]
-> When using <xref:Microsoft.AspNetCore.Builder.WebApplication> (see [Migrate from ASP.NET Core in .NET 5 to .NET 6](../migration/50-to-60.md#new-hosting-model)), [`app.UseRouting`](xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting*) must be called after `UsePathBase` so that the routing middleware can observe the modified path before matching routes. Otherwise, routes are matched before `UsePathBase` rewrites the path as described in [ASP.NET Core middleware](../fundamentals/middleware/index.md#middleware-order) and [Routing in ASP.NET Core](../fundamentals/routing.md).
+> When using <xref:Microsoft.AspNetCore.Builder.WebApplication> (see [Migrate from ASP.NET Core in .NET 5 to .NET 6](/previous-versions/aspnet/core/migration/50-to-60#new-hosting-model)), [`app.UseRouting`](xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting*) must be called after `UsePathBase` so that the routing middleware can observe the modified path before matching routes. Otherwise, routes are matched before `UsePathBase` rewrites the path as described in [ASP.NET Core middleware](../fundamentals/middleware/index.md#middleware-order) and [Routing in ASP.NET Core](../fundamentals/routing.md).
 
 The original path and path base are reapplied when the middleware is called again in reverse. For more information on middleware order processing, see [ASP.NET Core middleware](../fundamentals/middleware/index.md).
 

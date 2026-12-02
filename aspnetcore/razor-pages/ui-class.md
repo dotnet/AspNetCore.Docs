@@ -2,13 +2,9 @@
 title: Reusable Razor UI in class libraries with ASP.NET Core
 ai-usage: ai-assisted
 description: Explains how to create reusable Razor UI using partial views in a class library in ASP.NET Core.
-ms.date: 11/12/2026
+ms.date: 12/02/2026
 ---
 # Create reusable UI using the Razor class library project in ASP.NET Core
-
-By [Rick Anderson](https://twitter.com/RickAndMSFT)
-
-:::moniker range="> aspnetcore-6.0"
 
 Razor views, pages, controllers, page models, [Razor components](../blazor/components/class-libraries.md), [View components](../mvc/views/view-components.md), and data models can be built into a Razor class library (RCL). The RCL can be packaged and reused. Applications can include the RCL and override the views and pages it contains. When a view, partial view, or Razor Page is found in both the web app and the RCL, the Razor markup (`.cshtml` file) in the web app takes precedence.
 
@@ -168,11 +164,7 @@ When the app is published, the companion assets from all referenced projects and
 
 ## Related content
 
-* [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/razor-pages/ui-class/samples) ([how to download](../fundamentals/index.md#how-to-download-a-sample))
+* [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/razor-pages/ui-class/samples/7) ([how to download](../fundamentals/index.md#how-to-download-a-sample))
 
 * [Consume ASP.NET Core Razor components from a Razor class library (RCL)](../blazor/components/class-libraries.md)
 * [ASP.NET Core Blazor CSS isolation](../blazor/components/css-isolation.md#razor-class-library-rcl-support)
-
-:::moniker-end
-
-[!INCLUDE[](~/razor-pages/ui-class/includes/ui-class6.md)]
