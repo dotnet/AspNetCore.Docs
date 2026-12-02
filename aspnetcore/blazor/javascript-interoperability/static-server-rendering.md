@@ -1,7 +1,7 @@
 ---
 title: ASP.NET Core Blazor JavaScript with static server-side rendering (static SSR)
 description: Learn how to use JavaScript in a Blazor Web App with static server-side rendering (static SSR).
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor JavaScript with static server-side rendering (static SSR)
@@ -12,7 +12,6 @@ This article explains how to load JavaScript (JS) in a Blazor Web App with stati
 
 Some apps depend on JS to perform initialization tasks that are specific to each page. When using Blazor's enhanced navigation feature, which allows the user to avoid reloading the entire page, page-specific JS may not be executed again as expected each time an enhanced page navigation occurs.
 
-:::moniker range=">= aspnetcore-9.0"
 
 To avoid this problem, we don't recommended relying on page-specific `<script>` elements placed outside of the layout file applied to the component. Instead, scripts should register an [`afterWebStarted` JS initializer](../fundamentals/startup.md#javascript-initializers) to perform initialization logic and use an event listener to listen for page updates caused by enhanced navigation.
 
@@ -38,19 +37,7 @@ In the following event listener examples, the `{CALLBACK}` placeholder is the ca
   blazor.addEventListener("enhancedload", {CALLBACK});
   ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-To avoid this problem, we don't recommended relying on page-specific `<script>` elements placed outside of the layout file applied to the component. Instead, scripts should register an [`afterWebStarted` JS initializer](../fundamentals/startup.md#javascript-initializers) to perform initialization logic and use an event listener to listen for page updates caused by enhanced navigation:
-
-```javascript
-blazor.addEventListener("enhancedload", {CALLBACK});
-```
-
-In the preceding example, the `{CALLBACK}` placeholder is the callback function.
-
-:::moniker-end
 
 ## Enhanced page load script example
 

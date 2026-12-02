@@ -10,7 +10,6 @@ ms.date: 03/20/2026
 
 # Tutorial: Get started with ASP.NET Core SignalR
 
-:::moniker range=">= aspnetcore-10.0"
 
 This tutorial teaches the basics of building a real-time app using SignalR. You learn how to:
 
@@ -219,5 +218,3 @@ For information on deploying to Azure, see [Quickstart: Deploy an ASP.NET web ap
 * [Strongly typed hubs](../signalr/hubs.md#use-strongly-typed-hubs)
 * [Authentication and authorization in ASP.NET Core SignalR](../signalr/authn-and-authz.md)
 * [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/signalr/javascript-client/samples) ([how to download](../fundamentals/index.md#how-to-download-a-sample))
-
-:::moniker-end

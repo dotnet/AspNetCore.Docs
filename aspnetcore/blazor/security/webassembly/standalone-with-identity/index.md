@@ -1,7 +1,7 @@
 ---
 title: Secure ASP.NET Core Blazor WebAssembly with ASP.NET Core Identity
 description: Learn how to secure Blazor WebAssembly apps with ASP.NET Core Identity.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Secure ASP.NET Core Blazor WebAssembly with ASP.NET Core Identity
@@ -148,11 +148,9 @@ A [Cross-Origin Resource Sharing (CORS)](../../../../security/cors.md) policy is
 * `Backend` app (`BackendUrl`): `https://localhost:5001`
 * `BlazorWasmAuth` app (`FrontendUrl`): `https://localhost:5002`
 
-:::moniker range=">= aspnetcore-9.0"
 
 The project includes packages and configuration to produce [OpenAPI documents](../../../../fundamentals/openapi/overview.md).
 
-:::moniker-end
 
 User role claims are sent from a [Minimal API](../../../../fundamentals/apis.md) at the `/roles` endpoint.
 

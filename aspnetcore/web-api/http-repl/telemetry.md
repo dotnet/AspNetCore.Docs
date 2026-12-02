@@ -1,7 +1,7 @@
 ---
 title: HttpRepl telemetry
 description: Learn about the telemetry collected by the HttpRepl.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2020
 ---
 # HttpRepl telemetry

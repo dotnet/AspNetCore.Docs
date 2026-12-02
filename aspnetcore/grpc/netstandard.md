@@ -1,12 +1,12 @@
 ---
 title: Use gRPC client with .NET Standard 2.0
 description: Learn how to use the .NET gRPC client in apps and libraries that support .NET Standard 2.0.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/08/2025
 ---
 # Use gRPC client with .NET Standard 2.0
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 

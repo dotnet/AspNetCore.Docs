@@ -10,7 +10,6 @@ ms.date: 10/27/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 In this section, you add search capability to the `Index` action method that lets you search movies by *genre* or *name*.
 
@@ -152,5 +151,3 @@ Test the app by searching by genre, by movie title, and by both:
 > [!div class="step-by-step"]
 > [Previous](~/tutorials/first-mvc-app/controller-methods-views.md)
 > [Next](~/tutorials/first-mvc-app/new-field.md)
-
-:::moniker-end

@@ -841,7 +841,6 @@ The examples in this article rely upon <xref:System.IO.MemoryStream> to hold the
 ## Related content
 
 * [HTTP connection request draining](../../fundamentals/servers/kestrel/request-draining.md)
-
 * [Unrestricted File Upload](https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload)
 * [Azure Security: Security Frame: Input Validation | Mitigations](/azure/security/azure-security-threat-modeling-tool-input-validation)
 * [Azure Cloud Design Patterns: Valet Key pattern](/azure/architecture/patterns/valet-key)

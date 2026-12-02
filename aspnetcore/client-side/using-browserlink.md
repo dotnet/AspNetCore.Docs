@@ -1,14 +1,13 @@
 ---
 title: Browser link in ASP.NET Core
 description: Explains how browser link is a Visual Studio feature that links the Development environment with one or more web browsers.
-monikerRange: '>= aspnetcore-1.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 06/05/2024
 ---
 # Browser link in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-6.0"
 
 By [Nicolò Carandini](https://github.com/ncarandini) and [Tom Dykstra](https://github.com/tdykstra)
 
@@ -97,7 +96,3 @@ browser link uses [SignalR](../signalr/introduction.md) to create a communicatio
 Your source files aren't modified. The middleware component injects the script references dynamically.
 
 Because the browser-side code is all JavaScript, it works on all browsers that SignalR supports without requiring a browser plug-in.
-
-:::moniker-end
-
-[!INCLUDE[](~/client-side/using-browserlink/includes/using-browserlink-1-5.md)]

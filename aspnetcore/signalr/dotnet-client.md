@@ -2,7 +2,7 @@
 title: ASP.NET Core SignalR .NET client
 ai-usage: ai-assisted
 description: Work with the ASP.NET Core SignalR .NET client, including package installation, connecting to a hub, calling hub and client methods, and error handling.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/27/2026
 
 # customer intent: As an ASP.NET developer, I want to configure the ASP.NET Core SignalR .NET client, so I can connect to a SignalR hub and use hub and client methods.
@@ -44,7 +44,6 @@ To establish a connection, create a `HubConnectionBuilder` and call `Build`. The
 
 ## Handle lost connection
 
-:::moniker range=">= aspnetcore-3.0"
 
 To reconnect with clients, you can set up automatic reconnection or configure the reconnection manually.
 
@@ -193,16 +192,9 @@ HubConnection connection = new HubConnectionBuilder()
 
 Alternatively, you can write code to reconnect your client manually, as demonstrated in the next section.
 
-:::moniker-end
 
 ### Manually reconnect
 
-:::moniker range="< aspnetcore-3.0"
-
-> [!WARNING]
-> In versions earlier than 3.0, the .NET client for SignalR doesn't automatically reconnect. You must write code to reconnect your client manually.
-
-:::moniker-end
 
 Use the <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.Closed> event to respond to a lost connection. For example, you might want to automate reconnection.
 

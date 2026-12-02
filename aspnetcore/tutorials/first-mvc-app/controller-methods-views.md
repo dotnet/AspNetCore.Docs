@@ -10,7 +10,6 @@ ms.date: 01/22/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 We have a good start to the movie app, but the presentation isn't ideal, for example, **ReleaseDate** should be two words.
 
@@ -129,5 +128,3 @@ All the `HttpGet` methods in the movie controller follow a similar pattern. They
 > [!div class="step-by-step"]
 > [Previous](~/tutorials/first-mvc-app/working-with-sql.md)
 > [Next](~/tutorials/first-mvc-app/search.md)
-
-:::moniker-end

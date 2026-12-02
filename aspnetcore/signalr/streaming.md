@@ -1,7 +1,7 @@
 ---
 title: Use streaming in ASP.NET Core SignalR
 description: Learn how to stream data between the client and the server.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: devx-track-js
 ms.date: 10/27/2026
 ---
@@ -9,7 +9,6 @@ ms.date: 10/27/2026
 
 By [Brennan Conroy](https://github.com/BrennanConroy)
 
-:::moniker range=">= aspnetcore-3.1"
 
 ASP.NET Core SignalR supports streaming from client to server and from server to client. This is useful for scenarios where fragments of data arrive over time. When streaming, each fragment is sent to the client or server as soon as it becomes available, rather than waiting for all of the data to become available.
 
@@ -212,7 +211,6 @@ Calling `stream.onNext(item)` with an item writes the item to the stream, and th
 
 To end the stream, call `stream.onComplete()`.
 
-:::moniker-end
 
 ## Related content
 

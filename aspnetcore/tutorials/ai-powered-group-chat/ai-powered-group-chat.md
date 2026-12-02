@@ -1,6 +1,7 @@
 ---
 title: Sample AI-Powered Group Chat with SignalR and OpenAI
 description: A tutorial explaining how SignalR and OpenAI are used together to build an AI-powered group chat
+monikerRange: '>= aspnetcore-10.0'
 ms.collection: ce-skilling-ai-copilot
 ms.date: 12/11/2025
 ---

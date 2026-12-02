@@ -10,7 +10,6 @@ ms.date: 11/24/2026
 
 By [Tim Deschryver](https://timdeschryver.dev/) and [Rick Anderson](https://twitter.com/RickAndMSFT)
 
-:::moniker range=">= aspnetcore-9.0"
 
 This tutorial teaches the basics of building a controller-based web API that uses a database. Another approach to creating APIs in ASP.NET Core is to create *Minimal APIs*. For help with choosing between Minimal APIs and controller-based APIs, see [APIs overview](../fundamentals/apis.md). For a tutorial on creating a Minimal API, see [Tutorial: Create a Minimal API with ASP.NET Core](min-web-api.md).
 
@@ -849,5 +848,3 @@ For more information, see the following resources:
 * [Deploy ASP.NET Core apps to Azure App Service](../host-and-deploy/azure-apps/index.md)
 * [Host and deploy ASP.NET Core](../host-and-deploy/index.md)
 * [Create a web API with ASP.NET Core](/training/modules/build-web-api-aspnet-core/)
-
-:::moniker-end

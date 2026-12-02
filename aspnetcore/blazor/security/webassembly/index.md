@@ -2,13 +2,13 @@
 title: Secure ASP.NET Core Blazor WebAssembly
 ai-usage: ai-assisted
 description: Learn how to secure Blazor WebAssembly apps as single-page applications (SPAs).
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-ropc-nochange
 ms.date: 09/18/2026
 ---
 # Secure ASP.NET Core Blazor WebAssembly
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Blazor WebAssembly apps are secured in the same manner as single-page applications (SPAs). There are several approaches for authenticating users to SPAs, but the most common and comprehensive approach is to use an implementation based on the [OAuth 2.0 protocol](https://oauth.net/), such as [OpenID Connect (OIDC)](https://openid.net/developers/how-connect-works/).
 
@@ -74,7 +74,6 @@ The authentication support in the Blazor WebAssembly Library (`Authentication.js
 
 Other options for authenticating SPAs exist, such as the use of SameSite cookies. However, the engineering design of Blazor WebAssembly uses OAuth and OIDC as the best option for authentication in Blazor WebAssembly apps. [Token-based authentication](../../../security/anti-request-forgery.md#token-based-authentication) based on [JSON Web Tokens (JWTs)](https://datatracker.ietf.org/doc/html/rfc7519) was chosen over [cookie-based authentication](../../../security/anti-request-forgery.md#cookie-based-authentication) for functional and security reasons:
 
-:::moniker range=">= aspnetcore-8.0"
 
 * Using a token-based protocol offers fewer vulnerabilities, as the tokens aren't sent in all requests.
 * The tokens are explicitly sent to the server, so server endpoints don't require protection against [Cross-Site Request Forgery (CSRF)](../../../security/anti-request-forgery.md). This allows you to host Blazor WebAssembly apps alongside MVC or Razor pages apps.
@@ -84,22 +83,7 @@ Other options for authenticating SPAs exist, such as the use of SameSite cookies
 * Tokens with OAuth and OIDC don't rely on the user agent behaving correctly to ensure that the app is secure.
 * Token-based protocols, such as OAuth and OIDC, allow for authenticating and authorizing users in standalone Blazor Webassembly apps with the same set of security characteristics.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* Using a token-based protocol offers fewer vulnerabilities, as the tokens aren't sent in all requests.
-* The tokens are explicitly sent to the server, so server endpoints don't require protection against [Cross-Site Request Forgery (CSRF)](../../../security/anti-request-forgery.md). This allows you to host Blazor WebAssembly apps alongside MVC or Razor pages apps.
-* Tokens have narrower permissions than cookies. For example, tokens can't be used to manage the user account or change a user's password unless such functionality is explicitly implemented.
-* Tokens have a short lifetime, one hour, which limits the attack window. Tokens can also be revoked at any time.
-* Self-contained JWTs offer guarantees to the client and server about the authentication process. For example, a client has the means to detect and validate that the tokens it receives are legitimate and were emitted as part of a given authentication process. If a third party attempts to switch a token in the middle of the authentication process, the client can detect the switched token and avoid using it.
-* Tokens with OAuth and OIDC don't rely on the user agent behaving correctly to ensure that the app is secure.
-* Token-based protocols, such as OAuth and OIDC, allow for authenticating and authorizing users of hosted Blazor WebAssembly solution clients and standalone Blazor Webassembly apps with the same set of security characteristics.
-
-:::moniker-end
-
-> [!IMPORTANT]
-> For versions of ASP.NET Core that adopt Duende Identity Server in Blazor project templates, [Duende Software](https://duendesoftware.com/) might require you to pay a license fee for production use of Duende Identity Server. For more information, see [Migrate from ASP.NET Core in .NET 5 to .NET 6](/previous-versions/aspnet/core/migration/50-to-60#project-templates-use-duende-identity-server).
 
 ## Authentication process with OIDC
 
@@ -131,7 +115,6 @@ In Blazor WebAssembly apps, authorization checks can be bypassed because all cli
 
 **Always perform authorization checks on the server within any API endpoints accessed by your client-side app.**
 
-:::moniker range=">= aspnetcore-7.0"
 
 ## Customize authentication
 
@@ -166,7 +149,6 @@ The following authentication scenarios are covered in the [ASP.NET Core Blazor W
 * Customize options when using an <xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.IAccessTokenProvider>
 * Obtain the login path from authentication options
 
-:::moniker-end
 
 ## Blazor WebAssembly authorization patterns
 
@@ -201,24 +183,12 @@ Unlike server-side Blazor apps, Blazor WebAssembly apps don't support setting an
 
 ## Use one identity provider app registration per app
 
-:::moniker range=">= aspnetcore-8.0"
 
 Some of the articles under this *Overview* pertain to Blazor hosting scenarios that involve two or more apps. A standalone Blazor WebAssembly app uses web API with authenticated users to access server resources and data provided by a server app.
 
 When this scenario is implemented in documentation examples, ***two*** identity provider registrations are used, one for the client app and one for the server app. Using separate registrations, for example in Microsoft Entra ID, isn't strictly required. However, using two registrations is a security best practice because it isolates the registrations by app. Using separate registrations also allows independent configuration of the client and server registrations.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Some of the articles under this *Overview* pertain to either of the following Blazor hosting scenarios that involve two or more apps:
-
-* A hosted Blazor WebAssembly solution, which is composed of two apps: a client-side Blazor WebAssembly app and a server-side ASP.NET Core host app. Authenticated users to the client app access server resources and data provided by the server app.
-* A standalone Blazor WebAssembly app that uses web API with authenticated users to access server resources and data provided by a server app. This scenario is similar to using a hosted Blazor WebAssembly solution; but in this case, the client app isn't hosted by the server app.
-
-When these scenarios are implemented in documentation examples, ***two*** identity provider registrations are used, one for the client app and one for the server app. Using separate registrations, for example in Microsoft Entra ID, isn't strictly required. However, using two registrations is a security best practice because it isolates the registrations by app. Using separate registrations also allows independent configuration of the client and server registrations.
-
-:::moniker-end
 
 ## Refresh tokens
 
@@ -231,11 +201,6 @@ For standalone Blazor WebAssembly apps in ASP.NET Core in .NET 6 or later, we re
 * A [rotated](https://auth0.com/docs/secure/tokens/refresh-tokens/refresh-token-rotation) refresh token.
 * A refresh token with an expiration after which a new interactive authorization flow is required to refresh the user's credentials. 
 
-:::moniker range="< aspnetcore-8.0"
-
-For hosted Blazor WebAssembly solutions, refresh tokens can be maintained and used by the server-side app in order to access third-party APIs. For more information, see [ASP.NET Core Blazor WebAssembly additional security scenarios](additional-scenarios.md#authenticate-users-with-a-third-party-provider-and-call-protected-apis-on-the-host-server-and-the-third-party).
-
-:::moniker-end
 
 For more information, see the following resources:
 
@@ -253,25 +218,16 @@ For examples, see the following resources:
 
 ## Prerendering support
 
-:::moniker range=">= aspnetcore-8.0"
 
 [Prerendering](../../components/prerender.md) isn't supported for authentication endpoints (`/authentication/` path segment).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-[Prerendering](../../components/integration.md) isn't supported for authentication endpoints (`/authentication/` path segment).
-
-:::moniker-end
-
-For more information, see [ASP.NET Core Blazor WebAssembly additional security scenarios](additional-scenarios.md#prerendering-with-authentication).
+For more information, see [Prerender ASP.NET Core Razor components](../../components/prerender.md).
 
 ## Azure App Service on Linux with Identity Server
 
 Specify the issuer explicitly when deploying to Azure App Service on Linux with Identity Server.
-
-For more information, see [Use Identity to secure a Web API backend for SPAs](../../../security/authentication/identity-api-authorization.md#azure-app-service-on-linux).
 
 ## Windows Authentication
 
@@ -338,15 +294,6 @@ Standalone Blazor WebAssembly apps:
 * [Microsoft Entra ID (ME-ID)](standalone-with-microsoft-entra-id.md)
 * [Azure Active Directory (AAD) B2C](standalone-with-azure-active-directory-b2c.md)
 
-:::moniker range="< aspnetcore-8.0"
-
-Hosted Blazor WebAssembly apps:
-
-* [Microsoft Entra ID (ME-ID)](hosted-with-microsoft-entra-id.md)
-* [Azure Active Directory (AAD) B2C](hosted-with-azure-active-directory-b2c.md)
-* [Identity Server](hosted-with-identity-server.md)
-
-:::moniker-end
 
 [!INCLUDE[](~/includes/azure-active-directory-b2c-eol-support-notice.md)]
 
@@ -375,6 +322,6 @@ For more information, see the following resources:
 * [Configure ASP.NET Core to work with proxy servers and load balancers](../../../host-and-deploy/proxy-load-balancer.md)
   * Using forwarded headers middleware to preserve HTTPS scheme information across proxy servers and internal networks.
   * Additional scenarios and use cases, including manual scheme configuration, request path changes for correct request routing, and forwarding the request scheme for Linux and non-IIS reverse proxies.
-* [Prerendering with authentication](additional-scenarios.md#prerendering-with-authentication)
+* [Prerender ASP.NET Core Razor components](../../components/prerender.md)
 * [WebAssembly: Security](https://webassembly.org/docs/security/)
 * [WebAssembly Specification: Security Considerations](https://webassembly.github.io/spec/core/intro/introduction.html#security-considerations)
