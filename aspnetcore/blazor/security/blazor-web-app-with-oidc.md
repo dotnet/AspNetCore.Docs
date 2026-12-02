@@ -2,7 +2,7 @@
 title: Secure an ASP.NET Core Blazor Web App with OpenID Connect (OIDC)
 ai-usage: ai-assisted
 description: Learn how to secure a Blazor Web App with OpenID Connect (OIDC).
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 12/18/2025
 zone_pivot_groups: blazor-web-app-oidc-specification
 ---
@@ -16,11 +16,9 @@ This article describes how to secure a Blazor Web App with [OpenID Connect (OIDC
 
 :::zone pivot="with-yarp-and-aspire"
 
-:::moniker range=">= aspnetcore-9.0"
 
 For Microsoft Entra ID, you can use <xref:Microsoft.Identity.Web.AppBuilderExtension.AddMicrosoftIdentityWebApp*> from [Microsoft Identity Web](/entra/msal/dotnet/microsoft-identity-web/) ([`Microsoft.Identity.Web` NuGet package](https://www.nuget.org/packages/Microsoft.Identity.Web), [API documentation](<xref:Microsoft.Identity.Web?displayProperty=fullName>)), which adds both the OIDC and Cookie authentication handlers with the appropriate defaults. The sample app and the guidance in this article don't use Microsoft Identity Web. The guidance demonstrates how to configure the OIDC handler *manually* for any OIDC provider. For more information on implementing Microsoft Identity Web, see [Secure an ASP.NET Core Blazor Web App with Microsoft Entra ID](blazor-web-app-with-entra.md).
 
-:::moniker-end
 
 This version of the article covers implementing OIDC with the [Backend for Frontend (BFF) pattern](/azure/architecture/patterns/backends-for-frontends) with [YARP](https://dotnet.github.io/yarp/) and [Aspire](/dotnet/aspire/get-started/aspire-overview). Change the article version selector to either **Without YARP and Aspire (Interactive Auto)** (Interactive Auto rendering) or **Without YARP and Aspire (Interactive Server)** (Interactive Server rendering) if the app's specification doesn't call for adopting YARP and Aspire.
 
@@ -49,17 +47,10 @@ Start the solution from the ***`Aspire/Aspire.AppHost` project***.
 
 The Blazor Web App uses [the Auto render mode with global interactivity](../components/render-modes.md).
 
-:::moniker range=">= aspnetcore-9.0"
 
 The server project calls <xref:Microsoft.Extensions.DependencyInjection.WebAssemblyRazorComponentsBuilderExtensions.AddAuthenticationStateSerialization*> to add a server-side authentication state provider that uses <xref:Microsoft.AspNetCore.Components.PersistentComponentState> to flow the authentication state to the client. The client calls <xref:Microsoft.Extensions.DependencyInjection.WebAssemblyAuthenticationServiceCollectionExtensions.AddAuthenticationStateDeserialization*> to deserialize and use the authentication state passed by the server. The authentication state is fixed for the lifetime of the WebAssembly application.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-The `PersistingAuthenticationStateProvider` class (`PersistingAuthenticationStateProvider.cs`) is a server-side <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> that uses <xref:Microsoft.AspNetCore.Components.PersistentComponentState> to flow the authentication state to the client, which is then fixed for the lifetime of the WebAssembly application.
-
-:::moniker-end
 
 This app is a starting point for any OIDC authentication flow. OIDC is configured manually in the app and doesn't rely upon [Microsoft Entra ID](https://www.microsoft.com/security/business/microsoft-entra) or [Microsoft Identity Web](/entra/msal/dotnet/microsoft-identity-web/) packages, nor does the sample app require [Microsoft Azure](https://azure.microsoft.com/) hosting. However, the sample app can be used with Entra, Microsoft Identity Web, and hosted in Azure.
 
@@ -130,17 +121,10 @@ The `MinimalApiJwt` project is a backend web API for multiple frontend projects.
 
 The `MinimalApiJwt.http` file can be used for testing the weather data request. Note that the `MinimalApiJwt` project must be running to test the endpoint, and the endpoint is hardcoded into the file. For more information, see [Use .http files in Visual Studio 2022](../../test/http-files.md).
 
-:::moniker range=">= aspnetcore-9.0"
 
 The project includes packages and configuration to produce [OpenAPI documents](../../fundamentals/openapi/overview.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-The project includes packages and configuration to produce [OpenAPI documents](../../fundamentals/openapi/overview.md) and the [Swagger UI](https://swagger.io/api-hub/) in the `Development` environment. For more information, see [Use the generated OpenAPI documents](../../fundamentals/openapi/using-openapi-documents.md#use-swagger-ui-for-local-ad-hoc-testing).
-
-:::moniker-end
 
 A secure weather forecast data endpoint is in the project's `Program` file:
 
@@ -214,7 +198,6 @@ This section explains how to configure the server-side Blazor project.
 
 The following <xref:Microsoft.AspNetCore.Authentication.OpenIdConnect.OpenIdConnectOptions> configuration is found in the project's `Program` file on the call to <xref:Microsoft.Extensions.DependencyInjection.OpenIdConnectExtensions.AddOpenIdConnect*>.
 
-:::moniker range=">= aspnetcore-9.0"
 
 <xref:Microsoft.AspNetCore.Authentication.OpenIdConnect.OpenIdConnectOptions.PushedAuthorizationBehavior>: Controls [Pushed Authorization Requests (PAR) support](../../release-notes/aspnetcore-9.0.md#openidconnecthandler-adds-support-for-pushed-authorization-requests-par). By default, the setting is to use PAR if the identity provider's discovery document (usually found at `.well-known/openid-configuration`) advertises support for PAR. If you wish to require PAR support for the app, you can assign a value of [`PushedAuthorizationBehavior.Require`](xref:Microsoft.AspNetCore.Authentication.OpenIdConnect.PushedAuthorizationBehavior). PAR isn't supported by Microsoft Entra, and there are no plans for Entra to ever support it in the future.
 
@@ -222,7 +205,6 @@ The following <xref:Microsoft.AspNetCore.Authentication.OpenIdConnect.OpenIdConn
 oidcOptions.PushedAuthorizationBehavior = PushedAuthorizationBehavior.UseIfAvailable;
 ```
 
-:::moniker-end
 
 <xref:Microsoft.AspNetCore.Builder.RemoteAuthenticationOptions.SignInScheme>: Sets the authentication scheme corresponding to the middleware responsible of persisting user's identity after a successful authentication. The OIDC handler needs to use a sign-in scheme that's capable of persisting user credentials across requests. The following line is present merely for demonstration purposes. If omitted, <xref:Microsoft.AspNetCore.Authentication.AuthenticationOptions.DefaultSignInScheme> is used as a fallback value.
 
@@ -359,17 +341,10 @@ oidcOptions.TokenValidationParameters.IssuerValidator = microsoftIssuerValidator
 
 The `BlazorWebAppOidc.Client` project is the client-side project of the Blazor Web App.
 
-:::moniker range=">= aspnetcore-9.0"
 
 The client calls <xref:Microsoft.Extensions.DependencyInjection.WebAssemblyAuthenticationServiceCollectionExtensions.AddAuthenticationStateDeserialization*> to deserialize and use the authentication state passed by the server. The authentication state is fixed for the lifetime of the WebAssembly application.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-The `PersistentAuthenticationStateProvider` class (`PersistentAuthenticationStateProvider.cs`) is a client-side <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> that determines the user's authentication state by looking for data persisted in the page when it was rendered on the server. The authentication state is fixed for the lifetime of the WebAssembly application.
-
-:::moniker-end
 
 If the user needs to log in or out, a full page reload is required.
 
@@ -379,11 +354,9 @@ The sample app only provides a user name and email for display purposes.
 
 :::zone pivot="without-yarp-and-aspire"
 
-:::moniker range=">= aspnetcore-9.0"
 
 For Microsoft Entra ID, you can use <xref:Microsoft.Identity.Web.AppBuilderExtension.AddMicrosoftIdentityWebApp*> from [Microsoft Identity Web](/entra/msal/dotnet/microsoft-identity-web/) ([`Microsoft.Identity.Web` NuGet package](https://www.nuget.org/packages/Microsoft.Identity.Web), [API documentation](<xref:Microsoft.Identity.Web?displayProperty=fullName>)), which adds both the OIDC and Cookie authentication handlers with the appropriate defaults. The sample app and the guidance in this article don't use Microsoft Identity Web. The guidance demonstrates how to configure the OIDC handler *manually* for any OIDC provider. For more information on implementing Microsoft Identity Web, see [Secure an ASP.NET Core Blazor Web App with Microsoft Entra ID](blazor-web-app-with-entra.md).
 
-:::moniker-end
 
 This version of the article covers implementing OIDC with the [Backend for Frontend (BFF) pattern](/azure/architecture/patterns/backends-for-frontends) without [YARP](https://dotnet.github.io/yarp/) and [Aspire](/dotnet/aspire/get-started/aspire-overview). Change the article version selector to **With YARP and Aspire (Interactive Auto)** if the app's specification calls for adopting YARP and Aspire.
 
@@ -420,17 +393,10 @@ Sample solution features:
   * When rendering the `Weather` component on the server, the component uses the `ServerWeatherForecaster` on the server to obtain weather data from the web API in the `MinimalApiJwt` project using a <xref:System.Net.Http.DelegatingHandler> (`TokenHandler`) that attaches the access token from the <xref:Microsoft.AspNetCore.Http.HttpContext> to the request. For more information on <xref:System.Net.Http.DelegatingHandler> instances, see [HTTP requests with IHttpClientFactory - ASP.NET Core](../../fundamentals/http-requests.md#outgoing-request-middleware).
   * When the component is rendered on the client, the component uses the `ClientWeatherForecaster` service implementation, which uses a preconfigured <xref:System.Net.Http.HttpClient> (in the client project's `Program` file) to make the web API call from the server project's `ServerWeatherForecaster`.
 
-:::moniker range=">= aspnetcore-9.0"
 
 * The server project calls <xref:Microsoft.Extensions.DependencyInjection.WebAssemblyRazorComponentsBuilderExtensions.AddAuthenticationStateSerialization*> to add a server-side authentication state provider that uses <xref:Microsoft.AspNetCore.Components.PersistentComponentState> to flow the authentication state to the client. The client calls <xref:Microsoft.Extensions.DependencyInjection.WebAssemblyAuthenticationServiceCollectionExtensions.AddAuthenticationStateDeserialization*> to deserialize and use the authentication state passed by the server. The authentication state is fixed for the lifetime of the WebAssembly application.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-* The `PersistingAuthenticationStateProvider` class (`PersistingAuthenticationStateProvider.cs`) is a server-side <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> that uses <xref:Microsoft.AspNetCore.Components.PersistentComponentState> to flow the authentication state to the client, which is then fixed for the lifetime of the WebAssembly application.
-
-:::moniker-end
 
 For more information on (web) API calls using a service abstractions in Blazor Web Apps, see [Call a web API from an ASP.NET Core Blazor app](../call-web-api.md#service-abstractions-for-web-api-calls).
 
@@ -482,17 +448,10 @@ The `MinimalApiJwt` project is a backend web API for multiple frontend projects.
 
 The `MinimalApiJwt.http` file can be used for testing the weather data request. Note that the `MinimalApiJwt` project must be running to test the endpoint, and the endpoint is hardcoded into the file. For more information, see [Use .http files in Visual Studio 2022](../../test/http-files.md).
 
-:::moniker range=">= aspnetcore-9.0"
 
 The project includes packages and configuration to produce [OpenAPI documents](../../fundamentals/openapi/overview.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-The project includes packages and configuration to produce [OpenAPI documents](../../fundamentals/openapi/overview.md) and the [Swagger UI](https://swagger.io/api-hub/) in the `Development` environment. For more information, see [Use the generated OpenAPI documents](../../fundamentals/openapi/using-openapi-documents.md#use-swagger-ui-for-local-ad-hoc-testing).
-
-:::moniker-end
 
 The project creates a [Minimal API](../../fundamentals/minimal-apis.md) endpoint for weather data:
 
@@ -614,7 +573,6 @@ Example:
 
 The following <xref:Microsoft.AspNetCore.Authentication.OpenIdConnect.OpenIdConnectOptions> configuration is found in the project's `Program` file on the call to <xref:Microsoft.Extensions.DependencyInjection.OpenIdConnectExtensions.AddOpenIdConnect*>:
 
-:::moniker range=">= aspnetcore-9.0"
 
 <xref:Microsoft.AspNetCore.Authentication.OpenIdConnect.OpenIdConnectOptions.PushedAuthorizationBehavior>: Controls [Pushed Authorization Requests (PAR) support](../../release-notes/aspnetcore-9.0.md#openidconnecthandler-adds-support-for-pushed-authorization-requests-par). By default, the setting is to use PAR if the identity provider's discovery document (usually found at `.well-known/openid-configuration`) advertises support for PAR. If you wish to require PAR support for the app, you can assign a value of [`PushedAuthorizationBehavior.Require`](xref:Microsoft.AspNetCore.Authentication.OpenIdConnect.PushedAuthorizationBehavior). PAR isn't supported by Microsoft Entra, and there are no plans for Entra to ever support it in the future.
 
@@ -622,7 +580,6 @@ The following <xref:Microsoft.AspNetCore.Authentication.OpenIdConnect.OpenIdConn
 oidcOptions.PushedAuthorizationBehavior = PushedAuthorizationBehavior.UseIfAvailable;
 ```
 
-:::moniker-end
 
 <xref:Microsoft.AspNetCore.Builder.RemoteAuthenticationOptions.SignInScheme>: Sets the authentication scheme corresponding to the middleware responsible of persisting user's identity after a successful authentication. The OIDC handler needs to use a sign-in scheme that's capable of persisting user credentials across requests. The following line is present merely for demonstration purposes. If omitted, <xref:Microsoft.AspNetCore.Authentication.AuthenticationOptions.DefaultSignInScheme> is used as a fallback value.
 
@@ -741,17 +698,10 @@ oidcOptions.TokenValidationParameters.IssuerValidator = microsoftIssuerValidator
 
 The `BlazorWebAppOidc.Client` project is the client-side project of the Blazor Web App.
 
-:::moniker range=">= aspnetcore-9.0"
 
 The client calls <xref:Microsoft.Extensions.DependencyInjection.WebAssemblyAuthenticationServiceCollectionExtensions.AddAuthenticationStateDeserialization*> to deserialize and use the authentication state passed by the server. The authentication state is fixed for the lifetime of the WebAssembly application.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-The `PersistentAuthenticationStateProvider` class (`PersistentAuthenticationStateProvider.cs`) is a client-side <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> that determines the user's authentication state by looking for data persisted in the page when it was rendered on the server. The authentication state is fixed for the lifetime of the WebAssembly application.
-
-:::moniker-end
 
 If the user needs to log in or out, a full page reload is required.
 
@@ -761,11 +711,9 @@ The sample app only provides a user name and email for display purposes.
 
 :::zone pivot="without-yarp-and-aspire-server"
 
-:::moniker range=">= aspnetcore-9.0"
 
 For Microsoft Entra ID or Azure AD B2C, you can use <xref:Microsoft.Identity.Web.AppBuilderExtension.AddMicrosoftIdentityWebApp*> from [Microsoft Identity Web](/entra/msal/dotnet/microsoft-identity-web/) ([`Microsoft.Identity.Web` NuGet package](https://www.nuget.org/packages/Microsoft.Identity.Web), [API documentation](<xref:Microsoft.Identity.Web?displayProperty=fullName>)), which adds both the OIDC and Cookie authentication handlers with the appropriate defaults. The sample app and the guidance in this article don't use Microsoft Identity Web. The guidance demonstrates how to configure the OIDC handler *manually* for any OIDC provider. For more information on implementing Microsoft Identity Web, see [Secure an ASP.NET Core Blazor Web App with Microsoft Entra ID](blazor-web-app-with-entra.md).
 
-:::moniker-end
 
 This version of the article covers implementing OIDC with the [Backend for Frontend (BFF) pattern](/azure/architecture/patterns/backends-for-frontends) without [YARP](https://dotnet.github.io/yarp/) and [Aspire](/dotnet/aspire/get-started/aspire-overview). Change the article version selector to **With YARP and Aspire (Interactive Auto)** if the app's specification calls for adopting YARP and Aspire.
 
@@ -831,17 +779,10 @@ The `MinimalApiJwt` project is a backend web API for multiple frontend projects.
 
 The `MinimalApiJwt.http` file can be used for testing the weather data request. Note that the `MinimalApiJwt` project must be running to test the endpoint, and the endpoint is hardcoded into the file. For more information, see [Use .http files in Visual Studio 2022](../../test/http-files.md).
 
-:::moniker range=">= aspnetcore-9.0"
 
 The project includes packages and configuration to produce [OpenAPI documents](../../fundamentals/openapi/overview.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-The project includes packages and configuration to produce [OpenAPI documents](../../fundamentals/openapi/overview.md) and the [Swagger UI](https://swagger.io/api-hub/) in the `Development` environment. For more information, see [Use the generated OpenAPI documents](../../fundamentals/openapi/using-openapi-documents.md#use-swagger-ui-for-local-ad-hoc-testing).
-
-:::moniker-end
 
 The project creates a [Minimal API](../../fundamentals/minimal-apis.md) endpoint for weather data:
 
@@ -977,7 +918,6 @@ Example:
 
 The following <xref:Microsoft.AspNetCore.Authentication.OpenIdConnect.OpenIdConnectOptions> configuration is found in the project's `Program` file on the call to <xref:Microsoft.Extensions.DependencyInjection.OpenIdConnectExtensions.AddOpenIdConnect*>:
 
-:::moniker range=">= aspnetcore-9.0"
 
 <xref:Microsoft.AspNetCore.Authentication.OpenIdConnect.OpenIdConnectOptions.PushedAuthorizationBehavior>: Controls [Pushed Authorization Requests (PAR) support](../../release-notes/aspnetcore-9.0.md#openidconnecthandler-adds-support-for-pushed-authorization-requests-par). By default, the setting is to use PAR if the identity provider's discovery document (usually found at `.well-known/openid-configuration`) advertises support for PAR. If you wish to require PAR support for the app, you can assign a value of [`PushedAuthorizationBehavior.Require`](xref:Microsoft.AspNetCore.Authentication.OpenIdConnect.PushedAuthorizationBehavior). PAR isn't supported by Microsoft Entra, and there are no plans for Entra to ever support it in the future.
 
@@ -985,7 +925,6 @@ The following <xref:Microsoft.AspNetCore.Authentication.OpenIdConnect.OpenIdConn
 oidcOptions.PushedAuthorizationBehavior = PushedAuthorizationBehavior.UseIfAvailable;
 ```
 
-:::moniker-end
 
 <xref:Microsoft.AspNetCore.Builder.RemoteAuthenticationOptions.SignInScheme>: Sets the authentication scheme corresponding to the middleware responsible of persisting user's identity after a successful authentication. The OIDC handler needs to use a sign-in scheme that's capable of persisting user credentials across requests. The following line is present merely for demonstration purposes. If omitted, <xref:Microsoft.AspNetCore.Authentication.AuthenticationOptions.DefaultSignInScheme> is used as a fallback value.
 
@@ -1122,7 +1061,6 @@ oidcOptions.TokenValidationParameters.IssuerValidator = microsoftIssuerValidator
 
 :::zone-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Only serialize the name and role claims
 
@@ -1130,7 +1068,6 @@ oidcOptions.TokenValidationParameters.IssuerValidator = microsoftIssuerValidator
 
 In the `Program` file, all claims are serialized by setting <xref:Microsoft.AspNetCore.Components.WebAssembly.Server.AuthenticationStateSerializationOptions.SerializeAllClaims> to `true`. If you only want the name and role claims serialized for CSR, remove the option or set it to `false`.
 
-:::moniker-end
 
 ## Supply configuration with the JSON configuration provider (app settings)
 
@@ -1292,18 +1229,6 @@ Alternatively, use the following `LogInOrOut` component, which doesn't supply a 
 </div>
 ```
 
-:::moniker range="< aspnetcore-10.0"
-
-## Token refresh
-
-The custom cookie refresher (`CookieOidcRefresher.cs`) implementation updates the user's claims automatically when they expire. The current implementation expects to receive an ID token from the token endpoint in exchange for the refresh token. The claims in this ID token are then used to overwrite the user's claims.
-
-The sample implementation doesn't include code for requesting claims from the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo) on token refresh. For more information, see [`BlazorWebAppOidc AddOpenIdConnect with GetClaimsFromUserInfoEndpoint = true doesn't propogate [sic] role claims to client` (`dotnet/aspnetcore` #58826)](https://github.com/dotnet/aspnetcore/issues/58826#issuecomment-2492738142).
-
-> [!NOTE]
-> Some identity providers [only return an access token when using a refresh token](https://openid.net/specs/openid-connect-core-1_0.html#RefreshTokenResponse). The `CookieOidcRefresher` can be updated with additional logic to continue to use the prior set of claims stored in the authentication cookie or use the access token to request claims from the UserInfo endpoint.
-
-:::moniker-end
 
 ## Cryptographic nonce
 

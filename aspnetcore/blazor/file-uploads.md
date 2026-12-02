@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor file uploads
 description: Learn how to upload files in Blazor with the InputFile component.
-monikerRange: '>= aspnetcore-5.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor file uploads
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to upload files in Blazor with the <xref:Microsoft.AspNetCore.Components.Forms.InputFile> component.
 
@@ -96,19 +96,12 @@ A component that receives an image file can call the <xref:Microsoft.AspNetCore.
 
 ## File size read and upload limits
 
-:::moniker range=">= aspnetcore-9.0"
 
 For Chromium-based browsers (for example, Google Chrome and Microsoft Edge) using the HTTP/2 protocol, HTTPS, and [CORS](../security/cors.md), client-side Blazor supports using the [Streams API](https://developer.mozilla.org/docs/Web/API/Streams_API) to permit uploading large files with [request streaming](call-web-api.md#client-side-request-streaming).
 
 Without a Chromium browser, HTTP/2 protocol, or HTTPS, client-side Blazor reads the file's bytes into a single JavaScript array buffer when marshaling the data from JavaScript to C#, which is limited to 2 GB or to the device's available memory. Large file uploads may fail for client-side uploads using the <xref:Microsoft.AspNetCore.Components.Forms.InputFile> component.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-Client-side Blazor reads the file's bytes into a single JavaScript array buffer when marshaling the data from JavaScript to C#, which is limited to 2 GB or to the device's available memory. Large file uploads may fail for client-side uploads using the <xref:Microsoft.AspNetCore.Components.Forms.InputFile> component. We recommend adopting [request streaming](call-web-api.md?view=aspnetcore-9.0&preserve-view=true#client-side-request-streaming) with .NET 9 or later.
-
-:::moniker-end
 
 ## Security considerations
 
@@ -175,29 +168,12 @@ Because the example uses the app's [environment](fundamentals/environments.md) a
 
 `FileUpload1.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 :::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/FileUpload1.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_Server/Pages/file-uploads/FileUpload1.razor":::
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_Server/Pages/file-uploads/FileUpload1.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_Server/Pages/file-uploads/FileUpload1.razor":::
-
-:::moniker-end
 
 ### Client-side file upload example
 
@@ -208,29 +184,12 @@ The following example processes file bytes and doesn't send files to a destinati
 
 The component assumes that the Interactive WebAssembly render mode (`InteractiveWebAssembly`) is inherited from a parent component or applied globally to the app.
 
-:::moniker range=">= aspnetcore-8.0"
 
 :::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_WebAssembly/Pages/FileUpload1.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/file-uploads/FileUpload1.razor":::
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/file-uploads/FileUpload1.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/file-uploads/FileUpload1.razor":::
-
-:::moniker-end
 
 <xref:Microsoft.AspNetCore.Components.Forms.IBrowserFile> returns metadata [exposed by the browser](https://developer.mozilla.org/docs/Web/API/File#Instance_properties) as properties. Use this metadata for preliminary validation.
 
@@ -291,29 +250,12 @@ The following `LazyBrowserFileStream` class defines a custom stream type that la
 
 <!-- UPDATE 12.0 HOLD for next line: < aspnetcore-12.0 -->
 
-:::moniker range=">= aspnetcore-8.0"
 
 :::code language="csharp" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/LazyBrowserFileStream.cs":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="csharp" source="~/../blazor-samples/7.0/BlazorSample_Server/LazyBrowserFileStream.cs":::
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="csharp" source="~/../blazor-samples/6.0/BlazorSample_Server/LazyBrowserFileStream.cs":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-:::code language="csharp" source="~/../blazor-samples/5.0/BlazorSample_Server/LazyBrowserFileStream.cs":::
-
-:::moniker-end
 
 The following `FileUpload2` component:
 
@@ -330,33 +272,15 @@ The following `FileUpload2` component:
 
 `FileUpload2.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 :::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/FileUpload2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_Server/Pages/file-uploads/FileUpload2.razor":::
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_Server/Pages/file-uploads/FileUpload2.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_Server/Pages/file-uploads/FileUpload2.razor":::
-
-:::moniker-end
 
 <!-- UPDATE 12.0 HOLD for the next line: < aspnetcore-12.0 -->
 
-:::moniker range=">= aspnetcore-8.0"
 
 If the component limits file uploads to a single file at a time or if the component only adopts client-side rendering (CSR, `InteractiveWebAssembly`), the component can avoid the use of the `LazyBrowserFileStream` and use a <xref:System.IO.Stream>. The following demonstrates the changes for the `FileUpload2` component:
 
@@ -368,33 +292,13 @@ If the component limits file uploads to a single file at a time or if the compon
 
 Remove the `LazyBrowserFileStream` class (`LazyBrowserFileStream.cs`), as it isn't used.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-If the component limits file uploads to a single file at a time, the component can avoid the use of the `LazyBrowserFileStream` and use a <xref:System.IO.Stream>. The following demonstrates the changes for the `FileUpload2` component:
-
-```diff
-- var stream = new LazyBrowserFileStream(file, maxFileSize);
-- var fileContent = new StreamContent(stream);
-+ var fileContent = new StreamContent(file.OpenReadStream(maxFileSize));
-```
-
-Remove the `LazyBrowserFileStream` class (`LazyBrowserFileStream.cs`), as it isn't used.
-
-:::moniker-end
 
 The following controller in the web API project saves uploaded files from the client.
 
 > [!IMPORTANT]
 > The controller in this section is intended for use in a separate web API project from the Blazor app. The web API should [mitigate Cross-Site Request Forgery (XSRF/CSRF) attacks](../security/anti-request-forgery.md) if file upload users are authenticated.
 
-:::moniker range="= aspnetcore-6.0"
-
-> [!NOTE]
-> Binding form values with the [`[FromForm]` attribute](xref:Microsoft.AspNetCore.Mvc.FromFormAttribute) isn't natively supported for [Minimal APIs](../fundamentals/minimal-apis.md?view=aspnetcore-6.0&preserve-view=true#explicit-parameter-binding) in ASP.NET Core in .NET 6. Therefore, the following `Filesave` controller example can't be converted to use Minimal APIs. Support for binding from form values with Minimal APIs is available in ASP.NET Core in .NET 7 or later.
-
-:::moniker-end
 
 **To use the following code, create a `Development/unsafe_uploads` folder at the root of the web API project for the app running in the `Development` environment.**
 
@@ -502,11 +406,9 @@ The server app must register controller services and map controller endpoints. F
 
 The following example demonstrates uploading files to a backend web API controller in a separate app, possibly on a separate server, from a component in a Blazor Web App that adopts CSR or a component in a Blazor WebAssembly app.
 
-:::moniker range=">= aspnetcore-9.0"
 
 The example adopts [request streaming](call-web-api.md#client-side-request-streaming) for a Chromium-based browser (for example, Google Chrome or Microsoft Edge) with HTTP/2 protocol and HTTPS. If request streaming can't be used, Blazor gracefully degrades to [Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API) without request streaming. For more information, see the [File size read and upload limits](#file-size-read-and-upload-limits) section.
 
-:::moniker-end
 
 The following `UploadResult` class maintains the result of an uploaded file. When a file fails to upload on the server, an error code is returned in `ErrorCode` for display to the user. A safe file name is generated on the server for each file and returned to the client in `StoredFileName` for display. Files are keyed between the client and server using the unsafe/untrusted file name in `FileName`.
 
@@ -544,7 +446,6 @@ A security best practice for production apps is to avoid sending error messages 
 >
 > For more information on security considerations when uploading files to a server, see [Upload files in ASP.NET Core](../mvc/models/file-uploads.md#security-considerations).
 
-:::moniker range=">= aspnetcore-8.0"
 
 In the Blazor Web App server project, add <xref:System.Net.Http.IHttpClientFactory> and related services in the project's `Program` file:
 
@@ -572,9 +473,7 @@ builder.Services.AddScoped(sp =>
     new HttpClient { BaseAddress = new Uri("https://localhost:5001") });
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 In a Blazor Web App, add the <xref:Microsoft.AspNetCore.Components.WebAssembly.Http?displayProperty=fullName> namespace to the component's directives:
 
@@ -582,11 +481,9 @@ In a Blazor Web App, add the <xref:Microsoft.AspNetCore.Components.WebAssembly.H
 @using Microsoft.AspNetCore.Components.WebAssembly.Http
 ```
 
-:::moniker-end
 
 `FileUpload2.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 ```razor
 @page "/file-upload-2"
@@ -733,40 +630,13 @@ In a Blazor Web App, add the <xref:Microsoft.AspNetCore.Components.WebAssembly.H
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_WebAssembly/Pages/FileUpload2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/file-uploads/FileUpload2.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/file-uploads/FileUpload2.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/file-uploads/FileUpload2.razor":::
-
-:::moniker-end
 
 The following controller in the server-side project saves uploaded files from the client.
 
-:::moniker range="< aspnetcore-6.0"
-
-> [!NOTE]
-> Binding form values with the [`[FromForm]` attribute](xref:Microsoft.AspNetCore.Mvc.FromFormAttribute) isn't natively supported for [Minimal APIs](../fundamentals/minimal-apis.md?view=aspnetcore-6.0&preserve-view=true#explicit-parameter-binding) in ASP.NET Core in .NET 6. Therefore, the following `Filesave` controller example can't be converted to use Minimal APIs. Support for binding from form values with Minimal APIs is available in ASP.NET Core in .NET 7 or later.
-
-:::moniker-end
 
 **To use the following code, create a `Development/unsafe_uploads` folder at the root of the server-side project for the app running in the `Development` environment.**
 
@@ -882,23 +752,11 @@ In the preceding code, <xref:System.IO.Path.GetRandomFileName*> is called to gen
 
 The server app must register controller services and map controller endpoints. For more information, see [Routing to controller actions in ASP.NET Core](../mvc/controllers/routing.md). We recommend adding controller services with <xref:Microsoft.Extensions.DependencyInjection.MvcServiceCollectionExtensions.AddControllersWithViews*> in order to automatically [mitigate Cross-Site Request Forgery (XSRF/CSRF) attacks](../security/anti-request-forgery.md) for authenticated users. If you merely use <xref:Microsoft.Extensions.DependencyInjection.MvcServiceCollectionExtensions.AddControllers*>, antiforgery isn't enabled automatically. For more information, see [Routing to controller actions in ASP.NET Core](../mvc/controllers/routing.md).
 
-:::moniker range=">= aspnetcore-9.0"
 
 Cross-Origin Requests (CORS) configuration on the server is required for [request streaming](https://developer.chrome.com/docs/capabilities/web-apis/fetch-streaming-requests) when the server is hosted at a different origin, and a preflight request is always made by the client. In the service configuration of the server's `Program` file (the server project of a Blazor Web App or the backend server web API of a Blazor WebAssembly app), the following default CORS policy is suitable for testing with the examples in this article. The client makes the local request from port 5003. Change the port number to match the client app port that you're using:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-Configure Cross-Origin Requests (CORS) on the server. In the service configuration of the server's `Program` file (the server project of a Blazor Web App or the backend server web API of a Blazor WebAssembly app), the following default CORS policy is suitable for testing with the examples in this article. The client makes the local request from port 5003. Change the port number to match the client app port that you're using:
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-Configure Cross-Origin Requests (CORS) on the server. In the service configuration of the backend server web API's `Program` file, the following default CORS policy is suitable for testing with the examples in this article. The client makes the local request from port 5003. Change the port number to match the client app port that you're using:
-
-:::moniker-end
 
 ```csharp
 builder.Services.AddCors(options =>
@@ -921,7 +779,6 @@ app.UseCors();
 
 For more information, see [Enable Cross-Origin Requests (CORS) in ASP.NET Core](../security/cors.md).
 
-:::moniker range=">= aspnetcore-9.0"
 
 Configure the server's maximum request body size and multipart body length limits if the limits constrain the upload size.
 
@@ -945,7 +802,6 @@ builder.Services.Configure<FormOptions>(options =>
 });
 ```
 
-:::moniker-end
 
 ## Cancel a file upload
 
@@ -973,29 +829,12 @@ To use the following example in a test app:
 
 `FileUpload3.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 :::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/FileUpload3.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_Server/Pages/file-uploads/FileUpload3.razor":::
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_Server/Pages/file-uploads/FileUpload3.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_Server/Pages/file-uploads/FileUpload3.razor":::
-
-:::moniker-end
 
 For more information, see the following API resources:
 
@@ -1006,15 +845,9 @@ For more information, see the following API resources:
 
 With server interactivity, file data is streamed over the SignalR connection into .NET code on the server as the file is read.
 
-:::moniker range="= aspnetcore-5.0"
-
-<xref:Microsoft.AspNetCore.Components.Forms.RemoteBrowserFileStreamOptions> allows configuring file upload characteristics.
-
-:::moniker-end
 
 For a WebAssembly-rendered component, file data is streamed directly into the .NET code within the browser.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Upload image preview
 
@@ -1075,9 +908,7 @@ The following `FileUpload4` component shows the complete example.
 
 `FileUpload4.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/file-upload-4"
@@ -1098,30 +929,7 @@ The following `FileUpload4` component shows the complete example.
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-```razor
-@page "/file-upload-4"
-@inject IJSRuntime JS
-
-<h1>File Upload Example</h1>
-
-<InputFile @ref="inputFile" OnChange="ShowPreview" />
-
-<img style="max-width:200px;max-height:200px" @ref="previewImageElem" />
-
-@code {
-    private InputFile? inputFile;
-    private ElementReference previewImageElem;
-
-    private async Task ShowPreview() => await JS.InvokeVoidAsync(
-        "previewImage", inputFile!.Element, previewImageElem);
-}
-```
-
-:::moniker-end
 
 ## Save small files directly to a database with EF Core
 
@@ -1290,19 +1098,8 @@ Possible causes:
 
 ## Related content
 
-:::moniker range=">= aspnetcore-6.0"
 
 * [ASP.NET Core Blazor file downloads](file-downloads.md)
 * [Upload files in ASP.NET Core](../mvc/models/file-uploads.md#security-considerations)
 * [ASP.NET Core Blazor forms overview](forms/index.md)
 * [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples) ([how to download](fundamentals/index.md#sample-apps))
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-* [Upload files in ASP.NET Core](../mvc/models/file-uploads.md#security-considerations)
-* [ASP.NET Core Blazor forms overview](forms/index.md)
-* [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples) ([how to download](fundamentals/index.md#sample-apps))
-
-:::moniker-end

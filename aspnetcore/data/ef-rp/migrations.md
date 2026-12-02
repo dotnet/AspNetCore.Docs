@@ -1,7 +1,7 @@
 ---
 title: Part 4, Razor Pages with EF Core in ASP.NET Core - Migrations
 description: Part 4 of Razor Pages and Entity Framework tutorial series.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/22/2019
 ---
 

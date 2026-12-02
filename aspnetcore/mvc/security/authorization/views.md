@@ -2,7 +2,7 @@
 title: View-based authorization in ASP.NET Core MVC
 ai-usage: ai-assisted
 description: This document demonstrates how to inject and utilize the authorization service inside of an ASP.NET Core Razor view.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/22/2026
 ---
 # View-based authorization in ASP.NET Core MVC

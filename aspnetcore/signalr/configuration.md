@@ -2,7 +2,7 @@
 title: ASP.NET Core SignalR configuration
 ai-usage: ai-assisted
 description: Learn how to configure ASP.NET Core SignalR apps, including allowed transports, logging levels, timeout intervals, and serialization.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/02/2026
 
 # customer intent: As an ASP.NET developer, I want to configure ASP.NET Core SignalR, so I can specify my preferences for client and server options.
@@ -14,7 +14,6 @@ This article describes how to configure client and server options for ASP.NET Co
 
 For Blazor SignalR guidance, which adds to or supersedes the guidance in this article, see [ASP.NET Core Blazor SignalR guidance](../blazor/fundamentals/signalr.md).
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Configure serialization for encoding messages
 
@@ -52,7 +51,7 @@ var connection = new HubConnectionBuilder()
 
 #### Switch to Newtonsoft.Json
 
-If your app requires features in the [Newtonsoft.Json](https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.NewtonsoftJson) package that aren't supported in `System.Text.Json`, see [Switch to Newtonsoft.Json](/previous-versions/aspnet/core/migration/22-to-30#switch-to-newtonsoftjson).
+If your app requires features in the [Newtonsoft.Json](https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.NewtonsoftJson) package that aren't supported in `System.Text.Json`, see [Switch to Newtonsoft.Json](configuration.md#jsonpayloadserializeroptions).
 
 ### MessagePack serialization options
 
@@ -129,7 +128,6 @@ The following table describes options for configuring ASP.NET Core SignalR's adv
 | `CloseOnAuthenticationExpiration` | `false` | Controls authentication expiration tracking, which closes connections when a token expires. |
 | `AllowStatefulReconnects` | `false` | Allows a client that negotiates stateful reconnect to resume a connection with the same connection ID after a temporary network interruption. For more information, see [Configure stateful reconnect](#configure-stateful-reconnect). |
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -143,7 +141,6 @@ The following advanced HTTP options configure SignalR *authentication refresh*, 
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 #### Configure Long Polling transport
 
@@ -519,19 +516,3 @@ HubConnection hubConnection = HubConnectionBuilder.create("https://example.com/c
 * [ASP.NET Core SignalR .NET client](dotnet-client.md)
 * [Use MessagePack Hub Protocol in SignalR for ASP.NET Core](messagepackhubprotocol.md)
 * [ASP.NET Core SignalR supported platforms](supported-platforms.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration2.1.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration2.2.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration3.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration3.1.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration5.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration6.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration7.md)]

@@ -1,12 +1,12 @@
 ---
 title: Inter-process communication with gRPC and Unix domain sockets
 description: Learn how to use gRPC for inter-process communication with Unix domain sockets.
-monikerRange: '>= aspnetcore-5.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/18/2023
 ---
 # Inter-process communication with gRPC and Unix domain sockets
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 

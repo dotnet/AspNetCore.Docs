@@ -1,14 +1,14 @@
 ---
 title: gRPC and Native AOT
 description: Learn about support for gRPC with .NET native ahead-of-time (AOT).
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/06/2023
 ---
 # gRPC and Native AOT
 
 <!-- UPDATE 9.0 Activate after release and INCLUDE is updated
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 -->
 

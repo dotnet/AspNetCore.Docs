@@ -2,12 +2,12 @@
 title: ASP.NET Core Blazor forms overview
 ai-usage: ai-assisted
 description: Learn how to use forms in Blazor.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/20/2026
 ---
 # ASP.NET Core Blazor forms overview
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to use forms in Blazor.
 
@@ -15,21 +15,13 @@ This article explains how to use forms in Blazor.
 
 The Blazor framework supports forms and provides built-in input components:
 
-:::moniker range=">= aspnetcore-8.0"
 
 * Bound to an object or model that can use [data annotations](../../mvc/models/validation.md).
   * HTML forms with the `<form>` element.
   * <xref:Microsoft.AspNetCore.Components.Forms.EditForm> components.
 * [Built-in input components](input-components.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* An <xref:Microsoft.AspNetCore.Components.Forms.EditForm> component bound to an object or model that can use [data annotations](../../mvc/models/validation.md).
-* [Built-in input components](input-components.md).
-
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -47,27 +39,17 @@ The <xref:Microsoft.AspNetCore.Components.Forms?displayProperty=fullName> namesp
 
 A project created from the Blazor project template includes the namespace in the app's imports file (`_Imports.razor`), which makes the namespace available to the app's Razor components.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Standard HTML forms are supported. Create a form using the normal HTML `<form>` tag and specify an `@onsubmit` handler for handling the submitted form request.
 
 `StarshipPlainForm.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/StarshipPlainForm.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/StarshipPlainForm.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 In the preceding `StarshipPlainForm` component:
 
@@ -93,29 +75,15 @@ To submit a form based on another element's DOM events, for example `oninput` or
 
 Instead of using plain forms in Blazor apps, a form is typically defined with Blazor's built-in form support using the framework's <xref:Microsoft.AspNetCore.Components.Forms.EditForm> component. The following Razor component demonstrates typical elements, components, and Razor code to render a webform using an <xref:Microsoft.AspNetCore.Components.Forms.EditForm> component.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-A form is defined using the Blazor framework's <xref:Microsoft.AspNetCore.Components.Forms.EditForm> component. The following Razor component demonstrates typical elements, components, and Razor code to render a webform using an <xref:Microsoft.AspNetCore.Components.Forms.EditForm> component.
-
-:::moniker-end
 
 `Starship1.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship1.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Starship1.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 In the preceding `Starship1` component:
 
@@ -135,44 +103,7 @@ Blazor enhances page navigation and form handling for <xref:Microsoft.AspNetCore
 
 [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/starship-1"
-@inject ILogger<Starship1> Logger
-
-<EditForm Model="Model" OnSubmit="Submit">
-    <InputText @bind-Value="Model!.Id" />
-    <button type="submit">Submit</button>
-</EditForm>
-
-@code {
-    public Starship? Model { get; set; }
-
-    protected override void OnInitialized() => Model ??= new();
-
-    private void Submit()
-    {
-        Logger.LogInformation("Model.Id = {Id}", Model?.Id);
-    }
-
-    public class Starship
-    {
-        public string? Id { get; set; }
-    }
-}
-```
-
-In the preceding `Starship1` component:
-
-* The <xref:Microsoft.AspNetCore.Components.Forms.EditForm> component is rendered where the `<EditForm>` element appears.
-* The model is created in the component's `@code` block and held in a private field (`model`). The field is assigned to the <xref:Microsoft.AspNetCore.Components.Forms.EditForm.Model?displayProperty=nameWithType> parameter.
-* The <xref:Microsoft.AspNetCore.Components.Forms.InputText> component is an input component for editing string values. The `@bind-Value` directive attribute binds the `Model.Id` model property to the <xref:Microsoft.AspNetCore.Components.Forms.InputText> component's <xref:Microsoft.AspNetCore.Components.Forms.InputBase`1.Value> property&dagger;.
-* The `Submit` method is registered as a handler for the <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnSubmit> callback. The handler is called when the form is submitted by the user.
-
-:::moniker-end
 
 &dagger;For more information on property binding, see [ASP.NET Core Blazor data binding](../components/data-binding.md#binding-with-component-parameters).
 
@@ -189,52 +120,11 @@ In the next example, the preceding component is modified to create the form in t
 
 `Starship2.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Starship2.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/starship-2"
-@using System.ComponentModel.DataAnnotations
-@inject ILogger<Starship2> Logger
-
-<EditForm Model="Model" OnValidSubmit="Submit">
-    <DataAnnotationsValidator />
-    <ValidationSummary />
-    <InputText @bind-Value="Model!.Id" />
-    <button type="submit">Submit</button>
-</EditForm>
-
-@code {
-    public Starship? Model { get; set; }
-
-    protected override void OnInitialized() => Model ??= new();
-
-    private void Submit()
-    {
-        Logger.LogInformation("Id = {Id}", Model?.Id);
-    }
-
-    public class Starship
-    {
-        [Required]
-        [StringLength(10, ErrorMessage = "Id is too long.")]
-        public string? Id { get; set; }
-    }
-}
-```
-
-:::moniker-end
 
 ## Handle form submission
 
@@ -244,11 +134,9 @@ The <xref:Microsoft.AspNetCore.Components.Forms.EditForm> provides the following
 * Use <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnInvalidSubmit> to assign an event handler to run when a form with invalid fields is submitted.
 * Use <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnSubmit> to assign an event handler to run regardless of the form fields' validation status. The form is validated by calling <xref:Microsoft.AspNetCore.Components.Forms.EditContext.Validate*?displayProperty=nameWithType> in the event handler method. If <xref:Microsoft.AspNetCore.Components.Forms.EditContext.Validate*> returns `true`, the form is valid.
 
-:::moniker range=">= aspnetcore-8.0"
 
 During static server-side rendering (static SSR), when a `<form>` or <xref:Microsoft.AspNetCore.Components.Forms.EditForm> doesn't specify an explicit `action` attribute, Blazor automatically renders an `action` attribute set to the current request's root-relative path and query string, which is derived from <xref:Microsoft.AspNetCore.Components.NavigationManager.Uri?displayProperty=nameWithType>.
 
-:::moniker-end
 
 ## Clear a form or field
 
@@ -286,13 +174,11 @@ Alternatively, use an explicit Razor expression:
 
 There's no need to call <xref:Microsoft.AspNetCore.Components.ComponentBase.StateHasChanged*> in the preceding examples because <xref:Microsoft.AspNetCore.Components.ComponentBase.StateHasChanged*> is automatically called by the Blazor framework to rerender the component after an event handler is invoked. If an event handler isn't used to invoke the methods that clear a form or field, then developer code should call <xref:Microsoft.AspNetCore.Components.ComponentBase.StateHasChanged*> to rerender the component.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Antiforgery support
 
 Antiforgery services are automatically added to Blazor apps when <xref:Microsoft.Extensions.DependencyInjection.RazorComponentsServiceCollectionExtensions.AddRazorComponents*> is called in the `Program` file.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -335,7 +221,6 @@ The app uses antiforgery middleware by calling <xref:Microsoft.AspNetCore.Builde
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 The <xref:Microsoft.AspNetCore.Components.Forms.AntiforgeryToken> component renders an antiforgery token as a hidden field, and the `[RequireAntiforgeryToken]` attribute enables antiforgery protection. If an antiforgery check fails, a [`400 - Bad Request`](https://developer.mozilla.org/docs/Web/HTTP/Status/400) response is thrown and the form isn't processed.
 
@@ -371,9 +256,7 @@ For forms based on the HTML `<form>` element, manually add the <xref:Microsoft.A
 
 For more information, see [ASP.NET Core Blazor authentication and authorization](../security/index.md#antiforgery-support).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Mitigate overposting attacks
 
@@ -383,9 +266,7 @@ Overposting isn't a concern when the model doesn't include restricted properties
 
 To mitigate overposting, we recommend using a separate view model/data transfer object (DTO) for the form and database with create (insert) and update operations. When the form is submitted, only properties of the view model/DTO are used by the component and C# code to modify the database. Any extra data included by a malicious user is discarded, so the malicious user is prevented from conducting an overposting attack.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Enhanced form handling
 
@@ -434,43 +315,14 @@ To disable enhanced navigation and form handling globally, see [ASP.NET Core Bla
 
 For guidance on using the `enhancedload` event to listen for enhanced page updates, see [ASP.NET Core Blazor navigation](../fundamentals/navigation.md#enhanced-navigation-and-form-handling).
 
-:::moniker-end
 
 ## Examples
 
-:::moniker range=">= aspnetcore-8.0"
 
 Examples don't adopt enhanced form handling for form POST requests, but all of the examples can be updated to adopt the enhanced features by following the guidance in the [Enhanced form handling](#enhanced-form-handling) section.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
 
-Examples use the [target-typed `new` operator](/dotnet/csharp/language-reference/operators/new-operator#target-typed-new), which was introduced with C# 9 and .NET 5. In the following example, the type isn't explicitly stated for the `new` operator:
-
-```csharp
-public ShipDescription ShipDescription { get; set; } = new();
-```
-
-If using C# 8 or earlier (ASP.NET Core 3.1), modify the example code to state the type to the `new` operator:
-
-```csharp
-public ShipDescription ShipDescription { get; set; } = new ShipDescription();
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Components use nullable reference types (NRTs), and the .NET compiler performs null-state static analysis, both of which are supported in .NET 6 or later. For more information, see [Migrate from ASP.NET Core in .NET 5 to .NET 6](/previous-versions/aspnet/core/migration/50-to-60#nullable-reference-types-nrts-and-net-compiler-null-state-static-analysis).
-
-If using C# 9 or earlier (.NET 5 or earlier), remove the NRTs from the examples. Usually, this merely involves removing the question marks (`?`) and exclamation points (`!`) from the types in the example code.
-
-The .NET SDK applies implicit global `using` directives to projects when targeting .NET 6 or later. The examples use a logger to log information about form processing, but it isn't necessary to specify an `@using` directive for the <xref:Microsoft.Extensions.Logging?displayProperty=nameWithType> namespace in the component examples. For more information, see [.NET project SDKs: Implicit using directives](/dotnet/core/project-sdk/overview#implicit-using-directives).
-
-If using C# 9 or earlier (.NET 5 or earlier), add `@using` directives to the top of the component after the `@page` directive for any API required by the example. Find API namespaces through Visual Studio (right-click the object and select **Peek Definition**) or the [.NET API browser](/dotnet/api/).
-
-:::moniker-end
 
 To demonstrate how forms work with [data annotations](../../mvc/models/validation.md) validation, example components rely on <xref:System.ComponentModel.DataAnnotations?displayProperty=nameWithType> API. If you wish to avoid an extra line of code in components that use data annotations, make the namespace available throughout the app's components with the imports file (`_Imports.razor`):
 
@@ -525,21 +377,7 @@ jQuery validation isn't supported in Razor components. We recommend any of the f
 
 ## Related content
 
-:::moniker range=">= aspnetcore-8.0"
 
 * [ASP.NET Core Blazor file uploads](../file-uploads.md)
 * [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples) ([how to download](../fundamentals/index.md#sample-apps))
 * [ASP.NET Core GitHub repository (`dotnet/aspnetcore`) forms test assets](https://github.com/dotnet/aspnetcore/tree/main/src/Components/test/testassets/Components.TestServer/RazorComponents/Pages/Forms)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-* [ASP.NET Core Blazor file uploads](../file-uploads.md)
-* [Secure a hosted ASP.NET Core Blazor WebAssembly app with Microsoft Entra ID](../security/webassembly/hosted-with-microsoft-entra-id.md)
-* [Secure a hosted ASP.NET Core Blazor WebAssembly app with Azure Active Directory B2C](../security/webassembly/hosted-with-azure-active-directory-b2c.md)
-* [Secure a hosted ASP.NET Core Blazor WebAssembly app with Identity Server](../security/webassembly/hosted-with-identity-server.md)
-* [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples) ([how to download](../fundamentals/index.md#sample-apps))
-* [ASP.NET Core GitHub repository (`dotnet/aspnetcore`) forms test assets](https://github.com/dotnet/aspnetcore/tree/main/src/Components/test/testassets/Components.TestServer/RazorComponents/Pages/Forms)
-
-:::moniker-end

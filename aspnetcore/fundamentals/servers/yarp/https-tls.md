@@ -1,6 +1,7 @@
 ---
 title: YARP HTTPS & TLS
 description: YARP HTTPS & TLS
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 02/14/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution

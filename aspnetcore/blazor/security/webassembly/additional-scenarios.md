@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor WebAssembly additional security scenarios
 description: Learn how to configure Blazor WebAssembly for additional security scenarios.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor WebAssembly additional security scenarios
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes additional security scenarios for Blazor WebAssembly apps.
 
@@ -44,11 +44,6 @@ builder.Services.AddScoped(sp => sp.GetRequiredService<IHttpClientFactory>()
     .CreateClient("WebAPI"));
 ```
 
-:::moniker range="< aspnetcore-8.0"
-
-For a hosted Blazor [solution](../../tooling.md#visual-studio-solution-file-sln) based on the [Blazor WebAssembly project template](../../project-structure.md), request URIs are within the app's base URI. Therefore, <xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.IWebAssemblyHostEnvironment.BaseAddress?displayProperty=nameWithType> (`new Uri(builder.HostEnvironment.BaseAddress)`) is assigned to the <xref:System.Net.Http.HttpClient.BaseAddress?displayProperty=nameWithType> in an app generated from the project template.
-
-:::moniker-end
 
 The configured <xref:System.Net.Http.HttpClient> is used to make authorized requests using the [`try-catch`](/dotnet/csharp/language-reference/keywords/try-catch) pattern:
 
@@ -78,7 +73,6 @@ protected override async Task OnInitializedAsync()
 
 The following scenarios demonstrate how to customize authentication requests and how to obtain the login path from authentication options.
 
-:::moniker range=">= aspnetcore-7.0"
 
 ### Customize the login process
 
@@ -190,9 +184,7 @@ In the following example that attempts to obtain an access token for the user, a
 * `prompt` is set to `login`: Forces the user to enter their credentials on that request, negating single sign on.
 * `loginHint` is set to `peter@contoso.com`: Pre-fills the username/email address field of the sign-in page for the user to `peter@contoso.com`. Apps often use this parameter during re-authentication, having already extracted the username from a previous sign in using the `preferred_username` claim.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 var tokenResult = await TokenProvider.RequestAccessToken(
@@ -212,31 +204,8 @@ if (!tokenResult.TryGetToken(out var token))
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-```csharp
-var tokenResult = await TokenProvider.RequestAccessToken(
-    new AccessTokenRequestOptions
-    {
-        Scopes = new[] { ... }
-    });
-
-if (!tokenResult.TryGetToken(out var token))
-{
-    tokenResult.InteractionOptions.TryAddAdditionalParameter("prompt", "login");
-    tokenResult.InteractionOptions.TryAddAdditionalParameter("loginHint", 
-        "peter@contoso.com");
-
-    Navigation.NavigateToLogin(accessTokenResult.InteractiveRequestUrl, 
-        accessTokenResult.InteractionOptions);
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0"
 
 The preceding example assumes:
 
@@ -272,7 +241,6 @@ The preceding example assumes:
   * <xref:Microsoft.Extensions.Options?displayProperty=fullName>
 * `IOptionsSnapshot<RemoteAuthenticationOptions<ApiAuthorizationProviderOptions>>` injected as `RemoteAuthOptions`.
 
-:::moniker-end
 
 ### Custom `AuthorizationMessageHandler` class
 
@@ -328,11 +296,6 @@ builder.Services.AddHttpClient("WebAPI",
 > * [Utility base component classes to manage a DI scope](../../fundamentals/dependency-injection.md#utility-base-component-classes-to-manage-a-di-scope)
 > * [Detect client-side transient disposables](../../fundamentals/dependency-injection.md#detect-client-side-transient-disposables)
 
-:::moniker range="< aspnetcore-8.0"
-
-For a hosted Blazor solution based on the [Blazor WebAssembly project template](../../project-structure.md), <xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.IWebAssemblyHostEnvironment.BaseAddress?displayProperty=nameWithType> (`new Uri(builder.HostEnvironment.BaseAddress)`) is assigned to the <xref:System.Net.Http.HttpClient.BaseAddress?displayProperty=nameWithType>.
-
-:::moniker-end
 
 The configured <xref:System.Net.Http.HttpClient> is used to make authorized requests using the [`try-catch`](/dotnet/csharp/language-reference/keywords/try-catch) pattern. Where the client is created with <xref:System.Net.Http.IHttpClientFactory.CreateClient*> ([`Microsoft.Extensions.Http` package](https://www.nuget.org/packages/Microsoft.Extensions.Http)), the <xref:System.Net.Http.HttpClient> is supplied instances that include access tokens when making requests to the server API. If the request URI is a relative URI, as it is in the following example (`ExampleAPIMethod`), it's combined with the <xref:System.Net.Http.HttpClient.BaseAddress> when the client app makes the request:
 
@@ -389,14 +352,6 @@ In the preceding code:
 * The scopes `example.read` and `example.write` are generic examples not meant to reflect valid scopes for any particular provider.
 * <xref:System.Net.Http.IHttpClientFactory> isn't used to create <xref:System.Net.Http.HttpClient> instances, so an <xref:System.Net.Http.HttpClientHandler> instance is manually created and assigned to the <xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.AuthorizationMessageHandler>'s <xref:System.Net.Http.DelegatingHandler.InnerHandler?displayProperty=nameWithType>.
 
-:::moniker range="< aspnetcore-8.0"
-
-For a hosted Blazor solution based on the [Blazor WebAssembly project template](../../project-structure.md), <xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.IWebAssemblyHostEnvironment.BaseAddress?displayProperty=nameWithType> is assigned to the following:
-
-* The <xref:System.Net.Http.HttpClient.BaseAddress?displayProperty=nameWithType> (`new Uri(builder.HostEnvironment.BaseAddress)`).
-* A URL of the `authorizedUrls` array.
-
-:::moniker-end
 
 ## Typed `HttpClient`
 
@@ -449,11 +404,6 @@ builder.Services.AddHttpClient<WeatherForecastClient>(
     .AddHttpMessageHandler<BaseAddressAuthorizationMessageHandler>();
 ```
 
-:::moniker range="< aspnetcore-8.0"
-
-For a hosted Blazor solution based on the [Blazor WebAssembly project template](../../project-structure.md), <xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.IWebAssemblyHostEnvironment.BaseAddress?displayProperty=nameWithType> (`new Uri(builder.HostEnvironment.BaseAddress)`) is assigned to the <xref:System.Net.Http.HttpClient.BaseAddress?displayProperty=nameWithType>.
-
-:::moniker-end
 
 In a component that fetches weather data:
 
@@ -478,7 +428,6 @@ In the following example, <xref:Microsoft.Extensions.DependencyInjection.HttpCli
 
 In the `Program` file:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 builder.Services.AddHttpClient<WeatherForecastClient>(
@@ -489,31 +438,10 @@ builder.Services.AddHttpClient<WeatherForecastClient>(
         scopes: [ "example.read", "example.write" ]));
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```csharp
-builder.Services.AddHttpClient<WeatherForecastClient>(
-        client => client.BaseAddress = new Uri("https://api.contoso.com/v1.0"))
-    .AddHttpMessageHandler(sp => sp.GetRequiredService<AuthorizationMessageHandler>()
-    .ConfigureHandler(
-        authorizedUrls: new[] { "https://api.contoso.com/v1.0" },
-        scopes: new[] { "example.read", "example.write" }));
-```
-
-:::moniker-end
 
 In the preceding code, the scopes `example.read` and `example.write` are generic examples not meant to reflect valid scopes for any particular provider.
 
-:::moniker range="< aspnetcore-8.0"
-
-For a hosted Blazor solution based on the [Blazor WebAssembly project template](../../project-structure.md), <xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.IWebAssemblyHostEnvironment.BaseAddress?displayProperty=nameWithType> is assigned to the following:
-
-* The <xref:System.Net.Http.HttpClient.BaseAddress?displayProperty=nameWithType> (`new Uri(builder.HostEnvironment.BaseAddress)`).
-* A URL of the `authorizedUrls` array.
-
-:::moniker-end
 
 ## Unauthenticated or unauthorized web API requests in an app with a secure default client
 
@@ -530,11 +458,6 @@ builder.Services.AddHttpClient("WebAPI.NoAuthenticationClient",
     client => client.BaseAddress = new Uri("https://api.contoso.com/v1.0"));
 ```
 
-:::moniker range="< aspnetcore-8.0"
-
-For a hosted Blazor solution based on the [Blazor WebAssembly project template](../../project-structure.md), <xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.IWebAssemblyHostEnvironment.BaseAddress?displayProperty=nameWithType> (`new Uri(builder.HostEnvironment.BaseAddress)`) is assigned to the <xref:System.Net.Http.HttpClient.BaseAddress?displayProperty=nameWithType>.
-
-:::moniker-end
 
 The preceding registration is in addition to the existing secure default <xref:System.Net.Http.HttpClient> registration.
 
@@ -590,7 +513,6 @@ The <xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.IAccessToke
 
 In a Razor component:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @using Microsoft.AspNetCore.Components.WebAssembly.Authentication
@@ -610,29 +532,7 @@ if (tokenResult.TryGetToken(out var token))
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@using Microsoft.AspNetCore.Components.WebAssembly.Authentication
-@inject IAccessTokenProvider TokenProvider
-
-...
-
-var tokenResult = await TokenProvider.RequestAccessToken(
-    new AccessTokenRequestOptions
-    {
-        Scopes = new[] { "{CUSTOM SCOPE 1}", "{CUSTOM SCOPE 2}" }
-    });
-
-if (tokenResult.TryGetToken(out var token))
-{
-    ...
-}
-```
-
-:::moniker-end
 
 The `{CUSTOM SCOPE 1}` and `{CUSTOM SCOPE 2}` placeholders in the preceding example are custom scopes.
 
@@ -661,11 +561,6 @@ app.UseCors(policy =>
         .AllowCredentials());
 ```
 
-:::moniker range="< aspnetcore-8.0"
-
-A hosted Blazor solution based on the [Blazor WebAssembly project template](../../project-structure.md) uses the same base address for the client and server apps. The client app's <xref:System.Net.Http.HttpClient.BaseAddress?displayProperty=nameWithType> is set to a URI of `builder.HostEnvironment.BaseAddress`. CORS configuration isn't required in the default configuration of a hosted Blazor solution. Additional client apps that aren't hosted by the server project and don't share the server app's base address ***do*** require CORS configuration in the server project.
-
-:::moniker-end
 
 For more information, see [Enable Cross-Origin Requests (CORS) in ASP.NET Core](../../../security/cors.md) and the sample app's HTTP Request Tester component (`Components/HTTPRequestTester.razor`).
 
@@ -933,7 +828,6 @@ In the following example, all of the paths are prefixed with `/security`.
 
 `Authentication` component (`Authentication.razor`):
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```razor
 @page "/security/{action}"
@@ -947,23 +841,7 @@ In the following example, all of the paths are prefixed with `/security`.
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```razor
-@page "/security/{action}"
-@using Microsoft.AspNetCore.Components.WebAssembly.Authentication
-
-<RemoteAuthenticatorView Action="@Action" />
-
-@code{
-    [Parameter]
-    public string Action { get; set; }
-}
-```
-
-:::moniker-end
 
 In the `Program` file:
 
@@ -997,7 +875,6 @@ You're allowed to break the UI into different pages if you choose to do so.
 
 `Authentication` component (`Authentication.razor`):
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```razor
 @page "/security/{action}"
@@ -1015,27 +892,7 @@ You're allowed to break the UI into different pages if you choose to do so.
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```razor
-@page "/security/{action}"
-@using Microsoft.AspNetCore.Components.WebAssembly.Authentication
-
-<RemoteAuthenticatorView Action="@Action">
-    <LoggingIn>
-        You are about to be redirected to https://login.microsoftonline.com.
-    </LoggingIn>
-</RemoteAuthenticatorView>
-
-@code{
-    [Parameter]
-    public string Action { get; set; }
-}
-```
-
-:::moniker-end
 
 The <xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.RemoteAuthenticatorView> has one fragment that can be used per authentication route shown in the following table.
 
@@ -1161,122 +1018,10 @@ Register the `CustomAccountFactory` for the authentication provider in use. Any 
 
 For an additional example that works with ME-ID security groups and ME-ID Administrator Roles and a custom user account class, see [ASP.NET Core Blazor WebAssembly with Microsoft Entra ID groups and roles](microsoft-entra-id-groups-and-roles.md).
 
-:::moniker range="< aspnetcore-8.0"
 
-## Prerendering with authentication
 
-Prerendering content that requires authentication and authorization isn't currently supported. After following the guidance in one of the Blazor WebAssembly security app topics, use the following instructions to create an app that:
 
-* Prerenders paths for which authorization isn't required.
-* Doesn't prerender paths for which authorization is required.
 
-For the **:::no-loc text="Client":::** project's the `Program` file, factor common service registrations into a separate method (for example, create a `ConfigureCommonServices` method in the **:::no-loc text="Client":::** project). Common services are those that the developer registers for use by both the client and server projects.
-
-```csharp
-public static void ConfigureCommonServices(IServiceCollection services)
-{
-    services.Add...;
-}
-```
-
-In the `Program` file:
-
-```csharp
-var builder = WebAssemblyHostBuilder.CreateDefault(args);
-...
-
-builder.Services.AddScoped( ... );
-
-ConfigureCommonServices(builder.Services);
-
-await builder.Build().RunAsync();
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-In the **:::no-loc text="Server":::** project's the `Program` file, register the following additional services and call `ConfigureCommonServices`:
-
-```csharp
-using Microsoft.AspNetCore.Components.Authorization;
-using Microsoft.AspNetCore.Components.Server;
-using Microsoft.AspNetCore.Components.WebAssembly.Authentication;
-
-...
-
-builder.Services.AddRazorPages();
-builder.Services.TryAddScoped<AuthenticationStateProvider, 
-    ServerAuthenticationStateProvider>();
-
-Client.Program.ConfigureCommonServices(services);
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-In the **:::no-loc text="Server":::** project's `Startup.ConfigureServices` method, register the following additional services and call `ConfigureCommonServices`:
-
-```csharp
-using Microsoft.AspNetCore.Components.Authorization;
-using Microsoft.AspNetCore.Components.Server;
-using Microsoft.AspNetCore.Components.WebAssembly.Authentication;
-
-public void ConfigureServices(IServiceCollection services)
-{
-    ...
-
-    services.AddRazorPages();
-    services.AddScoped<AuthenticationStateProvider, 
-        ServerAuthenticationStateProvider>();
-    services.AddScoped<SignOutSessionStateManager>();
-
-    Client.Program.ConfigureCommonServices(services);
-}
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-For more information on the Blazor framework server authentication provider (`ServerAuthenticationStateProvider`), see [ASP.NET Core Blazor authentication and authorization](../index.md#authenticationstateprovider-service).
-
-In the **:::no-loc text="Server":::** project's `Pages/_Host.cshtml` file, replace the `Component` Tag Helper (`<component ... />`) with the following:
-
-```cshtml
-<div id="app">
-    @if (HttpContext.Request.Path.StartsWithSegments("/authentication"))
-    {
-        <component type="typeof({CLIENT APP ASSEMBLY NAME}.App)" 
-            render-mode="WebAssembly" />
-    }
-    else
-    {
-        <component type="typeof({CLIENT APP ASSEMBLY NAME}.App)" 
-            render-mode="WebAssemblyPrerendered" />
-    }
-</div>
-```
-
-In the preceding example:
-
-* The `{CLIENT APP ASSEMBLY NAME}` placeholder is the client app's assembly name (for example `BlazorSample.Client`).
-* The conditional check for the `/authentication` path segment:
-  * Avoids prerendering (`render-mode="WebAssembly"`) for authentication paths.
-  * Prerenders (`render-mode="WebAssemblyPrerendered"`) for non-authentication paths.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-## Options for hosted apps and third-party login providers
-
-When authenticating and authorizing a hosted Blazor WebAssembly app with a third-party provider, there are several options available for authenticating the user. Which one you choose depends on your scenario.
-
-For more information, see [Persist additional claims and tokens from external providers in ASP.NET Core](../../../security/authentication/social/additional-claims.md).
-
-:::moniker-end
 
 ### Authenticate users to only call protected third party APIs
 
@@ -1355,19 +1100,11 @@ To configure a Blazor WebAssembly app to use the [ASP.NET Core gRPC framework](.
 * Enable gRPC-Web on the server. For more information, see [gRPC-Web in ASP.NET Core gRPC apps](../../../grpc/grpcweb.md).
 * Register gRPC services for the app's message handler. The following example configures the app's authorization message handler to use the [`GreeterClient` service from the gRPC tutorial](../../../tutorials/grpc/grpc-start.md#create-a-grpc-service) (the `Program` file).
 
-:::moniker range=">= aspnetcore-8.0"
 
 > [!NOTE]
 > Prerendering is enabled by default in Blazor Web Apps, so you must account for the component rendering first from the server and then from the client. Any prerendered state should flow to the client so that it can be reused. For more information, see [ASP.NET Core Blazor prerendered state persistence](../../state-management/prerendered-state-persistence.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-> [!NOTE]
-> Prerendering is enabled by default in hosted Blazor WebAssembly apps, so you must account for the component rendering first from the server and then from the client. Any prerendered state should flow to the client so that it can be reused. For more information, see [Integrate ASP.NET Core Razor components with MVC or Razor Pages in hosted Blazor WebAssembly solutions](../../components/integration-hosted-webassembly.md#persist-prerendered-state).
-
-:::moniker-end
 
 ```csharp
 using System.Net.Http;

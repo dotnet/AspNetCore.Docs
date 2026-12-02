@@ -1,6 +1,7 @@
 ---
 title: ASP.NET Core security topics
 description: Find topics about working with security in your ASP.NET Core apps, including links to articles on authentication and authorization.
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-ropc-nochange
 ms.date: 10/22/2026
 

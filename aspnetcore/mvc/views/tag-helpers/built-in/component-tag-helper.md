@@ -1,7 +1,7 @@
 ---
 title: Component Tag Helper in ASP.NET Core
 description: Learn how to use the ASP.NET Core Component Tag Helper to render Razor components in pages and views.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/25/2023
 ---
 # Component Tag Helper in ASP.NET Core
@@ -10,44 +10,22 @@ The Component Tag Helper renders a Razor component in a Razor Pages page or MVC 
 
 ## Prerequisites
 
-:::moniker range=">= aspnetcore-8.0"
 
 Follow the guidance in the *Use non-routable components in pages or views* section of the [Integrate ASP.NET Core Razor components with MVC or Razor Pages](../../../../blazor/components/integration.md#render-components-from-a-page-or-view) article.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-8.0"
 
-Follow the guidance in the *Configuration* section for either:
-
-* [Blazor Server](../../../../blazor/components/integration.md?pivots=server): Integrate routable and non-routable Razor components into Razor Pages and MVC apps.
-* [Blazor WebAssembly](../../../../blazor/components/integration.md?pivots=webassembly): Integrate Razor components from a hosted Blazor WebAssembly solution into Razor Pages and MVC apps.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-Follow the guidance in the *Configuration* section of the [Integrate ASP.NET Core Razor components with MVC or Razor Pages](../../../../blazor/components/integration.md?pivots=server) article.
-
-:::moniker-end
 
 ## Component Tag Helper
 
 To render a component from a page or view, use the [Component Tag Helper](xref:Microsoft.AspNetCore.Mvc.TagHelpers.ComponentTagHelper) (`<component>` tag).
 
-:::moniker range="< aspnetcore-8.0"
-
-> [!NOTE]
-> Integrating Razor components into Razor Pages and MVC apps in a *hosted Blazor WebAssembly app* is supported in ASP.NET Core in .NET 5 or later.
-
-:::moniker-end
 
 <xref:Microsoft.AspNetCore.Mvc.Rendering.RenderMode> configures whether the component:
 
 * Is prerendered into the page.
 * Is rendered as static HTML on the page or if it includes the necessary information to bootstrap a Blazor app from the user agent.
 
-:::moniker range=">= aspnetcore-5.0"
 
 Blazor WebAssembly app render modes are shown in the following table.
 
@@ -64,19 +42,7 @@ Render modes are shown in the following table.
 | <xref:Microsoft.AspNetCore.Mvc.Rendering.RenderMode.Server> | Renders a marker for a server-side Blazor app. Output from the component isn't included. When the user-agent starts, this marker is used to bootstrap a Blazor app. |
 | <xref:Microsoft.AspNetCore.Mvc.Rendering.RenderMode.Static> | Renders the component into static HTML. |
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-App render modes are shown in the following table.
-
-| Render Mode | Description |
-| ----------- | ----------- |
-| <xref:Microsoft.AspNetCore.Mvc.Rendering.RenderMode.ServerPrerendered> | Renders the component into static HTML and includes a marker for a server-side Blazor app. When the user-agent starts, this marker is used to bootstrap a Blazor app. |
-| <xref:Microsoft.AspNetCore.Mvc.Rendering.RenderMode.Server> | Renders a marker for a server-side Blazor app. Output from the component isn't included. When the user-agent starts, this marker is used to bootstrap a Blazor app. |
-| <xref:Microsoft.AspNetCore.Mvc.Rendering.RenderMode.Static> | Renders the component into static HTML. |
-
-:::moniker-end
 
 Additional characteristics include:
 
@@ -87,7 +53,6 @@ Additional characteristics include:
 
 The following Component Tag Helper renders the `EmbeddedCounter` component in a page or view in a server-side Blazor app with `ServerPrerendered`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```cshtml
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
@@ -144,66 +109,7 @@ The `Size` (`int`) and `Color` (`string`) [component parameters](../../../../bla
 
 The preceding example assumes that the `ColorfulCheckbox` component is in the `Components` folder. The placeholder `{APP ASSEMBLY}` is the app's assembly name (for example, `@using BlazorSample.Components`).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```cshtml
-@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-@using {APP ASSEMBLY}.Shared
-
-...
-
-<component type="typeof(EmbeddedCounter)" render-mode="ServerPrerendered" />
-```
-
-The preceding example assumes that the `EmbeddedCounter` component is in the app's `Shared` folder. The placeholder `{APP ASSEMBLY}` is the app's assembly name (for example, `@using BlazorSample.Shared` or `@using BlazorSample.Client.Shared` in a hosted Blazor solution).
-
-The Component Tag Helper can also pass parameters to components. Consider the following `ColorfulCheckbox` component that sets the checkbox label's color and size.
-
-`Shared/ColorfulCheckbox.razor`:
-
-```razor
-<label style="font-size:@(Size)px;color:@Color">
-    <input @bind="Value"
-           id="survey" 
-           name="blazor" 
-           type="checkbox" />
-    Enjoying Blazor?
-</label>
-
-@code {
-    [Parameter]
-    public bool Value { get; set; }
-
-    [Parameter]
-    public int Size { get; set; } = 8;
-
-    [Parameter]
-    public string? Color { get; set; }
-
-    protected override void OnInitialized()
-    {
-        Size += 10;
-    }
-}
-```
-
-The `Size` (`int`) and `Color` (`string`) [component parameters](../../../../blazor/components/index.md#component-parameters) can be set by the Component Tag Helper:
-
-```cshtml
-@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-@using {APP ASSEMBLY}.Shared
-
-...
-
-<component type="typeof(ColorfulCheckbox)" render-mode="ServerPrerendered" 
-    param-Size="14" param-Color="@("blue")" />
-```
-
-The preceding example assumes that the `ColorfulCheckbox` component is in the `Shared` folder. The placeholder `{APP ASSEMBLY}` is the app's assembly name (for example, `@using BlazorSample.Shared`).
-
-:::moniker-end
 
 The following HTML is rendered in the page or view:
 
@@ -244,7 +150,6 @@ public class MyClass
 
 **The class must have a public parameterless constructor.**
 
-:::moniker range=">= aspnetcore-8.0"
 
 `Components/ParameterComponent.razor`:
 
@@ -282,75 +187,13 @@ public class MyClass
 
 The preceding example assumes that the `ParameterComponent` component is in the app's `Components` folder. The placeholder `{APP ASSEMBLY}` is the app's assembly name (for example, `@using BlazorSample` and `@using BlazorSample.Components`). `MyClass` is in the app's namespace.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-`Shared/ParameterComponent.razor`:
-
-```razor
-<h2>ParameterComponent</h2>
-
-<p>Int: @MyObject?.MyInt</p>
-<p>String: @MyObject?.MyString</p>
-
-@code
-{
-    [Parameter]
-    public MyClass? MyObject { get; set; }
-}
-```
-
-`Pages/MyPage.cshtml`:
-
-```cshtml
-@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-@using {APP ASSEMBLY}
-@using {APP ASSEMBLY}.Shared
-
-...
-
-@{
-    var myObject = new MyClass();
-    myObject.MyInt = 7;
-    myObject.MyString = "Set by MyPage";
-}
-
-<component type="typeof(ParameterComponent)" render-mode="ServerPrerendered" 
-    param-MyObject="@myObject" />
-```
-
-The preceding example assumes that the `ParameterComponent` component is in the app's `Shared` folder. The placeholder `{APP ASSEMBLY}` is the app's assembly name (for example, `@using BlazorSample` and `@using BlazorSample.Shared`). `MyClass` is in the app's namespace.
-
-:::moniker-end
 
 ## Related content
 
-:::moniker range=">= aspnetcore-8.0"
 
 * [Persist Component State Tag Helper in ASP.NET Core](persist-component-state.md)
 * [Prerender ASP.NET Core Razor components](../../../../blazor/components/prerender.md)
 * <xref:Microsoft.AspNetCore.Mvc.TagHelpers.ComponentTagHelper>
 * [Tag Helpers in ASP.NET Core](../intro.md)
 * [ASP.NET Core Razor components](../../../../blazor/components/index.md)
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-* [Persist Component State Tag Helper in ASP.NET Core](persist-component-state.md)
-* [Integrate ASP.NET Core Razor components with MVC or Razor Pages](../../../../blazor/components/integration.md)
-* <xref:Microsoft.AspNetCore.Mvc.TagHelpers.ComponentTagHelper>
-* [Tag Helpers in ASP.NET Core](../intro.md)
-* [ASP.NET Core Razor components](../../../../blazor/components/index.md)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-* [Integrate ASP.NET Core Razor components with MVC or Razor Pages](../../../../blazor/components/integration.md)
-* <xref:Microsoft.AspNetCore.Mvc.TagHelpers.ComponentTagHelper>
-* [Tag Helpers in ASP.NET Core](../intro.md)
-* [ASP.NET Core Razor components](../../../../blazor/components/index.md)
-
-:::moniker-end

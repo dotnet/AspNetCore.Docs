@@ -12,7 +12,6 @@ By [Mohsin Nasir](https://github.com/mohsinnasir) and [smandia](https://github.c
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 A distributed cache is a cache shared by multiple app servers. The cache is typically maintained as an external service for the app servers that access it. A distributed cache can improve the performance and scalability of an ASP.NET Core app, especially when a cloud service or a server farm hosts the app.
 
@@ -341,5 +340,3 @@ If SQL Server is the distributed cache backing store, and the cache and app data
 * [Cache Tag Helper in ASP.NET Core MVC](../../mvc/views/tag-helpers/built-in/cache-tag-helper.md)
 * [Distributed Cache Tag Helper in ASP.NET Core](../../mvc/views/tag-helpers/built-in/distributed-cache-tag-helper.md)
 * [Host ASP.NET Core in a web farm](../../host-and-deploy/web-farm.md)
-
-:::moniker-end

@@ -2,12 +2,12 @@
 title: Configuration in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to use the Configuration API to configure app settings in an ASP.NET Core app.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/09/2026
 ---
 # Configuration in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 App configuration in ASP.NET Core is performed using one or more [configuration providers](#configuration-providers). Configuration providers read configuration data from key-value pairs using a variety of configuration sources:
 
@@ -59,7 +59,6 @@ App configuration is the highest priority. For more information on how the confi
 
 ## Default app configuration sources
 
-:::moniker range=">= aspnetcore-6.0"
 
 ASP.NET Core web apps call <xref:Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder*?displayProperty=nameWithType> to initialize a new instance of the <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder> class with preconfigured defaults:
 
@@ -69,17 +68,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 For more information, see [.NET Generic Host in ASP.NET Core](../host/generic-host.md#configure-default-builder-settings).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Apps created from an ASP.NET Core web app project template call <xref:Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder*?displayProperty=nameWithType> to initialize a new instance of the <xref:Microsoft.Extensions.Hosting.HostBuilder> class with preconfigured defaults:
-
-```csharp
-Host.CreateDefaultBuilder(args)
-```
-
-:::moniker-end
 
 Default app configuration is loaded in the following order, from highest to lowest priority:
 
@@ -90,12 +79,10 @@ Default app configuration is loaded in the following order, from highest to lowe
 1. [General app settings file configuration](#app-settings-file-configuration-appsettingsjson-appsettingsenvironmentjson) via `appsettings.json` using the [JSON Configuration Provider](#json-configuration-provider).
 1. Fallback [host configuration](#default-host-configuration-sources).
 
-:::moniker range=">= aspnetcore-6.0"
 
 > [!NOTE]
 > We don't recommend calling <xref:Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder*> more than once solely for the purpose of obtaining configuration values at runtime. We recommend using a <xref:Microsoft.Extensions.Configuration.ConfigurationManager> (for example: `builder.Configuration`, <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder.Configuration?displayProperty=nameWithType>) or using a <xref:Microsoft.Extensions.Configuration.ConfigurationBuilder> from the appropriate configuration source.
 
-:::moniker-end
 
 To permit command-line arguments to control settings such as the environment name, which is important for determining which environment-based app settings file to load, the [Command-line Configuration Provider](#command-line) is used twice as a configuration source, at the start and end of configuration. Because the provider is used at the end, it has the highest priority.
 
@@ -103,7 +90,6 @@ When a configuration value is set in host and app configuration, the app configu
 
 ## Default host configuration sources
 
-:::moniker range=">= aspnetcore-6.0"
 
 Default host configuration sources from highest to lowest priority when applied to the web app's configuration (<xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder>):
 
@@ -119,25 +105,10 @@ Default host configuration sources from highest to lowest priority applied to ei
 
 For more information on host configuration, see the following resources:
 
-* [Generic Host](../host/generic-host.md): Recommended for ASP.NET Core apps targeting .NET 6 or later that adopt the [minimal hosting model](/previous-versions/aspnet/core/migration/50-to-60#new-hosting-model).
+* [Generic Host](../host/generic-host.md): Recommended for ASP.NET Core apps targeting .NET 6 or later that adopt the [minimal hosting model](../minimal-apis/webapplication.md).
 * [Web Host](../host/web-host.md): Required for ASP.NET Core apps that target releases prior to .NET 6 and only maintained by the framework for backward compatibility in .NET 6 or later.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Default host configuration sources from highest to lowest priority for the [Web Host](../host/web-host.md):
-
-* Host configuration
-  * Environment variables prefixed with `DOTNET_` (for example, `DOTNET_ENVIRONMENT`) using the [Environment Variables Configuration Provider](xref:Microsoft.Extensions.Configuration.EnvironmentVariables.EnvironmentVariablesConfigurationProvider). The prefix (`DOTNET_`) is stripped when the configuration key-value pairs are loaded.
-  * Command-line arguments using the [Command-line Configuration Provider](#command-line).
-* Web Host default configuration (<xref:Microsoft.Extensions.Hosting.GenericHostBuilderExtensions.ConfigureWebHostDefaults*>)
-  * Kestrel is used as the web server and configured using the app's configuration providers.
-  * Add [host-filtering middleware](../servers/kestrel/host-filtering.md).
-  * Add [forwarded headers middleware](../../host-and-deploy/proxy-load-balancer.md#forwarded-headers) if the `ASPNETCORE_FORWARDEDHEADERS_ENABLED` environment variable is set to `true`.
-  * Enable IIS integration.
-
-:::moniker-end
 
 ## Host variables
 
@@ -154,7 +125,6 @@ Other host settings are read from app configuration instead of host configuratio
 
 `URLS` is one of the many common host settings that isn't bootstrapped by host configuration. `URLS` is read later from app configuration. Host configuration is a fallback for app configuration, so host configuration can be used to set `URLS`, but the value is overridden by any configuration source that sets `URLS` in app configuration, such as app settings files (`appsettings.{ENVIRONMENT}.json`, where the `{ENVIRONMENT}` placeholder is the environment name, or `appsettings.json`).
 
-For more information, see [Change the content root, app name, and environment](/previous-versions/aspnet/core/migration/50-to-60-samples#change-the-content-root-app-name-and-environment) and [Change the content root, app name, and environment by environment variables or command line](/previous-versions/aspnet/core/migration/50-to-60-samples#change-the-content-root-app-name-and-environment-by-environment-variables-or-command-line).
 
 ## Security and user secrets
 
@@ -238,7 +208,6 @@ public class Startup
 
 The following code displays the app's configuration key-value pairs at app startup.
 
-::: moniker range=">= aspnetcore-6.0"
 
 After the app is built in the `Program` file (after the line `var app = builder.Build();`), place the following code, which includes a compiler directive for the DEBUG configuration:
 
@@ -251,22 +220,7 @@ foreach (var c in app.Configuration.AsEnumerable())
 #endif
 ```
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-In the app's `Startup` class constructor, inject <xref:Microsoft.Extensions.Configuration.IConfiguration>, `config` in the following example, to write the configuration key-value pairs to the console. The following example includes a compiler directive for the DEBUG configuration:
-
-```csharp
-#if DEBUG
-foreach (var c in config.AsEnumerable())
-{
-    Console.WriteLine($"CONFIG: Key: {c.Key} Value: {c.Value}");
-}
-#endif
-```
-
-::: moniker-end
 
 ## Configuration keys and values
 
@@ -580,7 +534,6 @@ For guidance on setting environment variables in a command shell on Windows or i
 
 ### Custom prefix for environment variables
 
-::: moniker range=">= aspnetcore-6.0"
 
 You can add a configuration provider for custom-prefixed environment variables. In the `Program` file, call <xref:Microsoft.Extensions.Configuration.EnvironmentVariablesExtensions.AddEnvironmentVariables*> with a string to specify a prefix after <xref:Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder*?displayProperty=nameWithType> is called. The provider is added after the [default configuration providers](#default-app-configuration-sources), thus the added provider has a higher priority, including over environment variables of the same name without the prefix.
 
@@ -590,28 +543,7 @@ In the following example, environment variables are added with the `CustomPrefix
 builder.Configuration.AddEnvironmentVariables(prefix: "CustomPrefix_");
 ```
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-You can add a configuration provider for custom-prefixed environment variables. In the `Program` file, call <xref:Microsoft.Extensions.Configuration.EnvironmentVariablesExtensions.AddEnvironmentVariables*> with a string to specify a prefix on the <xref:Microsoft.Extensions.Configuration.IConfigurationBuilder> of <xref:Microsoft.Extensions.Hosting.HostBuilder.ConfigureAppConfiguration*>. The provider is added after the [default configuration providers](#default-app-configuration-sources), thus the added provider has a higher priority, including over environment variables of the same name without the prefix.
-
-In the following example, environment variables are added with the `CustomPrefix_` prefix:
-
-```csharp
-public static IHostBuilder CreateHostBuilder(string[] args) =>
-    Host.CreateDefaultBuilder(args)
-        .ConfigureWebHostDefaults(webBuilder =>
-        {
-            webBuilder.UseStartup<Startup>();
-        })
-    .ConfigureAppConfiguration(config =>
-    { 
-        config.AddEnvironmentVariables("CustomPrefix_");
-    });
-```
-
-::: moniker-end
 
 The prefix is stripped off when the configuration key-value pairs are read.
 
@@ -645,30 +577,7 @@ For [Azure App Service](https://azure.microsoft.com/services/app-service/) app s
 
 The Configuration API has special processing rules for connection string environment variables. These connection strings are involved in configuring Azure connection strings for the app environment. Environment variables with the prefixes shown in the following table are loaded into the app with the [default configuration](#default-app-configuration-sources) or when no prefix is supplied to <xref:Microsoft.Extensions.Configuration.EnvironmentVariablesExtensions.AddEnvironmentVariables*>.
 
-:::moniker range="< aspnetcore-10.0"
 
-Connection string prefix | Provider
---- | ---
-`CUSTOMCONNSTR_` | Custom provider
-`MYSQLCONNSTR_` | [MySQL](https://www.mysql.com/)
-`SQLAZURECONNSTR_` | [Azure SQL Database](https://azure.microsoft.com/services/sql-database/)
-`SQLCONNSTR_` | [SQL Server](https://www.microsoft.com/sql-server/)
-
-When an environment variable is discovered and loaded into configuration with any of the four prefixes shown in the preceding table:
-
-* The configuration key is created by removing the environment variable prefix and adding a configuration key section (`ConnectionStrings`).
-* A new configuration key-value pair is created that represents the database connection provider, except for `CUSTOMCONNSTR_`, which has no stated provider.
-
-Environment variable key | Converted configuration key | Provider configuration entry
- --- | --- | ---
-`CUSTOMCONNSTR_{KEY}` | `ConnectionStrings:{KEY}` | Configuration entry not created.
-`MYSQLCONNSTR_{KEY}` | `ConnectionStrings:{KEY}` | Key: `ConnectionStrings:{KEY}_ProviderName`:<br>Value: `MySql.Data.MySqlClient`
-`SQLAZURECONNSTR_{KEY}` | `ConnectionStrings:{KEY}` | Key: `ConnectionStrings:{KEY}_ProviderName`:<br>Value: `System.Data.SqlClient`
-`SQLCONNSTR_{KEY}` | `ConnectionStrings:{KEY}` | Key: `ConnectionStrings:{KEY}_ProviderName`:<br>Value: `System.Data.SqlClient`
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-10.0"
 
 Connection string prefix | Provider
 --- | ---
@@ -703,7 +612,6 @@ Environment variable key | Converted configuration key | Provider configuration 
 `SQLAZURECONNSTR_{KEY}` | `ConnectionStrings:{KEY}` | Key: `ConnectionStrings:{KEY}_ProviderName`:<br>Value: `System.Data.SqlClient`
 `SQLCONNSTR_{KEY}` | `ConnectionStrings:{KEY}` | Key: `ConnectionStrings:{KEY}_ProviderName`:<br>Value: `System.Data.SqlClient`
 
-:::moniker-end
 
 ## Command-line
 
@@ -754,7 +662,6 @@ Switch mappings dictionary key rules:
 
 In the following example, a switch mapping dictionary (`switchMappings`) is passed to <xref:Microsoft.Extensions.Configuration.CommandLineConfigurationExtensions.AddCommandLine*> in the app's `Program` file:
 
-::: moniker range=">= aspnetcore-6.0"
 
 ```csharp
 var switchMappings = 
@@ -763,26 +670,7 @@ var switchMappings =
 builder.Configuration.AddCommandLine(args, switchMappings);
 ```
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-```csharp
-Host.CreateDefaultBuilder(args)
-    .ConfigureWebHostDefaults(webBuilder =>
-    {
-        webBuilder.UseStartup<Startup>();
-    })
-.ConfigureAppConfiguration(config =>
-{ 
-    var switchMappings =
-        new Dictionary<string, string>() { { "-k1", "key1" }, { "-k2", "key2" } };
-
-    config.AddCommandLine(args, switchMappings);
-});
-```
-
-::: moniker-end
 
 The following [`dotnet run`](/dotnet/core/tools/dotnet-run) commands demonstrate key replacement (`value1` into `key1` and `value2` into `key2`):
 
@@ -792,17 +680,10 @@ The following [`dotnet run`](/dotnet/core/tools/dotnet-run) commands demonstrate
 * `dotnet run /k1=value1 /k2=value2`
 * `dotnet run /k1 value1 /k2 value2`
 
-::: moniker range=">= aspnetcore-6.0"
 
 For apps that use switch mappings, the call to <xref:Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder*> shouldn't pass arguments. The <xref:Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder*> method's <xref:Microsoft.Extensions.Configuration.CommandLineConfigurationExtensions.AddCommandLine*> call doesn't include mapped switches, and there's no way to pass the switch-mapping dictionary to <xref:Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder*>. The solution isn't to pass the arguments to <xref:Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder*> but instead to allow the <xref:Microsoft.Extensions.Configuration.ConfigurationBuilder> method's <xref:Microsoft.Extensions.Configuration.CommandLineConfigurationExtensions.AddCommandLine*> method to process both the arguments and the switch-mapping dictionary.
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-For apps that use switch mappings, the call to <xref:Microsoft.AspNetCore.WebHost.CreateDefaultBuilder*> shouldn't pass arguments. The <xref:Microsoft.AspNetCore.WebHost.CreateDefaultBuilder*> method's <xref:Microsoft.Extensions.Configuration.CommandLineConfigurationExtensions.AddCommandLine*> call doesn't include mapped switches, and there's no way to pass the switch-mapping dictionary to <xref:Microsoft.AspNetCore.WebHost.CreateDefaultBuilder*>. The solution isn't to pass the arguments to <xref:Microsoft.AspNetCore.WebHost.CreateDefaultBuilder*> but instead to allow the <xref:Microsoft.Extensions.Configuration.IConfigurationBuilder> method's <xref:Microsoft.Extensions.Configuration.CommandLineConfigurationExtensions.AddCommandLine*> method to process both the arguments and the switch-mapping dictionary.
-
-::: moniker-end
 
 ## Set environment and command-line arguments with Visual Studio
 
@@ -847,7 +728,6 @@ Microsoft=Warning
 
 Load the configuration by calling <xref:Microsoft.Extensions.Configuration.IniConfigurationExtensions.AddIniFile*>. The following example creates a configuration source for each of the preceding files. The non-environmental file reloads configuration if the file is changed (`reloadOnChange` parameter, default: `false`). The environmental version of the file specifies that the file is optional (`optional` parameter, default: `false`). If you want to specify reloading the file on change (`reloadOnChange: true`), then you must also specify whether or not the file is optional (`optional`).
 
-::: moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Configuration
@@ -855,25 +735,7 @@ builder.Configuration
     .AddIniFile($"IniConfig.{builder.Environment.EnvironmentName}.ini", optional: true);
 ```
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-```csharp
-Host.CreateDefaultBuilder(args)
-    .ConfigureWebHostDefaults(webBuilder =>
-    {
-        webBuilder.UseStartup<Startup>();
-    })
-.ConfigureAppConfiguration(config =>
-{ 
-    config
-        .AddIniFile("IniConfig.ini", optional:false, reloadOnChange: true)
-        .AddIniFile("IniConfig.Production.ini", optional: true);
-});
-```
-
-::: moniker-end
 
 ### JSON Configuration Provider
 
@@ -881,29 +743,12 @@ The <xref:Microsoft.Extensions.Configuration.Json.JsonConfigurationProvider> loa
 
 Call <xref:Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile*> with the file path (or file name if the file is at the root of the app). The following makes the file optional (`optional` parameter, default: `false`) and specifies that the configuration is reloaded if the file is changed (`reloadOnChange` parameter, default: `false`). If you want to specify reloading the file on change (`reloadOnChange: true`), then you must also specify whether or not the file is optional (`optional`).
 
-::: moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Configuration.AddJsonFile("config.json", optional: true, reloadOnChange: true);
 ```
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-```csharp
-Host.CreateDefaultBuilder(args)
-    .ConfigureWebHostDefaults(webBuilder =>
-    {
-        webBuilder.UseStartup<Startup>();
-    })
-.ConfigureAppConfiguration(config =>
-{ 
-    config.AddJsonFile("config.json", optional: true, reloadOnChange: true);
-});
-```
-
-::: moniker-end
 
 ### XML Configuration Provider
 
@@ -945,7 +790,6 @@ The <xref:Microsoft.Extensions.Configuration.Xml.XmlConfigurationProvider> loads
 
 Load the configuration by calling <xref:Microsoft.Extensions.Configuration.XmlConfigurationExtensions.AddXmlFile*>. The following example creates a configuration source for each of the preceding files. The non-environmental file reloads configuration if the file is changed (`reloadOnChange` parameter, default: `false`). The environmental version of the file specifies that the file is optional (`optional` parameter, default: `false`). If you want to specify reloading the file on change (`reloadOnChange: true`), then you must also specify whether or not the file is optional (`optional`).
 
-::: moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Configuration
@@ -953,25 +797,7 @@ builder.Configuration
     .AddXmlFile($"XmlFile.{builder.Environment.EnvironmentName}.xml", optional: true);
 ```
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-```csharp
-Host.CreateDefaultBuilder(args)
-    .ConfigureWebHostDefaults(webBuilder =>
-    {
-        webBuilder.UseStartup<Startup>();
-    })
-.ConfigureAppConfiguration(config =>
-{ 
-    config
-        .AddXmlFile("XmlFile.xml", optional:false, reloadOnChange: true)
-        .AddXmlFile("XmlFile.Production.xml", optional: true);
-});
-```
-
-::: moniker-end
 
 Repeating elements that use the same element name work if the `name` attribute is used to distinguish the elements:
 
@@ -1026,27 +852,13 @@ Overloads permit specifying:
 
 The double-underscore (`__`) is used as a configuration key delimiter in file names. For example, the file name `Logging__LogLevel__System` produces the configuration key `Logging:LogLevel:System`.
 
-::: moniker range=">= aspnetcore-6.0"
 
 ```csharp
 var path = Path.Combine(Directory.GetCurrentDirectory(), "path/to/files");
 builder.Configuration.AddKeyPerFile(directoryPath: path, optional: true);
 ```
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-```csharp
-.ConfigureAppConfiguration((hostingContext, config) =>
-{
-    var path = Path.Combine(
-        Directory.GetCurrentDirectory(), "path/to/files");
-    config.AddKeyPerFile(directoryPath: path, optional: true);
-})
-```
-
-::: moniker-end
 
 ## Memory Configuration Provider
 
@@ -1054,7 +866,6 @@ The <xref:Microsoft.Extensions.Configuration.Memory.MemoryConfigurationProvider>
 
 The following code adds a memory collection to the configuration system:
 
-::: moniker range=">= aspnetcore-6.0"
 
 ```csharp
 var configSettings = new Dictionary<string, string>
@@ -1066,29 +877,7 @@ var configSettings = new Dictionary<string, string>
 builder.Configuration.AddInMemoryCollection(configSettings);
 ```
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-```csharp
-Host.CreateDefaultBuilder(args)
-    .ConfigureWebHostDefaults(webBuilder =>
-    {
-        webBuilder.UseStartup<Startup>();
-    })
-    .ConfigureAppConfiguration(config =>
-    { 
-        var configSettings = new Dictionary<string, string>
-        {
-            { "ConnectionStrings:DefaultConnection", "Data Source=LocalSqlServer\\MSSQLDev;" },
-            { "Logging:LogLevel:Default", "Information" }
-        };
-
-        config.AddInMemoryCollection(configSettings);
-    });
-```
-
-::: moniker-end
 
 ## Kestrel endpoint configuration
 
@@ -1302,7 +1091,6 @@ The missing configuration item for Index 3 can be supplied before binding to the
 }
 ```
 
-::: moniker range=">= aspnetcore-6.0"
 
 ```csharp
 var configSettings = new Dictionary<string, string>
@@ -1319,33 +1107,7 @@ builder.Configuration.AddJsonFile("value3.json", optional: false,
     reloadOnChange: false);
 ```
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-```csharp
-Host.CreateDefaultBuilder(args)
-    .ConfigureWebHostDefaults(webBuilder =>
-    {
-        webBuilder.UseStartup<Startup>();
-    })
-    .ConfigureAppConfiguration(config =>
-    { 
-        var configSettings = new Dictionary<string, string>
-        {
-            { "array:entries:0", "value00" },
-            { "array:entries:1", "value10" },
-            { "array:entries:2", "value20" },
-            { "array:entries:4", "value40" },
-            { "array:entries:5", "value50" }
-        };
-
-        config.AddInMemoryCollection(configSettings);
-        config.AddJsonFile("value3.json", optional: false, reloadOnChange: false);
-    });
-```
-
-:::moniker-end
 
 The preceding code results in the following bound array:
 
@@ -1384,7 +1146,6 @@ Add an `EFConfigurationContext` to store and access the configured values.
 
 `EFConfigurationProvider/EFConfigurationContext.cs`:
 
-::: moniker range=">= aspnetcore-6.0"
 
 ```csharp
 public class EFConfigurationContext : DbContext
@@ -1398,40 +1159,12 @@ public class EFConfigurationContext : DbContext
 }
 ```
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-```csharp
-// using Microsoft.EntityFrameworkCore;
-
-public class EFConfigurationContext : DbContext
-{
-    public EFConfigurationContext(DbContextOptions options) : base(options)
-    {
-    }
-
-    public DbSet<EFConfigurationValue> Values { get; set; }
-}
-```
-
-::: moniker-end
 
 Create a class that implements <xref:Microsoft.Extensions.Configuration.IConfigurationSource>.
 
 `EFConfigurationProvider/EFConfigurationSource.cs`:
 
-::: moniker range="< aspnetcore-6.0"
-
-> [!NOTE]
-> The example requires the following `using` statements:
->
-> ```csharp
-> using Microsoft.EntityFrameworkCore;
-> using Microsoft.Extensions.Configuration;
-> ```
-
-::: moniker-end
 
 ```csharp
 public class EFConfigurationSource : IConfigurationSource
@@ -1450,7 +1183,6 @@ Create the custom configuration provider by inheriting from <xref:Microsoft.Exte
 
 `EFConfigurationProvider/EFConfigurationProvider.cs`:
 
-::: moniker range=">= aspnetcore-6.0"
 
 ```csharp
 using Microsoft.EntityFrameworkCore;
@@ -1510,84 +1242,12 @@ public class EFConfigurationProvider(Action<DbContextOptionsBuilder> optionsActi
 }
 ```
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-```csharp
-// using Microsoft.EntityFrameworkCore;
-// using Microsoft.Extensions.Configuration;
-
-public class EFConfigurationProvider : ConfigurationProvider
-{
-    public EFConfigurationProvider(Action<DbContextOptionsBuilder> optionsAction)
-    {
-        OptionsAction = optionsAction;
-    }
-
-    Action<DbContextOptionsBuilder> OptionsAction { get; }
-
-    public override void Load()
-    {
-        var builder = new DbContextOptionsBuilder<EFConfigurationContext>();
-
-        OptionsAction(builder);
-
-        using (var dbContext = new EFConfigurationContext(builder.Options))
-        {
-            dbContext.Database.EnsureCreated();
-
-            Data = !dbContext.Values.Any()
-                ? CreateAndSaveDefaultValues(dbContext)
-                : dbContext.Values.ToDictionary(c => c.Id, c => c.Value);
-        }
-    }
-
-    private static IDictionary<string, string> CreateAndSaveDefaultValues(
-        EFConfigurationContext dbContext)
-    {
-        // Quotes (c)2005 Universal Pictures: Serenity
-        // https://www.uphe.com/movies/serenity-2005
-        var configValues = 
-            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-            {
-                { "quote1", "I aim to misbehave." },
-                { "quote2", "I swallowed a bug." },
-                { "quote3", "You can't stop the signal, Mal." }
-            };
-
-        dbContext.Values.AddRange(configValues
-            .Select(kvp => new EFConfigurationValue 
-                {
-                    Id = kvp.Key,
-                    Value = kvp.Value
-                })
-            .ToArray());
-
-        dbContext.SaveChanges();
-
-        return configValues;
-    }
-}
-```
-
-::: moniker-end
 
 An `AddEFConfiguration` extension method permits adding the configuration source to a <xref:Microsoft.Extensions.Configuration.ConfigurationBuilder>.
 
 `Extensions/EntityFrameworkExtensions.cs`:
 
-::: moniker range="< aspnetcore-6.0"
-
-> [!NOTE]
-> The example requires the following `using` statements:
->
-> ```csharp
-> using Microsoft.EntityFrameworkCore;
-> using Microsoft.Extensions.Configuration;
-> ```
-
-::: moniker-end
 
 ```csharp
 public static class EntityFrameworkExtensions
@@ -1603,46 +1263,23 @@ public static class EntityFrameworkExtensions
 
 The following code shows how to use the custom `EFConfigurationProvider` in the app's `Program` file:
 
-::: moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Configuration.AddEFConfiguration(
     opt => opt.UseInMemoryDatabase("InMemoryDb"));
 ```
 
-::: moniker-end
 
-::: moniker range="< aspnetcore-6.0"
-
-```csharp
-public static IHostBuilder CreateHostBuilder(string[] args) =>
-    Host.CreateDefaultBuilder(args)
-        .ConfigureAppConfiguration((hostingContext, config) =>
-        {
-            config.AddEFConfiguration(
-                options => options.UseInMemoryDatabase("InMemoryDb"));
-        })
-        .ConfigureWebHostDefaults(webBuilder =>
-        {
-            webBuilder.UseStartup<Startup>();
-        });
-```
-
-For an example of accessing configuration using startup convenience methods, see [App startup: Convenience methods](../startup.md#configure-services-without-a-startup-class).
-
-::: moniker-end
 
 ## Add configuration from an external assembly
 
 An <xref:Microsoft.AspNetCore.Hosting.IHostingStartup> implementation allows adding enhancements to an app at startup from an external assembly outside of the app's `Startup` class. For more information, see [Use hosting startup assemblies in ASP.NET Core](../host/platform-specific-configuration.md).
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Configuration-binding source generator
 
 The [Configuration-binding source generator](/dotnet/core/whats-new/dotnet-8/runtime#configuration-binding-source-generator) provides AOT and trim-friendly configuration. For more information, see [Configuration-binding source generator](/dotnet/core/whats-new/dotnet-8/runtime#configuration-binding-source-generator).
 
-:::moniker-end
 
 ## Related content
 

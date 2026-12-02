@@ -1,6 +1,7 @@
 ---
 title: Technical differences between ASP.NET Framework and ASP.NET Core
 description: Important technical differences to understand when migrating from ASP.NET Framework to ASP.NET Core.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/17/2025
 ms.reviewer: tasou
 ---

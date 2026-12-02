@@ -7,7 +7,6 @@ ms.date: 11/24/2026
 ---
 # Generate OpenAPI documents
 
-:::moniker range=">= aspnetcore-10.0"
 
 The [`Microsoft.AspNetCore.OpenApi`](https://www.nuget.org/packages/Microsoft.AspNetCore.OpenApi) package provides built-in support for OpenAPI document generation in ASP.NET Core. The package provides the following features:
 
@@ -71,7 +70,6 @@ Launch the app and navigate to `https://localhost:{PORT}/openapi/v1.json` to vie
 
 OpenAPI document generation applies the following behaviors:
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-10.0 < aspnetcore-11.0"
 
@@ -148,7 +146,6 @@ To generate a 3.0 or 3.1 document, set <xref:Microsoft.AspNetCore.OpenApi.OpenAp
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Options to Customize OpenAPI document generation
 
@@ -189,7 +186,6 @@ GET http://localhost:5000/openapi/internal.json
 
 ### Customize the OpenAPI version of a generated document
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-10.0 < aspnetcore-11.0"
 
@@ -219,7 +215,6 @@ For more information, see [OpenApiVersion defaults to OpenApi3_2](../../breaking
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Customize the OpenAPI endpoint route
 
@@ -390,7 +385,6 @@ Some apps may be configured to emit multiple OpenAPI documents. Multiple OpenAPI
 </PropertyGroup>
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -408,7 +402,6 @@ Selecting the environment enables environment-specific configuration, such as se
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Customize runtime behavior during build-time document generation
 
@@ -438,5 +431,3 @@ Publish the app:
 ```console
 dotnet publish
 ```
-
-:::moniker-end

@@ -7,7 +7,6 @@ ms.date: 11/24/2026
 ---
 # Use openAPI documents
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Use Swagger UI for local ad-hoc testing
 
@@ -137,5 +136,3 @@ builder.Services.AddScoped<CustomDocumentService>();
 This enables scenarios such as generating client SDKs, validating API contracts in background processes, or exporting documents to external systems.
 
 Support for injecting `IOpenApiDocumentProvider` was introduced in ASP.NET Core in .NET 10. For more information, see [dotnet/aspnetcore #61463](https://github.com/dotnet/aspnetcore/pull/61463).
-
-:::moniker-end

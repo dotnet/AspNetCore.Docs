@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor dependency injection
 description: Learn how Blazor apps can inject services into components.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor dependency injection
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Rainer Stropek](https://www.timecockpit.com) and [Mike Rousos](https://github.com/mjrousos)
 
@@ -84,7 +84,6 @@ await host.RunAsync();
 
 After creating a new app, examine part of the `Program` file:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -93,19 +92,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```csharp
-var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddRazorPages();
-builder.Services.AddServerSideBlazor();
-builder.Services.AddSingleton<WeatherForecastService>();
-```
-
-:::moniker-end
 
 The `builder` variable represents a <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder> with an <xref:Microsoft.Extensions.DependencyInjection.IServiceCollection>, which is a list of [service descriptor](xref:Microsoft.Extensions.DependencyInjection.ServiceDescriptor) objects. Services are added by providing service descriptors to the service collection. The following example demonstrates the concept with the `IDataAccess` interface and its concrete implementation `DataAccess`:
 
@@ -113,31 +100,6 @@ The `builder` variable represents a <xref:Microsoft.AspNetCore.Builder.WebApplic
 builder.Services.AddSingleton<IDataAccess, DataAccess>();
 ```
 
-:::moniker range="< aspnetcore-6.0"
-
-After creating a new app, examine the `Startup.ConfigureServices` method in `Startup.cs`:
-
-```csharp
-using Microsoft.Extensions.DependencyInjection;
-
-...
-
-public void ConfigureServices(IServiceCollection services)
-{
-    ...
-}
-```
-
-The <xref:Microsoft.Extensions.Hosting.IHostBuilder.ConfigureServices*> method is passed an <xref:Microsoft.Extensions.DependencyInjection.IServiceCollection>, which is a list of [service descriptor](xref:Microsoft.Extensions.DependencyInjection.ServiceDescriptor) objects. Services are added in the `ConfigureServices` method by providing service descriptors to the service collection. The following example demonstrates the concept with the `IDataAccess` interface and its concrete implementation `DataAccess`:
-
-```csharp
-public void ConfigureServices(IServiceCollection services)
-{
-    services.AddSingleton<IDataAccess, DataAccess>();
-}
-```
-
-:::moniker-end
 
 ## Register common services
 
@@ -174,7 +136,6 @@ Client.Program.ConfigureCommonServices(builder.Services);
 
 For an example of this approach, see [ASP.NET Core Blazor WebAssembly additional security scenarios](../security/webassembly/additional-scenarios.md#prerendering-with-authentication).
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Client-side services that fail during prerendering
 
@@ -191,7 +152,6 @@ Use ***either*** of the following approaches to resolve this problem:
 
 For more information, see the [Client-side services fail to resolve during prerendering](../components/prerender.md#client-side-services-fail-to-resolve-during-prerendering) section of the *Prerendering* article, which appears later in the Blazor documentation.
 
-:::moniker-end
 
 ## Service lifetime
 
@@ -207,7 +167,6 @@ The DI system is based on the DI system in ASP.NET Core. For more information, s
 
 ## Request a service in a component
 
-:::moniker range=">= aspnetcore-9.0"
 
 For injecting services into components, Blazor supports [constructor injection](#constructor-injection) and [property injection](#property-injection).
 
@@ -241,7 +200,6 @@ public partial class ConstructorInjection(NavigationManager navigation)
 
 ### Property injection
 
-:::moniker-end
 
 After services are added to the service collection, inject one or more services into components with the [`@inject`](../../mvc/views/razor.md#inject) Razor directive, which has two parameters:
 
@@ -280,7 +238,7 @@ public class ComponentBase : IComponent
 ```
 
 > [!NOTE]
-> Since injected services are expected to be available, the default literal with the null-forgiving operator (`default!`) is assigned in .NET 6 or later. For more information, see [Nullable reference types (NRTs) and .NET compiler null-state static analysis](/previous-versions/aspnet/core/migration/50-to-60#nullable-reference-types-nrts-and-net-compiler-null-state-static-analysis).
+> Since injected services are expected to be available, the default literal with the null-forgiving operator (`default!`) is assigned in .NET 6 or later. For more information, see [Nullable reference types (NRTs) and .NET compiler null-state static analysis](/dotnet/csharp/nullable-references).
 
 In components derived from a base class, the [`@inject`](../../mvc/views/razor.md#inject) directive isn't required. The <xref:Microsoft.AspNetCore.Components.InjectAttribute> of the base class is sufficient. The component only requires the [`@inherits`](../../mvc/views/razor.md#inherits) directive. In the following example, any injected services of `CustomComponentBase` are available to the `Demo` component:
 
@@ -289,7 +247,6 @@ In components derived from a base class, the [`@inject`](../../mvc/views/razor.m
 @inherits CustomComponentBase
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Service injection via a top-level imports file (`_Imports.razor`)
 
@@ -299,7 +256,6 @@ A top-level imports file in the `Components` folder (`Components/_Imports.razor`
 
 To address this scenario, inject the service in a new imports file placed in the `Pages` folder (`Components/Pages/_Imports.razor`). From that location, the service is only resolved once in page components.
 
-:::moniker-end
 
 ## Use DI in services
 
@@ -336,7 +292,6 @@ Prerequisites for constructor injection:
 * The applicable constructor must be `public`.
 * One applicable constructor must exist. In case of an ambiguity, DI throws an exception.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Inject keyed services into components
 
@@ -347,7 +302,6 @@ Blazor supports injecting keyed services using the `[Inject]` attribute. Keys al
 public IMyService MyService { get; set; }
 ```
 
-:::moniker-end
 
 ## Utility base component classes to manage a DI scope
 
@@ -405,7 +359,6 @@ In the following `TimeTravel` component:
 
 `TimeTravel.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/time-travel"
@@ -429,33 +382,7 @@ In the following `TimeTravel` component:
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/time-travel"
-@inject ITimeTravel TimeTravel1
-@inherits OwningComponentBase
-
-<h1><code>OwningComponentBase</code> Example</h1>
-
-<ul>
-    <li>TimeTravel1.DT: @TimeTravel1?.DT</li>
-    <li>TimeTravel2.DT: @TimeTravel2?.DT</li>
-</ul>
-
-@code {
-    private ITimeTravel TimeTravel2 { get; set; } = default!;
-
-    protected override void OnInitialized()
-    {
-        TimeTravel2 = ScopedServices.GetRequiredService<ITimeTravel>();
-    }
-}
-```
-
-:::moniker-end
 
 Initially navigating to the `TimeTravel` component, the time travel service is instantiated twice when the component loads, and `TimeTravel1` and `TimeTravel2` have the same initial value:
 
@@ -493,7 +420,6 @@ In spite of the scoped service registration in the `Program` file and the longev
 </ul>
 ```
 
-:::moniker range=">= aspnetcore-6.0"
 
 ### Detect client-side transient disposables
 
@@ -514,21 +440,12 @@ Inspect the following in .NET 6 or later versions of the `BlazorSample_WebAssemb
 
 Custom code can be added to a server-side Blazor app to detect server-side disposable transient services in an app that should use <xref:Microsoft.AspNetCore.Components.OwningComponentBase>. This approach is useful if you're concerned that code added to the app in the future consumes one or more transient disposable services, including services added by libraries. Demonstration code is available in the [Blazor samples GitHub repository](https://github.com/dotnet/blazor-samples/tree/main) ([how to download](index.md#sample-apps)).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 Inspect the following in .NET 8 or later versions of the `BlazorSample_BlazorWebApp` sample:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Inspect the following in .NET 6 or .NET 7 versions of the `BlazorSample_Server` sample:
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 * `DetectIncorrectUsagesOfTransientDisposables.cs`
 * `Services/TransitiveTransientDisposableDependency.cs`:
@@ -548,9 +465,7 @@ Transient service registrations for <xref:System.Net.Http.IHttpClientFactory>/<x
 
 Other instances of <xref:System.Net.Http.IHttpClientFactory>/<xref:System.Net.Http.HttpClient> are also discovered. These instances can also be ignored.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 The Blazor sample apps in the [Blazor samples GitHub repository](https://github.com/dotnet/blazor-samples/tree/main) ([how to download](index.md#sample-apps)) demonstrate the code to detect transient disposables. However, the code is deactivated because the sample apps include <xref:System.Net.Http.IHttpClientFactory>/<xref:System.Net.Http.HttpClient> handlers.
 
@@ -566,13 +481,7 @@ To activate the demonstration code and witness its operation:
 
 * Run the sample app and navigate to the `TransientService` component at `/transient-service`.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-The Blazor sample apps in the [Blazor samples GitHub repository](https://github.com/dotnet/blazor-samples/tree/main) ([how to download](index.md#sample-apps)) demonstrate the code to detect transient disposables. Run the sample app and navigate to the `TransientService` component at `/transient-service`.
-
-:::moniker-end
 
 ## Use of an Entity Framework Core (EF Core) DbContext from DI
 
@@ -580,7 +489,6 @@ For more information, see [ASP.NET Core Blazor with Entity Framework Core (EF Co
 
 ## Access server-side Blazor services from a different DI scope
 
-:::moniker range=">= aspnetcore-8.0"
 
 [Circuit activity handlers](signalr.md#monitor-server-side-circuit-activity) provide an approach for accessing scoped Blazor services from other non-Blazor dependency injection (DI) scopes.
 
@@ -635,174 +543,14 @@ Access the circuit-scoped services by injecting the `CircuitServicesAccessor` wh
 
 For an example that shows how to access the <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> from a <xref:System.Net.Http.DelegatingHandler> set up using <xref:System.Net.Http.IHttpClientFactory>, see the circuit activity handler approach in [ASP.NET Core Blazor additional server-side security scenarios](../security/additional-scenarios.md#access-authenticationstateprovider-in-outgoing-request-middleware).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-There may be times when a Razor component invokes asynchronous methods that execute code in a different DI scope. Without the correct approach, these DI scopes don't have access to Blazor's services, such as <xref:Microsoft.JSInterop.IJSRuntime> and <xref:Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage>.
 
-For example, <xref:System.Net.Http.HttpClient> instances created using <xref:System.Net.Http.IHttpClientFactory> have their own DI service scope. As a result, <xref:System.Net.Http.HttpMessageHandler> instances configured on the <xref:System.Net.Http.HttpClient> aren't able to directly inject Blazor services.
-
-Create a class `BlazorServiceAccessor` that defines an [`AsyncLocal`](xref:System.Threading.AsyncLocal`1), which stores the Blazor <xref:System.IServiceProvider> for the current asynchronous context. A `BlazorServiceAccessor` instance can be acquired from within a different DI service scope to access Blazor services.
-
-`BlazorServiceAccessor.cs`:
-
-```csharp
-internal sealed class BlazorServiceAccessor
-{
-    private static readonly AsyncLocal<BlazorServiceHolder> s_currentServiceHolder = new();
-
-    public IServiceProvider? Services
-    {
-        get => s_currentServiceHolder.Value?.Services;
-        set
-        {
-            if (s_currentServiceHolder.Value is { } holder)
-            {
-                // Clear the current IServiceProvider trapped in the AsyncLocal.
-                holder.Services = null;
-            }
-
-            if (value is not null)
-            {
-                // Use object indirection to hold the IServiceProvider in an AsyncLocal
-                // so it can be cleared in all ExecutionContexts when it's cleared.
-                s_currentServiceHolder.Value = new() { Services = value };
-            }
-        }
-    }
-
-    private sealed class BlazorServiceHolder
-    {
-        public IServiceProvider? Services { get; set; }
-    }
-}
-```
-
-To set the value of `BlazorServiceAccessor.Services` automatically when an `async` component method is invoked, create a custom base component that re-implements the three primary asynchronous entry points into Razor component code:
-
-* <xref:Microsoft.AspNetCore.Components.IComponent.SetParametersAsync*?displayProperty=nameWithType>
-* <xref:Microsoft.AspNetCore.Components.IHandleEvent.HandleEventAsync*?displayProperty=nameWithType>
-* <xref:Microsoft.AspNetCore.Components.IHandleAfterRender.OnAfterRenderAsync*?displayProperty=nameWithType>
-
-The following class demonstrates the implementation for the base component.
-
-`CustomComponentBase.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Components;
-
-public class CustomComponentBase : ComponentBase, IHandleEvent, IHandleAfterRender
-{
-    private bool hasCalledOnAfterRender;
-
-    [Inject]
-    private IServiceProvider Services { get; set; } = default!;
-
-    [Inject]
-    private BlazorServiceAccessor BlazorServiceAccessor { get; set; } = default!;
-
-    public override Task SetParametersAsync(ParameterView parameters)
-        => InvokeWithBlazorServiceContext(() => base.SetParametersAsync(parameters));
-
-    Task IHandleEvent.HandleEventAsync(EventCallbackWorkItem callback, object? arg)
-        => InvokeWithBlazorServiceContext(() =>
-        {
-            var task = callback.InvokeAsync(arg);
-            var shouldAwaitTask = task.Status != TaskStatus.RanToCompletion &&
-                task.Status != TaskStatus.Canceled;
-
-            StateHasChanged();
-
-            return shouldAwaitTask ?
-                CallStateHasChangedOnAsyncCompletion(task) :
-                Task.CompletedTask;
-        });
-
-    Task IHandleAfterRender.OnAfterRenderAsync()
-        => InvokeWithBlazorServiceContext(() =>
-        {
-            var firstRender = !hasCalledOnAfterRender;
-            hasCalledOnAfterRender |= true;
-
-            OnAfterRender(firstRender);
-
-            return OnAfterRenderAsync(firstRender);
-        });
-
-    private async Task CallStateHasChangedOnAsyncCompletion(Task task)
-    {
-        try
-        {
-            await task;
-        }
-        catch
-        {
-            if (task.IsCanceled)
-            {
-                return;
-            }
-
-            throw;
-        }
-
-        StateHasChanged();
-    }
-
-    private async Task InvokeWithBlazorServiceContext(Func<Task> func)
-    {
-        try
-        {
-            BlazorServiceAccessor.Services = Services;
-            await func();
-        }
-        finally
-        {
-            BlazorServiceAccessor.Services = null;
-        }
-    }
-}
-```
-
-Any components extending `CustomComponentBase` automatically have `BlazorServiceAccessor.Services` set to the <xref:System.IServiceProvider> in the current Blazor DI scope.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-Finally, in the `Program` file, add the `BlazorServiceAccessor` as a scoped service:
-
-```csharp
-builder.Services.AddScoped<BlazorServiceAccessor>();
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Finally, in `Startup.ConfigureServices` of `Startup.cs`, add the `BlazorServiceAccessor` as a scoped service:
-
-```csharp
-services.AddScoped<BlazorServiceAccessor>();
-```
-
-:::moniker-end
 
 ## Related content
 
-:::moniker range=">= aspnetcore-8.0"
 
 * [Dependency injection in ASP.NET Core](../../fundamentals/dependency-injection.md)
 * [`IDisposable` guidance for Transient and shared instances](../../fundamentals/dependency-injection.md#idisposable-guidance-for-transient-and-shared-instances)
 * [Dependency injection into views in ASP.NET Core](../../mvc/views/dependency-injection.md)
 * [Primary constructors (C# Guide)](/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-* [Dependency injection in ASP.NET Core](../../fundamentals/dependency-injection.md)
-* [`IDisposable` guidance for Transient and shared instances](../../fundamentals/dependency-injection.md#idisposable-guidance-for-transient-and-shared-instances)
-* [Dependency injection into views in ASP.NET Core](../../mvc/views/dependency-injection.md)
-
-:::moniker-end

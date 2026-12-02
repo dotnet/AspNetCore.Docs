@@ -1,12 +1,11 @@
 ---
 title: Troubleshoot ASP.NET Core on Azure App Service and IIS
 description: Learn how to diagnose problems with Azure App Service and Internet Information Services (IIS) deployments of ASP.NET Core apps.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/13/2025
 ---
 # Troubleshoot ASP.NET Core on Azure App Service and IIS
 
-:::moniker range=">= aspnetcore-8.0"
 
 This article provides information on common app startup errors and instructions on how to diagnose errors when an app is deployed to Azure App Service or IIS:
 
@@ -605,8 +604,3 @@ A functioning app may fail immediately after upgrading either the .NET SDK on th
 ### Visual Studio Code documentation
 
 * [Debugging with Visual Studio Code](https://code.visualstudio.com/docs/editor/debugging)
-
-:::moniker-end
-
-[!INCLUDE[](~/test/troubleshoot-azure-iis/includes/troubleshoot-azure-iis2.md)]
-[!INCLUDE[](~/test/troubleshoot-azure-iis/includes/troubleshoot-azure-iis7.md)]

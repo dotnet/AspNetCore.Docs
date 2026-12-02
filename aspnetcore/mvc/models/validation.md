@@ -1,20 +1,17 @@
 ---
 title: Model validation in ASP.NET Core MVC
 description: Learn about model validation in ASP.NET Core MVC and Razor Pages.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/26/2026
 ---
 # Model validation in ASP.NET Core MVC and Razor Pages
 
-:::moniker range=">= aspnetcore-7.0"
 
 This article explains how to validate user input in an ASP.NET Core MVC or Razor Pages app.
 
 [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/models/validation/samples) ([how to download](../../fundamentals/index.md#how-to-download-a-sample)).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0"
 
 ## Model state
 
@@ -438,7 +435,3 @@ The preceding approach won't prevent client-side validation of ASP.NET Core Iden
 * <xref:System.ComponentModel.DataAnnotations?displayProperty=fullName>
 * [Model Binding](model-binding.md)
 * [ASP.NET Core Blazor forms overview](../../blazor/forms/index.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/mvc/models/validation/includes/validation6.md)]

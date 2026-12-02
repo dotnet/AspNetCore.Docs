@@ -1,7 +1,7 @@
 ---
 title: ASP.NET Core Blazor state management using protected browser storage
 description: Learn how to persist user data (state) in Blazor apps using browser storage.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor protected browser storage
@@ -31,39 +31,11 @@ Third-party NuGet packages provide APIs for working with `localStorage` and `ses
 
 ASP.NET Core Protected Browser Storage leverages [ASP.NET Core Data Protection](../../security/data-protection/introduction.md) for [`localStorage`](https://developer.mozilla.org/docs/Web/API/Window/localStorage) and [`sessionStorage`](https://developer.mozilla.org/docs/Web/API/Window/sessionStorage).
 
-:::moniker range=">= aspnetcore-5.0"
 
 > [!NOTE]
 > Protected Browser Storage relies on ASP.NET Core Data Protection and is only supported for server-side Blazor apps.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-> [!WARNING]
-> `Microsoft.AspNetCore.ProtectedBrowserStorage` is an unsupported, experimental package that isn't intended for production use.
->
-> The package is only available for use in ASP.NET Core 3.1 apps.
-
-## Configuration
-
-1. Add a package reference to [`Microsoft.AspNetCore.ProtectedBrowserStorage`](https://www.nuget.org/packages/Microsoft.AspNetCore.ProtectedBrowserStorage).
-
-   [!INCLUDE[](~/includes/package-reference.md)]
-
-1. In the `_Host.cshtml` file, add the following script inside the closing `</body>` tag:
-
-   ```cshtml
-   <script src="_content/Microsoft.AspNetCore.ProtectedBrowserStorage/protectedBrowserStorage.js"></script>
-   ```
-
-1. In `Startup.ConfigureServices`, call `AddProtectedBrowserStorage` to add `localStorage` and `sessionStorage` services to the service collection:
-
-   ```csharp
-   services.AddProtectedBrowserStorage();
-   ```
-
-:::moniker-end
 
 ## Save and load data within a component
 
@@ -74,23 +46,13 @@ In any component that requires loading or saving data to browser storage, use th
 
 The choice depends on which browser storage location you wish to use. In the following example, `sessionStorage` is used:
 
-:::moniker range=">= aspnetcore-5.0"
 
 ```razor
 @using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
 @inject ProtectedSessionStorage ProtectedSessionStore
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-```razor
-@using Microsoft.AspNetCore.ProtectedBrowserStorage
-@inject ProtectedSessionStorage ProtectedSessionStore
-```
-
-:::moniker-end
 
 The `@using` directive can be placed in the app's imports file (`_Imports.razor`) instead of in the component. Use of the imports file makes the namespace available to larger segments of the app or the whole app.
 
@@ -110,7 +72,6 @@ In the preceding code example, the `currentCount` data is stored as `sessionStor
 
 To recover the `currentCount` data if the user returns to the `Counter` component later, including if the user is on a new circuit, use `ProtectedSessionStore.GetAsync`:
 
-:::moniker range=">= aspnetcore-5.0"
 
 ```csharp
 protected override async Task OnInitializedAsync()
@@ -120,18 +81,7 @@ protected override async Task OnInitializedAsync()
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-```csharp
-protected override async Task OnInitializedAsync()
-{
-    currentCount = await ProtectedSessionStore.GetAsync<int>("count");
-}
-```
-
-:::moniker-end
 
 If the component's parameters include navigation state, call `ProtectedSessionStore.GetAsync` and assign a non-`null` result in <xref:Microsoft.AspNetCore.Components.ComponentBase.OnParametersSetAsync*>, not <xref:Microsoft.AspNetCore.Components.ComponentBase.OnInitializedAsync*>. <xref:Microsoft.AspNetCore.Components.ComponentBase.OnInitializedAsync*> is only called once when the component is first instantiated. <xref:Microsoft.AspNetCore.Components.ComponentBase.OnInitializedAsync*> isn't called again later if the user navigates to a different URL while remaining on the same page. For more information, see [ASP.NET Core Razor component lifecycle](../components/lifecycle.md).
 
@@ -144,7 +94,6 @@ If the component's parameters include navigation state, call `ProtectedSessionSt
 
 Since browser storage is accessed asynchronously over a network connection, there's always a period of time before the data is loaded and available to a component. For the best results, render a message while loading is in progress instead of displaying blank or default data.
 
-:::moniker range=">= aspnetcore-6.0"
 
 One approach is to track whether the data is `null`, which means that the data is still loading. In the default `Counter` component, the count is held in an `int`. [Make `currentCount` nullable](/dotnet/csharp/language-reference/builtin-types/nullable-value-types) by adding a question mark (`?`) to the type (`int`):
 
@@ -166,7 +115,6 @@ else
 }
 ```
 
-:::moniker-end
 
 ## Handle prerendering
 
@@ -179,7 +127,6 @@ During prerendering:
 
 One way to resolve the error is to disable prerendering. This is usually the best choice if the app makes heavy use of browser-based storage. Prerendering adds complexity and doesn't benefit the app because the app can't prerender any useful content until `localStorage` or `sessionStorage` are available.
 
-:::moniker range=">= aspnetcore-8.0"
 
 To disable prerendering, indicate the render mode with the `prerender` parameter set to `false` at the highest-level component in the app's component hierarchy that isn't a root component.
 
@@ -200,27 +147,14 @@ Also, disable prerendering for the `HeadOutlet` component:
 
 For more information, see [Prerender ASP.NET Core Razor components](../components/prerender.md#disable-prerendering).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-To disable prerendering, open the `_Host.cshtml` file and change the `render-mode` attribute of the [Component Tag Helper](../../mvc/views/tag-helpers/built-in/component-tag-helper.md) to <xref:Microsoft.AspNetCore.Mvc.Rendering.RenderMode.Server>:
-
-```cshtml
-<component type="typeof(App)" render-mode="Server" />
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 When prerendering is disabled, [prerendering of `<head>` content](../components/control-head-content.md) is disabled.
 
-:::moniker-end
 
 Prerendering might be useful for other pages that don't use `localStorage` or `sessionStorage`. To retain prerendering, defer the loading operation until the browser is connected to the circuit. The following is an example for storing a counter value:
 
-:::moniker range=">= aspnetcore-9.0"
 
 ```razor
 @using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
@@ -263,98 +197,8 @@ else
 
 For more information on <xref:Microsoft.AspNetCore.Components.RendererInfo.IsInteractive?displayProperty=nameWithType>, see [ASP.NET Core Blazor render modes](../components/render-modes.md#detect-rendering-location-interactivity-and-assigned-render-mode-at-runtime).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-9.0"
 
-```razor
-@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
-@inject ProtectedLocalStorage ProtectedLocalStore
-
-@if (isConnected)
-{
-    <p>Current count: <strong>@currentCount</strong></p>
-    <button @onclick="IncrementCount">Increment</button>
-}
-else
-{
-    <p>Loading...</p>
-}
-
-@code {
-    private int currentCount;
-    private bool isConnected;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            isConnected = true;
-            await LoadStateAsync();
-            StateHasChanged();
-        }
-    }
-
-    private async Task LoadStateAsync()
-    {
-        var result = await ProtectedLocalStore.GetAsync<int>("count");
-        currentCount = result.Success ? result.Value : 0;
-    }
-
-    private async Task IncrementCount()
-    {
-        currentCount++;
-        await ProtectedLocalStore.SetAsync("count", currentCount);
-    }
-}
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-```razor
-@using Microsoft.AspNetCore.ProtectedBrowserStorage
-@inject ProtectedLocalStorage ProtectedLocalStore
-
-@if (isConnected)
-{
-    <p>Current count: <strong>@currentCount</strong></p>
-    <button @onclick="IncrementCount">Increment</button>
-}
-else
-{
-    <p>Loading...</p>
-}
-
-@code {
-    private int currentCount = 0;
-    private bool isConnected = false;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            isConnected = true;
-            await LoadStateAsync();
-            StateHasChanged();
-        }
-    }
-
-    private async Task LoadStateAsync()
-    {
-        currentCount = await ProtectedLocalStore.GetAsync<int>("count");
-    }
-
-    private async Task IncrementCount()
-    {
-        currentCount++;
-        await ProtectedLocalStore.SetAsync("count", currentCount);
-    }
-}
-```
-
-:::moniker-end
 
 ## Factor out state preservation to a common provider
 
@@ -368,7 +212,6 @@ The approach in this section isn't capable of triggering rerendering of multiple
 
 `CounterStateProvider.razor`:
 
-:::moniker range=">= aspnetcore-5.0"
 
 ```razor
 @using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
@@ -418,63 +261,11 @@ else
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-```razor
-@using Microsoft.AspNetCore.ProtectedBrowserStorage
-@inject ProtectedSessionStorage ProtectedSessionStore
-
-@if (isLoaded)
-{
-    <CascadingValue Value="this">
-        @ChildContent
-    </CascadingValue>
-}
-else
-{
-    <p>Loading...</p>
-}
-
-@code {
-    private bool isLoaded;
-
-    [Parameter]
-    public RenderFragment ChildContent { get; set; }
-
-    public int CurrentCount { get; set; }
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            isLoaded = true;
-            await LoadStateAsync();
-            StateHasChanged();
-        }
-    }
-
-    private async Task LoadStateAsync()
-    {
-        CurrentCount = await ProtectedSessionStore.GetAsync<int>("count");
-        isLoaded = true;
-    }
-
-    public async Task IncrementCount()
-    {
-        CurrentCount++;
-        await ProtectedSessionStore.SetAsync("count", CurrentCount);
-    }
-}
-```
-
-:::moniker-end
 
 > [!NOTE]
 > For more information on <xref:Microsoft.AspNetCore.Components.RenderFragment>, see [ASP.NET Core Razor components](../components/index.md#child-content-render-fragments).
 
-:::moniker range=">= aspnetcore-8.0"
 
 To make the state accessible to all components in an app, wrap the `CounterStateProvider` component around the <xref:Microsoft.AspNetCore.Components.Routing.Router> (`<Router>...</Router>`) in the `Routes` component with global interactive server-side rendering (interactive SSR).
 
@@ -486,13 +277,7 @@ In the `App` component (`Components/App.razor`):
 
 In the `Routes` component (`Components/Routes.razor`):
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-To use the `CounterStateProvider` component, wrap an instance of the component around any other component that requires access to the counter state. To make the state accessible to all components in an app, wrap the `CounterStateProvider` component around the <xref:Microsoft.AspNetCore.Components.Routing.Router> in the `App` component (`App.razor`):
-
-:::moniker-end
 
 ```razor
 <CounterStateProvider>
@@ -502,11 +287,6 @@ To use the `CounterStateProvider` component, wrap an instance of the component a
 </CounterStateProvider>
 ```
 
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-[!INCLUDE[](~/blazor/includes/prefer-exact-matches.md)]
-
-:::moniker-end
 
 Wrapped components receive and can modify the persisted counter state. The following `Counter` component implements the pattern:
 

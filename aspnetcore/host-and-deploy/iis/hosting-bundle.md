@@ -1,12 +1,12 @@
 ---
 title: Hosting Bundle
 description: Learn how to configure the .NET Hosting Bundle.  
-monikerRange: '>= aspnetcore-5.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/29/2025
 ---
 # The .NET Hosting Bundle
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 The .NET Hosting bundle is an installer for the .NET Runtime and the [ASP.NET Core Module](../aspnet-core-module.md). The bundle allows ASP.NET Core apps to run with IIS.
 

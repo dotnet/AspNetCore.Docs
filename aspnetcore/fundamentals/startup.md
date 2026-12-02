@@ -2,18 +2,17 @@
 title: App startup in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how ASP.NET Core apps start up and how to configure services and the app's request pipeline.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/18/2026
 ---
 # App startup in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes how ASP.NET Core apps start up and how to configure services and the app's request pipeline.
 
 For Blazor startup guidance, which adds to or supersedes the guidance in this article, see [ASP.NET Core Blazor startup](../blazor/fundamentals/startup.md).
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## The `Program` file
 
@@ -104,231 +103,7 @@ When shutdown is signaled, for example when <kbd>Ctrl</kbd>+<kbd>c</kbd> is dete
 
 1. Console execution gracefully exits with an exit code of 0.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-The `Startup` class configures services and the app's request pipeline.
-
-## The `Startup` class
-
-ASP.NET Core apps use a startup class, which is named `Startup` by convention. The `Startup` class:
-
-* Optionally includes a <xref:Microsoft.AspNetCore.Hosting.StartupBase.ConfigureServices*> method to configure the app's *services*. A service is a reusable component that provides app functionality. Services are *registered* in `ConfigureServices` and consumed across the app via [dependency injection (DI)](dependency-injection.md) or <xref:Microsoft.AspNetCore.Builder.IApplicationBuilder.ApplicationServices>.
-* Includes a <xref:Microsoft.AspNetCore.Hosting.StartupBase.Configure*> method to create the app's request processing pipeline.
-
-`ConfigureServices` and `Configure` are called by the ASP.NET Core runtime when the app starts:
-
-```csharp
-public class Startup
-{
-    public void ConfigureServices(IServiceCollection services)
-    {
-        ...
-    }
-
-    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-    {
-        ...
-    }
-}
-```
-
-The `Startup` class is specified when the app's [host](index.md#host) is built. The `Startup` class is typically specified by calling <xref:Microsoft.AspNetCore.Hosting.WebHostBuilderExtensions.UseStartup*?displayProperty=nameWithType> on the host builder:
-
-```csharp
-public class Program
-{
-    public static void Main(string[] args)
-    {
-        CreateHostBuilder(args).Build().Run();
-    }
-
-    public static IHostBuilder CreateHostBuilder(string[] args) =>
-        Host.CreateDefaultBuilder(args)
-            .ConfigureWebHostDefaults(webBuilder =>
-            {
-                webBuilder.UseStartup<Startup>();
-            });
-}
-```
-
-The host provides services that are available to the `Startup` class constructor. The app adds additional services via `ConfigureServices`. Both the host and app services are available in `Configure` and throughout the app.
-
-Only the following service types can be injected into the `Startup` constructor when using the [Generic Host](host/generic-host.md) (<xref:Microsoft.Extensions.Hosting.IHostBuilder>):
-
-* <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment>
-* <xref:Microsoft.Extensions.Hosting.IHostEnvironment>
-* <xref:Microsoft.Extensions.Configuration.IConfiguration>
-
-```csharp
-public class Startup
-{
-    private readonly IWebHostEnvironment _env;
-
-    public Startup(IConfiguration configuration, IWebHostEnvironment env)
-    {
-        Configuration = configuration;
-        _env = env;
-    }
-
-    public IConfiguration Configuration { get; }
-
-    public void ConfigureServices(IServiceCollection services)
-    {
-        if (_env.IsDevelopment())
-        {
-        }
-        else
-        {
-        }
-    }
-}
-```
-
-Most services aren't available until the `Configure` method is called.
-
-> [!NOTE]
-> The private field in the preceding example for <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment> is named with an underscore (`_env`). It's also acceptable to adopt a coding convention that uses the same name as the injected <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment> (`env`) when the private field uses the [`this` keyword](/dotnet/csharp/language-reference/keywords/this) (`this.env = env` in the constructor and `env.IsDevelopment()` in the `ConfigureServices` method).
->
-> The ASP.NET Core project templates prior to .NET 8 and C# 12 don't adopt *primary constructors*, but the preceding code can be refactored to adopt a primary constructor if your organization uses a .NET 8 or later SDK and the app targets C# 12 or later (for example, `<LangVersion>12.0</LangVersion>`). For more information, see [Declare primary constructors for classes and structs (C# documentation tutorial)](/dotnet/csharp/whats-new/tutorials/primary-constructors) and [Primary constructors (C# Guide)](/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors).
-
-## Multiple `Startup` classes
-
-When the app defines separate `Startup` classes for different environments (for example, `StartupDevelopment`), the appropriate `Startup` class is selected at runtime. The class whose name suffix matches the current environment is prioritized. If the app is run in the `Development` environment and includes both a `Startup` class and a `StartupDevelopment` class, the `StartupDevelopment` class is used. For more information, see [Use multiple environments](environments.md#environment-specific-startup-class).
-
-## The `ConfigureServices` method
-
-The optional <xref:Microsoft.AspNetCore.Hosting.StartupBase.ConfigureServices*> method is:
-
-* Called by the host before the `Configure` method to configure the app's services.
-* Where [configuration options](configuration/index.md) are set by convention.
-
-The host may configure some services before `Startup` methods are called. For more information, see [ASP.NET Core fundamentals overview](index.md#host).
-
-For features that require substantial setup, there are `Add{Service}` extension methods on <xref:Microsoft.Extensions.DependencyInjection.IServiceCollection>, such as:
-
-* **:::no-loc text="Add":::**:::no-loc text="DbContext":::
-* **:::no-loc text="Add":::**:::no-loc text="DefaultIdentity":::
-* **:::no-loc text="Add":::**:::no-loc text="EntityFrameworkStores":::
-* **:::no-loc text="Add":::**:::no-loc text="RazorPages":::
-
-```csharp
-public class Startup
-{
-    public Startup(IConfiguration configuration)
-    {
-        Configuration = configuration;
-    }
-
-    public IConfiguration Configuration { get; }
-
-    public void ConfigureServices(IServiceCollection services)
-    {
-
-        services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(
-                Configuration.GetConnectionString("DefaultConnection")));
-        services.AddDefaultIdentity<IdentityUser>(
-            options => options.SignIn.RequireConfirmedAccount = true)
-            .AddEntityFrameworkStores<ApplicationDbContext>();
-
-        services.AddRazorPages();
-    }
-}
-```
-
-Adding services to the service container makes them available within the app and in the `Configure` method. The services are resolved via [dependency injection](dependency-injection.md) or from <xref:Microsoft.AspNetCore.Builder.IApplicationBuilder.ApplicationServices>.
-
-## The `Configure` method
-
-The <xref:Microsoft.AspNetCore.Hosting.StartupBase.Configure*> method is used to specify how the app responds to HTTP requests. The request pipeline is configured by adding [middleware](middleware/index.md) components to an <xref:Microsoft.AspNetCore.Builder.IApplicationBuilder> instance. `IApplicationBuilder` is available to the `Configure` method, but it isn't registered in the service container. Hosting creates an `IApplicationBuilder` and passes it directly to `Configure`.
-
-The [ASP.NET Core templates](/dotnet/core/tools/dotnet-new) configure the pipeline with support for:
-
-* [Developer Exception Page](error-handling.md#developer-exception-page)
-* [Exception handler](error-handling.md#exception-handler-page)
-* [HTTP Strict Transport Security (HSTS)](../security/enforcing-ssl.md#http-strict-transport-security-hsts-protocol)
-* [HTTPS redirection](../security/enforcing-ssl.md)
-* [Static files](static-files.md)
-* ASP.NET Core [MVC](../mvc/overview.md) and [Razor Pages](../razor-pages/index.md)
-
-The following example demonstrates middleware for a typical Razor Pages app:
-
-```csharp
-public class Startup
-{
-    public void ConfigureServices(IServiceCollection services)
-    {
-        services.AddRazorPages();
-    }
-
-    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-    {
-        if (env.IsDevelopment())
-        {
-            app.UseDeveloperExceptionPage();
-        }
-        else
-        {
-            app.UseExceptionHandler("/Error");
-            app.UseHsts();
-        }
-
-        app.UseHttpsRedirection();
-        app.UseStaticFiles();
-        app.UseRouting();
-
-        app.UseEndpoints(endpoints =>
-        {
-            endpoints.MapRazorPages();
-        });
-    }
-}
-```
-
-The preceding sample is for [Razor Pages](../razor-pages/index.md); the MVC version is similar.
-
-Each `Use` extension method adds one or more middleware components to the request pipeline. For instance, <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> configures [middleware](middleware/index.md) to serve [static files](static-files.md).
-
-Each middleware component in the request pipeline is responsible for invoking the next component in the pipeline or short-circuiting the chain, if appropriate.
-
-Additional services, such as `IWebHostEnvironment`, `ILoggerFactory`, or anything defined in `ConfigureServices`, can be specified in the `Configure` method signature. These services are injected if they're available.
-
-For more information on how to use `IApplicationBuilder` and the order of middleware processing, see [ASP.NET Core middleware](middleware/index.md).
-
-## Configure services without a `Startup` class
-
-To configure services and the request processing pipeline without using a `Startup` class, call `ConfigureServices` and `Configure` convenience methods on the host builder. Multiple calls to `ConfigureServices` append to one another. If multiple `Configure` method calls exist, the last `Configure` call is used.
-
-```csharp
-public class Program
-{
-    public static void Main(string[] args)
-    {
-        CreateHostBuilder(args).Build().Run();
-    }
-
-    public static IHostBuilder CreateHostBuilder(string[] args) =>
-        Host.CreateDefaultBuilder(args)
-            .ConfigureAppConfiguration((hostingContext, config) =>
-            {
-            })
-            .ConfigureWebHostDefaults(webBuilder =>
-            {
-                webBuilder.ConfigureServices(services =>
-                {
-                    ...
-                })
-                .Configure(app =>
-                {
-                    ...
-                });
-        });
-}
-```
-
-:::moniker-end
 
 ## Startup filters
 
@@ -373,7 +148,6 @@ public class CustomResponseHeaderFilter : IStartupFilter
 }
 ```
 
-:::moniker range=">= aspnetcore-6.0"
 
 The startup filter implementation is registered in the `Program` file:
 
@@ -381,17 +155,7 @@ The startup filter implementation is registered in the `Program` file:
 builder.Services.AddTransient<IStartupFilter, CustomResponseHeaderFilter>();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-The startup filter implementation is registered in `Startup.ConfigureServices`:
-
-```csharp
-services.AddTransient<IStartupFilter, CustomResponseHeaderFilter>();
-```
-
-:::moniker-end
 
 Middleware execution order is set by the order of startup filter registrations:
 
@@ -407,26 +171,19 @@ Middleware execution order is set by the order of startup filter registrations:
 
 An <xref:Microsoft.AspNetCore.Hosting.IHostingStartup> implementation allows adding enhancements to an app at startup from an external assembly outside of the app's `Program` file or `Startup` class. For more information, see [Use hosting startup assemblies in ASP.NET Core](host/platform-specific-configuration.md).
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## The `Startup` class (`ConfigureServices` and `Configure` methods)
 
-*Although supported in ASP.NET Core apps that target .NET 6 or later, using a `Startup` class isn't recommended. For more information, see [Migrate from ASP.NET Core in .NET 5 to .NET 6](/previous-versions/aspnet/core/migration/50-to-60#new-hosting-model).*
+*Using a `Startup` class isn't recommended. For more information, see [ASP.NET Core WebApplication](minimal-apis/webapplication.md).*
 
-For information on using the <xref:Microsoft.AspNetCore.Hosting.StartupBase.ConfigureServices*> and <xref:Microsoft.AspNetCore.Hosting.StartupBase.Configure*> methods with the minimal hosting model, see the following:
 
-* [Use a `Startup` class with the minimal hosting model](/previous-versions/aspnet/core/migration/50-to-60#use-a-startup-class-with-the-new-minimal-hosting-model)
-* [The `Startup` class (.NET 5 version of this article)](?view=aspnetcore-5.0&preserve-view=true#the-startup-class)
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0"
 
 ## Measure startup performance
 
 The ASP.NET Core hosting <xref:System.Diagnostics.Tracing.EventSource> emits the `ServerReady` event, which represents the point where the server is ready to respond to requests and can be used to measure startup time. For more information, see [Logging in .NET and ASP.NET Core](logging/index.md#eventsource).
 
-:::moniker-end
 
 ## Related content
 

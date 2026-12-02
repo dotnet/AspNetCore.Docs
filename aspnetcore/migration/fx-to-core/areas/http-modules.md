@@ -2,6 +2,7 @@
 title: Migrate HTTP modules to ASP.NET Core middleware
 ai-usage: ai-assisted
 description: Migrate HTTP modules to ASP.NET Core middleware
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/17/2025
 ms.reviewer: tasou
 ---
@@ -45,16 +46,9 @@ In addition to modules, you can add handlers for the life cycle events to your `
 
 * Middleware are configured using code rather than in *Web.config*
 
-:::moniker range=">= aspnetcore-3.0"
 
 * [Pipeline branching](../../../fundamentals/middleware/index.md#branch-the-middleware-pipeline) lets you send requests to specific middleware, based on not only the URL but also on request headers, query strings, etc.
 
-:::moniker-end
-:::moniker range="< aspnetcore-3.0"
-
-* [Pipeline branching](../../../fundamentals/middleware/index.md#branch-the-middleware-pipeline) lets you send requests to specific middleware, based on not only the URL but also on request headers, query strings, etc.
-
-:::moniker-end
 
 **Middleware are very similar to modules:**
 

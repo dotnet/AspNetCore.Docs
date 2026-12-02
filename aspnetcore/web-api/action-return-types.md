@@ -7,7 +7,6 @@ ms.date: 11/24/2026
 ---
 # Controller action return types in ASP.NET Core web API
 
-:::moniker range=">= aspnetcore-8.0"
 
 [View or download sample code](https://github.com/dotnet/AspNetCore.Docs.Samples/tree/main/mvc/action-return-types/) ([how to download](../fundamentals/index.md#how-to-download-a-sample))
 
@@ -209,5 +208,3 @@ In the preceding action:
 
 * [Handle requests with controllers in ASP.NET Core MVC](../mvc/controllers/actions.md)
 * [Model validation in ASP.NET Core MVC](../mvc/models/validation.md)
-
-:::moniker-end

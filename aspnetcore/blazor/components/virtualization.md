@@ -2,12 +2,12 @@
 title: ASP.NET Core Razor component virtualization
 ai-usage: ai-assisted
 description: Learn how to use component virtualization in ASP.NET Core Blazor apps.
-monikerRange: '>= aspnetcore-5.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/13/2026
 ---
 # ASP.NET Core Razor component virtualization
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to use component virtualization in ASP.NET Core Blazor apps.
 
@@ -126,7 +126,6 @@ In the following example, a collection of <xref:System.Data.DataRow> is a non-ge
 
 <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1.RefreshDataAsync*?displayProperty=nameWithType> instructs the component to rerequest data from its <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1.ItemsProvider>. This is useful when external data changes. There's usually no need to call <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1.RefreshDataAsync*> when using <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1.Items>.
 
-:::moniker range=">= aspnetcore-6.0"
 
 <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1.RefreshDataAsync*> updates a <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1> component's data without causing a rerender. If <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1.RefreshDataAsync*> is invoked from a Blazor event handler or component lifecycle method, triggering a render isn't required because a render is automatically triggered at the end of the event handler or lifecycle method. If <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1.RefreshDataAsync*> is triggered separately from a background task or event, such as in the following `ForecastUpdated` delegate, call <xref:Microsoft.AspNetCore.Components.ComponentBase.StateHasChanged*> to update the UI at the end of the background task or event:
 
@@ -157,7 +156,6 @@ In the preceding example:
 * <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1.RefreshDataAsync*> is called first to obtain new data for the <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1> component.
 * `StateHasChanged` is called to rerender the component.
 
-:::moniker-end
 
 ## Placeholder
 
@@ -182,7 +180,6 @@ Because requesting items from a remote data source might take some time, you hav
 </Virtualize>
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Empty content
 
@@ -190,21 +187,12 @@ Use the <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1.Em
 
 `EmptyContent.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/EmptyContent.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/EmptyContent.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 Change the `OnInitialized` method lambda to see the component display strings:
 
@@ -213,7 +201,6 @@ protected override void OnInitialized() =>
     stringList ??= [ "Here's a string!", "Here's another string!" ];
 ```
 
-:::moniker-end
 
 ## Item size
 
@@ -370,7 +357,6 @@ The comparer determines if the first loaded item changed between provider calls,
 
 When making changes to items rendered by the <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1> component, call <xref:Microsoft.AspNetCore.Components.ComponentBase.StateHasChanged*> to enqueue re-evaluation and rerendering of the component. For more information, see [ASP.NET Core Razor component rendering](rendering.md).
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Keyboard scroll support
 
@@ -404,7 +390,6 @@ If your source code looks like the following:
 
 At runtime, the <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1> component renders a DOM structure similar to the following:
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -438,7 +423,6 @@ At runtime, the <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtual
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 The actual number of rows rendered and the size of the spacers vary according to your styling and `Items` collection size. However, notice that there are spacer `div` elements injected before and after your content. These serve two purposes:
 
@@ -467,11 +451,9 @@ The spacer elements internally use an [Intersection Observer](https://developer.
 
 Any approach that stops the spacers and content elements from rendering as a single vertical stack, or causes the content items to vary in height, prevents correct functioning of the <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1> component.
 
-:::moniker-end
 
 ## Root-level virtualization
 
-:::moniker range=">= aspnetcore-7.0"
 
 The <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1> component supports using the document itself as the scroll root, as an alternative to having some other element with `overflow-y: scroll`. In the following example, the `<html>` or `<body>` elements are styled in a component with `overflow-y: scroll`:
 
@@ -483,43 +465,9 @@ The <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1> compo
 </HeadContent>
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
 
-The <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1> component supports using the document itself as the scroll root, as an alternative to having some other element with `overflow-y: scroll`. When using the document as the scroll root, avoid styling the `<html>` or `<body>` elements with `overflow-y: scroll` because it causes the [intersection observer](#advanced-styles-and-scroll-detection) to treat the full scrollable height of the page as the visible region, instead of just the window viewport.
 
-You can reproduce this problem by creating a large virtualized list (for example, 100,000 items) and attempt to use the document as the scroll root with `html { overflow-y: scroll }` in the page CSS styles. Although it may work correctly at times, the browser attempts to render all 100,000 items at least once at the start of rendering, which may cause a browser tab lockup.
-
-To work around this problem prior to the release of .NET 7, either avoid styling `<html>`/`<body>` elements with `overflow-y: scroll` or adopt an alternative approach. In the following example, the height of the `<html>` element is set to just over 100% of the viewport height:
-
-```razor
-<HeadContent>
-    <style>
-        html { min-height: calc(100vh + 0.3px) }
-    </style>
-</HeadContent>
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-The <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1> component supports using the document itself as the scroll root, as an alternative to having some other element with `overflow-y: scroll`. When using the document as the scroll root, avoid styling the `<html>` or `<body>` elements with `overflow-y: scroll` because it causes the full scrollable height of the page to be treated as the visible region, instead of just the window viewport.
-
-You can reproduce this problem by creating a large virtualized list (for example, 100,000 items) and attempt to use the document as the scroll root with `html { overflow-y: scroll }` in the page CSS styles. Although it may work correctly at times, the browser attempts to render all 100,000 items at least once at the start of rendering, which may cause a browser tab lockup.
-
-To work around this problem prior to the release of .NET 7, either avoid styling `<html>`/`<body>` elements with `overflow-y: scroll` or adopt an alternative approach. In the following example, the height of the `<html>` element is set to just over 100% of the viewport height:
-
-```razor
-<style>
-    html { min-height: calc(100vh + 0.3px) }
-</style>
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0"
 
 ## Control the spacer element tag name
 
@@ -534,7 +482,6 @@ In the preceding example, the document root is used as the scroll container, so 
 * [Root-level virtualization](#root-level-virtualization) section
 * [Control head content in ASP.NET Core Blazor apps](control-head-content.md)
 
-:::moniker-end
 
 ## Content Security Policy (CSP) compliance
 
@@ -558,11 +505,5 @@ In the following example, the height is set to 3,400 pixels:
 ```razor
 <div data-blazor-virtualize-reserved-height="3400" aria-hidden="true"></div>
 ```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-7.0"
-
-The `Virtualize` component renders dynamic inline `style` attributes on its spacer elements because spacer heights are calculated at runtime based on scroll position, item count, and average item size, which change on every scroll interaction. Apps are required to relax `style-src` with `'unsafe-inline'` to allow inline styles for the component to function.
 
 :::moniker-end

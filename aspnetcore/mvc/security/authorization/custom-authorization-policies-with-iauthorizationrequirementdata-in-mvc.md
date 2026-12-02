@@ -2,7 +2,7 @@
 title: Custom authorization policies with `IAuthorizationRequirementData` in ASP.NET Core MVC
 ai-usage: ai-assisted
 description: Learn how to specify requirements associated with the authorization policy in attribute definitions with the IAuthorizationRequirementData interface in ASP.NET Core MVC.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/24/2026
 ---
 # Custom authorization policies with `IAuthorizationRequirementData` in ASP.NET Core MVC

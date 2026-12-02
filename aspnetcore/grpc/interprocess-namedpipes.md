@@ -2,14 +2,14 @@
 title: Inter-process communication with gRPC and Named pipes
 ai-usage: ai-assisted
 description: Learn how to use gRPC for inter-process communication with Named pipes.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/24/2026
 ---
 # Inter-process communication with gRPC and Named pipes
 
 <!-- UPDATE 9.0 Activate after release and INCLUDE is updated
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 -->
 

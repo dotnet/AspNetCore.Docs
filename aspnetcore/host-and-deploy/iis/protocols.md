@@ -1,13 +1,13 @@
 ---
 title: Use ASP.NET Core with HTTP/2 on IIS
 description: Learn how to use HTTP/2 features with IIS.
-monikerRange: '>= aspnetcore-5.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/13/2020
 ---
 
 # Use ASP.NET Core with HTTP/2 on IIS
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Justin Kotalik](https://github.com/jkotalik)
 

@@ -1,12 +1,12 @@
 ---
 title: Host ASP.NET Core in a web farm
 description: Learn how to host multiple instances of an ASP.NET Core app with shared resources in a web farm environment.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/13/2020
 ---
 # Host ASP.NET Core in a web farm
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Chris Ross](https://github.com/Tratcher)
 
@@ -85,4 +85,3 @@ If the web farm apps are capable of responding to requests, obtain request, conn
 
 * [Custom Script Extension for Windows](/azure/virtual-machines/extensions/custom-script-windows): Downloads and executes scripts on Azure virtual machines, which is useful for post-deployment configuration and software installation.
 * [Configure ASP.NET Core to work with proxy servers and load balancers](proxy-load-balancer.md)
- 

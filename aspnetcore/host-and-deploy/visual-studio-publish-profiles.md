@@ -1,12 +1,12 @@
 ---
 title: Visual Studio publish profiles (.pubxml) for ASP.NET Core app deployment
 description: Learn how to create publish profiles in Visual Studio and use them for managing ASP.NET Core app deployments to various targets.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/27/2026
 ---
 # Visual Studio publish profiles (.pubxml) for ASP.NET Core app deployment
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Sayed Ibrahim Hashimi](https://github.com/sayedihashimi) and [Rick Anderson](https://twitter.com/RickAndMSFT)
 
@@ -42,17 +42,10 @@ When the project is loaded, the [MSBuild project items](/visualstudio/msbuild/co
 
 The `Content` item list contains files that are published in addition to the build outputs. By default, files matching the patterns `wwwroot\**`, `**\*.config`, and `**\*.json` are included in the `Content` item list. For example, the `wwwroot\**` [globbing pattern](https://gruntjs.com/configuring-tasks#globbing-patterns) matches all files in the *wwwroot* folder and its subfolders.
 
-:::moniker range=">= aspnetcore-3.0"
 
 The [Web SDK](../razor-pages/web-sdk.md) imports the [Razor SDK](../razor-pages/sdk.md). As a result, files matching the patterns `**\*.cshtml` and `**\*.razor` are also included in the `Content` item list.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-2.1 <= aspnetcore-2.2"
-
-The [Web SDK](../razor-pages/web-sdk.md) imports the [Razor SDK](../razor-pages/sdk.md). As a result, files matching the `**\*.cshtml` pattern are also included in the `Content` item list.
-
-:::moniker-end
 
 To explicitly add a file to the publish list, add the file directly in the `.csproj` file as shown in the [Include Files](#include-files) section.
 

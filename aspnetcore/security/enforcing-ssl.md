@@ -2,7 +2,7 @@
 title: Enforce HTTPS in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to require HTTPS/TLS in an ASP.NET Core web app, and find troubleshooting steps for untrusted certificate issues.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: linux-related-content
 ms.date: 10/27/2026
 ---
@@ -19,7 +19,6 @@ No API can prevent a client from sending sensitive data on the first request.
 
 This article describes how to configure your ASP.NET Core apps to require HTTPS/TLS or redirect HTTP requests to HTTPS/TLS for secure interaction. Troubleshooting steps are provided for various platforms to resolve untrusted certificate issues.
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## API projects
 
@@ -274,17 +273,13 @@ As on other platforms, development certificates are stored and trusted separatel
 
 If you run `dotnet dev-certs` as a different user (for example, by using `sudo`), then _that_ specific user (for example `root`) trusts the development certificate.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Trust the certificate from Windows Subsystem for Linux
 
 Run the trust command inside WSL. When WSL interop is enabled, it also attempts to add the public certificate to the Windows Current User Root certificate store. Check the command output for trust failures and any required Linux configuration.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 ### Trust HTTPS certificate on Linux with linux-dev-certs
 
@@ -593,9 +588,3 @@ In some cases, group policy can prevent self-signed certificates from being trus
 * [Set up SSL on IIS 7 or later](/iis/manage/configuring-security/how-to-set-up-ssl-on-iis)
 * [Configure endpoints for Kestrel web server](../fundamentals/servers/kestrel/endpoints.md)
 * [OWASP HSTS browser support](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html#browser-support)
-
-:::moniker-end
-
-[!INCLUDE[](~//security/enforcing-ssl/includes/enforcing-ssl6.md)]
-[!INCLUDE[](~//security/enforcing-ssl/includes/enforcing-ssl7.md)]
-[!INCLUDE[](~//security/enforcing-ssl/includes/enforcing-ssl8.md)]

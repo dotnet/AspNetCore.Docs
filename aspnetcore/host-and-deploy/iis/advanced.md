@@ -1,13 +1,13 @@
 ---
 title: Advanced configuration
 description: Advanced configuration with the ASP.NET Core Module and Internet Information Services (IIS).
-monikerRange: '>= aspnetcore-5.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-image-nochange
 ms.date: 11/23/2026
 ---
 # Advanced configuration of the ASP.NET Core Module and IIS
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article covers advanced configuration options and scenarios for the ASP.NET Core Module and IIS.
 
@@ -446,7 +446,6 @@ When deploying apps to servers with [Web Deploy](/iis/install/installing-publish
 **Windows Authentication configuration (Optional)**  
 For more information, see [Configure Windows authentication](../../security/authentication/windowsauth.md).
 
- :::moniker range=">= aspnetcore-7.0"
 
 ## Shadow copy
 
@@ -483,5 +482,3 @@ The following handler settings configure shadow copying:
 * `enableShadowCopy`: When set to `true`, enables shadow copying of app assemblies.
 * `shadowCopyDirectory`: Specifies the directory where assemblies are shadow copied. Ensure that the IIS `ApplicationPool` identity has read, write, and delete permissions (such as **Modify** permissions) to this directory.
 * `cleanShadowCopyDirectory`: Optional. When set to `true`, cleans the shadow copy directory before copying assemblies on startup. The default value is `false`.
-
-:::moniker-end

@@ -2,7 +2,7 @@
 title: Publish an ASP.NET Core app to IIS
 ai-usage: ai-assisted
 description: Learn how to host an ASP.NET Core app on an IIS server.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 02/23/2026
 ---
 # Publish an ASP.NET Core app to IIS

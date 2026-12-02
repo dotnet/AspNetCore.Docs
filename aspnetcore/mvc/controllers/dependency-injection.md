@@ -2,11 +2,11 @@
 title: Dependency injection into controllers in ASP.NET Core
 ai-usage: ai-assisted
 description: Discover how ASP.NET Core MVC controllers request their dependencies explicitly via their constructors with dependency injection in ASP.NET Core.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/23/2026
 ---
 # Dependency injection into controllers in ASP.NET Core
 
-:::moniker range=">= aspnetcore-8.0"
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT)
 
@@ -121,7 +121,3 @@ Registering controllers as services enables:
 * See [Test controller logic in ASP.NET Core](testing.md) to learn how to make code easier to test by explicitly requesting dependencies in controllers.
 * [Keyed service dependency injection container support](https://andrewlock.net/exploring-the-dotnet-8-preview-keyed-services-dependency-injection-support/)
 * [Replace the default dependency injection container with a third party implementation](../../fundamentals/dependency-injection.md#default-service-container-replacement).
-
-:::moniker-end
-
-[!INCLUDE[](~/mvc/controllers/includes/dependency-injection7.md)]

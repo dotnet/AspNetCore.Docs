@@ -1,7 +1,7 @@
 ---
 title: Build a Blazor movie database app (Part 1 - Create a Blazor Web App)
 description: This part of the Blazor movie database app tutorial explains how to create a Blazor Web App that adopts static server-side rendering (static SSR), where content is only rendered on the server.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 zone_pivot_groups: tooling
 ---
@@ -297,7 +297,6 @@ if (!app.Environment.IsDevelopment())
 }
 ```
 
-:::moniker range=">= aspnetcore-10.0"
 
 By default, an ASP.NET Core app doesn't provide a status code page for HTTP error status codes, such as *404 - Not Found*. When the app sets an HTTP 400-599 error status code without a body, it returns the status code and an empty response body. However, an app generated from the Blazor Web App project template calls <xref:Microsoft.AspNetCore.Builder.StatusCodePagesExtensions.UseStatusCodePagesWithReExecute*> to add status code pages middleware to the request pipeline for pages that aren't found, which generates the response body by re-executing the request pipeline using the path to the Not Found error page (`/not-found`): 
 
@@ -306,7 +305,6 @@ app.UseStatusCodePagesWithReExecute("/not-found",
     createScopeForStatusCodePages: true);
 ```
 
-:::moniker-end
 
 HTTPS redirection middleware (<xref:Microsoft.AspNetCore.Builder.HttpsPolicyBuilderExtensions.UseHttpsRedirection*>) enforces the HTTPS protocol by redirecting HTTP requests to HTTPS if an HTTPS port is available:
 
@@ -320,7 +318,6 @@ Antiforgery middleware (<xref:Microsoft.AspNetCore.Builder.AntiforgeryApplicatio
 app.UseAntiforgery();
 ```
 
-:::moniker range=">= aspnetcore-9.0"
 
 Map Static Assets routing endpoint conventions (<xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*>) maps static files, such as images, scripts, and stylesheets, produced during the build as endpoints:
 
@@ -328,17 +325,7 @@ Map Static Assets routing endpoint conventions (<xref:Microsoft.AspNetCore.Build
 app.MapStaticAssets();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-Static file middleware (<xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>) serves static files, such as images, scripts, and stylesheets from the `wwwroot` folder:
-
-```csharp
-app.UseStaticFiles();
-```
-
-:::moniker-end
 
 <xref:Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions.MapRazorComponents*> maps components defined in the root `App` component to the given .NET assembly and renders routable components, and <xref:Microsoft.AspNetCore.Builder.ServerRazorComponentsEndpointConventionBuilderExtensions.AddInteractiveServerRenderMode*> configures interactive server-side rendering (interactive SSR) support for the app:
 

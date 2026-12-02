@@ -2,14 +2,13 @@
 title: gRPC services with ASP.NET Core
 ai-usage: ai-assisted
 description: Learn the basic concepts when writing gRPC services with ASP.NET Core.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/21/2023
 ---
 # gRPC services with ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 This document shows how to get started with gRPC services using ASP.NET Core.
 
 ## Prerequisites
@@ -189,15 +188,3 @@ The gRPC API provides access to some HTTP/2 message data, such as the method, ho
 * [Overview for gRPC on .NET](index.md)
 * [gRPC Services with C#](basics.md)
 * [Kestrel web server in ASP.NET Core](../fundamentals/servers/kestrel.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/grpc/aspnetcore/includes/aspnetcore7.md)]
-
-[!INCLUDE[](~/grpc/aspnetcore/includes/aspnetcore6.md)]
-
-[!INCLUDE[](~/grpc/aspnetcore/includes/aspnetcore5.md)]
-
-[!INCLUDE[](~/grpc/aspnetcore/includes/aspnetcore3_1.md)]
-
-[!INCLUDE[](~/grpc/aspnetcore/includes/aspnetcore3.md)]

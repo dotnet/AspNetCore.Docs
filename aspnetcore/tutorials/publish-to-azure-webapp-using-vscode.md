@@ -1,7 +1,7 @@
 ---
 title: Publish an ASP.NET Core app to Azure with Visual Studio Code
 description: Learn how to publish an ASP.NET Core app to Azure App Service using Visual Studio Code
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: devx-track-csharp, vscode-azure-extension-update-completed
 ms.date: 08/23/2022
 ---

@@ -1,11 +1,11 @@
 ---
 title: Troubleshoot and debug ASP.NET Core projects
 description: Understand and troubleshoot warnings and errors with ASP.NET Core projects.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 5/2/2025
 ---
 # Troubleshoot and debug ASP.NET Core projects
 
-:::moniker range=">= aspnetcore-6.0"
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT)
 
@@ -85,7 +85,3 @@ The following links provide information on debugging ASP.NET Core apps.
 * [Debugging .NET Core on Unix over SSH](https://devblogs.microsoft.com/devops/debugging-net-core-on-unix-over-ssh/)
 * [Quickstart: Debug ASP.NET with the Visual Studio debugger](/visualstudio/debugger/quickstart-debug-aspnet)
 * See [this GitHub issue](https://github.com/dotnet/AspNetCore.Docs/issues/2960) for more debugging information.
-
-:::moniker-end
-
-[!INCLUDE[](~/test/troubleshoot/includes/troubleshoot5.md)]

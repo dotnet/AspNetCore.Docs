@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor with Entity Framework Core (EF Core)
 description: Learn how to use Entity Framework Core (EF Core) in Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor with Entity Framework Core (EF Core)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to use [Entity Framework Core (EF Core)](/ef/core/) in server-side Blazor apps.
 
@@ -15,17 +15,10 @@ Server-side Blazor is a stateful app framework. The app maintains an ongoing con
 > [!NOTE]
 > This article addresses EF Core in server-side Blazor apps. Blazor WebAssembly apps run in a WebAssembly sandbox that prevents most direct database connections. Running EF Core in Blazor WebAssembly is beyond the scope of this article.
 
-:::moniker range=">= aspnetcore-8.0"
 
 This guidance applies to components that adopt interactive server-side rendering (interactive SSR) in a Blazor Web App.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-This guidance applies to the **`Server`** project of a hosted Blazor WebAssembly solution or a Blazor Server app.
-
-:::moniker-end
 
 ## Secure authentication flow required for production apps
 
@@ -38,13 +31,11 @@ For Microsoft Azure services, we recommend using *managed identities*. Managed i
   * [Managed identities in Microsoft Entra for Azure SQL](/azure/azure-sql/database/authentication-azure-ad-user-assigned-managed-identity)
   * [How to use managed identities for App Service and Azure Functions](/azure/app-service/overview-managed-identity)
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Build a Blazor movie database app tutorial
 
 For a tutorial experience building an app that uses EF Core for database operations, see [Build a Blazor movie database app (Overview)](tutorials/movie-database-app/index.md). The tutorial shows you how to create a Blazor Web App that can display and manage movies in a movie database.
 
-:::moniker-end
 
 ## Database access
 
@@ -103,61 +94,16 @@ The fastest way to create a new <xref:Microsoft.EntityFrameworkCore.DbContext> i
 
 The recommended approach to create a new <xref:Microsoft.EntityFrameworkCore.DbContext> with dependencies is to use a factory. EF Core in .NET 5 or later provides a built-in factory for creating new contexts.
 
-:::moniker range="< aspnetcore-5.0"
-
-In versions of .NET prior to .NET 5, use the following `DbContextFactory`:
-
-```csharp
-using System;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-
-namespace BlazorServerDbContextExample.Data
-{
-    public class DbContextFactory<TContext> 
-        : IDbContextFactory<TContext> where TContext : DbContext
-    {
-        private readonly IServiceProvider provider;
-
-        public DbContextFactory(IServiceProvider provider)
-        {
-            this.provider = provider ?? throw new ArgumentNullException(
-                $"{nameof(provider)}: You must configure an instance of " +
-                "IServiceProvider");
-        }
-
-        public TContext CreateDbContext() => 
-            ActivatorUtilities.CreateInstance<TContext>(provider);
-    }
-}
-```
-
-In the preceding factory:
-
-* <xref:Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance*?displayProperty=nameWithType> satisfies any dependencies via the service provider.
-* <xref:Microsoft.EntityFrameworkCore.IDbContextFactory`1> is available in EF Core in .NET 5 or later, so the preceding interface is only required for ASP.NET Core 3.x.
-
-:::moniker-end
 
 The following example configures [SQLite](https://www.sqlite.org/index.html) and enables data logging in an app that manages contacts. The code uses an extension method (<xref:Microsoft.Extensions.DependencyInjection.EntityFrameworkServiceCollectionExtensions.AddDbContextFactory*>) to configure the database factory for DI and provide default options:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.AddDbContextFactory<ContactContext>(opt =>
     opt.UseSqlite($"Data Source={nameof(ContactContext.ContactsDb)}.db"));
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddDbContextFactory<ContactContext>(opt =>
-    opt.UseSqlite($"Data Source={nameof(ContactContext.ContactsDb)}.db"));
-```
-
-:::moniker-end
 
 The factory is injected into components to create new <xref:Microsoft.EntityFrameworkCore.DbContext> instances.
 

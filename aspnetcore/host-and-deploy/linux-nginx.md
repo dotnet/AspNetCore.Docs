@@ -2,7 +2,7 @@
 title: Host ASP.NET Core on Linux with Nginx
 ai-usage: ai-assisted
 description: Learn how to set up Nginx as a reverse proxy on Ubuntu, RHEL and SUSE to forward HTTP traffic to an ASP.NET Core web app running on Kestrel.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: linux-related-content, sfi-ropc-nochange
 ms.date: 10/07/2026
 ---
@@ -10,9 +10,8 @@ ms.date: 10/07/2026
 
 By [Sourabh Shirhatti](https://twitter.com/sshirhatti)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-6.0"
 This guide explains setting up a production-ready ASP.NET Core environment for Ubuntu, Red Hat Enterprise (RHEL), and SUSE Linux Enterprise Server.
 
 For information on other Linux distributions supported by ASP.NET Core, see [Prerequisites for .NET on Linux](/dotnet/core/linux-prerequisites).
@@ -555,6 +554,5 @@ After upgrading the shared framework on the server, restart the ASP.NET Core app
 * [Configure ASP.NET Core to work with proxy servers and load balancers](proxy-load-balancer.md)
 * [NGINX: Using the Forwarded header](https://www.nginx.com/resources/wiki/start/topics/examples/forwarded/)
 
-:::moniker-end
 
 [!INCLUDE[](~/host-and-deploy/linux-nginx/includes/linux-nginx5.md)]

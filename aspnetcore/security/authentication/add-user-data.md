@@ -18,7 +18,6 @@ The project sample is created from a Razor Pages web app, but the instructions a
 
 ## Prerequisites
 
-:::moniker range=">= aspnetcore-10.0"
 
 [!INCLUDE [](~/includes/10.0-SDK.md)]
 
@@ -213,5 +212,3 @@ If you encounter issues:
 | Custom data not saving | Forgot to add migration or update database | Run `dotnet ef migrations add CustomUserData` then `dotnet ef database update` |
 | Custom fields not in downloaded data | Missing `[PersonalData]` attribute | Add `[PersonalData]` attribute to properties in your user class |
 | Build errors after scaffolding | Package version mismatch | Ensure all Identity packages match your target framework version |
-
-:::moniker-end

@@ -2,7 +2,7 @@
 title: Integration tests in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how integration tests ensure that an app's components function correctly at the infrastructure level, including the database, file system, and network.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/23/2026
 zone_pivot_groups: unit-testing-framework
 ---
@@ -12,7 +12,6 @@ By [Jos van der Til](https://jvandertil.nl), [Martin Costello](https://martincos
 
 Integration tests ensure that an app's components function correctly at a level that includes the app's supporting infrastructure, such as the database, file system, and network. ASP.NET Core supports integration tests using a unit test framework with a test web host and an in-memory test server.
 
-:::moniker range=">= aspnetcore-10.0"
 
 This article assumes a basic understanding of unit tests. If unfamiliar with test concepts, see the [Testing in .NET](/dotnet/core/testing/) article and its linked content.
 
@@ -568,10 +567,3 @@ The SUT's database context is registered in `Program.cs`. The test app's `builde
 * [ASP.NET Core middleware](../fundamentals/middleware/index.md)
 * [Test controller logic in ASP.NET Core](../mvc/controllers/testing.md)
 * [Basic tests for authentication middleware](https://github.com/blowdart/idunno.Authentication/tree/dev/test/idunno.Authentication.Basic.Test)
-
-:::moniker-end
-
-[!INCLUDE[](~/test/integration-tests/includes/integration-tests5.md)]
-[!INCLUDE[](~/test/integration-tests/includes/integration-tests7.md)]
-[!INCLUDE[](~/test/integration-tests/includes/integration-tests8.md)]
-[!INCLUDE[](~/test/integration-tests/includes/integration-tests9.md)]

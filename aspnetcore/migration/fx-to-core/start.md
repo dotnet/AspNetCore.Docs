@@ -1,7 +1,7 @@
 ---
 title: Get started with incremental ASP.NET to ASP.NET Core migration
 description: Get started with incremental ASP.NET to ASP.NET Core migration
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 12/04/2025
 ms.topic: concept-article
 ---

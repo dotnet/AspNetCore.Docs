@@ -1,12 +1,11 @@
 ---
 title: JsonPatch in ASP.NET Core web API
 description: "JSON Patch in ASP.NET Core web API: Learn how to handle JSON Patch requests, apply partial updates, and improve API efficiency with System.Text.Json."
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/23/2026
 ---
 # JSON Patch support in ASP.NET Core web API
 
-:::moniker range=">= aspnetcore-10.0"
 
 This article explains how to handle JSON Patch requests in an ASP.NET Core web API.
 
@@ -37,7 +36,7 @@ JSON Patch support in ASP.NET Core web API is based on <xref:System.Text.Json> s
 
 * Requires the [`Microsoft.AspNetCore.JsonPatch.SystemTextJson`](https://www.nuget.org/packages/Microsoft.AspNetCore.JsonPatch.SystemTextJson) NuGet package. 
 * Aligns with modern .NET practices by leveraging the <xref:System.Text.Json> library, which is optimized for .NET.
-* Provides improved performance and reduced memory usage compared to the legacy `Newtonsoft.Json`-based implementation. For more information on the legacy `Newtonsoft.Json`-based implementation, see the [.NET 9 version of this article](?view=aspnetcore-9.0&preserve-view=true).
+* Provides improved performance and reduced memory usage compared to the legacy `Newtonsoft.Json`-based implementation.
 
 > [!NOTE]
 > The implementation of <xref:Microsoft.AspNetCore.JsonPatch> based on <xref:System.Text.Json?displayProperty=fullName> serialization isn't a drop-in replacement for the legacy `Newtonsoft.Json`-based implementation. It doesn't support dynamic types, such as <xref:System.Dynamic.ExpandoObject>.
@@ -357,7 +356,3 @@ To test the sample, run the app and send HTTP requests by using the included `.h
 * [IETF RFC 6902 JSON Patch specification](https://tools.ietf.org/html/rfc6902)
 * [IETF RFC 6901 JSON Pointer](https://tools.ietf.org/html/rfc6901)
 * [ASP.NET Core JSON Patch source code](https://github.com/dotnet/aspnetcore/tree/main/src/Features/JsonPatch.SystemTextJson/src)
-
-:::moniker-end
-
-[!INCLUDE[](~/web-api/jsonpatch/includes/jsonpatch9.md)]

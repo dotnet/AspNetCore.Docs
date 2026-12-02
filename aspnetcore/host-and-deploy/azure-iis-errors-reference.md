@@ -1,15 +1,14 @@
 ---
 title: Common error troubleshooting for Azure App Service and IIS with ASP.NET Core
 description: Provides troubleshooting advice for the most common errors when hosting ASP.NET Core apps on Azure Apps Service and IIS.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/21/2026
 ---
 
 # Common error troubleshooting for Azure App Service and IIS with ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-6.0"
 
 This article describes the most common errors and provides troubleshooting advice when hosting ASP.NET Core apps on Azure Apps Service and IIS.
 
@@ -294,7 +293,3 @@ For more information, see the following articles:
 
 * [Troubleshoot ASP.NET Core on Azure App Service and IIS](../test/troubleshoot-azure-iis.md)
 * [Troubleshoot and debug ASP.NET Core projects](../test/troubleshoot.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/host-and-deploy/azure-iis-errors-reference/includes/azure-iis-errors-reference2-2.md)]

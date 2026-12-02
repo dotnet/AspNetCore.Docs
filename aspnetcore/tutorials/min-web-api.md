@@ -10,7 +10,6 @@ monikerRange: '>= aspnetcore-10.0'
 
 By [Wade Pickett](https://github.com/wadepickett) and [Tom Dykstra](https://github.com/tdykstra)
 
-:::moniker range=">= aspnetcore-10.0"
 
 Minimal APIs are designed to create HTTP APIs with minimal dependencies. They're ideal for microservices and apps that want to include only the minimum files, features, and dependencies in ASP.NET Core.
 
@@ -818,5 +817,3 @@ If you run into a problem you can't resolve, compare your code to the completed 
 ### Learn more
 
 See [Minimal APIs quick reference](../fundamentals/minimal-apis.md)
-
-:::moniker-end

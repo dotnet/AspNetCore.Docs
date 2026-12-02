@@ -2,16 +2,15 @@
 title: ASP.NET Core Blazor fundamentals
 ai-usage: ai-assisted
 description: Learn foundational concepts of the Blazor application framework.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/04/2026
 ---
 # ASP.NET Core Blazor fundamentals
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 *Fundamentals* articles provide guidance on foundational Blazor concepts. Some of the concepts are connected to a basic understanding of *Razor components*, which are described further in the next section of this article and covered in detail in the *Components* articles.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Static and interactive rendering concepts
 
@@ -26,7 +25,6 @@ Razor components are either *statically* rendered or *interactively* rendered.
 
 More information on these concepts and how to control static and interactive rendering is found in the [ASP.NET Core Blazor render modes](../components/render-modes.md) article later in the Blazor documentation.
 
-:::moniker-end
 
 ## Client and server rendering concepts
 
@@ -74,45 +72,16 @@ The following is an example counter component and part of an app created from a 
 
 `Counter.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 The component assumes that an interactive render mode is inherited from a parent component or applied globally to the app.
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Counter.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-The component assumes that an interactive render mode is inherited from a parent component or applied globally to the app.
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Counter.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/Counter.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/Counter.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/Counter.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/Counter.razor":::
-
-:::moniker-end
 
 The preceding `Counter` component:
 
@@ -121,7 +90,6 @@ The preceding `Counter` component:
 * Renders the current count with `@currentCount`. `currentCount` is an integer variable defined in the C# code of the `@code` block.
 * Displays a button to trigger the `IncrementCount` method, which is also found in the `@code` block and increases the value of the `currentCount` variable.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Render modes
 
@@ -146,7 +114,6 @@ Interactive Auto | Interactive SSR using Blazor Server initially and then CSR on
 
 The preceding information on render modes is all that you need to know to understand the *Fundamentals* node articles. If you're new to Blazor and reading Blazor articles in order down the table of contents, you can delay consuming in-depth information on render modes until you reach the [ASP.NET Core Blazor render modes](../components/render-modes.md) article in the *Components* node.
 
-:::moniker-end
 
 ## Subset of .NET APIs for Blazor WebAssembly apps
 
@@ -169,7 +136,6 @@ Locate a sample app by first selecting the version folder that matches the versi
 
 Sample apps only contain a subset of article examples for Blazor feature demonstrations. When a code example shown by an article isn't in one or more of the sample apps, you can usually place the example code into a local test app for a demonstration.
 
-:::moniker range=">= aspnetcore-9.0"
 
 Samples apps in the repository:
 
@@ -185,35 +151,8 @@ Samples apps in the repository:
 * .NET MAUI Blazor Hybrid app with a Blazor Web App and a shared UI provided by a Razor class library (RCL) ([Build a .NET MAUI Blazor Hybrid app with a Blazor Web App](../hybrid/tutorials/maui-blazor-web-app.md))
 * Additional samples (see the [Blazor samples GitHub repository README file](https://github.com/dotnet/blazor-samples))
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-Samples apps in the repository:
-
-* Blazor Web App
-* Blazor WebAssembly
-* Blazor Web App Movies tutorial sample ([Build a Blazor movie database app (Overview)](../tutorials/movie-database-app/index.md))
-* Blazor Web App with SignalR ([Use ASP.NET Core SignalR with Blazor](../tutorials/signalr-blazor.md))
-* Two Blazor Web Apps and a Blazor WebAssembly app for calling web (server) APIs ([Call a web API from an ASP.NET Core Blazor app](../call-web-api.md))
-* Blazor Web App with OIDC (BFF and non-BFF patterns) ([Secure an ASP.NET Core Blazor Web App with OpenID Connect (OIDC)](../security/blazor-web-app-with-oidc.md))
-* Blazor WebAssembly scopes-enabled logging ([ASP.NET Core Blazor logging](logging.md#client-side-log-scopes))
-* Blazor WebAssembly with ASP.NET Core Identity ([Secure ASP.NET Core Blazor WebAssembly with ASP.NET Core Identity](../security/webassembly/standalone-with-identity/index.md))
-* .NET MAUI Blazor Hybrid app with a Blazor Web App and a shared UI provided by a Razor class library (RCL) ([Build a .NET MAUI Blazor Hybrid app with a Blazor Web App](../hybrid/tutorials/maui-blazor-web-app.md))
-* Additional samples (see the [Blazor samples GitHub repository README file](https://github.com/dotnet/blazor-samples))
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-The sample repository contains two types of samples:
-
-* Snippet sample apps provide the code examples that appear in articles. These apps compile but aren't necessarily runnable apps. These apps are useful for merely obtaining example code that appears in articles.
-* Samples apps to accompany Blazor articles compile and run for the following scenarios:
-  * Blazor Server and Blazor WebAssembly with SignalR
-  * Blazor WebAssembly scopes-enabled logging
-
-:::moniker-end
 
 For more information, a list of the samples in the repository, and download instructions, see the [Blazor samples GitHub repository README file](https://github.com/dotnet/blazor-samples).
 
