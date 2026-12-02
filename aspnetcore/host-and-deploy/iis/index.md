@@ -9,7 +9,6 @@ ms.date: 04/23/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-
 Internet Information Services (IIS) is a flexible, secure, and manageable Web Server for hosting web apps, including ASP.NET Core.
 
 ## Supported platforms

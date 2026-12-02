@@ -10,7 +10,6 @@ ms.date: 10/26/2026
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT) and [Kirk Larkin](https://twitter.com/serpent5)
 
-
 Windows Authentication (also known as Negotiate, Kerberos, or NTLM authentication) can be configured for ASP.NET Core apps hosted with [IIS](../../host-and-deploy/iis/index.md), [Kestrel](../../fundamentals/servers/kestrel.md), or [HTTP.sys](../../fundamentals/servers/httpsys.md).
 
 Windows Authentication relies on the operating system to authenticate users of ASP.NET Core apps. Windows Authentication is used for servers that run on a corporate network using Active Directory domain identities or Windows accounts to identify users. Windows Authentication is best suited to intranet environments where users, client apps, and web servers belong to the same Windows domain.
@@ -155,7 +154,7 @@ Use **either** of the following approaches:
 
   [!code-xml[](windowsauth/samples/snapshot/web_1.config?highlight=4-5)]
 
-  The `<system.webServer>` section added to the *web.config* file by IIS Manager is outside of the app's `<location>` section added by the .NET SDK when the app is published. Because the section is added outside of the `<location>` node, the settings are inherited by any [sub-apps](../../host-and-deploy/iis/index.md#sub-applications) to the current app. To prevent inheritance, move the added `<security>` section inside of the `<location><system.webServer>` section that the .NET SDK provided.
+  The `<system.webServer>` section added to the *web.config* file by IIS Manager is outside of the app's `<location>` section added by the .NET SDK when the app is published. Because the section is added outside of the `<location>` node, the settings are inherited by any sub-apps to the current app. To prevent inheritance, move the added `<security>` section inside of the `<location><system.webServer>` section that the .NET SDK provided.
 
   When IIS Manager is used to add the IIS configuration, it only affects the app's *web.config* file on the server. A subsequent deployment of the app may overwrite the settings on the server if the server's copy of *web.config* is replaced by the project's *web.config* file. Use **either** of the following approaches to manage the settings:
 
@@ -276,9 +275,9 @@ The following code adds authentication and configures the app's web host to use 
 
 <!-- DOC AUTHOR NOTE
 
-     The following hub.docker.com link is a valid URL, 
-     but the build system throws a broken link error 
-     because the page returns with various 400-series 
+     The following hub.docker.com link is a valid URL,
+     but the build system throws a broken link error
+     because the page returns with various 400-series
      errors. Therefore, the link is code-fenced.
 -->
 
