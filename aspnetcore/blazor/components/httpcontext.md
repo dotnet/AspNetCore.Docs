@@ -1,14 +1,13 @@
 ---
 title: IHttpContextAccessor/HttpContext in ASP.NET Core Blazor apps
 description: Learn about IHttpContextAccessor and HttpContext in ASP.NET Core Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # `IHttpContextAccessor`/`HttpContext` in ASP.NET Core Blazor apps
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 <xref:Microsoft.AspNetCore.Http.IHttpContextAccessor> generally should be avoided with interactive rendering because a valid <xref:Microsoft.AspNetCore.Http.HttpContext> isn't always available.
 
@@ -41,16 +40,6 @@ Examples of situations that result in this error include:
 
 For guidance on setting headers before the response starts, see [ASP.NET Core Blazor startup](../fundamentals/startup.md#control-headers-in-c-code).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-**Don't use <xref:Microsoft.AspNetCore.Http.IHttpContextAccessor>/<xref:Microsoft.AspNetCore.Http.HttpContext> directly or indirectly in the Razor components of server-side Blazor apps.** Blazor apps run outside of the ASP.NET Core pipeline context. The <xref:Microsoft.AspNetCore.Http.HttpContext> isn't guaranteed to be available within the <xref:Microsoft.AspNetCore.Http.IHttpContextAccessor>, and <xref:Microsoft.AspNetCore.Http.HttpContext> isn't guaranteed to hold the context that started the Blazor app.
-
-The recommended approach for passing request state to the Blazor app is through root component parameters during the app's initial rendering. Alternatively, the app can copy the data into a scoped service in the root component's initialization lifecycle event for use across the app. For more information, see [ASP.NET Core Blazor additional server-side security scenarios](../security/additional-scenarios.md#pass-tokens-to-a-server-side-blazor-app).
-
-A critical aspect of server-side Blazor security is that the user attached to a given circuit might become updated at some point after the Blazor circuit is established but the <xref:Microsoft.AspNetCore.Http.IHttpContextAccessor> ***isn't updated***. For more information on addressing this situation with custom services, see [ASP.NET Core Blazor additional server-side security scenarios](../security/additional-scenarios.md#circuit-handler-to-capture-users-for-custom-services).
-
-:::moniker-end
 
 For guidance on <xref:Microsoft.AspNetCore.Http.IHttpContextAccessor> and <xref:Microsoft.AspNetCore.Http.HttpContext> in ASP.NET Core SignalR, see [IHttpContextAccessor/HttpContext in ASP.NET Core SignalR](../../signalr/httpcontext.md).

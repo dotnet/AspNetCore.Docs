@@ -2,12 +2,11 @@
 title: Create a .NET gRPC client and server in ASP.NET Core
 ai-usage: ai-assisted
 description: This tutorial shows how to create a gRPC Service and gRPC client on ASP.NET Core. Learn how to create a gRPC Service project, edit a proto file, and add a duplex streaming call.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 02/02/2026
 ---
 # Tutorial: Create a gRPC client and server in ASP.NET Core
 
-:::moniker range=">= aspnetcore-10.0"
 This tutorial shows how to create a .NET [gRPC](../../grpc/index.md) client and an ASP.NET Core gRPC Server. At the end, you'll have a gRPC client that communicates with the gRPC Greeter service.
 
 In this tutorial, you:
@@ -273,17 +272,3 @@ info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
 * [Overview for gRPC on .NET](../../grpc/index.md)
 * [gRPC Services with C#](../../grpc/basics.md)
 * [Migrate gRPC from C-core to gRPC for .NET](../../grpc/migration.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/tutorials/grpc/grpc-start/includes/grpc-start9.md)]
-
-[!INCLUDE[](~/tutorials/grpc/grpc-start/includes/grpc-start8.md)]
-
-[!INCLUDE[](~/tutorials/grpc/grpc-start/includes/grpc-start7.md)]
-
-[!INCLUDE[](~/tutorials/grpc/grpc-start/includes/grpc-start6.md)]
-
-[!INCLUDE[](~/tutorials/grpc/grpc-start/includes/grpc-start5.md)]
-
-[!INCLUDE[](~/tutorials/grpc/grpc-start/includes/grpc-start3.md)]

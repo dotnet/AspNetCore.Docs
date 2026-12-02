@@ -2,7 +2,7 @@
 title: Policy-based authorization in ASP.NET Core MVC
 ai-usage: ai-assisted
 description: Learn how to create and use authorization policy handlers for enforcing authorization requirements in an ASP.NET Core MVC app.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/21/2026
 ---
 # Policy-based authorization in ASP.NET Core MVC
@@ -13,7 +13,6 @@ This article provides additional MVC policy-based authorization scenarios follow
 
 Apply policies to controllers using the `[Authorize]` attribute with the policy name:
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/policies/6.0/AuthorizationPoliciesSample/Controllers/AtLeast21Controller.cs" id="snippet" highlight="1":::
 
@@ -21,13 +20,7 @@ If multiple policies are applied at the controller and action levels, ***all*** 
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/policies/6.0/AuthorizationPoliciesSample/Controllers/AtLeast21Controller2.cs" id="snippet" highlight="1,4":::
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/policies/PoliciesAuthApp1/Controllers/AlcoholPurchaseController.cs" id="snippet_AlcoholPurchaseControllerClass" highlight="4":::
-
-:::moniker-end
 
 ## Access MVC request context in handlers
 

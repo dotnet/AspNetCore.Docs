@@ -2,7 +2,7 @@
 title: Manage users and groups in SignalR
 ai-usage: ai-assisted
 description: Overview of ASP.NET Core SignalR User and Group management.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/04/2024
 ---
 

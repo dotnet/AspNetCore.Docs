@@ -2,12 +2,12 @@
 title: ASP.NET Core Blazor globalization and localization
 ai-usage: ai-assisted
 description: Learn how to render globalized and localized content to users in different cultures and languages.
-monikerRange: '>= aspnetcore-3.1'
-ms.date: 08/26/2026
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/13/2026
 ---
 # ASP.NET Core Blazor globalization and localization
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to render globalized and localized content to users in different cultures and languages.
 
@@ -56,7 +56,7 @@ In this article, *language* refers to selections made by a user in their browser
 The guidance in this article doesn't cover setting the page's HTML language attribute ([`<html lang="...">`](https://developer.mozilla.org/docs/Web/HTML/Global_attributes/lang)), which accessibility tools use. You can set the value statically by assigning a language to the `lang` attribute of the `<html>` tag or to `document.documentElement.lang` in JavaScript. You can dynamically set the value of `document.documentElement.lang` with [JS interop](javascript-interoperability/index.md).
 
 > [!NOTE]
-> The code examples in this article adopt [nullable reference types (NRTs) and .NET compiler null-state static analysis](../migration/50-to-60.md#nullable-reference-types-nrts-and-net-compiler-null-state-static-analysis), which are supported in ASP.NET Core in .NET 6 or later. When targeting .NET 5 or earlier, remove the null type designation (`?`) from the article's examples.
+> The code examples in this article adopt [nullable reference types (NRTs) and .NET compiler null-state static analysis](/dotnet/csharp/nullable-references), which are supported in ASP.NET Core in .NET 6 or later. When targeting .NET 5 or earlier, remove the null type designation (`?`) from the article's examples.
 
 ## Globalization
 
@@ -95,7 +95,6 @@ By default, Blazor loads a subset of globalization data that contains the app's 
 
 ## .NET globalization and International Components for Unicode (ICU) support (Blazor WebAssembly)
 
-:::moniker range=">= aspnetcore-8.0"
 
 Blazor WebAssembly uses a reduced globalization API and set of built-in International Components for Unicode (ICU) locales. 
 
@@ -120,15 +119,7 @@ If a file isn't specified with `<BlazorIcuDataFileName>`, the app's culture is c
 
 For more information, see [.NET globalization and ICU: ICU on WebAssembly](/dotnet/core/extensions/globalization-icu#icu-on-webassembly).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Blazor WebAssembly uses a reduced globalization API and set of built-in International Components for Unicode (ICU) locales. For more information, see [.NET globalization and ICU: ICU on WebAssembly](/dotnet/core/extensions/globalization-icu#icu-on-webassembly).
-
-Loading a custom subset of locales in a Blazor WebAssembly app is supported in .NET 8 or later. For more information, access this section for a .NET 8 or later version of this article.
-
-:::moniker-end
 
 ## Invariant globalization
 
@@ -163,7 +154,6 @@ Alternatively, configure invariant globalization with the following approaches:
 
 For more information, see [Runtime configuration options for globalization (.NET documentation)](/dotnet/core/run-time-config/globalization).
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Timezone information
 
@@ -180,37 +170,27 @@ Adopting [invariant globalization](#invariant-globalization) only results in usi
 > [!NOTE]
 > [`<BlazorEnableTimeZoneSupport>`](performance/app-download-size.md#disable-unused-features) overrides an earlier `<InvariantTimezone>` setting. We recommend removing the `<BlazorEnableTimeZoneSupport>` setting.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-A data file is included to make timezone information correct. If the app doesn't require this feature, consider disabling it by setting the `<BlazorEnableTimeZoneSupport>` MSBuild property to `false` in the app's project file:
-
-```xml
-<PropertyGroup>
-  <BlazorEnableTimeZoneSupport>false</BlazorEnableTimeZoneSupport>
-</PropertyGroup>
-```
-
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
-<!-- UPDATE 11.0 - API Browser cross-link -->
+<!-- UPDATE 11.0 - API Browser cross-links -->
 
 ## Client-side prerendering in a Blazor Web App preserves the server's culture
 
 By default, client-side prerendering on the server (`.Client` project in a Blazor Web App) persists the server's <xref:System.Globalization.CultureInfo.CurrentCulture> and <xref:System.Globalization.CultureInfo.CurrentUICulture> into component state and applies them on the client before satellite assemblies load.
 
-Apps that require the client to choose a culture independently of the server can opt out with `WebAssemblyComponentsOptions.UseCultureFromServer` in the Blazor Web App's `Program` file:
+The server's culture is persisted when localization services are registered in the server project (<xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>). To turn the behavior on or off explicitly, set the `Components:UseCultureFromServer` configuration value to `true` or `false`. For example, in the server project's `appsettings.json` file:
 
-```csharp
-builder.Services.AddRazorComponents()
-    .AddInteractiveWebAssemblyComponents(options =>
-    {
-        options.UseCultureFromServer = false;
-    });
+```json
+{
+  "Components": {
+    "UseCultureFromServer": false
+  }
+}
 ```
+
+The stored culture is applied after the code in the `.Client` project's `Program` file runs. It replaces a culture set there, for example from browser local storage as shown in the [Dynamically set the client-side culture by user preference](#dynamically-set-the-client-side-culture-by-user-preference) section. Apps that choose the culture on the client must either set `Components:UseCultureFromServer` to `false` or make the server use the same culture, for example with a localization cookie and the request localization middleware (<xref:Microsoft.AspNetCore.Builder.ApplicationBuilderExtensions.UseRequestLocalization*>).
 
 :::moniker-end
 
@@ -284,7 +264,6 @@ The [`Accept-Language` header](https://developer.mozilla.org/docs/Web/HTTP/Heade
 
 The app's culture is set by matching the first requested language that matches a supported culture of the app.
 
-:::moniker range=">= aspnetcore-5.0"
 
 In ***client-side development***, set the `BlazorWebAssemblyLoadAllGlobalizationData` property to `true` in the client-side app's project file (`.csproj`):
 
@@ -294,18 +273,12 @@ In ***client-side development***, set the `BlazorWebAssemblyLoadAllGlobalization
 </PropertyGroup>
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-In ***client-side development***, dynamically setting the culture from the `Accept-Language` header isn't supported.
-
-:::moniker-end
 
 > [!NOTE]
 > If the app's specification requires limiting the supported cultures to an explicit list, see the [Dynamically set the client-side culture by user preference](#dynamically-set-the-client-side-culture-by-user-preference) section of this article.
 
-Apps are localized using [localization middleware](../fundamentals/localization.md#localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
+Apps are localized using [localization middleware](../fundamentals/localization/select-language-culture.md#configure-localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
 
 Add the following line to the `Program` file where services are registered:
 
@@ -313,20 +286,10 @@ Add the following line to the `Program` file where services are registered:
 builder.Services.AddLocalization();
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 In ***server-side development***, specify the app's supported cultures before any middleware that might check the request culture. Generally, place localization middleware immediately before calling <xref:Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions.MapRazorComponents*>. The following example configures supported cultures for United States English and Costa Rican Spanish:
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-In ***server-side development***, specify the app's supported cultures immediately after routing middleware (<xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting*>) is added to the processing pipeline. The following example configures supported cultures for United States English and Costa Rican Spanish using the following API:
-
-* <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.AddSupportedCultures*> adds the set of the supported cultures for *globalization* (date, number, and currency formatting).
-* <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.AddSupportedUICultures*> adds the set of the supported UI cultures *for localization* (translated UI strings for rendering content).
-
-:::moniker-end
 
 ```csharp
 app.UseRequestLocalization(new RequestLocalizationOptions()
@@ -370,19 +333,11 @@ When the culture is Costa Rican Spanish (`es-CR`), the rendered component uses d
 
 ## Statically set the client-side culture
 
-:::moniker range=">= aspnetcore-8.0"
 
 *This section applies to Blazor WebAssembly apps and Blazor Web App components that adopt the Interactive WebAssembly render mode.*
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-*This section applies to Blazor WebAssembly apps.*
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0"
 
 Set the `BlazorWebAssemblyLoadAllGlobalizationData` property to `true` in the app's project file (`.csproj`):
 
@@ -392,13 +347,7 @@ Set the `BlazorWebAssemblyLoadAllGlobalizationData` property to `true` in the ap
 </PropertyGroup>
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-The Intermediate Language (IL) Linker configuration for client-side rendering strips out internationalization information except for locales explicitly requested. For more information, see [Configure the Linker for ASP.NET Core Blazor](host-and-deploy/configure-linker.md#configure-the-linker-for-internationalization).
-
-:::moniker-end
 
 The app's culture can be set in JavaScript when Blazor starts with the `applicationCulture` Blazor start option. The following example configures the app to launch using the United States English (`en-US`) culture.
 
@@ -418,7 +367,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```html
 <script>
@@ -430,7 +378,6 @@ Blazor Web App:
 </script>
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -467,32 +414,18 @@ CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("en-US");
 CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("en-US");
 ```
 
-:::moniker range="< aspnetcore-10.0"
-
-> [!NOTE]
-> In .NET 9 or earlier, standalone Blazor WebAssembly apps load UI globalization resources based on <xref:System.Globalization.CultureInfo.DefaultThreadCurrentCulture?displayProperty=nameWithType>. If you want to additionally load globalization data for your localization culture defined by <xref:System.Globalization.CultureInfo.DefaultThreadCurrentUICulture?displayProperty=nameWithType>, [upgrade the app to .NET 10 or later](../migration/index.md).
-
-:::moniker-end
 
 Use the `CultureExample1` component shown in the [Demonstration component](#demonstration-component) section to study how globalization works. Issue a request with United States English (`en-US`). Switch to Costa Rican Spanish (`es-CR`) in the browser's language settings. Request the webpage again. When the requested language is Costa Rican Spanish, the app's culture remains United States English (`en-US`).
 
 ## Statically set the server-side culture
 
-:::moniker range=">= aspnetcore-8.0"
 
 *This section applies to Blazor Web App components that adopt the Interactive Server render mode and Blazor Server apps.*
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-*This section applies to Blazor Server apps.*
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
-
-Server-side apps are localized using [localization middleware](../fundamentals/localization.md#localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
+Server-side apps are localized using [localization middleware](../fundamentals/localization/select-language-culture.md#configure-localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
 
 In the `Program` file:
 
@@ -500,21 +433,12 @@ In the `Program` file:
 builder.Services.AddLocalization();
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 Specify the static culture in the `Program` file before any middleware that might check the request culture. Generally, place localization middleware immediately before <xref:Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions.MapRazorComponents*>. The following example configures United States English:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Specify the static culture in the `Program` file immediately after routing middleware (<xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting*>) is added to the processing pipeline. The following example configures United States English:
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 app.UseRequestLocalization("en-US");
@@ -524,45 +448,16 @@ The culture value for <xref:Microsoft.AspNetCore.Builder.ApplicationBuilderExten
 
 For information on ordering the localization middleware in the middleware pipeline of the `Program` file, see [ASP.NET Core middleware](../fundamentals/middleware/index.md#middleware-order).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Server-side apps are localized using [localization middleware](../fundamentals/localization.md#localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
-
-In `Startup.ConfigureServices` (`Startup.cs`):
-
-```csharp
-services.AddLocalization();
-```
-
-Specify the static culture in `Startup.Configure` (`Startup.cs`) immediately after routing middleware is added to the processing pipeline. The following example configures United States English:
-
-```csharp
-app.UseRequestLocalization("en-US");
-```
-
-The culture value for <xref:Microsoft.AspNetCore.Builder.ApplicationBuilderExtensions.UseRequestLocalization*> must conform to the [BCP-47 language tag format](https://www.rfc-editor.org/info/bcp47).
-
-For information on ordering the localization middleware in the middleware pipeline of `Startup.Configure`, see [ASP.NET Core middleware](../fundamentals/middleware/index.md#middleware-order).
-
-:::moniker-end
 
 Use the `CultureExample1` component shown in the [Demonstration component](#demonstration-component) section to study how globalization works. Issue a request with United States English (`en-US`). Switch to Costa Rican Spanish (`es-CR`) in the browser's language settings. Request the webpage again. When the requested language is Costa Rican Spanish, the app's culture remains United States English (`en-US`).
 
 ## Dynamically set the client-side culture by user preference
 
-:::moniker range=">= aspnetcore-8.0"
 
 *This section applies to Blazor WebAssembly apps and Blazor Web App components that adopt the Interactive WebAssembly render mode.*
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-*This section applies to Blazor WebAssembly apps.*
-
-:::moniker-end
 
 Examples of locations where an app might store a user's preference include in [browser local storage](https://developer.mozilla.org/docs/Web/API/Window/localStorage) (common for client-side scenarios), in a localization cookie or database (common for server-side scenarios), or in an external service attached to an external database and accessed by a [web API](call-web-api.md). The following example demonstrates how to use browser local storage.
 
@@ -570,7 +465,6 @@ Add the [`Microsoft.Extensions.Localization` package](https://www.nuget.org/pack
 
 [!INCLUDE[](~/includes/package-reference.md)]
 
-:::moniker range=">= aspnetcore-5.0"
 
 Set the `BlazorWebAssemblyLoadAllGlobalizationData` property to `true` in the project file:
 
@@ -580,7 +474,6 @@ Set the `BlazorWebAssemblyLoadAllGlobalizationData` property to `true` in the pr
 </PropertyGroup>
 ```
 
-:::moniker-end
 
 The app's culture for client-side rendering is set using the Blazor framework's API. A user's culture selection can be persisted in browser local storage.
 
@@ -595,12 +488,10 @@ Provide JS functions after the [Blazor `<script>` tag](project-structure.md#loca
 </script>
 ```
 
-:::moniker range=">= aspnetcore-5.0"
 
 > [!NOTE]
 > The preceding example pollutes the client with global functions. For a better approach in production apps, see [JavaScript isolation in JavaScript modules](javascript-interoperability/call-javascript-from-dotnet.md#javascript-isolation-in-javascript-modules).
 
-:::moniker-end
 
 Add the namespaces for <xref:System.Globalization?displayProperty=fullName> and <xref:Microsoft.JSInterop?displayProperty=fullName> to the top of the `Program` file:
 
@@ -639,12 +530,6 @@ CultureInfo.DefaultThreadCurrentUICulture = culture;
 await host.RunAsync();
 ```
 
-:::moniker range="< aspnetcore-10.0"
-
-> [!NOTE]
-> In .NET 9 or earlier, standalone Blazor WebAssembly apps load UI globalization resources based on <xref:System.Globalization.CultureInfo.DefaultThreadCurrentCulture?displayProperty=nameWithType>. If you want to additionally load globalization data for your localization culture defined by <xref:System.Globalization.CultureInfo.DefaultThreadCurrentUICulture?displayProperty=nameWithType>, [upgrade the app to .NET 10 or later](../migration/index.md).
-
-:::moniker-end
 
 The following `CultureSelector` component shows how to perform the following actions:
 
@@ -653,7 +538,6 @@ The following `CultureSelector` component shows how to perform the following act
 
 `CultureSelector.razor`:
 
-:::moniker range=">= aspnetcore-7.0"
 
 ```razor
 @using System.Globalization
@@ -700,58 +584,7 @@ The following `CultureSelector` component shows how to perform the following act
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-7.0"
-
-```razor
-@using System.Globalization
-@inject IJSRuntime JS
-@inject NavigationManager Navigation
-
-<p>
-    <label>
-        Select your locale:
-        <select value="@selectedCulture" @onchange="HandleSelectedCultureChanged">
-            @foreach (var culture in supportedCultures)
-            {
-                <option value="@culture">@culture.DisplayName</option>
-            }
-        </select>
-    </label>
-</p>
-
-@code
-{
-    private CultureInfo[] supportedCultures = new[]
-    {
-        new CultureInfo("en-US"),
-        new CultureInfo("es-CR"),
-    };
-
-    private CultureInfo? selectedCulture;
-
-    protected override void OnInitialized()
-    {
-        selectedCulture = CultureInfo.CurrentCulture;
-    }
-
-    private async Task HandleSelectedCultureChanged(ChangeEventArgs args)
-    {
-        selectedCulture = CultureInfo.GetCultureInfo((string)args.Value!);
-
-        if (selectedCulture is not null &&
-            CultureInfo.CurrentCulture != selectedCulture)
-        {
-            await JS.InvokeVoidAsync("blazorCulture.set", selectedCulture.Name);
-
-            Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
-        }
-    }
-}
-```
-
-:::moniker-end
 
 > [!NOTE]
 > For more information on <xref:Microsoft.JSInterop.IJSInProcessRuntime>, see [Call JavaScript functions from .NET methods in ASP.NET Core Blazor](javascript-interoperability/call-javascript-from-dotnet.md#invoke-javascript-functions-without-reading-a-returned-value-invokevoidasync).
@@ -766,17 +599,10 @@ Use the `CultureExample1` component shown in the [Demonstration component](#demo
 
 ## Dynamically set the server-side culture by user preference
 
-:::moniker range=">= aspnetcore-8.0"
 
 *This section applies to Blazor Web Apps adopting the global Interactive Server render mode and Blazor Server apps. For guidance that covers a Blazor Web App adopting per-page/component interactivity, see the [Dynamically set the culture in a Blazor Web App by user preference](#dynamically-set-the-culture-in-a-blazor-web-app-by-user-preference) section.*
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-*This section applies to Blazor Server apps.*
-
-:::moniker-end
 
 Examples of locations where an app might store a user's preference include in [browser local storage](https://developer.mozilla.org/docs/Web/API/Window/localStorage) (common for client-side scenarios), in a localization cookie or database (common for server-side scenarios), or in an external service attached to an external database and accessed by a [web API](call-web-api.md). The following example demonstrates how to use a localization cookie.
 
@@ -784,7 +610,7 @@ Add the [`Microsoft.Extensions.Localization` package](https://www.nuget.org/pack
 
 [!INCLUDE[](~/includes/package-reference.md)]
 
-Server-side apps are localized using [localization middleware](../fundamentals/localization.md#localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
+Server-side apps are localized using [localization middleware](../fundamentals/localization/select-language-culture.md#configure-localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
 
 In the `Program` file:
 
@@ -794,17 +620,10 @@ builder.Services.AddLocalization();
 
 Set the app's default and supported cultures with <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions>.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Before the call to <xref:Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions.MapRazorComponents*> in the request processing pipeline, place the following code:
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-After routing middleware (<xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting*>) is added to the request processing pipeline, place the following code:
-
-:::moniker-end
 
 ```csharp
 var supportedCultures = new[] { "en-US", "es-CR" };
@@ -820,7 +639,6 @@ For information on ordering the localization middleware in the middleware pipeli
 
 The following example shows how to set the current culture in a cookie that can be read by the localization middleware.
 
-:::moniker range=">= aspnetcore-8.0"
 
 The following namespaces are required for the `App` component:
 
@@ -853,35 +671,10 @@ Add the following `@code` block to the bottom of the `App` component file:
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Modifications to the `Pages/_Host.cshtml` file require the following namespaces:
-
-* <xref:System.Globalization?displayProperty=fullName>
-* <xref:Microsoft.AspNetCore.Localization?displayProperty=fullName>
-
-Add the following Razor markup to the file:
-
-```cshtml
-@using System.Globalization
-@using Microsoft.AspNetCore.Localization
-@{
-    this.HttpContext.Response.Cookies.Append(
-        CookieRequestCultureProvider.DefaultCookieName,
-        CookieRequestCultureProvider.MakeCookieValue(
-            new RequestCulture(
-                CultureInfo.CurrentCulture,
-                CultureInfo.CurrentUICulture)));
-}
-```
-
-:::moniker-end
 
 For information on ordering the localization middleware in the middleware pipeline, see [ASP.NET Core middleware](../fundamentals/middleware/index.md#middleware-order).
 
-:::moniker range=">= aspnetcore-6.0"
 
 To provide UI to allow a user to select a culture, use a *redirect-based approach* with a localization cookie. The app persists the user's selected culture via a redirect to a Minimal API endpoint. The endpoint sets the user's selected culture into a cookie and redirects the user back to the original URI. The process is similar to what happens in a web app when a user attempts to access a secure resource, where the user is redirected to a sign-in page and then redirected back to the original resource.
 
@@ -912,72 +705,15 @@ app.MapGet("/Culture/Set", (string? culture, string redirectUri = "/",
 > [!WARNING]
 > Use the <xref:Microsoft.AspNetCore.Http.Results.LocalRedirect*> result, as shown in the preceding example, to prevent open redirect attacks. For more information, see [Prevent open redirect attacks in ASP.NET Core](../security/preventing-open-redirects.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-If the app isn't configured to process controller actions:
-
-* Add MVC services by calling <xref:Microsoft.Extensions.DependencyInjection.MvcServiceCollectionExtensions.AddControllers*> on the service collection in the `Program` file:
-
-  ```csharp
-  builder.Services.AddControllers();
-  ```
-
-* Add controller endpoint routing in the `Program` file by calling <xref:Microsoft.AspNetCore.Builder.ControllerEndpointRouteBuilderExtensions.MapControllers*> on the <xref:Microsoft.AspNetCore.Routing.IEndpointRouteBuilder> (`app`):
-
-  ```csharp
-  app.MapControllers();
-  ```
-
-To provide UI to allow a user to select a culture, use a *redirect-based approach* with a localization cookie. The app persists the user's selected culture via a redirect to a controller. The controller sets the user's selected culture into a cookie and redirects the user back to the original URI. The process is similar to what happens in a web app when a user attempts to access a secure resource, where the user is redirected to a sign-in page and then redirected back to the original resource.
-
-`Controllers/CultureController.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Localization;
-using Microsoft.AspNetCore.Mvc;
-
-[Route("[controller]/[action]")]
-public class CultureController : Controller
-{
-    public IActionResult Set(string culture, string redirectUri)
-    {
-        if (culture != null)
-        {
-            HttpContext.Response.Cookies.Append(
-                CookieRequestCultureProvider.DefaultCookieName,
-                CookieRequestCultureProvider.MakeCookieValue(
-                    new RequestCulture(culture, culture)));
-        }
-
-        return LocalRedirect(redirectUri);
-    }
-}
-```
-
-> [!WARNING]
-> Use the <xref:Microsoft.AspNetCore.Mvc.ControllerBase.LocalRedirect*> action result, as shown in the preceding example, to prevent open redirect attacks. For more information, see [Prevent open redirect attacks in ASP.NET Core](../security/preventing-open-redirects.md).
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 The following `CultureSelector` component shows how to call the `Set` endpoint with the new culture. The component is placed in the `Components` folder for use throughout the app.
 
 `Components/CultureSelector.razor`:
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-The following `CultureSelector` component shows how to call the `Set` endpoint with the new culture. The component is placed in the `Shared` folder for use throughout the app.
-
-`Shared/CultureSelector.razor`:
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0"
 
 ```razor
 @using System.Globalization
@@ -1029,77 +765,14 @@ The following `CultureSelector` component shows how to call the `Set` endpoint w
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-7.0"
-
-```razor
-@using System.Globalization
-@inject IJSRuntime JS
-@inject NavigationManager Navigation
-
-<p>
-    <label>
-        Select your locale:
-        <select value="@selectedCulture" @onchange="HandleSelectedCultureChanged">
-            @foreach (var culture in supportedCultures)
-            {
-                <option value="@culture">@culture.DisplayName</option>
-            }
-        </select>
-    </label>
-</p>
-
-@code
-{
-    private CultureInfo[] supportedCultures = new[]
-    {
-        new CultureInfo("en-US"),
-        new CultureInfo("es-CR"),
-    };
-
-    private CultureInfo? selectedCulture;
-
-    protected override void OnInitialized()
-    {
-        selectedCulture = CultureInfo.CurrentCulture;
-    }
-
-    private async Task HandleSelectedCultureChanged(ChangeEventArgs args)
-    {
-        selectedCulture = CultureInfo.GetCultureInfo((string)args.Value!);
-
-        if (selectedCulture is not null &&
-            CultureInfo.CurrentCulture != selectedCulture)
-        {
-            var uri = new Uri(Navigation.Uri)
-                .GetComponents(UriComponents.PathAndQuery, UriFormat.Unescaped);
-            var cultureEscaped = Uri.EscapeDataString(selectedCulture.Name);
-            var uriEscaped = Uri.EscapeDataString(uri);
-    
-            Navigation.NavigateTo(
-                $"Culture/Set?culture={cultureEscaped}&redirectUri={uriEscaped}",
-                forceLoad: true);
-        }
-    }
-}
-```
-
-:::moniker-end
 
 Add the `CultureSelector` component to the `MainLayout` component. 
 
-:::moniker range=">= aspnetcore-8.0"
 
 In the header markup of `Components/Layout/MainLayout.razor`:
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-In the header markup of `Shared/MainLayout.razor`:
-
-:::moniker-end
 
 ```razor
 <CultureSelector />
@@ -1107,7 +780,6 @@ In the header markup of `Shared/MainLayout.razor`:
 
 Use the `CultureExample1` component shown in the [Demonstration component](#demonstration-component) section to study how the preceding example works.
 
-:::moniker range=">= aspnetcore-8.0"
 
 The preceding example assumes that the app adopts ***global*** interactivity by specifying the Interactive Server render mode on the `Routes` component in the `App` component (`Components/App.razor`):
 
@@ -1129,9 +801,7 @@ If the app adopts ***per-page/component*** interactivity and only server-side co
   <CultureSelector @rendermode="InteractiveServer" />
   ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Dynamically set the culture in a Blazor Web App by user preference
 
@@ -1190,16 +860,8 @@ CultureInfo.DefaultThreadCurrentUICulture = culture;
 await host.RunAsync();
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
 
-> [!NOTE]
-> In .NET 9 or earlier, standalone Blazor WebAssembly apps load UI globalization resources based on <xref:System.Globalization.CultureInfo.DefaultThreadCurrentCulture?displayProperty=nameWithType>. If you want to additionally load globalization data for your localization culture defined by <xref:System.Globalization.CultureInfo.DefaultThreadCurrentUICulture?displayProperty=nameWithType>, [upgrade the app to .NET 10 or later](../migration/index.md).
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 Add the following `CultureSelector` component to the `.Client` project in a `Shared` folder. If a `Shared` folder doesn't exist in the `.Client` project, create one to hold shared components. 
 
@@ -1416,7 +1078,7 @@ Add the [`Microsoft.Extensions.Localization` package](https://www.nuget.org/pack
 
 [!INCLUDE[](~/includes/package-reference.md)]
 
-Server-side apps are localized using [localization middleware](../fundamentals/localization.md#localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
+Server-side apps are localized using [localization middleware](../fundamentals/localization/select-language-culture.md#configure-localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
 
 In the server project's `Program` file where services are registered:
 
@@ -1511,7 +1173,6 @@ app.MapGet("/Culture/Set", (string? culture, string redirectUri = "/",
 > [!WARNING]
 > Use the <xref:Microsoft.AspNetCore.Http.Results.LocalRedirect*> result, as shown in the preceding example, to prevent open redirect attacks. For more information, see [Prevent open redirect attacks in ASP.NET Core](../security/preventing-open-redirects.md).
 
-:::moniker-end
 
 ## Localization
 
@@ -1521,7 +1182,6 @@ If the app doesn't already support dynamic culture selection, add the [`Microsof
 
 ### Client-side localization
 
-:::moniker range=">= aspnetcore-5.0"
 
 Set the `BlazorWebAssemblyLoadAllGlobalizationData` property to `true` in the app's project file (`.csproj`):
 
@@ -1531,7 +1191,6 @@ Set the `BlazorWebAssemblyLoadAllGlobalizationData` property to `true` in the ap
 </PropertyGroup>
 ```
 
-:::moniker-end
 
 In the `Program` file, add namespace the namespace for <xref:System.Globalization?displayProperty=fullName> to the top of the file:
 
@@ -1547,11 +1206,10 @@ builder.Services.AddLocalization();
 
 ### Server-side localization
 
-Use [localization middleware](../fundamentals/localization.md#localization-middleware) to set the app's culture.
+Use [localization middleware](../fundamentals/localization/select-language-culture.md#configure-localization-middleware) to set the app's culture.
 
 If the app doesn't already support dynamic culture selection:
 
-:::moniker range=">= aspnetcore-6.0"
 
 * Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
 * Specify the app's default and supported cultures in the `Program` file. The following example configures supported cultures for United States English and Costa Rican Spanish.
@@ -1560,21 +1218,12 @@ If the app doesn't already support dynamic culture selection:
 builder.Services.AddLocalization();
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 Place localization middleware before any middleware that might check the request culture. Generally, place the middleware immediately before calling <xref:Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions.MapRazorComponents*>:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Immediately after routing middleware (<xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting*>) is added to the processing pipeline:
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 var supportedCultures = new[] { "en-US", "es-CR" };
@@ -1588,34 +1237,7 @@ app.UseRequestLocalization(localizationOptions);
 
 For information on ordering the localization middleware in the middleware pipeline, see [ASP.NET Core middleware](../fundamentals/middleware/index.md#middleware-order).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-* Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
-* Specify the app's default and supported cultures in `Startup.Configure` (`Startup.cs`). The following example configures supported cultures for United States English and Costa Rican Spanish.
-
-In `Startup.ConfigureServices` (`Startup.cs`):
-
-```csharp
-services.AddLocalization();
-```
-
-In `Startup.Configure` immediately after routing middleware (<xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting*>) is added to the processing pipeline:
-
-```csharp
-var supportedCultures = new[] { "en-US", "es-CR" };
-var localizationOptions = new RequestLocalizationOptions()
-    .SetDefaultCulture(supportedCultures[0])
-    .AddSupportedCultures(supportedCultures)
-    .AddSupportedUICultures(supportedCultures);
-
-app.UseRequestLocalization(localizationOptions);
-```
-
-For information on ordering the localization middleware in the middleware pipeline of `Startup.Configure`, see [ASP.NET Core middleware](../fundamentals/middleware/index.md#middleware-order).
-
-:::moniker-end
 
 If the app should localize resources based on storing a user's culture setting, use a localization culture cookie. Use of a cookie ensures that the WebSocket connection can correctly propagate the culture. If localization schemes are based on the URL path or query string, the scheme might not be able to work with [WebSockets](../fundamentals/websockets.md), thus fail to persist the culture. Therefore, the recommended approach is to use a localization culture cookie. See the [Dynamically set the server-side culture by user preference](#dynamically-set-the-server-side-culture-by-user-preference) section of this article to see an example Razor expression that persists the user's culture selection.
 
@@ -1826,7 +1448,6 @@ Add the namespace for <xref:Microsoft.Extensions.Localization?displayProperty=fu
 
 Optionally, add a menu item for the `CultureExample2` component to the navigation in the `NavMenu` component (`NavMenu.razor`).
 
-:::moniker range=">= aspnetcore-5.0"
 
 ## WebAssembly culture provider reference source
 
@@ -1834,7 +1455,6 @@ To further understand how the Blazor framework processes localization, see the [
 
 [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
 
-:::moniker-end
 
 ## Shared resources
 

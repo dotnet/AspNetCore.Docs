@@ -207,7 +207,7 @@ To test the preceding code, add the following endpoint to populate the database 
 
 [!code-csharp[](~/fundamentals/minimal-apis/bindingArrays/samples/todo/Program.cs?name=snippet_batch)]
 
-Use an API testing tool like [`HttpRepl`](../../../web-api/http-repl/index.md) to pass the following data to the previous endpoint:
+Use an API testing tool to pass the following data to the previous endpoint:
 
 [!code-csharp[](~/fundamentals/minimal-apis/bindingArrays/samples/todo/Program.cs?name=batch_post_payload)]
 

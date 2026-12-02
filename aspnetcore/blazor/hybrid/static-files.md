@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor Hybrid static files
 description: Learn how to consume static asset files in Blazor Hybrid apps.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor Hybrid static files
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes how to consume static asset files in Blazor Hybrid apps.
 

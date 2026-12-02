@@ -1,12 +1,12 @@
 ---
 title: Use gRPC in browser apps
 description: Learn the options available to make ASP.NET Core gRPC services callable from browser apps.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/04/2022
 ---
 # Use gRPC in browser apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 

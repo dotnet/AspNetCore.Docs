@@ -1,12 +1,12 @@
 ---
 title: Migrate gRPC from C-core to gRPC for .NET
 description: Learn how to move an existing C-core based gRPC app to run on top of gRPC for .NET.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/18/2022
 ---
 # Migrate gRPC from C-core to gRPC for .NET
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Due to the implementation of the underlying stack, not all features work in the same way between [C-core-based gRPC](https://grpc.io/blog/grpc-stacks) apps and gRPC for .NET. This document highlights the key differences for migrating between the two stacks.
 
@@ -112,13 +112,8 @@ For more information on gRPC logging and diagnostics, see [Logging and diagnosti
 
 ## HTTPS
 
-:::moniker range=">= aspnetcore-5.0"
 C-core-based apps configure HTTPS through the [Server.Ports property](https://grpc.io/grpc/csharp/api/Grpc.Core.Server.html#Grpc_Core_Server_Ports). A similar concept is used to configure servers in ASP.NET Core. For example, Kestrel uses [endpoint configuration](../fundamentals/servers/kestrel/endpoints.md) for this functionality.
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-C-core-based apps configure HTTPS through the [Server.Ports property](https://grpc.io/grpc/csharp/api/Grpc.Core.Server.html#Grpc_Core_Server_Ports). A similar concept is used to configure servers in ASP.NET Core. For example, Kestrel uses [endpoint configuration](../fundamentals/servers/kestrel.md#endpoint-configuration) for this functionality.
-:::moniker-end
 
 ## gRPC Interceptors
 

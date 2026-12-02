@@ -2,7 +2,7 @@
 title: Build a Blazor movie database app (Overview)
 description: This tutorial explains the basics of building a Blazor Web App with a database, Entity Framework (EF) Core, and user interactivity.
 ms.date: 11/11/2025
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ---
 # Build a Blazor movie database app (Overview)
 

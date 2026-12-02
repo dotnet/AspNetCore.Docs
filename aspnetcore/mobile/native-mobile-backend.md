@@ -2,6 +2,7 @@
 title: Create backend services for native mobile apps with ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to create backend services using ASP.NET Core MVC to support native mobile apps.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/12/2026
 ---
 # Create backend services for native mobile apps with ASP.NET Core

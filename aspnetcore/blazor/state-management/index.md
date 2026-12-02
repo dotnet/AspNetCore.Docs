@@ -1,7 +1,7 @@
 ---
 title: ASP.NET Core Blazor state management overview
 description: Learn how to persist user data (state) in Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor state management overview
@@ -169,11 +169,9 @@ Use [cascading values and parameters](../components/cascading-values-and-paramet
 * To consume state across many components.
 * If there's just one top-level state object to persist.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Root-level cascading values with a <xref:Microsoft.AspNetCore.Components.CascadingValueSource`1> permit Razor component subscriber notifications of changed cascading values. For more information and a working example, see the `NotifyingDalek` example in [ASP.NET Core Blazor cascading values and parameters](../components/cascading-values-and-parameters.md#root-level-cascading-values-with-notifications).
 
-:::moniker-end
 
 ## Support state modifications from outside Blazor's synchronization context
 
