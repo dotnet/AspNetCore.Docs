@@ -79,7 +79,7 @@ The following test class, `BasicTests`, uses the `WebApplicationFactory` to boot
 
 :::zone-end
 
-By default, non-essential cookies aren't preserved across requests when the [General Data Protection Regulation consent policy](../security/gdpr.md) is enabled. To preserve non-essential cookies, such as those used by the TempData provider, mark them as essential in your tests. For instructions on marking a cookie as essential, see [Essential cookies](../security/gdpr.md#essential-cookies).
+By default, non-essential cookies aren't preserved across requests when the [General Data Protection Regulation consent policy](../security/gdpr.md) is enabled. To preserve non-essential cookies, such as those used by the TempData provider, mark them as essential in your tests. For more information, see [General Data Protection Regulation (GDPR) support in ASP.NET Core](../security/gdpr.md).
 
 <a name="asap7"></a>
 

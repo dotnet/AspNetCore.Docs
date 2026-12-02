@@ -24,7 +24,7 @@ Collect the following information:
     1. After the **Event Viewer** opens, expand **Windows Logs** > **Application** in the sidebar.
 * ASP.NET Core Module stdout and debug log entries.
   * Azure App Service: See [Troubleshoot ASP.NET Core on Azure App Service and IIS](../test/troubleshoot-azure-iis.md).
-  * IIS: Follow the instructions in the [Log creation and redirection](aspnet-core-module.md#log-creation-and-redirection) and [Enhanced diagnostic logs](iis/logging-and-diagnostics.md#enhanced-diagnostic-logs) sections of the ASP.NET Core Module article.
+  * IIS: Follow the instructions in the [Log creation and redirection](iis/logging-and-diagnostics.md) and [Enhanced diagnostic logs](iis/logging-and-diagnostics.md#enhanced-diagnostic-logs) sections of the ASP.NET Core Module article.
 
 Compare error information to the following common errors. If a match is found, follow the troubleshooting advice.
 
@@ -38,7 +38,7 @@ The list of errors in this article isn't exhaustive. If you encounter an error n
 
 Troubleshooting:
 
-Non-OS files in the **C:\Windows\SysWOW64\inetsrv** directory aren't preserved during an OS upgrade. If the ASP.NET Core Module is installed prior to an OS upgrade and then any app pool is run in 32-bit mode after an OS upgrade, this issue is encountered. After an OS upgrade, repair the ASP.NET Core Module. See [Install the .NET Hosting bundle](iis/index.md#install-the-net-hosting-bundle). Select **Repair** when the installer is run.
+Non-OS files in the **C:\Windows\SysWOW64\inetsrv** directory aren't preserved during an OS upgrade. If the ASP.NET Core Module is installed prior to an OS upgrade and then any app pool is run in 32-bit mode after an OS upgrade, this issue is encountered. After an OS upgrade, repair the ASP.NET Core Module. See [Install the .NET Hosting bundle](iis/hosting-bundle.md#install-the-net-hosting-bundle). Select **Repair** when the installer is run.
 
 ## Missing site extension, 32-bit (x86) and 64-bit (x64) site extensions installed, or wrong process bitness set
 
@@ -121,7 +121,7 @@ Troubleshooting:
 
 Troubleshooting:
 
-Confirm that the proper role and features are enabled. See [IIS Configuration](iis/index.md#iis-configuration).
+Confirm that the proper role and features are enabled. See [IIS Configuration](iis/advanced.md#iis-configuration).
 
 ## Incorrect website physical path or app missing
 
@@ -149,13 +149,13 @@ Check the IIS website **Basic Settings** and the physical app folder. Confirm th
 
 Troubleshooting:
 
-* Confirm that the proper role is enabled. See [IIS Configuration](iis/index.md#iis-configuration).
+* Confirm that the proper role is enabled. See [IIS Configuration](iis/advanced.md#iis-configuration).
 
 * Open **Programs & Features** or **Apps & features** and confirm that **Windows Server Hosting** is installed. If **Windows Server Hosting** isn't present in the list of installed programs, download and install the .NET Hosting Bundle.
 
   [Current .NET Hosting Bundle installer (direct download)](https://dotnet.microsoft.com/permalink/dotnetcore-current-windows-runtime-bundle-installer)
 
-  For more information, see [Install the .NET Hosting Bundle](iis/index.md#install-the-net-hosting-bundle).
+  For more information, see [Install the .NET Hosting Bundle](iis/hosting-bundle.md#install-the-net-hosting-bundle).
 
 * Make sure that the **Application Pool** > **Process Model** > **Identity** is set to **ApplicationPoolIdentity** or the custom identity has the correct permissions to access the app's deployment folder.
 
@@ -193,7 +193,7 @@ Troubleshooting:
 
   [Current .NET Hosting Bundle installer (direct download)](https://dotnet.microsoft.com/permalink/dotnetcore-current-windows-runtime-bundle-installer)
 
-  For more information, see [Install the .NET Hosting Bundle](iis/index.md#install-the-net-hosting-bundle).
+  For more information, see [Install the .NET Hosting Bundle](iis/hosting-bundle.md#install-the-net-hosting-bundle).
 
   If a specific runtime is required, download the runtime from the [.NET Downloads](https://dotnet.microsoft.com/download/dotnet) page and install it on the system. Complete the installation by restarting the system or restarting IIS by executing **net stop was /y** followed by **net start w3svc** from a command prompt.
 
@@ -271,7 +271,7 @@ The parent app's `<system.webServer>` section of *web.config* is placed inside o
 
 Troubleshooting:
 
-* The `stdoutLogFile` path specified in the `<aspNetCore>` element of *web.config* doesn't exist. For more information, see [ASP.NET Core Module: Log creation and redirection](aspnet-core-module.md#log-creation-and-redirection).
+* The `stdoutLogFile` path specified in the `<aspNetCore>` element of *web.config* doesn't exist. For more information, see [ASP.NET Core Module: Log creation and redirection](iis/logging-and-diagnostics.md).
 
 * The app pool user doesn't have write access to the stdout log path.
 

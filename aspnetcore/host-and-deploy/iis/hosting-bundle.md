@@ -58,7 +58,7 @@ To obtain an earlier version of the installer:
    * `OPT_NO_SHARED_CONFIG_CHECK=1`: Disable the check for using an IIS Shared Configuration when the shared configuration (`applicationHost.config`) is on the same machine as the IIS installation. *Only available for ASP.NET Core 2.2 or later Hosting Bundler installers.* For more information, see [Advanced configuration](advanced.md#aspnet-core-module-with-an-iis-shared-configuration).
 
 > [!NOTE]
-> For information on IIS Shared Configuration, see [ASP.NET Core Module with IIS Shared Configuration](../aspnet-core-module.md#aspnet-core-module-with-an-iis-shared-configuration).
+> For information on IIS Shared Configuration, see [ASP.NET Core Module with IIS Shared Configuration](advanced.md#aspnet-core-module-with-an-iis-shared-configuration).
 
 > [!NOTE]
 > When running the Hosting Bundle installer with options set, the value for each option is saved in the registry. Subsequent installs from the same Major.Minor version band use the same options, unless another set of options is explicitly passed from the command line. If the first install of the hosting bundle has no options passed, each option gets a default value of `0` written in to the registry. A value of `0` implies that the option is off, meaning the user is not opting out of the given component.

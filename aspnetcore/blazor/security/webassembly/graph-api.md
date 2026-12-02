@@ -903,7 +903,7 @@ In the preceding example, the `GraphAuthorizationMessageHandler` <xref:System.Ne
 
 * [Utility base component classes to manage a DI scope](../../fundamentals/dependency-injection.md#utility-base-component-classes-to-manage-a-di-scope)
 * [Detect client-side transient disposables](../../fundamentals/dependency-injection.md#detect-client-side-transient-disposables)
-* [`DelegatingHandler` instances](../../../fundamentals/http-requests.md#outgoing-request-middleware)
+* [`DelegatingHandler` instances](../../../fundamentals/http-requests.md#use-outgoing-request-middleware)
 
 A trailing slash (`/`) on the base address is required. In the preceding code, the third argument to `string.Join` is `string.Empty` to ensure the trailing slash is present: `https://graph.microsoft.com/v1.0/`.
 

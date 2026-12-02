@@ -8,7 +8,7 @@ ms.date: 10/17/2019
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-`dotnet-grpc` is a .NET Global Tool for managing [Protobuf (`.proto`)](basics.md#proto-file) references within a .NET gRPC project. The tool can be used to add, refresh, remove, and list Protobuf references.
+`dotnet-grpc` is a .NET Global Tool for managing [Protobuf (`.proto`)](basics.md#review-the-proto-file) references within a .NET gRPC project. The tool can be used to add, refresh, remove, and list Protobuf references.
 
 ## Installation
 

@@ -223,13 +223,11 @@ For examples, see the following resources:
 
 
 
-For more information, see [ASP.NET Core Blazor WebAssembly additional security scenarios](additional-scenarios.md#prerendering-with-authentication).
+For more information, see [Prerender ASP.NET Core Razor components](../../components/prerender.md).
 
 ## Azure App Service on Linux with Identity Server
 
 Specify the issuer explicitly when deploying to Azure App Service on Linux with Identity Server.
-
-For more information, see [Use Identity to secure a Web API backend for SPAs](../../../security/authentication/identity-api-authorization.md#azure-app-service-on-linux).
 
 ## Windows Authentication
 
@@ -324,6 +322,6 @@ For more information, see the following resources:
 * [Configure ASP.NET Core to work with proxy servers and load balancers](../../../host-and-deploy/proxy-load-balancer.md)
   * Using forwarded headers middleware to preserve HTTPS scheme information across proxy servers and internal networks.
   * Additional scenarios and use cases, including manual scheme configuration, request path changes for correct request routing, and forwarding the request scheme for Linux and non-IIS reverse proxies.
-* [Prerendering with authentication](additional-scenarios.md#prerendering-with-authentication)
+* [Prerender ASP.NET Core Razor components](../../components/prerender.md)
 * [WebAssembly: Security](https://webassembly.org/docs/security/)
 * [WebAssembly Specification: Security Considerations](https://webassembly.github.io/spec/core/intro/introduction.html#security-considerations)

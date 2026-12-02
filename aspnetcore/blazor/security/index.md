@@ -246,7 +246,7 @@ Only for Interactive Server solutions, `IdentityRevalidatingAuthenticationStateP
 
 Blazor Identity depends on <xref:Microsoft.EntityFrameworkCore.DbContext> instances not [created by a factory](../blazor-ef-core.md#new-dbcontext-instances), which is intentional because <xref:Microsoft.EntityFrameworkCore.DbContext> is sufficient for the project template's Identity components to render statically without supporting interactivity.
 
-For a description on how global interactive render modes are applied to non-Identity components while at the same time enforcing static SSR for the Identity components, see [ASP.NET Core Blazor render modes](../components/render-modes.md#area-folder-of-static-ssr-components).
+For a description on how global interactive render modes are applied to non-Identity components while at the same time enforcing static SSR for the Identity components, see [ASP.NET Core Blazor render modes](../components/render-modes.md#static-ssr-pages-in-an-interactive-app).
 
 For more information on persisting prerendered state, see [ASP.NET Core Blazor prerendered state persistence](../state-management/prerendered-state-persistence.md).
 
@@ -301,7 +301,7 @@ To store additional claims from external providers, see [Persist additional clai
 
 ### Azure App Service on Linux with Identity Server
 
-Specify the issuer explicitly when deploying to Azure App Service on Linux with Identity Server. For more information, see [Use Identity to secure a Web API backend for SPAs](../../security/authentication/identity-api-authorization.md#azure-app-service-on-linux).
+Specify the issuer explicitly when deploying to Azure App Service on Linux with Identity Server.
 
 ### Inject `AuthenticationStateProvider` for services scoped to a component
 

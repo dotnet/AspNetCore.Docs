@@ -62,7 +62,7 @@ In general, we recommend using a pattern like [blue-green deployments](https://w
 
 ## Optional client certificates
 
-For information on apps that must protect a subset of the app with a certificate, see [Optional client certificates](../../security/authentication/certauth.md#optional-client-certificates).
+For information on apps that must protect a subset of the app with a certificate, see [Optional client certificates](../../security/authentication/certauth.md#use-optional-client-certificates).
 
 ## Additional resources
 

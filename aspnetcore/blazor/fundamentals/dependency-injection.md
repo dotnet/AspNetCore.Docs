@@ -134,9 +134,6 @@ var builder = WebApplication.CreateBuilder(args);
 Client.Program.ConfigureCommonServices(builder.Services);
 ```
 
-For an example of this approach, see [ASP.NET Core Blazor WebAssembly additional security scenarios](../security/webassembly/additional-scenarios.md#prerendering-with-authentication).
-
-
 ## Client-side services that fail during prerendering
 
 *This section only applies to WebAssembly components in Blazor Web Apps.*

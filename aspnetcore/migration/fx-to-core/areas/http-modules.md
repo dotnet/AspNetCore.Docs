@@ -64,7 +64,7 @@ In addition to modules, you can add handlers for the life cycle events to your `
 
 * Order of middleware for responses is the reverse from that for requests, while order of modules is the same for requests and responses
 
-* See [Create a middleware pipeline with IApplicationBuilder](../../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-iapplicationbuilder)
+* See [Create a middleware pipeline with `WebApplication`](../../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-webapplication)
 
 ![Authorization middleware short-circuits a request for a user who isn't authorized. A request for the Index page is permitted and processed by MVC middleware. A request for a sales report is permitted and processed by a custom report middleware.](_static/middleware.png)
 
@@ -104,7 +104,7 @@ HTTP modules are typically added to the request pipeline using *Web.config*:
 
 [!code-xml[](./samples/Asp.Net4/Asp.Net4/Web.config?highlight=6&range=1-3,32-33,36,43,50,101)]
 
-Convert this by [adding your new middleware](../../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-iapplicationbuilder) to the request pipeline in your `Startup` class:
+Convert this by [adding your new middleware](../../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-webapplication) to the request pipeline in your `Startup` class:
 
 [!code-csharp[](./samples/Asp.Net.Core/Startup.cs?name=snippet_Configure&highlight=16)]
 

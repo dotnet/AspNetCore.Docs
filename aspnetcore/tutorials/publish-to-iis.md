@@ -19,7 +19,7 @@ This tutorial covers the following subjects:
 ## Prerequisites
 
 * [.NET SDK](/dotnet/core/sdk) installed on the development machine.
-* Windows Server configured with the **Web Server (IIS)** server role. If your server isn't configured to host websites with IIS, follow the guidance in the *IIS configuration* section of the [Host ASP.NET Core on Windows with IIS](../host-and-deploy/iis/index.md#iis-configuration) article and then return to this tutorial.
+* Windows Server configured with the **Web Server (IIS)** server role. If your server isn't configured to host websites with IIS, follow the guidance in the *IIS configuration* section of the [Host ASP.NET Core on Windows with IIS](../host-and-deploy/iis/advanced.md#iis-configuration) article and then return to this tutorial.
 
 > [!WARNING]
 > **IIS configuration and website security involve concepts that aren't covered by this tutorial.** Consult the IIS guidance in the [Microsoft IIS documentation](https://www.iis.net/) and the [ASP.NET Core article on hosting with IIS](../host-and-deploy/iis/index.md) before hosting production apps on IIS.

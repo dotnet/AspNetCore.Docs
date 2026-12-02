@@ -343,7 +343,7 @@ If the key ring is stored in memory when the app restarts:
 
 * All cookie-based authentication tokens are invalidated.
 * Users are required to sign in again on their next request.
-* Any data protected with the key ring can no longer be decrypted. This may include [CSRF tokens](../security/anti-request-forgery.md#aspnet-core-antiforgery-configuration) and [ASP.NET Core MVC TempData cookies](../fundamentals/app-state.md#tempdata).
+* Any data protected with the key ring can no longer be decrypted. This may include [CSRF tokens](../security/anti-request-forgery.md#antiforgery-in-aspnet-core) and [ASP.NET Core MVC TempData cookies](../fundamentals/app-state.md#tempdata).
 
 To configure data protection to persist and encrypt the key ring, see:
 
@@ -448,7 +448,7 @@ The [dotnet run](/dotnet/core/tools/dotnet-run) command uses the app's `Properti
 
 Configure the app to use a certificate in development for the `dotnet run` command or development environment (<kbd>F5</kbd> or <kbd>Ctrl</kbd>+<kbd>F5</kbd> in Visual Studio Code) using one of the following approaches:
 
-* [Replace the default certificate from configuration](../fundamentals/servers/kestrel/endpoints.md#configuration) (*Recommended*)
+* [Replace the default certificate from configuration](../fundamentals/servers/kestrel/endpoints.md#configure-https-in-appsettingsjson) (*Recommended*)
 * [KestrelServerOptions.ConfigureHttpsDefaults](../fundamentals/servers/kestrel/endpoints.md#configurehttpsdefaults)
 
 **Configure the reverse proxy for secure (HTTPS) client connections**

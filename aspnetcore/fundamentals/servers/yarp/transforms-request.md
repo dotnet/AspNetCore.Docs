@@ -614,4 +614,4 @@ As the inbound and outbound connections are independent, there needs to be a way
 
 Servers do minimal validation on the incoming client certificate by default. The certificate should be validated either in the proxy or the destination, see the [client certificate auth](../../../security/authentication/certauth.md) docs for details.
 
-This transform will only apply if the client certificate is already present on the connection. See the [optional certs doc](../../../security/authentication/certauth.md#optional-client-certificates) if it needs to be requested from the client on a per-route basis.
+This transform will only apply if the client certificate is already present on the connection. See the [optional certs doc](../../../security/authentication/certauth.md#use-optional-client-certificates) if it needs to be requested from the client on a per-route basis.

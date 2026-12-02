@@ -132,9 +132,9 @@ If you haven't already done so, enable IIS to host ASP.NET Core apps. For more i
 
 Enable the IIS Role Service for Windows Authentication. For more information, see [Enable Windows Authentication in IIS Role Services (see Step 2)](../../host-and-deploy/iis/advanced.md#iis-configuration).
 
-[IIS integration middleware](../../host-and-deploy/iis/index.md#enable-the-iisintegration-components) is configured to automatically authenticate requests by default. For more information, see [Host ASP.NET Core on Windows with IIS: IIS options (AutomaticAuthentication)](../../host-and-deploy/iis/index.md#iis-options).
+[IIS integration middleware](../../host-and-deploy/iis/out-of-process-hosting.md#enable-the-iisintegration-components) is configured to automatically authenticate requests by default. For more information, see [Host ASP.NET Core on Windows with IIS: IIS options (AutomaticAuthentication)](../../host-and-deploy/iis/out-of-process-hosting.md#enable-the-iisintegration-components).
 
-The ASP.NET Core Module is configured to forward the Windows Authentication token to the app by default. For more information, see [ASP.NET Core Module configuration reference: Attributes of the aspNetCore element](../../host-and-deploy/aspnet-core-module.md#attributes-of-the-aspnetcore-element).
+The ASP.NET Core Module is configured to forward the Windows Authentication token to the app by default. For more information, see [ASP.NET Core Module configuration reference: Attributes of the aspNetCore element](../../host-and-deploy/iis/web-config.md#attributes-of-the-aspnetcore-element).
 
 Use **either** of the following approaches:
 
@@ -302,7 +302,7 @@ When both Windows Authentication and anonymous access are enabled, use the [`[Au
 
 ## Impersonation
 
-ASP.NET Core doesn't implement impersonation. Apps run with the app's identity for all requests, using app pool or process identity. If the app should perform an action on behalf of a user, use <xref:System.Security.Principal.WindowsIdentity.RunImpersonated*?displayProperty=nameWithType> or <xref:System.Security.Principal.WindowsIdentity.RunImpersonatedAsync*> in a [terminal inline middleware](../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-iapplicationbuilder) in `Program.cs`. Run a single action in this context and then close the context.
+ASP.NET Core doesn't implement impersonation. Apps run with the app's identity for all requests, using app pool or process identity. If the app should perform an action on behalf of a user, use <xref:System.Security.Principal.WindowsIdentity.RunImpersonated*?displayProperty=nameWithType> or <xref:System.Security.Principal.WindowsIdentity.RunImpersonatedAsync*> in a [terminal inline middleware](../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-webapplication) in `Program.cs`. Run a single action in this context and then close the context.
 
 [!code-csharp[](windowsauth/samples/WebRPwinAuth/Program.cs?name=snippet_imp&highlight=10-19)]
 

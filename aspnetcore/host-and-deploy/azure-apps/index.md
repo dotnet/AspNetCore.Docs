@@ -71,7 +71,7 @@ App settings in the Azure portal permit you to set environment variables for the
 
 ## Proxy server and load balancer scenarios
 
-The [IIS integration middleware](../iis/index.md#enable-the-iisintegration-components), which configures forwarded headers middleware when hosting [out-of-process](../iis/index.md#out-of-process-hosting-model), and the ASP.NET Core Module are configured to forward the scheme (HTTP/HTTPS) and the remote IP address where the request originated. Additional configuration might be required for apps hosted behind additional proxy servers and load balancers. For more information, see [Configure ASP.NET Core to work with proxy servers and load balancers](../proxy-load-balancer.md).
+The [IIS integration middleware](../iis/out-of-process-hosting.md#enable-the-iisintegration-components), which configures forwarded headers middleware when hosting [out-of-process](../iis/out-of-process-hosting.md), and the ASP.NET Core Module are configured to forward the scheme (HTTP/HTTPS) and the remote IP address where the request originated. Additional configuration might be required for apps hosted behind additional proxy servers and load balancers. For more information, see [Configure ASP.NET Core to work with proxy servers and load balancers](../proxy-load-balancer.md).
 
 ## Monitoring and logging
 

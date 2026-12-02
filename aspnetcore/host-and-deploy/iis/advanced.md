@@ -103,7 +103,7 @@ If the Data Protection key ring is stored in memory when the app restarts:
 
 * All cookie-based authentication tokens are invalidated.
 * Users are required to sign in again on their next request.
-* Any data protected with the key ring can no longer be decrypted. This might include [CSRF tokens](../../security/anti-request-forgery.md#aspnet-core-antiforgery-configuration) and [ASP.NET Core MVC TempData cookies](../../fundamentals/app-state.md#tempdata).
+* Any data protected with the key ring can no longer be decrypted. This might include [CSRF tokens](../../security/anti-request-forgery.md#antiforgery-in-aspnet-core) and [ASP.NET Core MVC TempData cookies](../../fundamentals/app-state.md#tempdata).
 
 To configure data protection under IIS to persist the key ring, use **one** of the following approaches:
 

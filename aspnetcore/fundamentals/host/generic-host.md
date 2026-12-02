@@ -79,7 +79,7 @@ The <xref:Microsoft.Extensions.Hosting.GenericHostBuilderExtensions.ConfigureWeb
 
 * Adds [Forwarded Headers middleware](../../host-and-deploy/proxy-load-balancer.md#forwarded-headers) if the `ASPNETCORE_FORWARDEDHEADERS_ENABLED` property is set to `true`.
 
-* Enables IIS integration. For the IIS default options, see [Host ASP.NET Core on Windows with IIS](../../host-and-deploy/iis/index.md#iis-options).
+* Enables IIS integration. For the IIS default options, see [Host ASP.NET Core on Windows with IIS](../../host-and-deploy/iis/out-of-process-hosting.md#enable-the-iisintegration-components).
 
 For information on how to override default builder settings, see [Configure settings for all app types](#configure-settings-for-all-app-types) and [Configure settings for web apps](#configure-settings-for-web-apps) later in this article.
 

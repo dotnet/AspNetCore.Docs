@@ -149,10 +149,10 @@ A `launchSettings.json` file provides configuration when launching an app with `
 * [HTTP.sys](httpsys.md#http2-support)
   * Windows Server 2016/Windows 10 or later
   * Target framework: Not applicable to HTTP.sys deployments.
-* [IIS (in-process)](../../host-and-deploy/iis/index.md#http2-support)
+* [IIS (in-process)](../../host-and-deploy/iis/protocols.md)
   * Windows Server 2016/Windows 10 or later; IIS 10 or later
   * Target framework: .NET Core 2.2 or later
-* [IIS (out-of-process)](../../host-and-deploy/iis/index.md#http2-support)
+* [IIS (out-of-process)](../../host-and-deploy/iis/protocols.md)
   * Windows Server 2016/Windows 10 or later; IIS 10 or later
   * Public-facing edge server connections use HTTP/2, but the reverse proxy connection to Kestrel uses HTTP/1.1.
   * Target framework: Not applicable to IIS out-of-process deployments.

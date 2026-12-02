@@ -442,7 +442,7 @@ The `BlazorWebAppCallWebApi` [sample app](#sample-apps) demonstrates calling a w
 
 For an example of how to access a service in outgoing request middleware using either an application scope handler or a circuit activity handler, see [ASP.NET Core Blazor additional server-side security scenarios](security/additional-scenarios.md#access-authenticationstateprovider-in-outgoing-request-middleware).
 
-For more information on <xref:System.Net.Http.DelegatingHandler> instances, see [HTTP requests with IHttpClientFactory - ASP.NET Core](../fundamentals/http-requests.md#outgoing-request-middleware).
+For more information on <xref:System.Net.Http.DelegatingHandler> instances, see [HTTP requests with IHttpClientFactory - ASP.NET Core](../fundamentals/http-requests.md#use-outgoing-request-middleware).
 
 
 ## Disposal of `HttpRequestMessage`, `HttpResponseMessage`, and `HttpClient`

@@ -25,7 +25,7 @@ ms.date: 08/15/2022
 
 If an HTTP/2 connection is established, [HttpRequest.Protocol](xref:Microsoft.AspNetCore.Http.HttpRequest.Protocol) reports `HTTP/2`.
 
-Starting with .NET Core 3.0, HTTP/2 is enabled by default. For more information on configuration, see the [Kestrel HTTP/2 limits](options.md#http2-limits) and [ListenOptions.Protocols](endpoints.md#listenoptionsprotocols) sections.
+Starting with .NET Core 3.0, HTTP/2 is enabled by default. For more information on configuration, see the [Kestrel HTTP/2 limits](options.md#http2-limits) and [ListenOptions.Protocols](endpoints.md#configure-http-protocols-in-code) sections.
 
 ## Advanced HTTP/2 features
 

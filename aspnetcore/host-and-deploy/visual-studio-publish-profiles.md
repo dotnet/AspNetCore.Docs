@@ -57,7 +57,7 @@ When selecting the **Publish** button in Visual Studio, or when publishing from 
 * The publish items are computed (the files that are needed to publish).
 * The project is published (the computed files are copied to the publish destination).
 
-When an ASP.NET Core project references `Microsoft.NET.Sdk.Web` in the project file, an `app_offline.htm` file is placed at the root of the web app directory. When the file is present, the ASP.NET Core Module gracefully shuts down the app and serves the `app_offline.htm` file during the deployment. For more information, see the [ASP.NET Core Module configuration reference](aspnet-core-module.md#app_offlinehtm).
+When an ASP.NET Core project references `Microsoft.NET.Sdk.Web` in the project file, an `app_offline.htm` file is placed at the root of the web app directory. When the file is present, the ASP.NET Core Module gracefully shuts down the app and serves the `app_offline.htm` file during the deployment. For more information, see the [ASP.NET Core Module configuration reference](app-offline.md).
 
 ## Basic command-line publishing
 

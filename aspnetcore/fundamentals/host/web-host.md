@@ -53,7 +53,7 @@ The `CreateDefaultBuilder` method performs the following tasks:
 
 * Configures [logging](../logging/index.md) for console and debug output. Logging includes [log filtering](../logging/index.md#apply-log-filter-rules-in-code) rules specified in a Logging configuration section of an _appsettings.json_ or _appsettings.{Environment}.json_ file.
 
-* When the application runs behind IIS with the [ASP.NET Core Module](../../host-and-deploy/aspnet-core-module.md), `CreateDefaultBuilder` enables [IIS Integration](../../host-and-deploy/iis/index.md), which configures the application base address and port. IIS Integration also configures the app to [capture startup errors](#capture-startup-errors). For the IIS default options, see [Host ASP.NET Core on Windows with IIS](../../host-and-deploy/iis/index.md#iis-options).
+* When the application runs behind IIS with the [ASP.NET Core Module](../../host-and-deploy/aspnet-core-module.md), `CreateDefaultBuilder` enables [IIS Integration](../../host-and-deploy/iis/index.md), which configures the application base address and port. IIS Integration also configures the app to [capture startup errors](#capture-startup-errors). For the IIS default options, see [Host ASP.NET Core on Windows with IIS](../../host-and-deploy/iis/out-of-process-hosting.md#enable-the-iisintegration-components).
 
 * Sets the <xref:Microsoft.Extensions.DependencyInjection.ServiceProviderOptions.ValidateScopes> property to `true`, if the application environment is `Development`. For more information, see [Configure scope validation](#configure-scope-validation).
 

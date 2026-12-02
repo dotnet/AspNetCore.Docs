@@ -51,7 +51,7 @@ Perform the following steps:
    * When the app is hosted by IIS, confirm that the app is deployed to the IIS **Physical path** shown in **IIS Manager**'s **Basic Settings**.
 1. Confirm that all of the app's files and folders are deployed by comparing the deployment on the hosting system to the contents of the project's *publish* folder.
 
-For more information on the layout of a published ASP.NET Core app, see [ASP.NET Core directory structure](../host-and-deploy/directory-structure.md). For more information on the *web.config* file, see [ASP.NET Core Module (ANCM) for IIS](../host-and-deploy/aspnet-core-module.md#configuration-with-webconfig).
+For more information on the layout of a published ASP.NET Core app, see [ASP.NET Core directory structure](../host-and-deploy/directory-structure.md). For more information on the *web.config* file, see [ASP.NET Core Module (ANCM) for IIS](../host-and-deploy/iis/web-config.md#configuration-of-aspnet-core-module-with-webconfig).
 
 ### 500 Internal Server Error
 
@@ -141,7 +141,7 @@ To fix this error, run apps in separate IIS application pools.
 
 The out-of-process request handler, *aspnetcorev2_outofprocess.dll*, isn't next to the *aspnetcorev2.dll* file. This indicates a corrupted installation of the [ASP.NET Core Module](../host-and-deploy/aspnet-core-module.md).
 
-To fix this error, repair the installation of the [.NET Hosting Bundle](../host-and-deploy/iis/index.md#install-the-net-hosting-bundle) (for IIS) or Visual Studio (for IIS Express).
+To fix this error, repair the installation of the [.NET Hosting Bundle](../host-and-deploy/iis/hosting-bundle.md#install-the-net-hosting-bundle) (for IIS) or Visual Studio (for IIS Express).
 
 ### 500.37 ANCM Failed to Start Within Startup Time Limit
 
@@ -213,7 +213,7 @@ If an error occurs after the headers are sent, it's too late for the server to s
 
 ### Default startup limits
 
-The [ASP.NET Core Module](../host-and-deploy/aspnet-core-module.md) is configured with a default *startupTimeLimit* of 120 seconds. When left at the default value, an app may take up to two minutes to start before the module logs a process failure. For information on configuring the module, see [Attributes of the aspNetCore element](../host-and-deploy/aspnet-core-module.md#attributes-of-the-aspnetcore-element).
+The [ASP.NET Core Module](../host-and-deploy/aspnet-core-module.md) is configured with a default *startupTimeLimit* of 120 seconds. When left at the default value, an app may take up to two minutes to start before the module logs a process failure. For information on configuring the module, see [Attributes of the aspNetCore element](../host-and-deploy/iis/web-config.md#attributes-of-the-aspnetcore-element).
 
 ## Troubleshoot on Azure App Service
 
@@ -333,7 +333,7 @@ The ASP.NET Core Module stdout log often records useful error messages not found
 
 Disable stdout logging when troubleshooting is complete by setting `stdoutLogEnabled="false"`.
 
-For more information, see [ASP.NET Core Module (ANCM) for IIS](../host-and-deploy/aspnet-core-module.md#log-creation-and-redirection).
+For more information, see [ASP.NET Core Module (ANCM) for IIS](../host-and-deploy/iis/logging-and-diagnostics.md).
 
 <a name="enhanced-diagnostic-logs"></a>
 
@@ -468,7 +468,7 @@ Disable stdout logging when troubleshooting is complete:
 1. Set **stdoutLogEnabled** to `false`.
 1. Save the file.
 
-For more information, see [ASP.NET Core Module (ANCM) for IIS](../host-and-deploy/aspnet-core-module.md#log-creation-and-redirection).
+For more information, see [ASP.NET Core Module (ANCM) for IIS](../host-and-deploy/iis/logging-and-diagnostics.md).
 
 > [!WARNING]
 > Failure to disable the stdout log can lead to app or server failure. There's no limit on log file size or the number of log files created.
@@ -494,7 +494,7 @@ For more information, see [Log creation and redirection with the ASP.NET Core Mo
 
 ### Enable the Developer Exception Page
 
-The `ASPNETCORE_ENVIRONMENT` [environment variable can be added to web.config](../host-and-deploy/aspnet-core-module.md#setting-environment-variables) to run the app in the `Development` environment. As long as the environment isn't overridden in app startup by `UseEnvironment` on the host builder, setting the environment variable allows the [Developer Exception Page](../fundamentals/error-handling.md) to appear when the app is run.
+The `ASPNETCORE_ENVIRONMENT` [environment variable can be added to web.config](../host-and-deploy/iis/web-config.md#set-environment-variables) to run the app in the `Development` environment. As long as the environment isn't overridden in app startup by `UseEnvironment` on the host builder, setting the environment variable allows the [Developer Exception Page](../fundamentals/error-handling.md) to appear when the app is run.
 
 ```xml
 <aspNetCore processPath="dotnet"
@@ -508,7 +508,7 @@ The `ASPNETCORE_ENVIRONMENT` [environment variable can be added to web.config](.
 </aspNetCore>
 ```
 
-Setting the environment variable for `ASPNETCORE_ENVIRONMENT` is only recommended for use on staging and testing servers that aren't exposed to the Internet. Remove the environment variable from the *web.config* file after troubleshooting. For information on setting environment variables in *web.config*, see [environmentVariables child element of aspNetCore](../host-and-deploy/aspnet-core-module.md#setting-environment-variables).
+Setting the environment variable for `ASPNETCORE_ENVIRONMENT` is only recommended for use on staging and testing servers that aren't exposed to the Internet. Remove the environment variable from the *web.config* file after troubleshooting. For information on setting environment variables in *web.config*, see [environmentVariables child element of aspNetCore](../host-and-deploy/iis/web-config.md#set-environment-variables).
 
 ### Obtain data from an app
 
@@ -524,13 +524,13 @@ Obtain and analyze a dump from [Windows Error Reporting (WER)](/windows/desktop/
 
 1. Create a folder to hold crash dump files at `c:\dumps`. The app pool must have write access to the folder.
 1. Run the [EnableDumps PowerShell script](https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/test/troubleshoot-azure-iis/scripts/EnableDumps.ps1):
-   * If the app uses the [in-process hosting model](../host-and-deploy/iis/index.md#in-process-hosting-model), run the script for *w3wp.exe*:
+   * If the app uses the [in-process hosting model](../host-and-deploy/iis/in-process-hosting.md), run the script for *w3wp.exe*:
 
      ```console
      .\EnableDumps w3wp.exe c:\dumps
      ```
 
-   * If the app uses the [out-of-process hosting model](../host-and-deploy/iis/index.md#out-of-process-hosting-model), run the script for *dotnet.exe*:
+   * If the app uses the [out-of-process hosting model](../host-and-deploy/iis/out-of-process-hosting.md), run the script for *dotnet.exe*:
 
      ```console
      .\EnableDumps dotnet.exe c:\dumps
@@ -538,13 +538,13 @@ Obtain and analyze a dump from [Windows Error Reporting (WER)](/windows/desktop/
 
 1. Run the app under the conditions that cause the crash to occur.
 1. After the crash has occurred, run the [DisableDumps PowerShell script](https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/test/troubleshoot-azure-iis/scripts/DisableDumps.ps1):
-   * If the app uses the [in-process hosting model](../host-and-deploy/iis/index.md#in-process-hosting-model), run the script for *w3wp.exe*:
+   * If the app uses the [in-process hosting model](../host-and-deploy/iis/in-process-hosting.md), run the script for *w3wp.exe*:
 
      ```console
      .\DisableDumps w3wp.exe
      ```
 
-   * If the app uses the [out-of-process hosting model](../host-and-deploy/iis/index.md#out-of-process-hosting-model), run the script for *dotnet.exe*:
+   * If the app uses the [out-of-process hosting model](../host-and-deploy/iis/out-of-process-hosting.md), run the script for *dotnet.exe*:
 
      ```console
      .\DisableDumps dotnet.exe
