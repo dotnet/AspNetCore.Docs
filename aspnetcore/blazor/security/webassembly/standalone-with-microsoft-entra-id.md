@@ -1,13 +1,13 @@
 ---
 title: Secure an ASP.NET Core Blazor WebAssembly standalone app with Microsoft Entra ID
 description: Learn how to secure an ASP.NET Core Blazor WebAssembly standalone app with Microsoft Entra ID.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: devx-track-csharp, sfi-ropc-nochange
 ms.date: 11/11/2025
 ---
 # Secure an ASP.NET Core Blazor WebAssembly standalone app with Microsoft Entra ID
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to create a [standalone Blazor WebAssembly app](../../hosting-models.md#blazor-webassembly) that uses [Microsoft Entra ID (ME-ID)](https://azure.microsoft.com/services/active-directory/) for authentication.
 

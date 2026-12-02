@@ -2,7 +2,7 @@
 title: ASP.NET Core SignalR connection troubleshooting
 ai-usage: ai-assisted
 description: ASP.NET Core SignalR connection troubleshooting.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 03/25/2026
 ---
 # Troubleshoot connection errors

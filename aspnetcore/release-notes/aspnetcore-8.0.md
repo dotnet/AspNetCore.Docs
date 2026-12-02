@@ -25,7 +25,7 @@ For more information, see the following articles:
 
 * [ASP.NET Core Blazor fundamentals](../blazor/fundamentals/index.md?view=aspnetcore-8.0&preserve-view=true): New sections on rendering and static/interactive concepts appear at the top of the article.
 * [ASP.NET Core Blazor render modes](../blazor/components/render-modes.md?view=aspnetcore-8.0&preserve-view=true)
-* **Migration coverage**: [Migrate from ASP.NET Core in .NET 7 to .NET 8](../migration/70-to-80.md#blazor)
+* **Migration coverage**: [Migrate from ASP.NET Core in .NET 7 to .NET 8](/previous-versions/aspnet/core/migration/70-to-80#blazor)
 
 Examples throughout the Blazor documentation have been updated for use in Blazor Web Apps. Blazor Server examples remain in content versioned for .NET 7 or earlier.
 
@@ -319,7 +319,7 @@ For more information, see the following resources:
 
 Routing and deep linking for Blazor Server with Yarp work correctly in .NET 8.
 
-For more information, see [Migrate from ASP.NET Core in .NET 7 to .NET 8](../migration/70-to-80.md#drop-blazor-server-with-yarp-routing-workaround).
+For more information, see [Migrate from ASP.NET Core in .NET 7 to .NET 8](/previous-versions/aspnet/core/migration/70-to-80#drop-blazor-server-with-yarp-routing-workaround).
 
 ### Multiple Blazor Web Apps per server project
 
@@ -537,7 +537,7 @@ Starting in .NET 8, the [RequestLocalizationOptions.CultureInfoUseUserOverride](
 
 Explicit binding to form values using the [[FromForm]](xref:Microsoft.AspNetCore.Mvc.FromFormAttribute) attribute is now supported. Parameters bound to the request with `[FromForm]` include an [antiforgery token](../security/anti-request-forgery.md). The antiforgery token is validated when the request is processed.
 
-Inferred binding to forms using the <xref:Microsoft.AspNetCore.Http.IFormCollection>, <xref:Microsoft.AspNetCore.Http.IFormFile>, and <xref:Microsoft.AspNetCore.Http.IFormFileCollection> types is also supported. [OpenAPI](../fundamentals/openapi/aspnetcore-openapi.md) metadata is inferred for form parameters to support integration with [Swagger UI](../tutorials/web-api-help-pages-using-swagger.md).
+Inferred binding to forms using the <xref:Microsoft.AspNetCore.Http.IFormCollection>, <xref:Microsoft.AspNetCore.Http.IFormFile>, and <xref:Microsoft.AspNetCore.Http.IFormFileCollection> types is also supported. [OpenAPI](../fundamentals/openapi/aspnetcore-openapi.md) metadata is inferred for form parameters to support integration with [Swagger UI](/previous-versions/aspnet/core/tutorials/web-api-help-pages-using-swagger).
 
 For more information, see:
 
@@ -587,7 +587,7 @@ Support for [.NET native ahead-of-time (AOT)](/dotnet/core/deploying/native-aot/
 
 ### New project template
 
-The new **ASP.NET Core Web API (Native AOT)** project template (short name `webapiaot`) creates a project with AOT publish enabled. For more information, see [The Web API (Native AOT) template](../fundamentals/native-aot.md#the-web-api-native-aot-template).
+The new **ASP.NET Core Web API (Native AOT)** project template (short name `webapiaot`) creates a project with AOT publish enabled. For more information, see [The Web API (Native AOT) template](../fundamentals/native-aot.md#review-the-web-api-native-aot-template).
 
 ### New `CreateSlimBuilder` method
 
@@ -598,7 +598,7 @@ The <xref:Microsoft.AspNetCore.Builder.WebApplication.CreateSlimBuilder> method 
 * Console logging.
 * Logging configuration.
 
-For more information, see [The `CreateSlimBuilder` method](../fundamentals/native-aot.md#the-createslimbuilder-method).
+For more information, see [The `CreateSlimBuilder` method](../fundamentals/native-aot.md#createslimbuilder-called-for-minimal-app-defaults).
 
 ### New `CreateEmptyBuilder` method
 
@@ -612,7 +612,7 @@ Publishing this code with Native AOT using .NET 8 Preview 7 on a linux-x64 machi
 
 ### Reduced app size with configurable HTTPS support
 
-We've further reduced Native AOT binary size for apps that don't need HTTPS or HTTP/3 support. Not using HTTPS or HTTP/3 is common for apps that run behind a TLS termination proxy (for example, hosted on Azure). The new `WebApplication.CreateSlimBuilder` method omits this functionality by default. It can be added by calling `builder.WebHost.UseKestrelHttpsConfiguration()` for HTTPS or `builder.WebHost.UseQuic()` for HTTP/3. For more information, see [The `CreateSlimBuilder` method](../fundamentals/native-aot.md#the-createslimbuilder-method).
+We've further reduced Native AOT binary size for apps that don't need HTTPS or HTTP/3 support. Not using HTTPS or HTTP/3 is common for apps that run behind a TLS termination proxy (for example, hosted on Azure). The new `WebApplication.CreateSlimBuilder` method omits this functionality by default. It can be added by calling `builder.WebHost.UseKestrelHttpsConfiguration()` for HTTPS or `builder.WebHost.UseQuic()` for HTTP/3. For more information, see [The `CreateSlimBuilder` method](../fundamentals/native-aot.md#createslimbuilder-called-for-minimal-app-defaults).
 
 ### JSON serialization of compiler-generated `IAsyncEnumerable<T>` types
 
@@ -675,7 +675,7 @@ For more information about the <xref:System.Text.Json.JsonSerializerOptions.Type
 
 * [JsonSerializerOptions.TypeInfoResolverChain](https://devblogs.microsoft.com/dotnet/announcing-dotnet-8-preview-4/#jsonserializeroptions-typeinforesolverchain)
 * [Chain source generators](/dotnet/core/whats-new/dotnet-8#chain-source-generators)
-* [Changes to support source generation](../fundamentals/native-aot.md#changes-to-support-source-generation)
+* [Changes to support source generation](../fundamentals/native-aot.md#use-source-generators-and-avoid-reflection)
 
 ### Libraries and Native AOT
 
@@ -840,7 +840,7 @@ For more information, see [Custom authorization policies with \`IAuthorizationRe
 
 ### Securing Swagger UI endpoints
 
-Swagger UI endpoints can now be secured in production environments by calling [`MapSwagger().RequireAuthorization`](xref:Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization*). For more information, see [Securing Swagger UI endpoints](/aspnet/core/tutorials/web-api-help-pages-using-swagger?view=aspnetcore-8.0&preserve-view=true#securing-swagger-ui-endpoints)
+Swagger UI endpoints can now be secured in production environments by calling [`MapSwagger().RequireAuthorization`](xref:Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization*). For more information, see [Securing Swagger UI endpoints](/previous-versions/aspnet/core/tutorials/web-api-help-pages-using-swagger?view=aspnetcore-8.0&preserve-view=true#securing-swagger-ui-endpoints)
 
 ## Miscellaneous
 
@@ -1013,7 +1013,7 @@ var network = new IPNetwork(IPAddress.Parse("2001:db8:3c4d::1"), 128);
 
 ### Redis-based output caching
 
-ASP.NET Core in .NET 8 adds support for using Redis as a distributed cache for output caching. Output caching is a feature that enables an app to cache the output of a Minimal API endpoint, controller action, or Razor Page. For more information, see [Output caching](../performance/caching/output.md#cache-storage).
+ASP.NET Core in .NET 8 adds support for using Redis as a distributed cache for output caching. Output caching is a feature that enables an app to cache the output of a Minimal API endpoint, controller action, or Razor Page. For more information, see [Output caching](../performance/caching/output.md#explore-cache-storage-options).
 
 ### Short-circuit middleware after routing
 

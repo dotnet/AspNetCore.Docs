@@ -1,27 +1,24 @@
 ---
 title: ASP.NET Core Blazor performance best practices
 description: Guidance on ASP.NET Core Blazor metrics and tracing, improving app performance, and avoiding common performance problems.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor performance best practices
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Blazor is optimized for high performance in most realistic application UI scenarios. However, the best performance depends on developers adopting the correct patterns and features.
 
 > [!NOTE]
-> The code examples in this node of articles adopt [nullable reference types (NRTs) and .NET compiler null-state static analysis](../../migration/50-to-60.md#nullable-reference-types-nrts-and-net-compiler-null-state-static-analysis), which are supported in ASP.NET Core in .NET 6 or later.
+> The code examples in this node of articles adopt [nullable reference types (NRTs) and .NET compiler null-state static analysis](/dotnet/csharp/nullable-references), which are supported in ASP.NET Core in .NET 6 or later.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Ahead-of-time (AOT) compilation
 
 Ahead-of-time (AOT) compilation compiles a Blazor app's .NET code directly into native WebAssembly for direct execution by the browser. AOT-compiled apps result in larger apps that take longer to download, but AOT-compiled apps usually provide better runtime performance, especially for apps that execute CPU-intensive tasks. For more information, see [ASP.NET Core Blazor WebAssembly build tools and ahead-of-time (AOT) compilation](../webassembly-build-tools-and-aot.md#ahead-of-time-aot-compilation).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Metrics and tracing
 
@@ -129,5 +126,3 @@ Usages:
 
 * Click to which component caused exception and on which page?
 * In which linked circuit and with what HTTP context it happened?
-
-:::moniker-end

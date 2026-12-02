@@ -21,7 +21,7 @@ For more information, see the introduction and tutorial:
 
 A new ASP.NET Core metapackage includes all of the packages made and supported by the ASP.NET Core and Entity Framework Core teams, along with their internal and 3rd-party dependencies. You no longer need to choose individual ASP.NET Core features by package. All features are included in the [Microsoft.AspNetCore.All](https://www.nuget.org/packages/Microsoft.AspNetCore.All) package. The default templates use this package.
 
-For more information, see [Microsoft.AspNetCore.All metapackage for ASP.NET Core 2.0](../fundamentals/metapackage.md).
+For more information, see [Microsoft.AspNetCore.App for ASP.NET Core](../fundamentals/metapackage-app.md).
 
 ## Runtime Store
 
@@ -31,7 +31,7 @@ For more information, see [Runtime store](/dotnet/core/deploying/runtime-store)
 
 ## .NET Standard 2.0
 
-The ASP.NET Core 2.0 packages target .NET Standard 2.0. The packages can be referenced by other .NET Standard 2.0 libraries, and they can run on .NET Standard 2.0-compliant implementations of .NET, including .NET Core 2.0 and .NET Framework 4.6.1. 
+The ASP.NET Core 2.0 packages target .NET Standard 2.0. The packages can be referenced by other .NET Standard 2.0 libraries, and they can run on .NET Standard 2.0-compliant implementations of .NET, including .NET Core 2.0 and .NET Framework 4.6.1.
 
 The `Microsoft.AspNetCore.All` metapackage targets .NET Core 2.0 only, because it's intended to be used with the .NET Core 2.0 Runtime Store.
 
@@ -63,11 +63,11 @@ For more information on authentication changes in 2.0, see the following resourc
 
 * [Account confirmation and password recovery in ASP.NET Core](../security/authentication/accconfirm.md)
 * [Enable QR Code generation for authenticator apps in ASP.NET Core](../security/authentication/identity-enable-qrcodes.md)
-* [Migrate Authentication and Identity to ASP.NET Core 2.0](../migration/1x-to-2x/identity-2x.md)
+* [Migrate Authentication and Identity to ASP.NET Core 2.0](/previous-versions/aspnet/core/migration/1x-to-2x/identity-2x)
 
 ## SPA templates
 
-Single Page Application (SPA) project templates for Angular, Aurelia, Knockout.js, React.js, and React.js with Redux are available. The Angular template has been updated to Angular 4. The Angular and React templates are available by default; for information about how to get the other templates, see [Create a new SPA project](../client-side/spa-services.md#create-a-new-project). For information about how to build a SPA in ASP.NET Core, see [Use JavaScript Services to Create Single Page Applications in ASP.NET Core](../client-side/spa-services.md).
+Single Page Application (SPA) project templates for Angular, Aurelia, Knockout.js, React.js, and React.js with Redux are available. The Angular template has been updated to Angular 4. The Angular and React templates are available by default. For information about how to build a SPA in ASP.NET Core, see [Overview of Single Page Apps (SPAs) in ASP.NET Core](../client-side/spa/intro.md).
 
 ## Kestrel improvements
 
@@ -101,7 +101,7 @@ If an application visitor requests content with a Range Request header, ASP.NET 
 
 ## Hosting startup and Application Insights
 
-Hosting environments can now inject extra package dependencies and execute code during application startup, without the application needing to explicitly take a dependency or call any methods. This feature can be used to enable certain environments to "light-up" features unique to that environment without the application needing to know ahead of time. 
+Hosting environments can now inject extra package dependencies and execute code during application startup, without the application needing to explicitly take a dependency or call any methods. This feature can be used to enable certain environments to "light-up" features unique to that environment without the application needing to know ahead of time.
 
 In ASP.NET Core 2.0, this feature is used to automatically enable Application Insights diagnostics when debugging in Visual Studio and (after opting in) when running in Azure App Services. As a result, the project templates no longer add Application Insights packages and code by default.
 
@@ -142,8 +142,8 @@ For information about the status of C# 7.1 features, see [the Roslyn GitHub repo
 
 For guidance on how to migrate ASP.NET Core 1.x applications to ASP.NET Core 2.0, see the following resources:
 
-* [Migrate from ASP.NET Core 1.x to ASP.NET Core 2.0](../migration/1x-to-2x/index.md)
-* [Migrate Authentication and Identity to ASP.NET Core 2.0](../migration/1x-to-2x/identity-2x.md)
+* [Migrate from ASP.NET Core 1.x to ASP.NET Core 2.0](/previous-versions/aspnet/core/migration/1x-to-2x/index)
+* [Migrate Authentication and Identity to ASP.NET Core 2.0](/previous-versions/aspnet/core/migration/1x-to-2x/identity-2x)
 
 ## Breaking changes
 

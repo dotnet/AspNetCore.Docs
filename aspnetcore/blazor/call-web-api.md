@@ -1,12 +1,12 @@
 ---
 title: Call a web API from an ASP.NET Core Blazor app
 description: Learn how to call a web API from Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/14/2026
 ---
 # Call a web API from ASP.NET Core Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes how to call a web API from a Blazor app.
 
@@ -92,7 +92,6 @@ In the preceding example for C# 12 or later, an empty array (`[]`) is created fo
 
 For an additional working example, see the server-side file upload example that uploads files to a web API controller in the [ASP.NET Core Blazor file uploads](file-uploads.md#upload-files-to-a-server-with-server-side-rendering) article.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Service abstractions for web API calls
 
@@ -304,30 +303,20 @@ builder.Services.AddHttpClient("WebAPI", client =>
     client.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 If the named client is to be used by prerendered client-side components of a Blazor Web App, the preceding service registration should appear in both the server project and the `.Client` project. On the server, `builder.HostEnvironment.BaseAddress` is replaced by the web API's base address, which is described further below.
 
-:::moniker-end
 
 The preceding client-side example sets the base address with `builder.HostEnvironment.BaseAddress` (<xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.IWebAssemblyHostEnvironment.BaseAddress?displayProperty=nameWithType>), which gets the base address for the client-side app and is typically derived from the `<base>` tag's `href` value in the host page.
 
-:::moniker range=">= aspnetcore-8.0"
 
 The most common use cases for using the client's own base address are:
 
 * The client project (`.Client`) of a Blazor Web App that makes web API calls from WebAssembly/Auto components or code that runs on the client in WebAssembly to APIs in the server app at the same host address.
 * The client project (**:::no-loc text="Client":::**) of a hosted Blazor WebAssembly app that makes web API calls to the server project (**:::no-loc text="Server":::**).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-The most common use case for using the client's own base address is in the client project (**:::no-loc text="Client":::**) of a hosted Blazor WebAssembly app that makes web API calls to the server project (**:::no-loc text="Server":::**).
-
-:::moniker-end
 
 If you're calling an external web API (not in the same URL space as the client app) or you're configuring the services in a server-side app (for example to deal with prerendering of client-side components on the server), set the URI to the web API's base address. The following example sets the base address of the web API to `https://localhost:5001`, where a separate web API app is running and ready to respond to requests from the client app:
 
@@ -358,17 +347,10 @@ In the following component code:
 }
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 The `BlazorWebAppCallWebApi` [sample app](#sample-apps) demonstrates calling a web API with a named <xref:System.Net.Http.HttpClient> in its `CallTodoWebApiCsrNamedClient` component. For an additional working demonstration in a client app based on calling Microsoft Graph with a named <xref:System.Net.Http.HttpClient>, see [Use Graph API with ASP.NET Core Blazor WebAssembly](security/webassembly/graph-api.md?pivots=named-client-graph-api).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-For a working demonstration in a client app based on calling Microsoft Graph with a named <xref:System.Net.Http.HttpClient>, see [Use Graph API with ASP.NET Core Blazor WebAssembly](security/webassembly/graph-api.md?pivots=named-client-graph-api).
-
-:::moniker-end
 
 ## Typed `HttpClient`
 
@@ -406,28 +388,19 @@ builder.Services.AddHttpClient<ForecastHttpClient>(client =>
     client.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 If the typed client is to be used by prerendered client-side components of a Blazor Web App, the preceding service registration should appear in both the server project and the `.Client` project. On the server, `builder.HostEnvironment.BaseAddress` is replaced by the web API's base address, which is described further below.
 
-:::moniker-end
 
 The preceding example sets the base address with `builder.HostEnvironment.BaseAddress` (<xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.IWebAssemblyHostEnvironment.BaseAddress?displayProperty=nameWithType>), which gets the base address for the client-side app and is typically derived from the `<base>` tag's `href` value in the host page.
 
-:::moniker range=">= aspnetcore-8.0"
 
 The most common use cases for using the client's own base address are:
 
 * The client project (`.Client`) of a Blazor Web App that makes web API calls from WebAssembly/Auto components or code that runs on the client in WebAssembly to APIs in the server app at the same host address.
 * The client project (**:::no-loc text="Client":::**) of a hosted Blazor WebAssembly app that makes web API calls to the server project (**:::no-loc text="Server":::**).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-The most common use case for using the client's own base address is in the client project (**:::no-loc text="Client":::**) of a hosted Blazor WebAssembly app that makes web API calls to the server project (**:::no-loc text="Server":::**).
-
-:::moniker-end
 
 If you're calling an external web API (not in the same URL space as the client app) or you're configuring the services in a server-side app (for example to deal with prerendering of client-side components on the server), set the URI to the web API's base address. The following example sets the base address of the web API to `https://localhost:5001`, where a separate web API app is running and ready to respond to requests from the client app:
 
@@ -458,13 +431,10 @@ In the following component code:
 }
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 The `BlazorWebAppCallWebApi` [sample app](#sample-apps) demonstrates calling a web API with a typed <xref:System.Net.Http.HttpClient> in its `CallTodoWebApiCsrTypedClient` component. Note that the component adopts and client-side rendering (CSR) (`InteractiveWebAssembly` render mode) ***with prerendering***, so the typed client service registration appears in the `Program` file of both the server project and the `.Client` project.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Accessing services outside of the `HttpClient`'s scope
 
@@ -472,9 +442,8 @@ The `BlazorWebAppCallWebApi` [sample app](#sample-apps) demonstrates calling a w
 
 For an example of how to access a service in outgoing request middleware using either an application scope handler or a circuit activity handler, see [ASP.NET Core Blazor additional server-side security scenarios](security/additional-scenarios.md#access-authenticationstateprovider-in-outgoing-request-middleware).
 
-For more information on <xref:System.Net.Http.DelegatingHandler> instances, see [HTTP requests with IHttpClientFactory - ASP.NET Core](../fundamentals/http-requests.md#outgoing-request-middleware).
+For more information on <xref:System.Net.Http.DelegatingHandler> instances, see [HTTP requests with IHttpClientFactory - ASP.NET Core](../fundamentals/http-requests.md#use-outgoing-request-middleware).
 
-:::moniker-end
 
 ## Disposal of `HttpRequestMessage`, `HttpResponseMessage`, and `HttpClient`
 
@@ -523,12 +492,6 @@ You can address this by flowing prerendered state using the Persistent Component
 * [ASP.NET Core Blazor prerendered state persistence](state-management/prerendered-state-persistence.md)
 * [ASP.NET Core Blazor navigation](fundamentals/navigation.md#enhanced-navigation-and-form-handling)
 
-:::moniker range="< aspnetcore-10.0"
-
-> [!NOTE]
-> The Persistent Component State API only supports enhanced navigation in .NET 10 or later. For apps that target .NET 8 or .NET 9, you can disable enhanced navigation on links to the page with the `data-enhance-nav` attribute set to `false`. For more information, see [ASP.NET Core Blazor navigation](fundamentals/navigation.md#enhanced-navigation-and-form-handling).
-
-:::moniker-end
 
 ## JSON helpers
 
@@ -602,7 +565,6 @@ var content = await response.Content.ReadFromJsonAsync<WeatherForecast[]>() ??
     Array.Empty<WeatherForecast>();
 ```
 
-:::moniker range=">= aspnetcore-7.0"
 
 ## PATCH as JSON (`PatchAsJsonAsync`)
 
@@ -660,9 +622,7 @@ Laid out with indentation, spacing, and unescaped quotes, the unencoded PATCH do
 
 To simplify the creation of PATCH documents in the app issuing PATCH requests, an app can use .NET JSON PATCH support, as the following guidance demonstrates.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 Install the [`Microsoft.AspNetCore.JsonPatch.SystemTextJson`](https://www.nuget.org/packages/Microsoft.AspNetCore.JsonPatch.SystemTextJson) NuGet package and use the API features of the package to compose a <xref:Microsoft.AspNetCore.JsonPatch.JsonPatchDocument> for a PATCH request.
 
@@ -683,32 +643,8 @@ var patchDocument = new JsonPatchDocument<TodoItem>()
     .Replace(p => p.IsComplete, true);
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-10.0"
 
-Install the [`Microsoft.AspNetCore.JsonPatch`](https://www.nuget.org/packages/Microsoft.AspNetCore.JsonPatch) NuGet package and use the API features of the package to compose a <xref:Microsoft.AspNetCore.JsonPatch.JsonPatchDocument> for a PATCH request.
-
-[!INCLUDE[](~/includes/package-reference.md)]
-
-Add `@using` directives for the <xref:System.Text.Json?displayProperty=fullName>, <xref:System.Text.Json.Serialization?displayProperty=fullName>, and <xref:Microsoft.AspNetCore.JsonPatch?displayProperty=fullName> namespaces to the top of the Razor component:
-
-```razor
-@using System.Text.Json
-@using System.Text.Json.Serialization
-@using Microsoft.AspNetCore.JsonPatch
-```
-
-Compose the <xref:Microsoft.AspNetCore.JsonPatch.JsonPatchDocument> for a `TodoItem` with `IsComplete` set to `true` using the <xref:Microsoft.AspNetCore.JsonPatch.JsonPatchDocument.Replace*> method:
-
-```csharp
-var patchDocument = new JsonPatchDocument<TodoItem>()
-    .Replace(p => p.IsComplete, true);
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0"
 
 Pass the document's operations (`patchDocument.Operations`) to the <xref:System.Net.Http.Json.HttpClientJsonExtensions.PatchAsJsonAsync*> call:
 
@@ -731,9 +667,7 @@ Add <xref:System.Text.Json.JsonSerializerOptions.WriteIndented?displayProperty=n
 
 Follow the guidance in the [JsonPatch in ASP.NET Core web API](../web-api/jsonpatch.md) article to add a PATCH controller action to the web API. Alternatively, PATCH request processing can be implemented as a [Minimal API](../fundamentals/minimal-apis.md) with the following steps.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 Add a package reference for the [`Microsoft.AspNetCore.JsonPatch.SystemTextJson`](https://www.nuget.org/packages/Microsoft.AspNetCore.JsonPatch.SystemTextJson) NuGet package to the web API app.
 
@@ -743,24 +677,8 @@ In the `Program` file add an `@using` directive for the <xref:Microsoft.AspNetCo
 using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-10.0"
 
-Add a package reference for the [`Microsoft.AspNetCore.Mvc.NewtonsoftJson`](https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.NewtonsoftJson) NuGet package to the web API app.
-
-> [!NOTE]
-> There's no need to add a package reference for the [`Microsoft.AspNetCore.JsonPatch` package](https://www.nuget.org/packages/Microsoft.AspNetCore.JsonPatch) to the app because the reference to the `Microsoft.AspNetCore.Mvc.NewtonsoftJson` package automatically transitively adds a package reference for `Microsoft.AspNetCore.JsonPatch`.
-
-In the `Program` file add an `@using` directive for the <xref:Microsoft.AspNetCore.JsonPatch?displayProperty=fullName> namespace:
-
-```csharp
-using Microsoft.AspNetCore.JsonPatch;
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0"
 
 Provide the endpoint to the request processing pipeline of the web API:
 
@@ -786,7 +704,6 @@ app.MapPatch("/todoitems/{id}", async (long id, TodoContext db) =>
 
 For a fully working PATCH experience, see the `BlazorWebAppCallWebApi` [sample app](#sample-apps).
 
-:::moniker-end
 
 ## DELETE (`DeleteAsync`) and additional extension methods
 
@@ -798,7 +715,6 @@ In the following component code, the `<button>` element calls the `DeleteItem` m
 await Http.DeleteAsync($"todoitems/{id}");
 ```
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Client-side request streaming
 
@@ -827,7 +743,6 @@ Streaming requests:
 
 For more information on file uploads with an <xref:Microsoft.AspNetCore.Components.Forms.InputFile> component, see [ASP.NET Core Blazor file uploads](file-uploads.md#file-size-read-and-upload-limits) and the example at [Upload files to a server with client-side rendering (CSR)](file-uploads.md#upload-files-to-a-server-with-client-side-rendering-csr).
 
-:::moniker-end
 
 ## Cookie-based request credentials
 
@@ -867,11 +782,9 @@ builder.Services.AddHttpClient(...)
     .AddHttpMessageHandler<CookieHandler>();
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 For a demonstration, see [Secure ASP.NET Core Blazor WebAssembly with ASP.NET Core Identity](security/webassembly/standalone-with-identity/index.md).
 
-:::moniker-end
 
 When composing an <xref:System.Net.Http.HttpRequestMessage>, set the browser request credentials and header directly:
 
@@ -1163,7 +1076,6 @@ For more information, see the following resources:
 
 Blazor's client-side implementation of <xref:System.Net.Http.HttpClient> uses [Fetch API](https://developer.mozilla.org/docs/Web/API/fetch) and configures the underlying [request-specific Fetch API options](https://developer.mozilla.org/docs/Web/API/fetch#Parameters) via <xref:System.Net.Http.HttpRequestMessage> extension methods and <xref:Microsoft.AspNetCore.Components.WebAssembly.Http.WebAssemblyHttpRequestMessageExtensions>. Set additional options using the generic <xref:Microsoft.AspNetCore.Components.WebAssembly.Http.WebAssemblyHttpRequestMessageExtensions.SetBrowserRequestOption*> extension method. Blazor and the underlying Fetch API don't directly add or modify request headers. For more information on how user agents, such as browsers, interact with headers, consult external user agent documentation sets and other web resources.
 
-:::moniker range=">= aspnetcore-10.0"
 
 Response streaming is enabled by default.
 
@@ -1187,25 +1099,7 @@ To opt-out of response streaming for an individual request, set <xref:Microsoft.
 request.SetBrowserResponseStreamingEnabled(false);
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
-
-The HTTP response is typically buffered to enable support for synchronous reads on the response content. To enable support for response streaming, set <xref:Microsoft.AspNetCore.Components.WebAssembly.Http.WebAssemblyHttpRequestMessageExtensions.SetBrowserResponseStreamingEnabled*>  to `true` on the <xref:System.Net.Http.HttpRequestMessage>:
-
-```csharp
-request.SetBrowserResponseStreamingEnabled(true);
-```
-
-By default, [`HttpCompletionOption.ResponseContentRead`](xref:System.Net.Http.HttpCompletionOption) is set, which results in the <xref:System.Net.Http.HttpClient> completing after reading the entire response, including the content. In order to be able to use the <xref:Microsoft.AspNetCore.Components.WebAssembly.Http.WebAssemblyHttpRequestMessageExtensions.SetBrowserResponseStreamingEnabled*> option on large files, set [`HttpCompletionOption.ResponseHeadersRead`](xref:System.Net.Http.HttpCompletionOption) to avoid caching the file's content in memory:
-
-```diff
-- using var response = await Http.SendAsync(request);
-+ using var response = await Http.SendAsync(request, 
-+     HttpCompletionOption.ResponseHeadersRead);
-```
-
-:::moniker-end
 
 To include credentials in a cross-origin request, use the <xref:Microsoft.AspNetCore.Components.WebAssembly.Http.WebAssemblyHttpRequestMessageExtensions.SetBrowserRequestCredentials*> extension method:
 
@@ -1291,7 +1185,6 @@ For more information on server-side CORS, see [Enable Cross-Origin Requests (COR
 
 For information on client-side CORS requests, see [ASP.NET Core Blazor WebAssembly additional security scenarios](security/webassembly/additional-scenarios.md#cross-origin-resource-sharing-cors).
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Antiforgery support
 
@@ -1314,7 +1207,6 @@ private async Task OnSubmit()
 
 For more information, see [ASP.NET Core Blazor authentication and authorization](security/index.md#antiforgery-support).
 
-:::moniker-end
 
 ## Blazor framework component examples for testing web API access
 
@@ -1324,7 +1216,6 @@ Various network tools are publicly available for testing web API backend apps di
 
 [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Sample apps
 
@@ -1431,9 +1322,7 @@ A Blazor Web App with global Interactive Auto rendering that uses:
 
 The solution includes a demonstration of obtaining weather data securely via an external web API when a component that adopts Interactive Auto rendering is rendered on the client.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 ### `BlazorWebAppEntraBff`
 
@@ -1449,26 +1338,17 @@ A Blazor Web App with global Auto interactivity that uses:
 
 The solution includes a demonstration of obtaining weather data securely via an external web API when a component that adopts Interactive Auto rendering is rendered on the client.
 
-:::moniker-end
 
 ## Related content
 
 ### General
 
-:::moniker range=">= aspnetcore-8.0"
 
 * [Cross-Origin Resource Sharing (CORS) at W3C](https://www.w3.org/TR/cors/)
 * [Enable Cross-Origin Requests (CORS) in ASP.NET Core](../security/cors.md): Although the content applies to ASP.NET Core apps, not Razor components, the article covers general CORS concepts.
 * [Secure data in Blazor Web Apps with Interactive Auto rendering](security/index.md#secure-data-in-blazor-web-apps-with-interactive-auto-rendering)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* [Cross-Origin Resource Sharing (CORS) at W3C](https://www.w3.org/TR/cors/)
-* [Enable Cross-Origin Requests (CORS) in ASP.NET Core](../security/cors.md): Although the content applies to ASP.NET Core apps, not Razor components, the article covers general CORS concepts.
-
-:::moniker-end
 
 ### Mitigation of overposting attacks
 

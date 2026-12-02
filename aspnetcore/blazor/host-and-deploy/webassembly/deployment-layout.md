@@ -1,29 +1,22 @@
 ---
 title: Deployment layout for ASP.NET Core hosted Blazor WebAssembly apps
 description: Learn how to enable hosted Blazor WebAssembly deployments in environments that block the download and execution of dynamic-link library (DLL) files.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Deployment layout for ASP.NET Core hosted Blazor WebAssembly apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to enable hosted Blazor WebAssembly deployments in environments that block the download and execution of dynamic-link library (DLL) files.
 
 > [!NOTE]
-> This guidance addresses environments that block clients from downloading and executing DLLs. In .NET 8 or later, Blazor uses the Webcil file format to address this problem. For more information, see [Host and deploy ASP.NET Core Blazor WebAssembly](index.md?view=aspnetcore-8.0&preserve-view=true#webcil-packaging-format-for-net-assemblies). Multipart bundling using the experimental NuGet package described by this article isn't supported for Blazor apps in .NET 8 or later. You can use the guidance in this article to create your own multipart bundling NuGet package for .NET 8 or later.
+> This guidance addresses environments that block clients from downloading and executing DLLs. In .NET 8 or later, Blazor uses the Webcil file format to address this problem. For more information, see [Host and deploy ASP.NET Core Blazor WebAssembly](index.md#webcil-packaging-format-for-net-assemblies). Multipart bundling using the experimental NuGet package described by this article isn't supported for Blazor apps in .NET 8 or later. You can use the guidance in this article to create your own multipart bundling NuGet package for .NET 8 or later.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Blazor WebAssembly apps require [dynamic-link libraries (DLLs)](/windows/win32/dlls/dynamic-link-libraries) to function, but some environments block clients from downloading and executing DLLs. Security products are often able to scan the content of files traversing the network and block or quarantine DLL files. This article describes one approach for enabling Blazor WebAssembly apps in these environments, where a multipart bundle file is created from the app's DLLs so that the DLLs can be downloaded together bypassing security restrictions.
 
-::: moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Blazor WebAssembly apps require [dynamic-link libraries (DLLs)](/windows/win32/dlls/dynamic-link-libraries) to function, but some environments block clients from downloading and executing DLLs. In a subset of these environments, [changing the file name extension of DLL files (`.dll`)](index.md#change-the-file-name-extension-of-dll-files) is sufficient to bypass security restrictions, but security products are often able to scan the content of files traversing the network and block or quarantine DLL files. This article describes one approach for enabling Blazor WebAssembly apps in these environments, where a multipart bundle file is created from the app's DLLs so that the DLLs can be downloaded together bypassing security restrictions.
-
-::: moniker-end
 
 A hosted Blazor WebAssembly app can customize its published files and packaging of app DLLs using the following features:
 
@@ -309,7 +302,6 @@ When the package is referenced, it generates a bundle of the Blazor files during
 
 The NuGet package leverages [JavaScript (JS) initializers](../../fundamentals/startup.md#javascript-initializers) to automatically bootstrap a Blazor WebAssembly app from the bundle instead of using individual DLL files. JS initializers are used to change the Blazor [boot resource loader](../../fundamentals/startup.md#load-client-side-boot-resources) and use the bundle.
 
-:::moniker range=">= aspnetcore-8.0"
 
 To create a JS initializer, add a JS file with the name `{NAME}.lib.module.js` to the `wwwroot` folder of the package project, where the `{NAME}` placeholder is the package identifier. For example, the file for the Microsoft package is named `Microsoft.AspNetCore.Components.WebAssembly.MultipartBundle.lib.module.js`. The exported functions `beforeWebAssemblyStart` and `afterWebAssemblyStarted` handle loading.
 
@@ -353,53 +345,7 @@ export async function afterWebAssemblyStarted(blazor) {
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-To create a JS initializer, add a JS file with the name `{NAME}.lib.module.js` to the `wwwroot` folder of the package project, where the `{NAME}` placeholder is the package identifier. For example, the file for the Microsoft package is named `Microsoft.AspNetCore.Components.WebAssembly.MultipartBundle.lib.module.js`. The exported functions `beforeStart` and `afterStarted` handle loading.
-
-The JS initializers:
-
-* Detect if the Publish Extension is available by checking for `extensions.multipart`, which is the extension name (`ExtensionName`) provided in the [Create an MSBuild task to customize the list of published files and define new extensions](#create-an-msbuild-task-to-customize-the-list-of-published-files-and-define-new-extensions) section.
-* Download the bundle and parse the contents into a resources map using generated object URLs.
-* Update the [boot resource loader (`options.loadBootResource`)](../../fundamentals/startup.md#load-client-side-boot-resources) with a custom function that resolves the resources using the object URLs.
-* After the app has started, revoke the object URLs to release memory in the `afterStarted` function.
-
-`Microsoft.AspNetCore.Components.WebAssembly.MultipartBundle/wwwroot/Microsoft.AspNetCore.Components.WebAssembly.MultipartBundle.lib.module.js`:
-
-```javascript
-const resources = new Map();
-
-export async function beforeStart(options, extensions) {
-  if (!extensions || !extensions.multipart) {
-    return;
-  }
-
-  try {
-    const integrity = extensions.multipart['app.bundle'];
-    const bundleResponse = 
-      await fetch('app.bundle', { integrity: integrity, cache: 'no-cache' });
-    const bundleFromData = await bundleResponse.formData();
-    for (let value of bundleFromData.values()) {
-      resources.set(value, URL.createObjectURL(value));
-    }
-    options.loadBootResource = function (type, name, defaultUri, integrity) {
-      return resources.get(name) ?? null;
-    }
-  } catch (error) {
-    console.log(error);
-  }
-}
-
-export async function afterStarted(blazor) {
-  for (const [_, url] of resources) {
-    URL.revokeObjectURL(url);
-  }
-}
-```
-
-:::moniker-end
 
 ## Serve the bundle from the host server app
 

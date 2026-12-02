@@ -2,20 +2,18 @@
 title: ASP.NET Core Blazor advanced form validation
 ai-usage: ai-assisted
 description: Learn how to implement validator components and remote validation for Blazor forms.
-monikerRange: '>= aspnetcore-3.1'
-ms.date: 09/22/2026
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/13/2026
 ---
 # ASP.NET Core Blazor advanced form validation
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article demonstrates reusable validator components and remote validation. For common form validation APIs, including data annotations, direct <xref:Microsoft.AspNetCore.Components.Forms.EditContext> validation, message display, styling, state, and submit behavior, see [ASP.NET Core Blazor forms validation](validation.md).
 
-:::moniker range=">= aspnetcore-10.0"
 
 For model-based validation rules shared by Blazor and Minimal APIs, see [Validation in ASP.NET Core](../../fundamentals/validation.md).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -135,13 +133,8 @@ To implement a business rule inside the validator component instead of accepting
 
 The same component pattern supports asynchronous work:
 
-<!-- UPDATE 11.0 - API Browser cross-ref
-
-                   <xref:Microsoft.AspNetCore.Components.Forms.EditContext.RegisterAsyncFieldValidator*>
--->
-
 * In an `OnValidationRequested` handler, call `e.AddAsyncValidator` to register form-level work. `EditForm` awaits it before invoking `OnValidSubmit` or `OnInvalidSubmit`.
-* In an `OnFieldChanged` handler, call `EditContext.RegisterAsyncFieldValidator` to start validation for that field. Starting another validation for the same field supersedes and cancels the previous operation.
+* In an `OnFieldChanged` handler, call <xref:Microsoft.AspNetCore.Components.Forms.EditContext.RegisterAsyncFieldValidator*?displayProperty=nameWithType> to start validation for that field. Starting another validation for the same field supersedes and cancels the previous operation.
 
 For form-level asynchronous validation:
 
@@ -194,11 +187,9 @@ For asynchronous validation attributes on the model, see [Validation in ASP.NET 
 
 Validator component code runs where the component runs. In Interactive WebAssembly, it runs in the browser, while it runs on the server over the circuit in Interactive Server.
 
-:::moniker range=">= aspnetcore-8.0"
 
 In static SSR, validator component code runs on the server during the form post and doesn't provide live .NET field validation between requests.
 
-:::moniker-end
 
 <a id="remote-validation-in-a-minimal-api"></a>
 <a id="remote-validation-with-a-validator-component"></a>
@@ -225,19 +216,15 @@ This example validates remotely when the form is submitted. For live per-field r
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 If the WebAssembly form is prerendered, its client-side services must also be available during prerendering. For the available approaches, see [Prerender ASP.NET Core Razor components](../components/prerender.md#client-side-services-fail-to-resolve-during-prerendering).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Validate with a Minimal API
 
 Call <xref:Microsoft.Extensions.DependencyInjection.ValidationServiceCollectionExtensions.AddValidation*> in the server project to validate supported endpoint parameters before the handler runs.
 
-:::moniker-end
 
 :::moniker range="= aspnetcore-10.0"
 
@@ -245,13 +232,11 @@ The <xref:Microsoft.Extensions.Validation?displayProperty=fullName> APIs used fo
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 If the model is declared in the `.Client` project, register its generated validation metadata in both projects as described in [Validation in ASP.NET Core](../../fundamentals/validation.md#register-validation-across-assemblies).
 
 The endpoint adds a private business rule and returns errors keyed by model member name:
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -284,47 +269,10 @@ app.MapPost("/api/starships/validate", (StarshipModel model) =>
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 Automatic validation rejects invalid data annotations before the handler runs. <xref:Microsoft.AspNetCore.Http.Results.ValidationProblem*> returns `400 Bad Request` with an `errors` property containing field-keyed messages. Successful validation returns `204 No Content`.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
-
-### Validate with an API controller
-
-In a hosted Blazor WebAssembly solution, place the shared model in the `Shared` project and validate it with an API controller in the `Server` project. The `[ApiController]` attribute automatically rejects invalid data annotations before the action runs.
-
-```csharp
-[ApiController]
-[Route("api/starships/validate")]
-public class StarshipValidationController : ControllerBase
-{
-    [HttpPost]
-    public IActionResult Validate(StarshipModel model)
-    {
-        if (model.Classification == "Defense" &&
-            string.IsNullOrWhiteSpace(model.Description))
-        {
-            ModelState.AddModelError(
-                nameof(model.Description),
-                "A defense ship requires a description.");
-        }
-
-        if (!ModelState.IsValid)
-        {
-            return ValidationProblem(ModelState);
-        }
-
-        return NoContent();
-    }
-}
-```
-
-Register and map controllers in the server project. The controller returns `400 Bad Request` with a `ValidationProblemDetails` response when validation fails and `204 No Content` when it succeeds.
-
-:::moniker-end
 
 ### Call the endpoint and display errors
 
@@ -425,25 +373,6 @@ The [.NET 10 remote-validation sample](https://github.com/dotnet/blazor-samples/
 
 ## Related content
 
-:::moniker range=">= aspnetcore-11.0"
 
-* [ASP.NET Core Blazor forms validation](validation.md)
-* [ASP.NET Core Blazor client-side form validation in static SSR](validation-client-side.md)
 * [Validation in ASP.NET Core](../../fundamentals/validation.md)
 * [Minimal APIs quick reference](../../fundamentals/minimal-apis.md)
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-10.0 < aspnetcore-11.0"
-
-* [ASP.NET Core Blazor forms validation](validation.md)
-* [Validation in ASP.NET Core](../../fundamentals/validation.md)
-* [Minimal APIs quick reference](../../fundamentals/minimal-apis.md)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-10.0"
-
-[ASP.NET Core Blazor forms validation](validation.md)
-
-:::moniker-end
