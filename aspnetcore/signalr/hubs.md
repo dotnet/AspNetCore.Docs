@@ -2,7 +2,7 @@
 title: Use hubs in ASP.NET Core SignalR
 ai-usage: ai-assisted
 description: Learn how to work with hubs in ASP.NET Core SignalR, create and use hubs, send messages to clients, and handle results from connected clients on the server.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/24/2026
 ---
 # Use hubs in ASP.NET Core SignalR
@@ -15,7 +15,6 @@ This article describes how to configure hubs, send messages to clients, and allo
 
 ## Configure SignalR hubs
 
-:::moniker range=">= aspnetcore-6.0"
 
 Register the services required by SignalR hubs by calling the <xref:Microsoft.Extensions.DependencyInjection.SignalRDependencyInjectionExtensions.AddSignalR*> method in the `Program` file:
 
@@ -25,49 +24,13 @@ Configure SignalR endpoints by calling the <xref:Microsoft.AspNetCore.Builder.Hu
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/signalr/hubs/samples/6.x/SignalRHubsSample/Program.cs" id="snippet_MapHub" highlight="2":::
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-The SignalR middleware requires some services, which are configured by calling <xref:Microsoft.Extensions.DependencyInjection.SignalRDependencyInjectionExtensions.AddSignalR*>:
 
-```csharp
-services.AddSignalR();
-```
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-3.0 < aspnetcore-6.0"
-
-When adding SignalR functionality to an ASP.NET Core app, setup SignalR routes by calling <xref:Microsoft.AspNetCore.Builder.HubEndpointRouteBuilderExtensions.MapHub*> in the `Startup.Configure` method's <xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseEndpoints*> callback:
-
-```csharp
-app.UseEndpoints(endpoints =>
-{
-    endpoints.MapHub<ChatHub>("/chathub");
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-3.0"
-
-When adding SignalR functionality to an ASP.NET Core app, setup SignalR routes by calling <xref:Microsoft.AspNetCore.Builder.SignalRAppBuilderExtensions.UseSignalR*> in the `Startup.Configure` method:
-
-```csharp
-app.UseSignalR(route =>
-{
-    route.MapHub<ChatHub>("/chathub");
-});
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-3.0"
 
 [!INCLUDE[](~/includes/signalr-in-shared-framework.md)]
 
-:::moniker-end
 
 ## Create and use hubs
 
@@ -158,11 +121,9 @@ The <xref:Microsoft.AspNetCore.SignalR.Hub.Clients?displayProperty=nameWithType>
 
 Each property or method returns an object with a `SendAsync` method. The `SendAsync` method receives the name of the client method to call and any parameters.
 
-:::moniker range=">= aspnetcore-7.0"
 
 The object returned by the `Client` and `Caller` methods also contain an `InvokeAsync` method, which can be used to wait for a [result from the client](hubs.md#request-client-results).
 
-:::moniker-end
 
 ## Send messages to clients
 
@@ -172,32 +133,10 @@ To make calls to specific clients, use the properties of the `Clients` object. I
 * The `SendMessageToCaller` method sends a message back to the caller by using the `Clients.Caller` property.
 * The `SendMessageToGroup` method sends a message to all clients in the `SignalR Users` group.
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/signalr/hubs/samples/6.x/SignalRHubsSample/Snippets/Hubs/ChatHub.cs" id="snippet_Clients":::
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-public Task SendMessage(string user, string message)
-{
-    return Clients.All.SendAsync("ReceiveMessage", user, message);
-}
-
-public Task SendMessageToCaller(string user, string message)
-{
-    return Clients.Caller.SendAsync("ReceiveMessage", user, message);
-}
-
-public Task SendMessageToGroup(string user, string message)
-{
-    return Clients.Group("SignalR Users").SendAsync("ReceiveMessage", user, message);
-}
-```
-
-:::moniker-end
 
 ## Use strongly typed hubs
 
@@ -216,7 +155,6 @@ Using `Hub<IChatClient>` enables compile-time checking of the client methods. Th
 > [!NOTE]
 > The `Async` suffix isn't stripped from method names. Unless a client method is defined with `.on('MyMethodAsync')`, don't use `MyMethodAsync` as the name.
 
-:::moniker range=">= aspnetcore-7.0"
 
 ## Request client results
 
@@ -306,7 +244,6 @@ hubConnection.onWithResult("GetMessage", () -> {
 });
 ```
 
-:::moniker-end
 
 ## Change the name of a hub method
 
@@ -316,7 +253,6 @@ By default, a server hub method name is the name of the .NET method. To change t
 
 ## Inject services into a hub
 
-:::moniker range=">= aspnetcore-6.0"
 
 SignalR registers an <xref:Microsoft.AspNetCore.SignalR.IHubActivator`1> and creates an unregistered hub with <xref:Microsoft.Extensions.DependencyInjection.ActivatorUtilities> for each invocation. Singleton services injected into a hub outlive the hub instance, and injected transient services have a lifetime that matches the lifetime of the hub instance. Scoped service instances are created for each hub invocation and also match the lifetime of the hub; therefore, scoped and transient services exhibit equivalent lifetimes.
 
@@ -407,119 +343,12 @@ For database operations, adopting the factory pattern is preferred for overlappi
 * A direct scoped context can run into concurrency issues. Using a factory completely isolates each factory operation.
 * For server-side Blazor apps, the factory pattern is recommended. For more information, see [ASP.NET Core Blazor with Entity Framework Core (EF Core)](../blazor/blazor-ef-core.md).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-3.0 < aspnetcore-6.0"
 
-SignalR registers an <xref:Microsoft.AspNetCore.SignalR.IHubActivator`1> and creates an unregistered hub with <xref:Microsoft.Extensions.DependencyInjection.ActivatorUtilities> for each invocation. Singleton services injected into a hub outlive the hub instance, and injected transient services have a lifetime that matches the lifetime of the hub instance. Scoped service instances are created for each hub invocation and also match the lifetime of the hub; therefore, scoped and transient services exhibit equivalent lifetimes.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
 
-Hub constructor service injection is supported with the factory pattern for creating database contexts using <xref:Microsoft.EntityFrameworkCore.IDbContextFactory`1>. In the following example, <xref:Microsoft.EntityFrameworkCore.IDbContextFactory`1> is injected into a hub's constructor and used to save messages to a database when `SendMessage` is called.
 
-In `Startup.ConfigureServices` using SQL Server as the example database provider and a connection string from configuration:
-
-```csharp
-var connectionString = Configuration.GetConnectionString("DefaultConnection");
-
-services.AddDbContextFactory<ApplicationDbContext>(options =>
-    options.UseSqlServer(connectionString));
-```
-
-An example hub class:
-
-```csharp
-public class ChatHub : Hub
-{
-    private readonly IDbContextFactory<ApplicationDbContext> contextFactory;
-
-    public ChatHub(IDbContextFactory<ApplicationDbContext> contextFactory)
-    {
-        this.contextFactory = contextFactory;
-    }
-
-    public async Task SendMessage(string user, string message)
-    {
-        using var context = contextFactory.CreateDbContext();
-
-        context.Messages.Add(new Message { User = user, Content = message });
-        await context.SaveChangesAsync();
-
-        await Clients.All.SendAsync("ReceiveMessage", user, message);
-    }
-}
-```
-
-If you're unable to use a factory and must inject a scoped <xref:Microsoft.EntityFrameworkCore.DbContext> directly, the framework automatically creates a dependency injection (DI) scope for the hub method invocation. The framework disposes the context as soon as the invocation/stream completes. ***However, you must ensure that the hub's methods don't execute concurrent database operations on the same context instance because <xref:Microsoft.EntityFrameworkCore.DbContext> isn't thread-safe.***
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-3.1 < aspnetcore-5.0"
-
-When injecting a scoped <xref:Microsoft.EntityFrameworkCore.DbContext>, the framework automatically creates a dependency injection (DI) scope for the hub method invocation. The framework disposes the context as soon as the invocation/stream completes. ***However, you must ensure that the hub's methods don't execute concurrent database operations on the same context instance because <xref:Microsoft.EntityFrameworkCore.DbContext> isn't thread-safe.***
-
-:::moniker-end
-
-:::moniker range="= aspnetcore-3.0"
-
-When injecting a scoped <xref:Microsoft.EntityFrameworkCore.DbContext>, the framework automatically creates a dependency injection (DI) scope for the hub method invocation. The framework disposes the context as soon as the invocation completes. ***However, you must ensure that the hub's methods don't execute concurrent database operations on the same context instance because <xref:Microsoft.EntityFrameworkCore.DbContext> isn't thread-safe.***
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-3.0 < aspnetcore-5.0"
-
-> [!NOTE]
-> Upgrade the app to target .NET 5 or later to use the factory pattern for creating database contexts using <xref:Microsoft.EntityFrameworkCore.IDbContextFactory`1>.
->
-> For database operations, adopting the factory pattern is preferred for overlapping operations within one invocation:
->
-> * A direct scoped context can run into concurrency issues. Using a factory completely isolates each factory operation.
-> * For server-side Blazor apps, the factory pattern is recommended. For more information, see [ASP.NET Core Blazor with Entity Framework Core (EF Core)](../blazor/blazor-ef-core.md).
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-3.0"
-
-SignalR registers an <xref:Microsoft.AspNetCore.SignalR.IHubActivator`1> and creates an unregistered hub with <xref:Microsoft.Extensions.DependencyInjection.ActivatorUtilities> for each invocation. Singleton services injected into a hub outlive the hub instance, and injected transient services have a lifetime that matches the lifetime of the hub instance. Scoped service instances are created for each hub invocation and also match the lifetime of the hub; therefore, scoped and transient services exhibit equivalent lifetimes.
-
-Hub constructor service injection is supported. The framework automatically creates a dependency injection (DI) scope for the hub method invocation. The framework disposes the context as soon as the invocation completes. ***However, you must ensure that the hub's methods don't execute concurrent database operations on the same context instance because <xref:Microsoft.EntityFrameworkCore.DbContext> isn't thread-safe.***
-
-In the following example, <xref:Microsoft.EntityFrameworkCore.DbContext> is injected into a hub's constructor and used to save messages to a database when `SendMessage` is called.
-
-In `Startup.ConfigureServices` using SQL Server as the example database provider and a connection string from configuration:
-
-```csharp
-var connectionString = Configuration.GetConnectionString("DefaultConnection");
-
-services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(connectionString));
-```
-
-In a hub class:
-
-```csharp
-public class ChatHub : Hub
-{
-    private readonly ApplicationDbContext context;
-
-    public ChatHub(ApplicationDbContext context)
-    {
-        this.context = context;
-    }
-
-    public async Task SendMessage(string user, string message)
-    {
-        context.Messages.Add(new Message { User = user, Content = message });
-        await context.SaveChangesAsync();
-
-        await Clients.All.SendAsync("ReceiveMessage", user, message);
-    }
-}
-```
-
-:::moniker-end
 
 Because each hub method call is executed on a new hub instance, don't store state in a property of the hub class.
 
@@ -533,7 +362,6 @@ Use the [`await` operator](/dotnet/csharp/language-reference/operators/await) wh
 
 For general guidance on DI, see [Dependency injection in ASP.NET Core](../fundamentals/dependency-injection.md) and its linked additional resources.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Keyed services support in dependency injection
 
@@ -637,7 +465,6 @@ If your streaming hub methods return `ChannelReader<T>` instead of `IAsyncEnumer
 > [!NOTE]
 > The `_activeStreams` dictionary is `static` so it is shared across all hub instances. If you prefer DI-managed state, register a singleton service that owns the dictionary and inject it into the hub constructor.
 
-:::moniker-end
 
 ## Handle events for a connection
 
@@ -647,31 +474,13 @@ The SignalR Hubs API provides the <xref:Microsoft.AspNetCore.SignalR.Hub.OnConne
 
 Override the `OnDisconnectedAsync` virtual method to perform actions when a client disconnects. If the client disconnects intentionally, such as by calling `connection.stop()`, the `exception` parameter is set to `null`. However, if the client disconnects due to an error, such as a network failure, the `exception` parameter contains an exception that describes the failure:
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/signalr/hubs/samples/6.x/SignalRHubsSample/Snippets/Hubs/ChatHub.cs" id="snippet_OnDisconnectedAsync":::
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-public override async Task OnDisconnectedAsync(Exception exception)
-{
-    await Clients.Group("SignalR Users").SendAsync("ReceiveMessage", "I", "disconnect");
-    await base.OnDisconnectedAsync(exception);
-}
-```
-
-:::moniker-end
 
 The <xref:Microsoft.AspNetCore.SignalR.IGroupManager.RemoveFromGroupAsync*> method doesn't need to be called within the <xref:Microsoft.AspNetCore.SignalR.Hub.OnDisconnectedAsync*> method because it's handled automatically.
 
-:::moniker range="< aspnetcore-6.0"
-
-[!INCLUDE[](~/includes/connectionid-signalr.md)]
-
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -703,17 +512,10 @@ For the full feature, including how to enable it and how clients request a refre
 
 Exceptions thrown in your hub methods are sent to the client that invoked the method. On the JavaScript client, the `invoke` method returns a [JavaScript `Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Guide/Using_promises). When the client receives an error with a handler attached to the promise using `catch`, it's invoked and passed as a JavaScript `Error` object:
 
-:::moniker range=">= aspnetcore-3.0"
 
 :::code language="JavaScript" source="~/../AspNetCore.Docs.Samples/signalr/hubs/samples/6.x/SignalRHubsSample/wwwroot/chat.js" id="snippet_TryCatch":::
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-3.0"
-
-:::code language="JavaScript" source="~/signalr/hubs/snippets/chat.js" range="23":::
-
-:::moniker-end
 
 If your Hub throws an exception, connections aren't closed. By default, SignalR returns a generic error message to the client. For example:
 

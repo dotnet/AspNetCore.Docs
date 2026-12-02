@@ -1,12 +1,12 @@
 ---
 title: Transient fault handling with gRPC retries
 description: Learn how to make resilient, fault tolerant gRPC calls with retries in .NET.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 03/18/2021
 ---
 # Transient fault handling with gRPC retries
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 

@@ -1,7 +1,7 @@
 ---
 title: ASP.NET to ASP.NET Core session state migration
 description: ASP.NET to ASP.NET Core session state migration
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/17/2025
 ms.topic: concept-article
 zone_pivot_groups: migration-remote-app-setup

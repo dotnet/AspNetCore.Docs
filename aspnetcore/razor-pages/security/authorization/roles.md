@@ -2,7 +2,7 @@
 title: Role-based authorization in ASP.NET Core Razor Pages
 ai-usage: ai-assisted
 description: Learn how to restrict ASP.NET Core Razor Pages page access by passing roles to the Authorize attribute.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 03/24/2026
 ---
 # Role-based authorization in ASP.NET Core Razor Pages
@@ -20,7 +20,6 @@ Examples throughout this article apply role-based authorization via one or more 
 
 ## Add Role services to Identity
 
-:::moniker range=">= aspnetcore-6.0"
 
 Register role-based authorization services in the `Program` file by calling <xref:Microsoft.AspNetCore.Identity.IdentityBuilder.AddRoles*> with the role type in the app's Identity configuration. The role type in the following example is `IdentityRole`:
 
@@ -40,29 +39,7 @@ builder.Services.AddIdentityCore<IdentityUser>()
     ...
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Register role-based authorization services in `Startup.ConfigureServices` (`Startup.cs`) by calling <xref:Microsoft.AspNetCore.Identity.IdentityBuilder.AddRoles*> with the role type in the app's Identity configuration. The role type in the following example is `IdentityRole`:
-
-```csharp
-services.AddDefaultIdentity<IdentityUser>()
-    .AddRoles<IdentityRole>()
-    ...
-```
-
-The preceding code requires the [`Microsoft.AspNetCore.Identity.UI` NuGet package](https://www.nuget.org/packages/Microsoft.AspNetCore.Identity.UI) and a `using` directive for <xref:Microsoft.AspNetCore.Identity?displayProperty=fullName>.
-
-In cases where the app takes granular control to build Identity manually, call <xref:Microsoft.AspNetCore.Identity.IdentityBuilder.AddRoles*> on <xref:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionExtensions.AddIdentityCore*>:
-
-```csharp
-services.AddIdentityCore<IdentityUser>()
-    .AddRoles<IdentityRole>()
-    ...
-```
-
-:::moniker-end
 
 ## Role-based authorization checks
 
@@ -188,7 +165,6 @@ Role matching is typically case-sensitive because role names are stored and comp
 
 ## Policy-based authorization checks
 
-:::moniker range=">= aspnetcore-7.0"
 
 Role requirements can be expressed using policy syntax, where the app registers a policy at startup as part of the Authorization service configuration. In the following example, the `RequireAdministratorRole` policy specifies that all users must be in the `Administrator` role:
 
@@ -244,135 +220,8 @@ builder.Services.AddAuthorizationBuilder()
         });
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
 
-Role requirements can be expressed using policy syntax, where the app registers a policy at startup as part of the Authorization service configuration. In the following example, the `RequireAdministratorRole` policy specifies that all users must be in the `Administrator` role:
-
-```csharp
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("RequireAdministratorRole",
-        policy => policy.RequireRole("Administrator"));
-});
-```
-
-Policies are applied using the <xref:Microsoft.AspNetCore.Authorization.AuthorizeAttribute.Policy> property on the [`[Authorize]` attribute](xref:Microsoft.AspNetCore.Authorization.AuthorizeAttribute):
-
-```csharp
-[Authorize(Policy = "RequireAdministratorRole")]
-public class AdministrationModel : PageModel
-{
-    ...
-}
-```
-
-To specify multiple allowed roles in a requirement, specify the roles as parameters to the <xref:Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder.RequireRole*> method. In the following example, users are authorized if they belong to the `Administrator`, `PowerUser`, *or* `BackupAdministrator` roles:
-
-```csharp
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("ElevatedRights", policy =>
-          policy.RequireRole("Administrator", "PowerUser", "BackupAdministrator"));
-});
-```
-
-If you want the policy to require all of the preceding roles, either chain the roles to the policy builder or specify them to the policy builder individually in a [statement lambda](/dotnet/csharp/language-reference/operators/lambda-expressions#statement-lambdas).
-
-Chained to the policy builder:
-
-```csharp
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("ElevatedRights", policy => 
-        policy
-            .RequireRole("Administrator")
-            .RequireRole("PowerUser")
-            .RequireRole("BackupAdministrator"));
-});
-```
-
-Alternatively, use a statement lambda:
-
-```csharp
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("ElevatedRights",
-        policy =>
-        {
-            policy.RequireRole("Administrator");
-            policy.RequireRole("PowerUser");
-            policy.RequireRole("BackupAdministrator");
-        });
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Role requirements can be expressed using policy syntax, where the app registers a policy at startup as part of the Authorization service configuration. In the following example, the `RequireAdministratorRole` policy specifies that all users must be in the `Administrator` role:
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("RequireAdministratorRole",
-        policy => policy.RequireRole("Administrator"));
-});
-```
-
-Policies are applied using the <xref:Microsoft.AspNetCore.Authorization.AuthorizeAttribute.Policy> property on the [`[Authorize]` attribute](xref:Microsoft.AspNetCore.Authorization.AuthorizeAttribute):
-
-```csharp
-[Authorize(Policy = "RequireAdministratorRole")]
-public class AdministrationModel : PageModel
-{
-    ...
-}
-```
-
-To specify multiple allowed roles in a requirement, specify the roles as parameters to the <xref:Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder.RequireRole*> method. In the following example, users are authorized if they belong to the `Administrator`, `PowerUser`, *or* `BackupAdministrator` roles:
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("ElevatedRights", policy =>
-          policy.RequireRole("Administrator", "PowerUser", "BackupAdministrator"));
-});
-```
-
-If you want the policy to require all of the preceding roles, either chain the roles to the policy builder or specify them to the policy builder individually in a [statement lambda](/dotnet/csharp/language-reference/operators/lambda-expressions#statement-lambdas).
-
-Chained to the policy builder:
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("ElevatedRights", policy => 
-        policy
-            .RequireRole("Administrator")
-            .RequireRole("PowerUser")
-            .RequireRole("BackupAdministrator"));
-});
-```
-
-Alternatively, use a statement lambda:
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("ElevatedRights",
-        policy =>
-        {
-            policy.RequireRole("Administrator");
-            policy.RequireRole("PowerUser");
-            policy.RequireRole("BackupAdministrator");
-        });
-});
-```
-
-:::moniker-end
 
 ## Windows Authentication security groups as app roles
 
@@ -408,17 +257,10 @@ else
 }
 ```
 
-:::moniker range=">= aspnetcore-9.0"
 
 For a demonstration of related code that translates SID group claims into human-readable values in a Blazor app, see the `UserClaims` component in [Secure an ASP.NET Core Blazor Web App with Windows Authentication](../../../blazor/security/blazor-web-app-with-windows-authentication.md). Such an approach to retrieving SID group claims can be combined with [adding claims with an `IClaimsTransformation`](../../../security/authentication/claims.md#extend-or-add-custom-claims-using-iclaimstransformation) to create custom role claims when a user is authenticated.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-An approach similar to the preceding example for retrieving SID group claims can be combined with [adding claims with an `IClaimsTransformation`](../../../security/authentication/claims.md#extend-or-add-custom-claims-using-iclaimstransformation) to create custom role claims when a user is authenticated.
-
-:::moniker-end
 
 ## Related content
 

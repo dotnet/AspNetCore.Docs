@@ -1,12 +1,12 @@
 ---
 title: Build a Windows Forms Blazor app
 description: Build a Windows Forms Blazor app step-by-step.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Build a Windows Forms Blazor app
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This tutorial shows you how to build and run a Windows Forms Blazor app. You learn how to:
 

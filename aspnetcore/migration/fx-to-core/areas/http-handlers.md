@@ -2,6 +2,7 @@
 title: Migrate HTTP handlers to ASP.NET Core middleware
 ai-usage: ai-assisted
 description: Migrate HTTP handlers to ASP.NET Core middleware
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/17/2025
 ms.reviewer: tasou
 ---
@@ -33,16 +34,9 @@ Before proceeding to ASP.NET Core middleware, let's first recap how HTTP handler
 
 * Middleware are configured using code rather than in *Web.config*
 
-:::moniker range=">= aspnetcore-3.0"
 
 * [Pipeline branching](../../../fundamentals/middleware/index.md#branch-the-middleware-pipeline) lets you send requests to specific middleware, based on not only the URL but also on request headers, query strings, etc.
 
-:::moniker-end
-:::moniker range="< aspnetcore-3.0"
-
-* [Pipeline branching](../../../fundamentals/middleware/index.md#branch-the-middleware-pipeline) lets you send requests to specific middleware, based on not only the URL but also on request headers, query strings, etc.
-
-:::moniker-end
 
 **Middleware are very similar to handlers:**
 
@@ -81,6 +75,8 @@ One solution is to branch the pipeline for requests with a given extension, usin
 2. A lambda that takes an `IApplicationBuilder` and adds all the middleware for the branch. This means you can add additional middleware to the branch in front of your handler middleware.
 
 Middleware added to the pipeline before the branch will be invoked on all requests; the branch will have no impact on them.
+
+<xref:Microsoft.AspNetCore.Builder.MapWhenExtensions.MapWhen*> creates a separate branch. When the predicate returns `true`, only the middleware added to the branch runs, and middleware registered on the main pipeline after `MapWhen` doesn't run for that request. To run middleware conditionally and then continue with the rest of the pipeline, use <xref:Microsoft.AspNetCore.Builder.UseWhenExtensions.UseWhen*> instead. `UseWhen` also creates a branch, but the branch rejoins the main pipeline, so middleware registered after `UseWhen` runs whether the predicate returns `true` or `false`, unless the branch short-circuits the request or contains a terminal middleware. For more information, see [Branch the middleware pipeline](../../../fundamentals/middleware/index.md#branch-the-middleware-pipeline).
 
 For additional details, see the [middleware documentation](../../../fundamentals/middleware/index.md) for additional ways to use middleware to replace your usage of handlers. 
 

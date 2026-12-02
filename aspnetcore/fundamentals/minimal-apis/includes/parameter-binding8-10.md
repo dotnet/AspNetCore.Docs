@@ -227,7 +227,7 @@ Authenticated file upload requests are supported using an [Authorization header]
 
 ### Binding to forms with IFormCollection, IFormFile, and IFormFileCollection
 
-Binding from form-based parameters using <xref:Microsoft.AspNetCore.Http.IFormCollection>, <xref:Microsoft.AspNetCore.Http.IFormFile>, and <xref:Microsoft.AspNetCore.Http.IFormFileCollection> is supported. [OpenAPI](../../openapi/aspnetcore-openapi.md) metadata is inferred for form parameters to support integration with [Swagger UI](../../../tutorials/web-api-help-pages-using-swagger.md).
+Binding from form-based parameters using <xref:Microsoft.AspNetCore.Http.IFormCollection>, <xref:Microsoft.AspNetCore.Http.IFormFile>, and <xref:Microsoft.AspNetCore.Http.IFormFileCollection> is supported. [OpenAPI](../../openapi/aspnetcore-openapi.md) metadata is inferred for form parameters.
 
 The following code uploads files using inferred binding from the `IFormFile` type:
 
@@ -316,7 +316,7 @@ To test the preceding code, add the following endpoint to populate the database 
 
 :::code language="csharp" source="~/fundamentals/minimal-apis/bindingArrays/samples/todo/Program.cs" id="snippet_batch":::
 
-Use a tool like [`HttpRepl`](../../../web-api/http-repl/index.md) to pass the following data to the previous endpoint:
+Use an API testing tool, such as [Visual Studio `.http` files](../../../test/http-files.md), to pass the following data to the previous endpoint:
 
 :::code language="csharp" source="~/fundamentals/minimal-apis/bindingArrays/samples/todo/Program.cs" id="batch_post_payload":::
 

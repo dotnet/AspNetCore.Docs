@@ -2,6 +2,7 @@
 title: Tag Helpers in forms in ASP.NET Core
 ai-usage: ai-assisted
 description: Describes the built-in Tag Helpers used with Forms.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/05/2026
 ---
 # Tag Helpers in forms in ASP.NET Core

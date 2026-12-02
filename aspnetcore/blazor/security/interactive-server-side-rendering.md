@@ -1,12 +1,12 @@
 ---
 title: Threat mitigation guidance for ASP.NET Core Blazor interactive server-side rendering
 description: Learn how to mitigate security threats in interactive server-side Blazor.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Threat mitigation guidance for ASP.NET Core Blazor interactive server-side rendering
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to mitigate security threats in interactive server-side Blazor.
 
@@ -21,7 +21,6 @@ In constrained environments, such as inside corporate networks or intranets, som
 * Doesn't apply in the constrained environment.
 * Isn't worth the cost to implement because the security risk is low in a constrained environment.
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Interactive Server Components with WebSocket compression enabled
 
@@ -50,7 +49,6 @@ Generally speaking, Blazor apps can enable compression over the WebSocket connec
 
 In general, we recommend that you avoid rendering components that contain sensitive information alongside components that can render data from untrusted sources as part of the same render batch. Untrusted sources include route parameters, query strings, data from JS interop, and any other source of data that a third-party user can control (databases, external services).
 
-:::moniker-end
 
 ## Shared state
 
@@ -94,12 +92,10 @@ Consider the following scenario for maintaining and displaying a list of items t
   * Only display the first 100 to 1,000 items and require the user to enter search criteria to find items beyond the items displayed.
   * For a more advanced rendering scenario, implement lists or grids that support *virtualization*. Using virtualization, lists only render a subset of items currently visible to the user. When the user interacts with the scrollbar in the UI, the component renders only those items required for display. The items that aren't currently required for display can be held in secondary storage, which is the ideal approach. Undisplayed items can also be held in memory, which is less ideal.
 
-:::moniker range=">= aspnetcore-5.0"
 
 > [!NOTE]
 > Blazor has built-in support for virtualization. For more information, see [ASP.NET Core Razor component virtualization](../components/virtualization.md).
 
-:::moniker-end
 
 Blazor apps offer a similar programming model to other UI frameworks for stateful apps, such as WPF, Windows Forms, or Blazor WebAssembly. The main difference is that in several of the UI frameworks the memory consumed by the app belongs to the client and only affects that individual client. For example, a Blazor WebAssembly app runs entirely on the client and only uses client memory resources. For a server-side Blazor app, the memory consumed by the app belongs to the server and is shared among clients on the server instance.
 
@@ -116,7 +112,6 @@ Blazor clients establish a single connection per session and keep the connection
 
 There's no limit on the number of connections per user for an app. If the app requires a connection limit, take one or more of the following approaches:
 
-:::moniker range=">= aspnetcore-5.0"
 
 * Require authentication, which naturally limits the ability of unauthorized users to connect to the app. For this scenario to be effective, users must be prevented from provisioning new users on demand.
 * Limit the number of connections per user. Limiting connections can be accomplished via the following approaches. Exercise care to allow legitimate users to access the app (for example, when a connection limit is established based on the client's IP address).
@@ -129,22 +124,7 @@ There's no limit on the number of connections per user for an app. If the app re
     * [Azure Application Gateway](/azure/application-gateway/overview) is a web traffic (OSI layer 7) load balancer that enables you to manage traffic to your web applications. For more information, see [Overview of WebSocket support in Application Gateway](/azure/application-gateway/application-gateway-websocket).
     * [Azure Front Door](/azure/frontdoor/front-door-overview) is a load-balancing service for distributing your workloads across multiple computing resources.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-* Require authentication, which naturally limits the ability of unauthorized users to connect to the app. For this scenario to be effective, users must be prevented from provisioning new users on demand.
-* Limit the number of connections per user. Limiting connections can be accomplished via the following approaches. Exercise care to allow legitimate users to access the app (for example, when a connection limit is established based on the client's IP address).
-  * Application level
-    * Endpoint routing extensibility.
-    * Require authentication to connect to the app and keep track of the active sessions per user.
-    * Reject new sessions upon reaching a limit.
-    * Proxy WebSocket connections to an app through the use of a proxy, such as the [Azure SignalR Service](/azure/azure-signalr/signalr-overview) that multiplexes connections from clients to an app. This provides an app with greater connection capacity than a single client can establish, preventing a client from exhausting the connections to the server.
-  * Server level
-    * Use a proxy/gateway in front of the app.
-    * Although Long Polling is supported for Blazor apps, [WebSockets is the recommended transport protocol](../host-and-deploy/server/index.md#azure-signalr-service). We recommend selecting a proxy/gateway that supports WebSockets.
-
-:::moniker-end
 
 ## Denial of Service (DoS) attacks
 
@@ -387,20 +367,11 @@ In addition to the safeguards that the framework implements, the app must be cod
 
 For a XSS vulnerability to exist, the app must incorporate user input in the rendered page. Blazor executes a compile-time step where the markup in a `.razor` file is transformed into procedural C# logic. At runtime, the C# logic builds a *render tree* describing the elements, text, and child components. This is applied to the browser's DOM via a sequence of JavaScript instructions (or is serialized to HTML in the case of prerendering):
 
-:::moniker range=">= aspnetcore-8.0"
 
 * User input rendered via normal Razor syntax (for example, `@someStringValue`) doesn't expose a XSS vulnerability because the Razor syntax is added to the DOM via commands that can only write text. Even if the value includes HTML markup, the value is displayed as static text. When prerendering, the output is HTML-encoded, which also displays the content as static text.
 * Component authors can author components in C# without using Razor. The component author is responsible for using the correct APIs when emitting output. For example, use `builder.AddContent(0, someUserSuppliedString)` and *not* `builder.AddMarkupContent(0, someUserSuppliedString)`, as the latter could create a XSS vulnerability.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* User input rendered via normal Razor syntax (for example, `@someStringValue`) doesn't expose a XSS vulnerability because the Razor syntax is added to the DOM via commands that can only write text. Even if the value includes HTML markup, the value is displayed as static text. When prerendering, the output is HTML-encoded, which also displays the content as static text.
-* Script tags aren't allowed and shouldn't be included in the app's component render tree. If a script tag is included in a component's markup, a compile-time error is generated.
-* Component authors can author components in C# without using Razor. The component author is responsible for using the correct APIs when emitting output. For example, use `builder.AddContent(0, someUserSuppliedString)` and *not* `builder.AddMarkupContent(0, someUserSuppliedString)`, as the latter could create a XSS vulnerability.
-
-:::moniker-end
 
 Consider further mitigating XSS vulnerabilities. For example, implement a restrictive [Content Security Policy (CSP)](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP). For more information, see [Enforce a Content Security Policy for ASP.NET Core Blazor](content-security-policy.md) and [MDN's CSP guide](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP).
 

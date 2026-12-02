@@ -2,28 +2,27 @@
 title: ASP.NET Core Blazor additional server-side security scenarios
 ai-usage: ai-assisted
 description: Learn how to configure server-side Blazor and Blazor Web Apps for additional security scenarios.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/18/2026
 ---
 # ASP.NET Core Blazor additional server-side security scenarios
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to configure server-side Blazor for additional security scenarios, including how to pass tokens to a Blazor app.
 
 > [!NOTE]
-> The code examples in this article adopt [nullable reference types (NRTs) and .NET compiler null-state static analysis](../../migration/50-to-60.md#nullable-reference-types-nrts-and-net-compiler-null-state-static-analysis), which are supported in ASP.NET Core in .NET 6 or later. When targeting .NET 5 or earlier, remove the null type designation (`?`) from the `string?`, `TodoItem[]?`, `WeatherForecast[]?`, and `IEnumerable<GitHubBranch>?` types in the article's examples.
+> The code examples in this article adopt [nullable reference types (NRTs) and .NET compiler null-state static analysis](/dotnet/csharp/nullable-references), which are supported in ASP.NET Core in .NET 6 or later. When targeting .NET 5 or earlier, remove the null type designation (`?`) from the `string?`, `TodoItem[]?`, `WeatherForecast[]?`, and `IEnumerable<GitHubBranch>?` types in the article's examples.
 
 ## Pass tokens to a server-side Blazor app
 
-:::moniker range=">= aspnetcore-8.0"
 
-*This section applies to Blazor Web Apps. For Blazor Server, view the [.NET 7 version of this article section](additional-scenarios.md?view=aspnetcore-7.0&preserve-view=true#pass-tokens-to-a-server-side-blazor-app).*
+*This section applies to Blazor Web Apps.*
 
 If you merely want to use access tokens to make web API calls from a Blazor Web App with a [named HTTP client](../call-web-api.md#named-httpclient-with-ihttpclientfactory), see the [Use a token handler for web API calls](#use-a-token-handler-for-web-api-calls) section, which explains how to use a <xref:System.Net.Http.DelegatingHandler> implementation to attach a user's access token to outgoing requests. The following guidance in this section is for developers who need access tokens, refresh tokens, and other authentication properties server-side for other purposes.
 
 > [!NOTE]
-> For more information on <xref:System.Net.Http.DelegatingHandler> instances, see [HTTP requests with IHttpClientFactory - ASP.NET Core](../../fundamentals/http-requests.md#outgoing-request-middleware).
+> For more information on <xref:System.Net.Http.DelegatingHandler> instances, see [HTTP requests with IHttpClientFactory - ASP.NET Core](../../fundamentals/http-requests.md#use-outgoing-request-middleware).
 
 To save tokens and other authentication properties for server-side use in Blazor Web Apps, we recommend using [`IHttpContextAccessor`/`HttpContext`](../components/httpcontext.md) (<xref:Microsoft.AspNetCore.Http.IHttpContextAccessor>, <xref:Microsoft.AspNetCore.Http.HttpContext>). Reading tokens from <xref:Microsoft.AspNetCore.Http.HttpContext>, including as a [cascading parameter](xref:Microsoft.AspNetCore.Components.CascadingParameterAttribute), using <xref:Microsoft.AspNetCore.Http.IHttpContextAccessor> is supported for obtaining tokens for use during interactive server rendering if the tokens are obtained during static server-side rendering (static SSR) or prerendering. However, tokens aren't updated if the user authenticates after the circuit is established, since the <xref:Microsoft.AspNetCore.Http.HttpContext> is captured at the start of the SignalR connection. Also, the use of <xref:System.Threading.AsyncLocal`1> by <xref:Microsoft.AspNetCore.Http.IHttpContextAccessor> means that you must be careful not to lose the execution context before reading the <xref:Microsoft.AspNetCore.Http.HttpContext>. For more information, see [IHttpContextAccessor/HttpContext in ASP.NET Core Blazor apps](../components/httpcontext.md).
 
@@ -204,288 +203,26 @@ using var response = await client.SendAsync(request);
 
 Additional features are planned for Blazor, which are tracked by [Access `AuthenticationStateProvider` in outgoing request middleware (`dotnet/aspnetcore` #52379)](https://github.com/dotnet/aspnetcore/issues/52379). [Problem providing Access Token to HttpClient in Interactive Server mode (`dotnet/aspnetcore` #52390)](https://github.com/dotnet/aspnetcore/issues/52390) is a closed issue that contains helpful discussion and potential workaround strategies for advanced use cases.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-Tokens available outside of the Razor components in a server-side Blazor app can be passed to components with the approach described in this section. The example in this section focuses on passing access, refresh, and [anti-request forgery (XSRF) token](../../security/anti-request-forgery.md) tokens to the Blazor app, but the approach is valid for other HTTP context state.
 
-> [!NOTE]
-> Passing the XSRF token to Razor components is useful in scenarios where components POST to Identity or other endpoints that require validation. If your app only requires access and refresh tokens, you can remove the XSRF token code from the following example.
 
-Authenticate the app as you would with a regular Razor Pages or MVC app. Provision and save the tokens to the authentication cookie.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-In the `Program` file:
 
-```csharp
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 
-...
 
-builder.Services.Configure<OpenIdConnectOptions>(
-    OpenIdConnectDefaults.AuthenticationScheme, options =>
-{
-    options.ResponseType = OpenIdConnectResponseType.Code;
-    options.SaveTokens = true;
-    options.Scope.Add(OpenIdConnectScope.OfflineAccess);
-});
-```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-In `Startup.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-using Microsoft.IdentityModel.Protocols.OpenIdConnect;
-
-...
-
-services.Configure<OpenIdConnectOptions>(
-    OpenIdConnectDefaults.AuthenticationScheme, options =>
-{
-    options.ResponseType = OpenIdConnectResponseType.Code;
-    options.SaveTokens = true;
-    options.Scope.Add(OpenIdConnectScope.OfflineAccess);
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-In `Startup.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-using Microsoft.IdentityModel.Protocols.OpenIdConnect;
-
-...
-
-services.Configure<OpenIdConnectOptions>(AzureADDefaults.OpenIdScheme, options =>
-{
-    options.ResponseType = OpenIdConnectResponseType.Code;
-    options.SaveTokens = true;
-    options.Scope.Add(OpenIdConnectScope.OfflineAccess);
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-Optionally, additional scopes are added with `options.Scope.Add("{SCOPE}");`, where the `{SCOPE}` placeholder is the additional scope to add.
-
-Define a **scoped** token provider service that can be used within the Blazor app to resolve the tokens from [dependency injection (DI)](../fundamentals/dependency-injection.md).
-
-`TokenProvider.cs`:
-
-```csharp
-public class TokenProvider
-{
-    public string? AccessToken { get; set; }
-    public string? RefreshToken { get; set; }
-    public string? XsrfToken { get; set; }
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-In the `Program` file, add services for:
-
-* <xref:System.Net.Http.IHttpClientFactory>: Used in a `WeatherForecastService` class that obtains weather data from a server API with an access token.
-* `TokenProvider`: Holds the access and refresh tokens.
-
-```csharp
-builder.Services.AddHttpClient();
-builder.Services.AddScoped<TokenProvider>();
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-In `Startup.ConfigureServices` of `Startup.cs`, add services for:
-
-* <xref:System.Net.Http.IHttpClientFactory>: Used in a `WeatherForecastService` class that obtains weather data from a server API with an access token.
-* `TokenProvider`: Holds the access and refresh tokens.
-
-```csharp
-services.AddHttpClient();
-services.AddScoped<TokenProvider>();
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-Define a class to pass in the initial app state with the access and refresh tokens.
-
-`InitialApplicationState.cs`:
-
-```csharp
-public class InitialApplicationState
-{
-    public string? AccessToken { get; set; }
-    public string? RefreshToken { get; set; }
-    public string? XsrfToken { get; set; }
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-In the `Pages/_Host.cshtml` file, create and instance of `InitialApplicationState` and pass it as a parameter to the app:
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-In the `Pages/_Layout.cshtml` file, create and instance of `InitialApplicationState` and pass it as a parameter to the app:
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-In the `Pages/_Host.cshtml` file, create and instance of `InitialApplicationState` and pass it as a parameter to the app:
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-```cshtml
-@using Microsoft.AspNetCore.Authentication
-@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
-
-...
-
-@{
-    var tokens = new InitialApplicationState
-    {
-        AccessToken = await HttpContext.GetTokenAsync("access_token"),
-        RefreshToken = await HttpContext.GetTokenAsync("refresh_token"),
-        XsrfToken = Xsrf.GetAndStoreTokens(HttpContext).RequestToken
-    };
-}
-
-<component ... param-InitialState="tokens" ... />
-```
-
-In the `App` component (`App.razor`), resolve the service and initialize it with the data from the parameter:
-
-```razor
-@inject TokenProvider TokenProvider
-
-...
-
-@code {
-    [Parameter]
-    public InitialApplicationState? InitialState { get; set; }
-
-    protected override Task OnInitializedAsync()
-    {
-        TokenProvider.AccessToken = InitialState?.AccessToken;
-        TokenProvider.RefreshToken = InitialState?.RefreshToken;
-        TokenProvider.XsrfToken = InitialState?.XsrfToken;
-
-        return base.OnInitializedAsync();
-    }
-}
-```
-
-> [!NOTE]
-> An alternative to assigning the initial state to the `TokenProvider` in the preceding example is to copy the data into a scoped service within <xref:Microsoft.AspNetCore.Components.ComponentBase.OnInitializedAsync*> for use across the app.
-
-Add a package reference to the app for the [`Microsoft.AspNet.WebApi.Client`](https://www.nuget.org/packages/Microsoft.AspNet.WebApi.Client) NuGet package.
-
-[!INCLUDE[](~/includes/package-reference.md)]
-
-In the service that makes a secure API request, inject the token provider and retrieve the token for the API request:
-
-`WeatherForecastService.cs`:
-
-```csharp
-using System;
-using System.Net.Http;
-using System.Threading.Tasks;
-
-public class WeatherForecastService
-{
-    private readonly HttpClient http;
-    private readonly TokenProvider tokenProvider;
-
-    public WeatherForecastService(IHttpClientFactory clientFactory,
-        TokenProvider tokenProvider)
-    {
-        http = clientFactory.CreateClient();
-        this.tokenProvider = tokenProvider;
-    }
-
-    public async Task<WeatherForecast[]> GetForecastAsync()
-    {
-        var token = tokenProvider.AccessToken;
-        using var request = new HttpRequestMessage(HttpMethod.Get,
-            "https://localhost:5003/WeatherForecast");
-        request.Headers.Add("Authorization", $"Bearer {token}");
-        using var response = await http.SendAsync(request);
-        response.EnsureSuccessStatusCode();
-
-        return await response.Content.ReadFromJsonAsync<WeatherForecast[]>() ??
-            Array.Empty<WeatherForecast>();
-    }
-}
-```
-
-For an XSRF token passed to a component, inject the `TokenProvider` and add the XSRF token to the POST request. The following example adds the token to a logout endpoint POST. The scenario for the following example is that the logout endpoint (`Areas/Identity/Pages/Account/Logout.cshtml`, [scaffolded into the app](../../security/authentication/scaffold-identity.md#scaffold-identity-into-a-server-side-blazor-app-with-authorization)) doesn't specify an <xref:Microsoft.AspNetCore.Mvc.IgnoreAntiforgeryTokenAttribute> (`@attribute [IgnoreAntiforgeryToken]`) because it performs some action in addition to a normal logout operation that must be protected. The endpoint requires a valid XSRF token to successfully process the request.
-
-In a component that presents a **Logout** button to authorized users:
-
-```razor
-@inject TokenProvider TokenProvider
-
-...
-
-<AuthorizeView>
-    <Authorized>
-        <form action="/Identity/Account/Logout?returnUrl=%2F" method="post">
-            <button class="nav-link btn btn-link" type="submit">Logout</button>
-            <input name="__RequestVerificationToken" type="hidden"
-                value="@TokenProvider.XsrfToken">
-        </form>
-    </Authorized>
-    <NotAuthorized>
-        ...
-    </NotAuthorized>
-</AuthorizeView>
-```
-
-:::moniker-end
 
 ## Set the authentication scheme
 
-:::moniker range=">= aspnetcore-6.0"
 
 For an app that uses more than one authentication middleware and thus has more than one authentication scheme, the scheme that Blazor uses can be explicitly set in the endpoint configuration of the `Program` file. The following example sets the OpenID Connect (OIDC) scheme:
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-For an app that uses more than one authentication middleware and thus has more than one authentication scheme, the scheme that Blazor uses can be explicitly set in the endpoint configuration of `Startup.cs`. The following example sets the OpenID Connect (OIDC) scheme:
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
@@ -500,100 +237,9 @@ app.MapRazorComponents<App>().RequireAuthorization(
     .AddInteractiveServerRenderMode();
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-8.0"
 
-```csharp
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 
-...
-
-app.MapBlazorHub().RequireAuthorization(
-    new AuthorizeAttribute
-    {
-        AuthenticationSchemes = OpenIdConnectDefaults.AuthenticationScheme
-    });
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-For an app that uses more than one authentication middleware and thus has more than one authentication scheme, the scheme that Blazor uses can be explicitly set in the endpoint configuration of `Startup.Configure`. The following example sets the Microsoft Entra ID scheme:
-
-```csharp
-endpoints.MapBlazorHub().RequireAuthorization(
-    new AuthorizeAttribute
-    {
-        AuthenticationSchemes = AzureADDefaults.AuthenticationScheme
-    });
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-## Use OpenID Connect (OIDC) v2.0 endpoints
-
-In versions of ASP.NET Core prior to .NET 5, the authentication library and Blazor templates use OpenID Connect (OIDC) v1.0 endpoints. To use a v2.0 endpoint with versions of ASP.NET Core prior to .NET 5, configure the <xref:Microsoft.AspNetCore.Builder.OpenIdConnectOptions.Authority?displayProperty=nameWithType> option in the <xref:Microsoft.AspNetCore.Builder.OpenIdConnectOptions>:
-
-```csharp
-services.Configure<OpenIdConnectOptions>(AzureADDefaults.OpenIdScheme,
-    options =>
-    {
-        options.Authority += "/v2.0";
-    }
-```
-
-Alternatively, the setting can be made in the app settings (`appsettings.json`) file:
-
-```json
-{
-  "AzureAd": {
-    "Authority": "https://login.microsoftonline.com/common/oauth2/v2.0",
-    ...
-  }
-}
-```
-
-If tacking on a segment to the authority isn't appropriate for the app's OIDC provider, such as with non-ME-ID providers, set the <xref:Microsoft.AspNetCore.Builder.OpenIdConnectOptions.Authority> property directly. Either set the property in <xref:Microsoft.AspNetCore.Builder.OpenIdConnectOptions> or in the app settings file with the <xref:Microsoft.AspNetCore.Builder.OpenIdConnectOptions.Authority> key.
-
-### Code changes
-
-* The list of claims in the ID token changes for v2.0 endpoints. Microsoft documentation on the changes has been retired, but guidance on the claims in an ID token is available in the [ID token claims reference](/entra/identity-platform/id-token-claims-reference).
-* Since resources are specified in scope URIs for v2.0 endpoints, remove the <xref:Microsoft.AspNetCore.Builder.OpenIdConnectOptions.Resource?displayProperty=nameWithType> property setting in <xref:Microsoft.AspNetCore.Builder.OpenIdConnectOptions>:
-
-  ```csharp
-  services.Configure<OpenIdConnectOptions>(AzureADDefaults.OpenIdScheme, options =>
-      {
-          ...
-          options.Resource = "...";    // REMOVE THIS LINE
-          ...
-      }
-  ```
-
-### App ID URI
-
-* When using v2.0 endpoints, APIs define an *`App ID URI`*, which is meant to represent a unique identifier for the API.
-* All scopes include the App ID URI as a prefix, and v2.0 endpoints emit access tokens with the App ID URI as the audience.
-* When using V2.0 endpoints, the client ID configured in the Server API changes from the API Application ID (Client ID) to the App ID URI.
-
-`appsettings.json`:
-
-```json
-{
-  "AzureAd": {
-    ...
-    "ClientId": "https://{TENANT}.onmicrosoft.com/{PROJECT NAME}"
-    ...
-  }
-}
-```
-
-You can find the App ID URI to use in the OIDC provider app registration description.
-
-:::moniker-end
 
 ## Circuit handler to capture users for custom services
 
@@ -607,7 +253,6 @@ In the following example:
 
 `UserService.cs`:
 
-:::moniker range=">= aspnetcore-5.0"
 
 ```csharp
 using System.Security.Claims;
@@ -675,90 +320,8 @@ internal sealed class UserCircuitHandler(
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
 
-```csharp
-using System.Security.Claims;
-using Microsoft.AspNetCore.Components.Authorization;
-using Microsoft.AspNetCore.Components.Server.Circuits;
-
-public class UserService
-{
-    private ClaimsPrincipal currentUser = new ClaimsPrincipal(new ClaimsIdentity());
-
-    public ClaimsPrincipal GetUser()
-    {
-        return currentUser;
-    }
-
-    internal void SetUser(ClaimsPrincipal user)
-    {
-        if (currentUser != user)
-        {
-            currentUser = user;
-        }
-    }
-}
-
-internal sealed class UserCircuitHandler : CircuitHandler, IDisposable
-{
-    private readonly AuthenticationStateProvider authenticationStateProvider;
-    private readonly UserService userService;
-
-    public UserCircuitHandler(
-        AuthenticationStateProvider authenticationStateProvider,
-        UserService userService)
-    {
-        this.authenticationStateProvider = authenticationStateProvider;
-        this.userService = userService;
-    }
-
-    public override Task OnCircuitOpenedAsync(Circuit circuit,
-        CancellationToken cancellationToken)
-    {
-        authenticationStateProvider.AuthenticationStateChanged +=
-            AuthenticationChanged;
-
-        return base.OnCircuitOpenedAsync(circuit, cancellationToken);
-    }
-
-    private void AuthenticationChanged(Task<AuthenticationState> task)
-    {
-        _ = UpdateAuthentication(task);
-
-        async Task UpdateAuthentication(Task<AuthenticationState> task)
-        {
-            try
-            {
-                var state = await task;
-                userService.SetUser(state.User);
-            }
-            catch
-            {
-            }
-        }
-    }
-
-    public override async Task OnConnectionUpAsync(Circuit circuit,
-        CancellationToken cancellationToken)
-    {
-        var state = await authenticationStateProvider.GetAuthenticationStateAsync();
-        userService.SetUser(state.User);
-    }
-
-    public void Dispose()
-    {
-        authenticationStateProvider.AuthenticationStateChanged -=
-            AuthenticationChanged;
-    }
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 In the `Program` file:
 
@@ -773,24 +336,7 @@ builder.Services.TryAddEnumerable(
     ServiceDescriptor.Scoped<CircuitHandler, UserCircuitHandler>());
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-In `Startup.ConfigureServices` of `Startup.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Components.Server.Circuits;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-
-...
-
-services.AddScoped<UserService>();
-services.TryAddEnumerable(
-    ServiceDescriptor.Scoped<CircuitHandler, UserCircuitHandler>());
-```
-
-:::moniker-end
 
 Use the service in a component to obtain the user:
 
@@ -822,29 +368,16 @@ public class UserServiceMiddleware
 }
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 Immediately before the call to `app.MapRazorComponents<App>()` in the `Program` file, call the middleware:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Immediately before the call to `app.MapBlazorHub()` in the `Program` file, call the middleware:
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Immediately before the call to `app.MapBlazorHub()` in `Startup.Configure` of `Startup.cs`, call the middleware:
-
-:::moniker-end
 
 ```csharp
 app.UseMiddleware<UserServiceMiddleware>();
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Access `AuthenticationStateProvider` in outgoing request middleware
 
@@ -858,7 +391,7 @@ Use either of the following approaches to address this scenario:
 > [!NOTE]
 > For general guidance on defining delegating handlers for HTTP requests by <xref:System.Net.Http.HttpClient> instances created using <xref:System.Net.Http.IHttpClientFactory>, see the following sections of [HTTP requests with IHttpClientFactory - ASP.NET Core](../../fundamentals/http-requests.md):
 >
-> * [Outgoing request middleware](../../fundamentals/http-requests.md#outgoing-request-middleware)
+> * [Outgoing request middleware](../../fundamentals/http-requests.md#use-outgoing-request-middleware)
 > * [Use DI in outgoing request middleware](../../fundamentals/http-requests.md#use-di-in-outgoing-request-middleware)
 
 The examples in the following subsections attach a custom user name header for authenticated users to outgoing requests.
@@ -1059,7 +592,6 @@ builder.Services.AddHttpClient("HttpMessageHandler")
     .AddHttpMessageHandler<AuthenticationStateHandler>();
 ```
 
-:::moniker-end
 
 ## Opaque (reference) access token support
 
@@ -1383,7 +915,6 @@ The following demonstration code can be used with the [`BlazorWebAppAuthorizatio
 
 Set the <xref:Microsoft.AspNetCore.Authorization.AuthorizationOptions.FallbackPolicy?displayProperty=nameWithType> to a policy with <xref:Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder.RequireAuthenticatedUser*>. The fallback policy is selected when no policy is produced from authorization metadata. For complete policy selection rules, see [Policy-based authorization in ASP.NET Core](../../security/authorization/policies.md#default-and-fallback-policies).
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.AddAuthorization(options =>
@@ -1392,22 +923,10 @@ builder.Services.AddAuthorization(options =>
 });
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.FallbackPolicy = options.DefaultPolicy;
-});
-```
-
-:::moniker-end
 
 The framework's <xref:Microsoft.AspNetCore.Authorization.AuthorizationOptions.DefaultPolicy?displayProperty=nameWithType> requires an authenticated user. Unless the app uses a [custom policy provider](../../security/authorization/custom-authorization-policy-providers.md) with a custom default policy, assigning the framework's default policy (`options.DefaultPolicy`), as shown in the preceding example, is equivalent to using the following code:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.AddAuthorization(options =>
@@ -1418,24 +937,10 @@ builder.Services.AddAuthorization(options =>
 });
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.FallbackPolicy = new AuthorizationPolicyBuilder()
-        .RequireAuthenticatedUser()
-        .Build();
-});
-```
-
-:::moniker-end
 
 The app requires an authenticated user for any resource where no specific policy is set.
 
-:::moniker range=">= aspnetcore-9.0"
 
 If the app's security specification doesn't call for protecting static assets, call <xref:Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.AllowAnonymous*?displayProperty=nameWithType> on <xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*>:
 
@@ -1482,40 +987,7 @@ app.MapStaticAssets()
     });
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-If the app's security specification doesn't call for protecting static assets, place the call to <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> ***before*** <xref:Microsoft.AspNetCore.Builder.AuthAppBuilderExtensions.UseAuthentication*> and <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*>:
-
-```csharp
-app.UseStaticFiles();
-
-app.UseAuthentication();
-app.UseAuthorization();
-```
-
-To alternatively allow anonymous access for specific paths, register a separate static files middleware before <xref:Microsoft.AspNetCore.Builder.AuthAppBuilderExtensions.UseAuthentication*> and <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*> are called. A second call to <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> after authorization pipeline processing only serves other static assets if the user is authorized.
-
-> [!IMPORTANT]
-> When only authorizing specific endpoints for anonymous access, the [Blazor script](../project-structure.md#location-of-the-blazor-script) and other Blazor static assets, such as stylesheets, scripts, and modules, must be taken into consideration. If public Razor component pages require the assets to render and function correctly, the assets must be made available anonymously as well because they're requested separately via static files middleware.
-
-In the following example, static assets in the app's `wwwroot/public` folder are served anonymously:
-
-```csharp
-app.UseStaticFiles(new StaticFileOptions {
-    FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(
-        System.IO.Path.Combine(builder.Environment.WebRootPath, "public")),
-    RequestPath = "/public"
-});
-
-app.UseAuthentication();
-app.UseAuthorization();
-
-app.UseStaticFiles();
-```
-
-:::moniker-end
 
 Use an [`@using`](../../mvc/views/razor.md#using) directive for the <xref:Microsoft.AspNetCore.Authorization?displayProperty=fullName> namespace with an [`@attribute`](../../mvc/views/razor.md#attribute) directive for the [`[AllowAnonymous]` attribute](xref:Microsoft.AspNetCore.Authorization.AllowAnonymousAttribute) to permit anonymous access to individual components. In the following example, the `Home` component sets the attribute.
 
@@ -1536,7 +1008,6 @@ In `Components/Account/Pages/_Imports.razor`:
 @attribute [AllowAnonymous]
 ```
 
-:::moniker range=">= aspnetcore-5.0"
 
 If the app uses one or more endpoint convention builder instances to provide additional endpoints, such as for Identity components, the endpoint builder's method call chains a call to <xref:Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.AllowAnonymous*?displayProperty=nameWithType>. The following example maps additional Identity endpoints by calling `MapAdditionalIdentityEndpoints`, which returns an <xref:Microsoft.AspNetCore.Builder.IEndpointConventionBuilder>:
 
@@ -1547,7 +1018,6 @@ app.MapAdditionalIdentityEndpoints().AllowAnonymous();
 > [!NOTE]
 > For an example of the preceding `MapAdditionalIdentityEndpoints` method, see [`IdentityComponentsEndpointRouteBuilderExtensions`](https://github.com/dotnet/AspNetCore.Docs.Samples/blob/main/security/authorization/BlazorWebAppAuthorization/Components/Account/IdentityComponentsEndpointRouteBuilderExtensions.cs) in the [`BlazorWebAppAuthorization` sample app (`dotnet/AspNetCore.Docs.Samples` GitHub repository)](https://github.com/dotnet/AspNetCore.Docs.Samples/tree/main/security/authorization/BlazorWebAppAuthorization).
 
-:::moniker-end
 
 ### Local authorization via `[Authorize]` attributes
 
