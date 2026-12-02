@@ -13,8 +13,7 @@ jobs:
       github.event.sender.login == 'learn-build-service-prod[bot]' &&
       (github.event.state == 'pending' || github.event.state == 'success' ||
        github.event.state == 'failure' || github.event.state == 'error') &&
-      github.event.context == 'OpenPublishing.Build' &&
-      contains(github.event.branches.*.name, 'automation/regenerate-api-docs-main')
+      github.event.context == 'OpenPublishing.Build'
     concurrency:
       group: learn-warnings-${{ github.event.sha }}
       cancel-in-progress: false
