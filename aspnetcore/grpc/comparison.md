@@ -1,12 +1,12 @@
 ---
 title: Compare gRPC services with HTTP APIs
 description: Learn how gRPC compares with HTTP APIs and what it's recommend scenarios are.
-monikerRange: '>= aspnetcore-3.0'
-ms.date: 11/18/2026
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 12/02/2026
 ---
 # Compare gRPC services with HTTP APIs
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 

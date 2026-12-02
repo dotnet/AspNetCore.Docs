@@ -2,7 +2,7 @@
 title: ASP.NET Core Blazor prerendered state persistence
 ai-usage: ai-assisted
 description: Learn how to persist user data (state) in Blazor apps using Blazor's Persistent Component State service.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/20/2026
 ---
 # ASP.NET Core Blazor prerendered state persistence
@@ -35,7 +35,6 @@ By initializing components with the same state used during prerendering, any exp
 
 The persisted prerendered state is transferred to the client, where it's used to restore the component state. During client-side rendering (CSR, `InteractiveWebAssembly`), the data is exposed to the browser and must not contain sensitive, private information. During interactive server-side rendering (interactive SSR, `InteractiveServer`), [ASP.NET Core Data Protection](../../security/data-protection/introduction.md) ensures that the data is transferred securely. The `InteractiveAuto` render mode combines WebAssembly and Server interactivity, so it's necessary to consider data exposure to the browser, as in the CSR case.
 
-:::moniker range=">= aspnetcore-10.0"
 
 To persist prerendered state using the <xref:Microsoft.AspNetCore.Components.PersistentComponentState> service, apply the [`[PersistentState]` attribute](xref:Microsoft.AspNetCore.Components.PersistentStateAttribute) to `public` properties. The state is retrieved when the component renders interactively or the <xref:Microsoft.AspNetCore.Components.PersistentComponentState> service is instantiated.
 
@@ -139,7 +138,6 @@ In the following example that serializes state for multiple components of the sa
 }
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -148,7 +146,6 @@ In the following example that serializes state for multiple components of the sa
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Serialize state for services
 
@@ -320,31 +317,8 @@ When the component executes, `currentCount` is only set once during prerendering
 > :::no-loc text="info: BlazorSample.Components.Pages.PrerenderedCounter3[0]":::  
 > :::no-loc text="      currentCount restored to 96":::
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
 
-To preserve prerendered state, decide what state to persist using the <xref:Microsoft.AspNetCore.Components.PersistentComponentState> service. <xref:Microsoft.AspNetCore.Components.PersistentComponentState.RegisterOnPersisting*?displayProperty=nameWithType> registers a callback to persist the component state during prerendering. The state is retrieved when the component renders interactively. Make the call at the end of initialization code in order to avoid a potential race condition during app shutdown.
-
-The following counter component example persists counter state during prerendering and retrieves the state to initialize the component.
-
-`PrerenderedCounter2.razor`:
-
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/PrerenderedCounter2.razor":::
-
-When the component executes, `currentCount` is only set once during prerendering. The value is restored when the component is rerendered. The following is example output.
-
-> [!NOTE]
-> If the app adopts [interactive routing](../fundamentals/routing.md#static-versus-interactive-routing) and the page is reached via an internal [enhanced navigation](../fundamentals/navigation.md#enhanced-navigation-and-form-handling), prerendering doesn't occur. Therefore, you must perform a full page reload for the component to see the following output. For more information, see the [Interactive routing and prerendering](#interactive-routing-and-prerendering) section.
-
-> :::no-loc text="info: BlazorSample.Components.Pages.PrerenderedCounter2[0]":::  
-> :::no-loc text="      currentCount set to 96":::  
-> :::no-loc text="info: BlazorSample.Components.Pages.PrerenderedCounter2[0]":::  
-> :::no-loc text="      currentCount restored to 96":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-10.0"
 
 ## Serialization extensibility for persistent component state
 
@@ -442,7 +416,6 @@ Using the preceding serializer with the `PrerenderedCounter2` component (`Preren
 > :::no-loc text="info: BlazorSample.Components.Pages.PrerenderedCounter2[0]":::  
 > :::no-loc text="      CurrentCount restored to 49":::
 
-:::moniker-end
 
 ## Components embedded into pages and views (Razor Pages/MVC)
 
@@ -462,7 +435,6 @@ For components embedded into a page or view of a Razor Pages or MVC app, you mus
 
 When the `Routes` component doesn't define a render mode, the app is using per-page/component interactivity and navigation. Using per-page/component navigation, internal navigation is handled by [enhanced routing](../fundamentals/navigation.md#enhanced-navigation-and-form-handling) after the app becomes interactive. "Internal navigation" in this context means that the URL destination of the navigation event is a Blazor endpoint inside the app.
 
-:::moniker range=">= aspnetcore-10.0"
 
 Blazor supports handling persistent component state during [enhanced navigation](../fundamentals/navigation.md#enhanced-navigation-and-form-handling). State persisted during enhanced navigation can be read by interactive components on the page.
 
@@ -480,7 +452,6 @@ protected override async Task OnInitializedAsync()
 }
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -496,7 +467,6 @@ protected override async Task OnInitializedAsync()
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 To skip restoring state during prerendering, set `RestoreBehavior` to `SkipInitialValue`:
 
@@ -513,17 +483,3 @@ public int CounterNotRestoredOnReconnect { get; set; }
 ```
 
 Call <xref:Microsoft.AspNetCore.Components.PersistentComponentState.RegisterOnRestoring*?displayProperty=nameWithType> to register a callback for imperatively controlling how state is restored, similar to how <xref:Microsoft.AspNetCore.Components.PersistentComponentState.RegisterOnPersisting*?displayProperty=nameWithType> provides full control of how state is persisted.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-10.0"
-
-The <xref:Microsoft.AspNetCore.Components.PersistentComponentState> service only works on the initial page load and not across internal enhanced page navigation events.
-
-If the app performs a full (non-enhanced) navigation to a page utilizing persistent component state, the persisted state is made available for the app to use when it becomes interactive.
-
-If an interactive circuit has already been established and an enhanced navigation is performed to a page utilizing persistent component state, the state *isn't made available in the existing circuit for the component to use*. There's no prerendering for the internal page request, and the <xref:Microsoft.AspNetCore.Components.PersistentComponentState> service isn't aware that an enhanced navigation has occurred. There's no mechanism to deliver state updates to components that are already running on an existing circuit. The reason for this is that Blazor only supports passing state from the server to the client at the time the runtime initializes, not after the runtime has started.
-
-Disabling enhanced navigation, which reduces performance but also avoids the problem of loading state with <xref:Microsoft.AspNetCore.Components.PersistentComponentState> for internal page requests, is covered in [ASP.NET Core Blazor navigation](../fundamentals/navigation.md#enhanced-navigation-and-form-handling). Alternatively, update the app to .NET 10 or later, where Blazor supports handling persistent component state when during enhanced navigation.
-
-:::moniker-end

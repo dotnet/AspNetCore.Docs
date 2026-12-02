@@ -1,7 +1,7 @@
 ---
 title: Redis backplane for ASP.NET Core SignalR scale-out
 description: Learn how to set up a Redis backplane to enable scale-out for an ASP.NET Core SignalR app.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/06/2026
 ---
 <!-- ms.sfi.ropc: t -->
@@ -9,7 +9,6 @@ ms.date: 07/06/2026
 
 By [Ashley Stanton-Nurse](https://github.com/analogrelay), [Brady Gaster](https://twitter.com/bradygaster), and [Tom Dykstra](https://github.com/tdykstra).
 
-:::moniker range=">= aspnetcore-8.0"
 
 This article explains SignalR-specific aspects of setting up a [Redis](https://redis.io/) server to use for scaling out an ASP.NET Core SignalR app.
 
@@ -129,17 +128,3 @@ For more information, see the following resources:
 * [Redis documentation](https://redis.io/documentation)
 * [StackExchange Redis documentation](https://stackexchange.github.io/StackExchange.Redis/)
 * [Azure Redis Cache documentation](/azure/azure-cache-for-redis/)
-
-:::moniker-end
-
-[!INCLUDE[](~/signalr/redis-backplane/includes/redis-backplane7.md)]
-
-[!INCLUDE[](~/signalr/redis-backplane/includes/redis-backplane6.md)]
-
-[!INCLUDE[](~/signalr/redis-backplane/includes/redis-backplane5.md)]
-
-[!INCLUDE[](~/signalr/redis-backplane/includes/redis-backplane3.md)]
-
-[!INCLUDE[](~/signalr/redis-backplane/includes/redis-backplane2.2.md)]
-
-[!INCLUDE[](~/signalr/redis-backplane/includes/redis-backplane2.1.md)]

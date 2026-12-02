@@ -1,12 +1,13 @@
 ---
 title: ASP.NET Core Blazor input components
+ai-usage: ai-assisted
 description: Learn about built-in Blazor input components.
-monikerRange: '>= aspnetcore-3.1'
-ms.date: 11/11/2025
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/13/2026
 ---
 # ASP.NET Core Blazor input components
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes Blazor's built-in input components.
 
@@ -14,13 +15,10 @@ This article describes Blazor's built-in input components.
 
 The Blazor framework provides built-in input components to receive and validate user input. The built-in input components in the following table are supported in an <xref:Microsoft.AspNetCore.Components.Forms.EditForm> with an <xref:Microsoft.AspNetCore.Components.Forms.EditContext>.
 
-:::moniker range=">= aspnetcore-7.0"
 
 The components in the table are also supported outside of a form in Razor component markup. Inputs are validated when they're changed and when a form is submitted.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0"
 
 | Input component | Rendered as&hellip; |
 | --------------- | ------------------- |
@@ -37,23 +35,7 @@ The components in the table are also supported outside of a form in Razor compon
 
 For more information on the <xref:Microsoft.AspNetCore.Components.Forms.InputFile> component, see [ASP.NET Core Blazor file uploads](../file-uploads.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-| Input component | Rendered as&hellip; |
-| --------------- | ------------------- |
-| <xref:Microsoft.AspNetCore.Components.Forms.InputCheckbox> | `<input type="checkbox">` |
-| <xref:Microsoft.AspNetCore.Components.Forms.InputDate`1> | `<input type="date">` |
-| <xref:Microsoft.AspNetCore.Components.Forms.InputNumber`1> | `<input type="number">` |
-| <xref:Microsoft.AspNetCore.Components.Forms.InputSelect`1> | `<select>` |
-| <xref:Microsoft.AspNetCore.Components.Forms.InputText> | `<input>` |
-| <xref:Microsoft.AspNetCore.Components.Forms.InputTextArea> | `<textarea>` |
-
-> [!NOTE]
-> <xref:Microsoft.AspNetCore.Components.Forms.InputRadio`1> and <xref:Microsoft.AspNetCore.Components.Forms.InputRadioGroup`1> components are available in .NET 5 or later. For more information, select a .NET 5 or later version of this article.
-
-:::moniker-end
 
 All of the input components, including <xref:Microsoft.AspNetCore.Components.Forms.EditForm>, support arbitrary attributes. Any attribute that doesn't match a component parameter is added to the rendered HTML element.
 
@@ -64,7 +46,6 @@ Input components provide default behavior for validating when a field is changed
 
 Some components include useful parsing logic. For example, <xref:Microsoft.AspNetCore.Components.Forms.InputDate`1> and <xref:Microsoft.AspNetCore.Components.Forms.InputNumber`1> handle unparseable values gracefully by registering unparseable values as validation errors. Types that can accept null values also support nullability of the target field (for example, `int?` for a nullable integer).
 
-:::moniker range=">= aspnetcore-9.0"
 
 The <xref:Microsoft.AspNetCore.Components.Forms.InputNumber`1> component supports the [`type="range"` attribute](https://developer.mozilla.org/docs/Web/HTML/Element/input/range), which creates a range input that supports model binding and form validation, typically rendered as a slider or dial control rather than a text box:
 
@@ -72,13 +53,10 @@ The <xref:Microsoft.AspNetCore.Components.Forms.InputNumber`1> component support
 <InputNumber @bind-Value="..." max="..." min="..." step="..." type="range" />
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0"
 
 For more information on the <xref:Microsoft.AspNetCore.Components.Forms.InputFile> component, see [ASP.NET Core Blazor file uploads](../file-uploads.md).
 
-:::moniker-end
 
 ## Example form
 
@@ -93,41 +71,14 @@ The following `Starship` type, which is used in several of this article's exampl
 
 `Starship.cs`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="csharp" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Starship.cs":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="csharp" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Starship.cs":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="csharp" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Starship.cs":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="csharp" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Starship.cs":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="csharp" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Starship.cs":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="csharp" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Starship.cs":::
-
-:::moniker-end
 
 The following form accepts and validates user input using:
 
@@ -138,97 +89,11 @@ When the model property for the ship's classification (`Classification`) is set,
 
 `Starship3.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship3.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Starship3.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/starship-3"
-@inject ILogger<Starship3> Logger
-
-<h1>Starfleet Starship Database</h1>
-
-<h2>New Ship Entry Form</h2>
-
-<EditForm Model="Model" OnValidSubmit="Submit">
-    <DataAnnotationsValidator />
-    <ValidationSummary />
-    <div>
-        <label>
-            Identifier:
-            <InputText @bind-Value="Model!.Id" />
-        </label>
-    </div>
-    <div>
-        <label>
-            Description (optional):
-            <InputTextArea @bind-Value="Model!.Description" />
-        </label>
-    </div>
-    <div>
-        <label>
-            Primary Classification:
-            <InputSelect @bind-Value="Model!.Classification">
-                <option value="">Select classification ...</option>
-                <option value="Exploration">Exploration</option>
-                <option value="Diplomacy">Diplomacy</option>
-                <option value="Defense">Defense</option>
-            </InputSelect>
-        </label>
-    </div>
-    <div>
-        <label>
-            Maximum Accommodation:
-            <InputNumber @bind-Value="Model!.MaximumAccommodation" />
-        </label>
-    </div>
-    <div>
-        <label>
-            Engineering Approval:
-            <InputCheckbox @bind-Value="Model!.IsValidatedDesign" />
-        </label>
-    </div>
-    <div>
-        <label>
-            Production Date:
-            <InputDate @bind-Value="Model!.ProductionDate" />
-        </label>
-    </div>
-    <div>
-        <button type="submit">Submit</button>
-    </div>
-</EditForm>
-
-@code {
-    private Starship? Model { get; set; }
-
-    protected override void OnInitialized() =>
-        Model ??= new() { ProductionDate = DateTime.UtcNow };
-
-    private void Submit()
-    {
-        Logger.LogInformation("Id = {Id} Description = {Description} " +
-            "Classification = {Classification} MaximumAccommodation = " +
-            "{MaximumAccommodation} IsValidatedDesign = " +
-            "{IsValidatedDesign} ProductionDate = {ProductionDate}", 
-            Model?.Id, Model?.Description, Model?.Classification, 
-            Model?.MaximumAccommodation, Model?.IsValidatedDesign, 
-            Model?.ProductionDate);
-    }
-}
-```
-
-:::moniker-end
 
 The <xref:Microsoft.AspNetCore.Components.Forms.EditForm> in the preceding example creates an <xref:Microsoft.AspNetCore.Components.Forms.EditContext> based on the assigned `Starship` instance (`Model="..."`) and handles a valid form. The next example demonstrates how to assign an <xref:Microsoft.AspNetCore.Components.Forms.EditContext> to a form and validate when the form is submitted.
 
@@ -241,78 +106,15 @@ In the following example:
 
 `Starship4.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship4.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Starship4.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/starship-4"
-@inject ILogger<Starship4> Logger
-
-<EditForm EditContext="editContext" OnSubmit="Submit">
-    <DataAnnotationsValidator />
-    <div>
-        <label>
-            Identifier:
-            <InputText @bind-Value="Model!.Id" />
-        </label>
-    </div>
-    <div>
-        <button type="submit">Submit</button>
-    </div>
-</EditForm>
-
-@code {
-    private EditContext? editContext;
-
-    private Starship Model { get; set; }
-
-    protected override void OnInitialized()
-    {
-        Model ??= 
-            new()
-            {
-                Id = "NCC-1701",
-                Classification = "Exploration",
-                MaximumAccommodation = 150,
-                IsValidatedDesign = true,
-                ProductionDate = new DateTime(2245, 4, 11)
-            };
-        editContext = new(Model);
-    }
-
-    private async Task Submit()
-    {
-        if (editContext != null && editContext.Validate())
-        {
-            Logger.LogInformation("Submit called: Form is valid");
-
-            // await ...
-        }
-        else
-        {
-            Logger.LogInformation("Submit called: Form is INVALID");
-        }
-    }
-}
-```
-
-:::moniker-end
 
 > [!NOTE]
 > Changing the <xref:Microsoft.AspNetCore.Components.Forms.EditContext> after it's assigned is **not** supported.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Multiple option selection with the `InputSelect` component
 
@@ -322,95 +124,21 @@ In the following example, the user must select at least two starship classificat
 
 `Starship5.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship5.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Starship5.razor":::
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-```razor
-@page "/starship-5"
-@using System.ComponentModel.DataAnnotations
-@inject ILogger<Starship5> Logger
-
-<h1>Bind Multiple <code>InputSelect</code> Example</h1>
-
-<EditForm EditContext="editContext" OnValidSubmit="Submit">
-    <DataAnnotationsValidator />
-    <ValidationSummary />
-    <div>
-        <label>
-            Select classifications (Minimum: 2, Maximum: 3):
-            <InputSelect @bind-Value="Model!.SelectedClassification">
-                <option value="@Classification.Exploration">Exploration</option>
-                <option value="@Classification.Diplomacy">Diplomacy</option>
-                <option value="@Classification.Defense">Defense</option>
-                <option value="@Classification.Research">Research</option>
-            </InputSelect>
-        </label>
-    </div>
-    <div>
-        <button type="submit">Submit</button>
-    </div>
-</EditForm>
-
-@if (Model?.SelectedClassification?.Length > 0)
-{
-    <div>@string.Join(", ", Model.SelectedClassification)</div>
-}
-
-@code {
-    private EditContext? editContext;
-
-    private Starship? Model { get; set; }
-
-    protected override void OnInitialized()
-    {
-        Model ??= new();
-        editContext = new(Model);
-    }
-
-    private void Submit()
-    {
-        Logger.LogInformation("Submit called: Processing the form");
-    }
-
-    private class Starship
-    {
-        [Required]
-        [MinLength(2, ErrorMessage = "Select at least two classifications.")]
-        [MaxLength(3, ErrorMessage = "Select no more than three classifications.")]
-        public Classification[]? SelectedClassification { get; set; } =
-            new[] { Classification.None };
-    }
-
-    private enum Classification { None, Exploration, Diplomacy, Defense, Research }
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 For information on how empty strings and `null` values are handled in data binding, see the [Binding `InputSelect` options to C# object `null` values](#binding-inputselect-options-to-c-object-null-values) section.
 
-:::moniker-end
 
 ## Binding `InputSelect` options to C# object `null` values
 
 For information on how empty strings and `null` values are handled in data binding, see [ASP.NET Core Blazor data binding](../components/data-binding.md#binding-select-element-options-to-c-object-null-values).
 
-:::moniker range=">= aspnetcore-5.0"
 
 ## Display name support
 
@@ -443,31 +171,26 @@ The validation summary displays the friendly name when the field's value is inva
 
 > The Production Date field must be a date.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
-<!-- UPDATE 11.0 - API cross-link 
-
-                   <xref:Microsoft.AspNetCore.Components.Forms.DisplayName`1>
--->
-The `DisplayName` component can be used to display property names from metadata attributes
-
-```csharp
-[Required, DisplayName("Production Date")]
-public DateTime ProductionDate { get; set; }
-```
-
-The [`[Display]` attribute](xref:System.ComponentModel.DataAnnotations.DisplayAttribute) on the model class property is supported:
+Use the <xref:Microsoft.AspNetCore.Components.Forms.DisplayName`1> component to display property names from metadata attributes, reading from either the [`[Display]` attribute](xref:System.ComponentModel.DataAnnotations.DisplayAttribute) or the [`[DisplayName]` attribute](xref:System.ComponentModel.DisplayNameAttribute):
 
 ```csharp
 [Required, Display(Name = "Production Date")]
 public DateTime ProductionDate { get; set; }
 ```
 
-Between the two approaches, the `[Display]` attribute is recommended, which makes additional properties available. The `[Display]` attribute also enables assigning a resource type for localization. When both attributes are present, `[Display]` takes precedence over `[DisplayName]`. If neither attribute is present, the component falls back to the property name.
+Alternatively, use the `[DisplayName]` attribute:
 
-Use the `DisplayName` component in labels or table headers:
+```csharp
+[Required, DisplayName("Production Date")]
+public DateTime ProductionDate { get; set; }
+```
+
+The `[Display]` attribute is recommended, which makes additional properties available. The `[Display]` attribute also enables assigning a resource type for localization. When both attributes are present, `[Display]` takes precedence over the `[DisplayName]` attribute. If neither attribute is present, the component falls back to the property name.
+
+Use the <xref:Microsoft.AspNetCore.Components.Forms.DisplayName`1> component in labels or table headers:
 
 ```razor
 <label>
@@ -482,12 +205,9 @@ Use the `DisplayName` component in labels or table headers:
 
 ## `Label` component
 
-<!-- UPDATE 11.0 - API cross-link 
+The <xref:Microsoft.AspNetCore.Components.Forms.Label`1> component renders a `<label>` element that automatically extracts the display name from a model property using either the [`[Display]` attribute](xref:System.ComponentModel.DataAnnotations.DisplayAttribute) or the [`[DisplayName]` attribute](xref:System.ComponentModel.DisplayNameAttribute). This simplifies form creation by eliminating the need to manually specify label text.
 
-                   <xref:Microsoft.AspNetCore.Components.Forms.Label`1>
--->
-
-The `Label` component renders a `<label>` element that automatically extracts the display name from a model property using `[Display]` or `[DisplayName]` attributes. This simplifies form creation by eliminating the need to manually specify label text.
+The `[Display]` attribute is recommended, which makes additional properties available. The `[Display]` attribute also enables assigning a resource type for localization. When both attributes are present, `[Display]` takes precedence over the `[DisplayName]` attribute. If neither attribute is present, the component falls back to the property name.
 
 ### Nested pattern
 
@@ -539,7 +259,6 @@ Input components automatically generate an `id` attribute based on the bound exp
 * <xref:Microsoft.AspNetCore.Components.Forms.InputDate`1.ParsingErrorMessage?displayProperty=nameWithType>
 * <xref:Microsoft.AspNetCore.Components.Forms.InputNumber`1.ParsingErrorMessage?displayProperty=nameWithType>
 
-:::moniker range=">= aspnetcore-5.0"
 
 In the `Starfleet Starship Database` form (`Starship3` component) of the [Example form](#example-form) section with a [friendly display name](#display-name-support) assigned, the `Production Date` field produces an error message using the following default error message template:
 
@@ -572,42 +291,8 @@ Assign a custom template to <xref:Microsoft.AspNetCore.Components.Forms.InputDat
 
 > The Production Date field has an incorrect date value.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
 
-In the `Starfleet Starship Database` form (`Starship3` component) of the [Example form](#example-form) section uses a default error message template:
-
-```css
-The {0} field must be a date.
-```
-
-The position of the `{0}` placeholder is where the value of the <xref:Microsoft.AspNetCore.Components.Forms.InputBase`1.DisplayName> property appears when the error is displayed to the user.
-
-```razor
-<label>
-    Production Date:
-    <InputDate @bind-Value="Model!.ProductionDate" />
-</label>
-```
-
-> The ProductionDate field must be a date.
-
-Assign a custom template to <xref:Microsoft.AspNetCore.Components.Forms.InputDate`1.ParsingErrorMessage> to provide a custom message:
-
-```razor
-<label>
-    Production Date:
-    <InputDate @bind-Value="Model!.ProductionDate" 
-        ParsingErrorMessage="The {0} field has an incorrect date value." />
-</label>
-```
-
-> The ProductionDate field has an incorrect date value.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-10.0"
 
 ## `InputHidden` component to handle hidden input fields in forms
 
@@ -635,5 +320,3 @@ In the following example, a hidden input field is created for the form's `Parame
     private void Submit() => submitted = true;
 }
 ```
-
-:::moniker-end

@@ -1,12 +1,12 @@
 ---
 title: Pass root component parameters in ASP.NET Core Blazor Hybrid
 description: Learn how to pass an optional dictionary of parameters to the root component in an ASP.NET Core Blazor Hybrid app.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Pass root component parameters in ASP.NET Core Blazor Hybrid
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to pass root component parameters in a Blazor Hybrid app.
 

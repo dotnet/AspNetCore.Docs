@@ -1,43 +1,27 @@
 ---
 title: ASP.NET Core Blazor
 description: Explore ASP.NET Core Blazor, a way to build interactive client-side web UI with .NET in an ASP.NET Core app.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 *Welcome to Blazor!*
 
-:::moniker range=">= aspnetcore-8.0"
 
 Blazor is a [.NET](/dotnet/standard/tour) frontend web framework that supports both server-side rendering and client interactivity in a single programming model:
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-Blazor is a framework for building interactive client-side web UI with [.NET](/dotnet/standard/tour):
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 * Create rich interactive UIs using [C#](/dotnet/csharp/).
 * Share server-side and client-side app logic written in .NET.
 * Render the UI as HTML and CSS for wide browser support, including mobile browsers.
 * Build hybrid desktop and mobile apps with .NET and Blazor.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-* Create rich interactive UIs using [C#](/dotnet/csharp/).
-* Share server-side and client-side app logic written in .NET.
-* Render the UI as HTML and CSS for wide browser support, including mobile browsers.
-
-:::moniker-end
 
 Using .NET for client-side web development offers the following advantages:
 
@@ -86,7 +70,6 @@ Blazor uses natural HTML tags for UI composition. The following Razor markup dem
 
 Components render into an in-memory representation of the browser's [Document Object Model (DOM)](https://developer.mozilla.org/docs/Web/API/Document_Object_Model/Introduction) called a *render tree*, which is used to update the UI in a flexible and efficient way.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Build a full-stack web app with Blazor
 
@@ -106,83 +89,9 @@ Blazor apps can entirely target running on WebAssembly in the browser without th
 
 The Blazor Hybrid supports [Windows Presentation Foundation (WPF)](/dotnet/desktop/wpf/overview/) and [Windows Forms](/dotnet/desktop/winforms/overview/) to transition apps from earlier technology to .NET MAUI.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-## Blazor Server
 
-Blazor Server provides support for hosting Razor components on the server in an ASP.NET Core app. UI updates are handled over a [SignalR](../signalr/introduction.md) connection.
-
-The runtime stays on the server and handles:
-
-* Executing the app's C# code.
-* Sending UI events from the browser to the server.
-* Applying UI updates to a rendered component that are sent back by the server.
-
-The connection used by Blazor Server to communicate with the browser is also used to handle JavaScript interop calls.
-
-![Blazor Server runs .NET code on the server and interacts with the Document Object Model on the client over a SignalR connection](~/blazor/index/_static/blazor-server.png)
-
-Blazor Server apps render content differently than traditional models for rendering UI in ASP.NET Core apps using Razor views or Razor Pages. Both models use the [Razor language](../mvc/views/razor.md) to describe HTML content for rendering, but they significantly differ in *how* markup is rendered.
-
-When a Razor Page or view is rendered, every line of Razor code emits HTML in text form. After rendering, the server disposes of the page or view instance, including any state that was produced. When another request for the page occurs, the entire page is rerendered to HTML again and sent to the client.
-
-Blazor Server produces a graph of components to display similar to an HTML or XML DOM. The component graph includes state held in properties and fields. Blazor evaluates the component graph to produce a binary representation of the markup, which is sent to the client for rendering. After the connection is made between the client and the server, the component's static prerendered elements are replaced with interactive elements. Prerendering content on the server in order to load HTML content on the client quickly makes the app feel more responsive to the client.
-
-After the components are interactive on the client, UI updates are triggered by user interaction and app events. When an update occurs, the component graph is rerendered, and a UI *diff* (difference) is calculated. This diff is the smallest set of DOM edits required to update the UI on the client. The diff is sent to the client in a binary format and applied by the browser.
-
-A component is disposed after the user navigates away from the component.
-
-## Blazor WebAssembly
-
-Blazor WebAssembly is a [single-page app (SPA) framework](/dotnet/architecture/modern-web-apps-azure/choose-between-traditional-web-and-single-page-apps) for building interactive client-side web apps with .NET.
-
-Running .NET code inside web browsers is made possible by [WebAssembly](https://webassembly.org) (abbreviated `wasm`). WebAssembly is a compact bytecode format optimized for fast download and maximum execution speed. WebAssembly is an open web standard and supported in web browsers without plugins. WebAssembly works in all modern web browsers, including mobile browsers.
-
-WebAssembly code can access the full functionality of the browser via JavaScript, called *JavaScript interoperability*, often shortened to *JavaScript interop* or *JS interop*. .NET code executed via WebAssembly in the browser runs in the browser's JavaScript sandbox with the protections that the sandbox provides against malicious actions on the client machine.
-
-![Blazor WebAssembly runs .NET code in the browser with WebAssembly.](~/blazor/index/_static/blazor-webassembly.png)
-
-When a Blazor WebAssembly app is built and run:
-
-* C# code files and Razor files are compiled into .NET assemblies.
-* The assemblies and the [.NET runtime](/dotnet/framework/get-started/overview) are downloaded to the browser.
-* Blazor WebAssembly bootstraps the .NET WebAssembly runtime and configures the runtime to load the assemblies for the app. The runtime uses JavaScript interop to handle DOM manipulation and browser API calls.
-
-The size of the published app, its *payload size*, is a critical performance factor for an app's usability. A large app takes a relatively long time to download to a browser, which diminishes the user experience. Blazor WebAssembly optimizes payload size to reduce download times:
-
-* Unused code is stripped out of the app when it's published by the [Intermediate Language (IL) Trimmer](host-and-deploy/configure-trimmer.md).
-* HTTP responses are compressed.
-* The .NET runtime and assemblies are cached in the browser.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-## Blazor Hybrid
-
-Hybrid apps use a blend of native and web technologies. A *Blazor Hybrid* app uses Blazor in a native client app. Razor components run natively in the .NET process and render web UI to an embedded Web View control using a local interop channel. WebAssembly isn't used in Hybrid apps. Hybrid apps encompass the following technologies:
-
-* [.NET Multi-platform App UI (.NET MAUI)](/dotnet/maui/what-is-maui): A cross-platform framework for creating native mobile and desktop apps with C# and XAML.
-* [Windows Presentation Foundation (WPF)](/dotnet/desktop/wpf/overview/): A UI framework that is resolution-independent and uses a vector-based rendering engine, built to take advantage of modern graphics hardware.
-* [Windows Forms](/dotnet/desktop/winforms/overview/): A UI framework that creates rich desktop client apps for Windows. The Windows Forms development platform supports a broad set of app development features, including controls, graphics, data binding, and user input.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-## JavaScript interop
-
-For apps that require third-party JavaScript libraries and access to browser APIs, components interoperate with JavaScript. Components are capable of using any library or API that JavaScript is able to use. C# code can [call into JavaScript code](javascript-interoperability/call-javascript-from-dotnet.md), and JavaScript code can [call into C# code](javascript-interoperability/call-dotnet-from-javascript.md).
-
-## Code sharing and .NET Standard
-
-Blazor implements the [.NET Standard](/dotnet/standard/net-standard), which enables Blazor projects to reference libraries that conform to .NET Standard specifications. .NET Standard is a formal specification of .NET APIs that are common across .NET implementations. .NET Standard class libraries can be shared across different .NET platforms, such as Blazor, .NET Framework, .NET Core, .NET Multi-platform App UI (.NET MAUI), Mono, and Unity.
-
-APIs that aren't applicable inside of a web browser (for example, accessing the file system, opening a socket, and threading) throw a <xref:System.PlatformNotSupportedException>.
-
-:::moniker-end
 
 ## Next steps
 

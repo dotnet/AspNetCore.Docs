@@ -61,13 +61,13 @@ For more information, see [HTTP/2 support](../fundamentals/servers/index.md?view
 In earlier versions of ASP.NET Core, Kestrel options are configured by calling `UseKestrel`. In 2.2, Kestrel options are configured by calling `ConfigureKestrel` on the host builder. This change resolves an issue with the order of `IServer` registrations for in-process hosting. For more information, see the following resources:
 
 * [Mitigate UseIIS conflict](https://github.com/aspnet/KestrelHttpServer/issues/2760)
-* [Configure Kestrel server options with ConfigureKestrel](../fundamentals/servers/kestrel.md?view=aspnetcore-2.2&preserve-view=true#kestrel-in-aspnet-core-apps)
+* [Configure Kestrel server options with ConfigureKestrel](../fundamentals/servers/kestrel/endpoints.md?view=aspnetcore-2.2&preserve-view=true#define-endpoints-in-the-code)
 
 ## IIS in-process hosting
 
 In earlier versions of ASP.NET Core, IIS serves as a reverse proxy. In 2.2, the ASP.NET Core Module can boot the CoreCLR and host an app inside the IIS worker process (*w3wp.exe*). In-process hosting provides performance and diagnostic gains when running with IIS.
 
-For more information, see [in-process hosting for IIS](../host-and-deploy/aspnet-core-module.md?view=aspnetcore-2.2&preserve-view=true#in-process-hosting-model).
+For more information, see [in-process hosting for IIS](../host-and-deploy/iis/in-process-hosting.md?view=aspnetcore-2.2&preserve-view=true).
 
 ## SignalR Java client
 
@@ -85,7 +85,7 @@ For more information, see [CORS middleware](../security/cors.md#set-the-allowed-
 
 ASP.NET Core 2.2 can compress responses with the [Brotli compression format](https://tools.ietf.org/html/rfc7932).
 
-For more information, see [response compression middleware supports Brotli compression](../performance/response-compression.md?view=aspnetcore-2.2&preserve-view=true#brotli-compression-provider).
+For more information, see [response compression middleware supports Brotli compression](../performance/response-compression.md?view=aspnetcore-2.2&preserve-view=true#brotli-and-gzip-compression-providers).
 
 ## Project templates
 
