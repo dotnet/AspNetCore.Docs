@@ -1,6 +1,7 @@
 ---
 title: YARP Header Based Routing
 description: YARP Header Based Routing
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/13/2026
 ms.topic: concept-article
 content_well_notification: AI-contribution

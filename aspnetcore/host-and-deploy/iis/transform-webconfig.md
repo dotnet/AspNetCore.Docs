@@ -1,12 +1,12 @@
 ---
 title: Transform web.config
 description: Learn how to transform the web.config file when publishing an ASP.NET Core app.
-monikerRange: '>= aspnetcore-2.2'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/13/2020
 ---
 # Transform web.config
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Vijay Ramakrishnan](https://github.com/vijayrkn)
 

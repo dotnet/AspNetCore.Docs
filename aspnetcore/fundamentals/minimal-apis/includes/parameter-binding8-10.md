@@ -1,4 +1,3 @@
-:::moniker range=">= aspnetcore-8.0"
 
 Parameter binding is the process of converting request data into strongly typed parameters that are expressed by route handlers. A binding source determines where parameters are bound from. Binding sources can be explicit or inferred based on HTTP method and parameter type.
 
@@ -12,7 +11,6 @@ Supported binding sources:
 * Services provided by dependency injection
 * Custom
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -21,7 +19,6 @@ Supported binding sources:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 The following `GET` route handler uses some of these parameter binding sources:
 
@@ -95,7 +92,7 @@ Complex form binding is supported using <xref:Microsoft.AspNetCore.Http.IFormFil
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/fundamentals/minimal-apis/samples/IFormFile/Program.cs" id="snippet_1" highlight="20-35":::
 
-Parameters bound to the request with `[FromForm]` include an [antiforgery token](../../../security/anti-request-forgery.md). The antiforgery token is validated when the request is processed. For more information, see [Antiforgery with Minimal APIs](../../../security/anti-request-forgery.md?view=aspnetcore-8.0&preserve-view=true#antiforgery-with-minimal-apis).
+Parameters bound to the request with `[FromForm]` include an [antiforgery token](../../../security/anti-request-forgery.md). The antiforgery token is validated when the request is processed. For more information, see [Antiforgery with Minimal APIs](../../../security/anti-request-forgery.md#antiforgery-with-minimal-apis).
 
 For more information, see [Form binding in Minimal APIs](https://andrewlock.net/exploring-the-dotnet-8-preview-form-binding-in-minimal-apis/).
 
@@ -233,11 +230,11 @@ The following code uploads files using inferred binding from the `IFormFile` typ
 
 :::code language="csharp" source="~/fundamentals/minimal-apis/parameter-binding/samples/Iform/Program.cs" highlight="18-23,44-50":::
 
-***Warning:*** When implementing forms, the app ***must prevent*** [Cross-Site Request Forgery (XSRF/CSRF) attacks](../../../security/anti-request-forgery.md?view=aspnetcore-8.0&preserve-view=true#antiforgery-with-minimal-apis). In the preceding code, the <xref:Microsoft.AspNetCore.Antiforgery.IAntiforgery> service is used to prevent XSRF attacks by generating and validation an antiforgery token:
+***Warning:*** When implementing forms, the app ***must prevent*** [Cross-Site Request Forgery (XSRF/CSRF) attacks](../../../security/anti-request-forgery.md#antiforgery-with-minimal-apis). In the preceding code, the <xref:Microsoft.AspNetCore.Antiforgery.IAntiforgery> service is used to prevent XSRF attacks by generating and validation an antiforgery token:
 
 :::code language="csharp" source="~/fundamentals/minimal-apis/parameter-binding/samples/Iform/Program.cs" highlight="25,45":::
 
-For more information on XSRF attacks, see [Antiforgery with Minimal APIs](../../../security/anti-request-forgery.md?view=aspnetcore-8.0&preserve-view=true#antiforgery-with-minimal-apis)
+For more information on XSRF attacks, see [Antiforgery with Minimal APIs](../../../security/anti-request-forgery.md#antiforgery-with-minimal-apis)
 
 For more information, see [Form binding in Minimal APIs](https://andrewlock.net/exploring-the-dotnet-8-preview-form-binding-in-minimal-apis/);
 
@@ -505,5 +502,3 @@ The preceding code:
 
 * Accesses the request body using <xref:Microsoft.AspNetCore.Http.HttpRequest.BodyReader?displayProperty=nameWithType>.
 * Copies the request body to a local file.
-
-:::moniker-end

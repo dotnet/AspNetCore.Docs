@@ -1,6 +1,7 @@
 ---
 title: YARP Extensibility - Request and Response Transforms
 description: YARP Extensibility - Request and Response Transforms
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 2/14/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution

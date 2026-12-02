@@ -1,13 +1,13 @@
 ---
 title: web.config file
 description: Discover what is inside of the web.config file and how to configure different ASP.NET Core Module options.
-monikerRange: '>= aspnetcore-5.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-ropc-nochange
 ms.date: 11/23/2026
 ---
 # `web.config` file
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 The `web.config` is a file that's read by IIS and the [ASP.NET Core Module](../aspnet-core-module.md) to configure an app hosted with IIS.
 

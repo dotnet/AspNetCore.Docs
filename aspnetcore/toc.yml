@@ -1614,9 +1614,6 @@ items:
               - name: Cross-Origin Requests (CORS)
                 displayName: yarp
                 href: fundamentals/servers/yarp/cors.md
-              - name: Let's Encrypt
-                displayName: yarp
-                href: fundamentals/servers/yarp/lets-encrypt.md
               - name: WebSockets and SPDY
                 displayName: yarp
                 href: fundamentals/servers/yarp/websockets.md
@@ -2360,8 +2357,6 @@ items:
         href: fundamentals/target-aspnetcore.md
       - name: Microsoft.AspNetCore.App metapackage
         href: fundamentals/metapackage-app.md
-      - name: Microsoft.AspNetCore.All metapackage
-        href: fundamentals/metapackage.md
       - name: High performance logging
         displayName: loggermessage
         href: /dotnet/core/extensions/high-performance-logging?toc=/aspnet/core/toc.json&bc=/aspnet/core/breadcrumb/toc.json

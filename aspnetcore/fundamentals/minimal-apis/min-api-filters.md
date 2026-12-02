@@ -2,7 +2,7 @@
 title: Filters in Minimal API apps
 ai-usage: ai-assisted
 description: Use filters in Minimal API apps, including validation of an object with a filter, and registering a filter.
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/21/2026
 
 # customer intent: As an ASP.NET developer, I want to use filters in Minimal APIs, so I can validate and log request and response data for my apps.
@@ -10,7 +10,7 @@ ms.date: 10/21/2026
 
 # Filters in Minimal API apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Fiyaz Bin Hasan](https://github.com/fiyazbinhasan), [Martin Costello](https://twitter.com/martin_costello), and [Rick Anderson](https://twitter.com/RickAndMSFT)
 
@@ -117,7 +117,6 @@ In the preceding code:
 * The signature of the handler is examined by inspecting `MethodInfo` for the expected type signature. If the expected signature is found, the validation filter is registered onto the endpoint. This factory pattern is useful to register a filter that depends on the signature of the target endpoint handler.
 * If a matching signature isn't found, a pass-through filter is registered.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Filters and parameter binding failures
 
@@ -165,7 +164,6 @@ builder.Services.Configure<RouteHandlerOptions>(options =>
 
 No change is needed in other environments, where `false` is already the default.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 

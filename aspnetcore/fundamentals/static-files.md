@@ -2,18 +2,17 @@
 title: Serve static files in ASP.NET Core apps
 ai-usage: ai-assisted
 description: Learn how to serve and secure static files and configure Map Static Assets endpoint conventions and static file middleware in ASP.NET Core web apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/05/2026
 ---
 # Serve static files in ASP.NET Core apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Learn how to serve, secure, and optimize static files in ASP.NET Core apps by using Map Static Assets endpoint conventions or static file middleware. Static files, also called static assets, aren't dynamically generated and are served directly to clients, including HTML, CSS, images, and JavaScript.
 
 For Blazor static files guidance, which adds to or supersedes the guidance in this article, see [ASP.NET Core Blazor static files](../blazor/fundamentals/static-files.md).
 
-:::moniker range=">= aspnetcore-9.0"
 
 To enable static file handling in ASP.NET Core, call <xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*>.
 
@@ -41,19 +40,7 @@ Map Static Assets doesn't provide features for minification or other file transf
 > [!NOTE]
 > <xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*> doesn't serve [default documents](#serve-default-documents) on its own. To serve default documents, call <xref:Microsoft.AspNetCore.Builder.DefaultFilesExtensions.UseDefaultFiles*> followed by <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>. For more information, see the [Serve default documents](#serve-default-documents) section.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-To enable static file handling in ASP.NET Core, call <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>.
-
-By default, store static files within the project's [web root](index.md#web-root) directory. The default directory is `{CONTENT ROOT}/wwwroot`, where the `{CONTENT ROOT}` placeholder is the app's [content root](index.md#content-root). Only files in the `wwwroot` folder are addressable, so you don't need to worry about the rest of your code.
-
-At runtime, static web assets are returned by static file middleware when requested with asset modification and content type headers applied. The [`ETag`](https://developer.mozilla.org/docs/Web/HTTP/Headers/ETag), [`Last-Modified`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Last-Modified), and [`Content-Type`](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Content-Type) headers are set.
-
-Static file middleware enables static file serving and is used by an app when <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> is called in the app's request processing pipeline. Files are served from the path specified in <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment.WebRootPath?displayProperty=nameWithType> or <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment.WebRootFileProvider>, which defaults to the web root folder, typically `wwwroot`.
-
-:::moniker-end
 
 You can also serve static web assets from [referenced projects and packages](../razor-pages/ui-class.md#consume-content-from-a-referenced-rcl).
 
@@ -69,7 +56,6 @@ Prevent publishing files in `wwwroot` by using the [`<Content>` project item](/v
 </ItemGroup>
 ```
 
-:::moniker range=">= aspnetcore-6.0"
 
 The <xref:Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder*> method sets the content root to the current directory:
 
@@ -77,19 +63,8 @@ The <xref:Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder*> method set
 var builder = WebApplication.CreateBuilder(args);
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-The <xref:Microsoft.AspNetCore.WebHost.CreateDefaultBuilder*> method sets the content root to the current directory:
-
-```csharp
-Host.CreateDefaultBuilder(args)
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-9.0"
 
 In the request processing pipeline, after the call to <xref:Microsoft.AspNetCore.Builder.HttpsPolicyBuilderExtensions.UseHttpsRedirection*>, call <xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*> to enable serving static files from the app's [web root](index.md#web-root):
 
@@ -97,17 +72,7 @@ In the request processing pipeline, after the call to <xref:Microsoft.AspNetCore
 app.MapStaticAssets();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-In the request processing pipeline, after the call to <xref:Microsoft.AspNetCore.Builder.HttpsPolicyBuilderExtensions.UseHttpsRedirection*>, call <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> to enable serving static files from the app's [web root](index.md#web-root):
-
-```csharp
-app.UseStaticFiles();
-```
-
-:::moniker-end
 
 Static files are accessible via a path relative to the [web root](index.md#web-root).
 
@@ -132,7 +97,6 @@ In Razor Pages and MVC apps, the tilde character `~` points to the web root. In 
 <link rel="icon" type="image/png" href="~/images/favicon.png" />
 ```
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Short-circuit the middleware pipeline
 
@@ -148,7 +112,6 @@ When running in the `Development` environment, for example during [Visual Studio
 
 To disable this behavior, set `EnableStaticAssetsDevelopmentCaching` to `true` in the `Development` environment's app setting file (`appsettings.Development.json`).
 
-:::moniker-end
 
 ## Static files in non-`Development` environments
 
@@ -164,7 +127,6 @@ if (builder.Environment.IsStaging())
 }
 ```
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Serve files outside of the web root directory via `IWebHostEnvironment.WebRootPath`
 
@@ -218,9 +180,7 @@ var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 });
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Static file middleware
 
@@ -245,7 +205,6 @@ The following features covered in this article are supported with static file mi
 * [Map file extensions to MIME types](#map-file-extensions-to-mime-types)
 * [Serving non-standard content types](#non-standard-content-types)
 
-:::moniker-end
 
 ## Serve files outside of the web root directory via `UseStaticFiles`
 
@@ -290,7 +249,6 @@ For the preceding example, Razor Pages and MVC views support tilde-slash notatio
 
 ## Serve files from multiple locations
 
-:::moniker range=">= aspnetcore-6.0"
 
 *The guidance in this section applies to Razor Pages and MVC apps. For guidance that applies to Blazor Web Apps, see [ASP.NET Core Blazor static files](../blazor/fundamentals/static-files.md#serve-files-from-multiple-locations).*
 
@@ -302,9 +260,7 @@ Consider the following markup that displays a company logo:
 
 The developer intends to use the [Image Tag Helper](../mvc/views/tag-helpers/built-in/image-tag-helper.md) to append a version and serve the file from a custom location, a folder named `ExtraStaticFiles`.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 The following example calls <xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*> to serve files from `wwwroot` and <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> to serve files from `ExtraStaticFiles`:
 
@@ -318,25 +274,8 @@ app.UseStaticFiles(new StaticFileOptions
 });
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-9.0"
 
-The following example calls <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> twice to serve files from both `wwwroot` and `ExtraStaticFiles`.
-
-In the request processing pipeline, after the existing call to <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>:
-
-```csharp
-app.UseStaticFiles(new StaticFileOptions
-{
-    FileProvider = new PhysicalFileProvider(
-        Path.Combine(builder.Environment.ContentRootPath, "ExtraStaticFiles"))
-});
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 Using the preceding code, the `ExtraStaticFiles/logo.png` file is displayed. However, the [Image Tag Helper](../mvc/views/tag-helpers/built-in/image-tag-helper.md) (<xref:Microsoft.AspNetCore.Mvc.TagHelpers.ImageTagHelper.AppendVersion>) isn't applied because the Tag Helper depends on <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment.WebRootFileProvider>, which hasn't been updated to include the `ExtraStaticFiles` folder.
 
@@ -360,7 +299,6 @@ var compositeProvider = new CompositeFileProvider(webRootProvider, newPathProvid
 app.Environment.WebRootFileProvider = compositeProvider;
 ```
 
-:::moniker-end
 
 <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> and <xref:Microsoft.AspNetCore.Builder.FileServerExtensions.UseFileServer*> default to the file provider pointing at `wwwroot`. You can provide additional instances of <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> and <xref:Microsoft.AspNetCore.Builder.FileServerExtensions.UseFileServer*> with other file providers to serve files from other locations. For more information, see [UseStaticFiles still needed with UseFileServer for wwwroot (`dotnet/AspNetCore.Docs` #15578)](https://github.com/dotnet/AspNetCore.Docs/issues/15578).
 
@@ -420,7 +358,6 @@ app.UseAuthorization();
 app.MapStaticAssets();
 ```
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Static assets manifest
 
@@ -460,11 +397,9 @@ The generated file must exist when the build process resolves static web assets.
 
 For a complex JavaScript or TypeScript client build, use a separate JavaScript project that builds the client assets with the [JavaScript project system](/visualstudio/javascript/javascript-project-system-msbuild-reference) (the `Microsoft.VisualStudio.JavaScript.Sdk` MSBuild SDK and an `.esproj` project file). Reference the JavaScript project from the ASP.NET Core app so that its output is consumed as static web assets. For an example, see the [`Microsoft.FluentUI.AspNetCore.Components.Scripts.esproj` project file](https://github.com/microsoft/fluentui-blazor/blob/dev/src/Core.Scripts/Microsoft.FluentUI.AspNetCore.Components.Scripts.esproj).
 
-:::moniker-end
 
 ## Static file authorization
 
-:::moniker range=">= aspnetcore-9.0"
 
 When an app adopts a [fallback authorization policy](../security/authorization/policies.md#default-and-fallback-policies), it requires authorization for requests processed by authorization middleware when no policy is produced from authorization metadata. This requirement includes requests for static assets mapped as endpoints. To allow anonymous access to static assets, apply <xref:Microsoft.AspNetCore.Authorization.AllowAnonymousAttribute> to the endpoint builder:
 
@@ -481,16 +416,7 @@ app.MapStaticAssets().Add(endpointBuilder =>
 > * Store protected files outside `wwwroot` and serve them through an authorized endpoint or through a <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> instance placed after <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*>.
 > * Configure <xref:Microsoft.AspNetCore.Authorization.AuthorizationOptions.FallbackPolicy?displayProperty=nameWithType> to require authenticated users by default for all endpoints that don't specify explicit authorization metadata. Endpoints that must remain anonymous, such as login endpoints, must opt out by applying <xref:Microsoft.AspNetCore.Authorization.AllowAnonymousAttribute>.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-When an app adopts a [fallback authorization policy](../security/authorization/policies.md#default-and-fallback-policies), authorization is required for requests processed by authorization middleware when no policy is produced from authorization metadata. The ASP.NET Core templates allow anonymous access to static files by calling <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> before calling <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*>. Most apps follow this pattern. When the static file middleware is called before the authorization middleware:
-
-* No authorization checks are performed on the static files.
-* Static files served by the static file middleware, such as those in the web root (typically, `wwwroot`), are publicly accessible.
-
-:::moniker-end
 
 To serve static files based on authorization:
 
@@ -498,7 +424,6 @@ To serve static files based on authorization:
 * Store the static file outside of the app's web root.
 * After calling <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*>, call <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>, specifying the path to the static files folder outside of the web root.
 
-:::moniker range=">= aspnetcore-6.0"
 
 Namespaces for the following API:
 
@@ -512,23 +437,7 @@ In the request processing pipeline after the call to <xref:Microsoft.AspNetCore.
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/fundamentals/static-files/6.0/StaticFileAuth/Program.cs" range="88-93":::
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Namespaces for the following API:
-
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/fundamentals/static-files/3.1/StaticFileAuth/Startup.cs" range="1,8":::
-
-In `Startup.ConfigureServices`:
-
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/fundamentals/static-files/3.1/StaticFileAuth/Startup.cs" range="35-40" highlight="3-5":::
-
-In `Startup.Configure` after the call to <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*>:
-
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/fundamentals/static-files/3.1/StaticFileAuth/Startup.cs" range="70-75":::
-
-:::moniker-end
 
 In the preceding code, the fallback authorization policy requires authenticated users. Endpoints that specify authorization requirements use the policy produced from their authorization metadata instead of the fallback policy. For complete policy selection rules, see [Policy-based authorization in ASP.NET Core](../security/authorization/policies.md#default-and-fallback-policies).
 
@@ -586,7 +495,6 @@ In the following example:
 * The request path to browse the images is `/DirectoryImages`.
 * Calling <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> and setting the <xref:Microsoft.AspNetCore.StaticFiles.Infrastructure.SharedOptionsBase.FileProvider> of <xref:Microsoft.AspNetCore.Builder.StaticFileOptions> enables displaying browser links to the individual files.
 
-:::moniker range=">= aspnetcore-6.0"
 
 Namespaces for the following API:
 
@@ -621,50 +529,13 @@ app.UseDirectoryBrowser(new DirectoryBrowserOptions
 });
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Namespaces for the following API:
-
-```csharp
-using Microsoft.Extensions.FileProviders;
-using System.IO;
-```
-
-In `Startup.ConfigureServices`:
-
-```csharp
-services.AddDirectoryBrowser();
-```
-
-In `Startup.Configure` after the existing call to <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>:
-
-```csharp
-app.UseStaticFiles(new StaticFileOptions
-{
-    FileProvider = new PhysicalFileProvider(
-        Path.Combine(env.WebRootPath, "images")),
-    RequestPath = "/DirectoryImages"
-});
-
-app.UseDirectoryBrowser(new DirectoryBrowserOptions
-{
-    FileProvider = new PhysicalFileProvider(
-        Path.Combine(env.WebRootPath, "images")),
-    RequestPath = "/DirectoryImages"
-});
-```
-
-:::moniker-end
 
 The preceding code allows directory browsing of the `wwwroot/images` folder using the URL `https://{HOST}/DirectoryImages` with links to each file and folder, where the `{HOST}` placeholder is the host.
 
-:::moniker range=">= aspnetcore-6.0"
 
 <xref:Microsoft.Extensions.DependencyInjection.DirectoryBrowserServiceExtensions.AddDirectoryBrowser*> adds services required by the directory-browsing middleware, including <xref:System.Text.Encodings.Web.HtmlEncoder>. These services might be added by other calls, such as <xref:Microsoft.Extensions.DependencyInjection.MvcServiceCollectionExtensions.AddRazorPages*>, but call <xref:Microsoft.Extensions.DependencyInjection.DirectoryBrowserServiceExtensions.AddDirectoryBrowser*> to ensure the services are added.
 
-:::moniker-end
 
 ## Serve default documents
 
@@ -672,7 +543,6 @@ Setting a default page provides visitors a starting point on a site. To serve a 
 
 <xref:Microsoft.AspNetCore.Builder.DefaultFilesExtensions.UseDefaultFiles*> is a URL rewriter that doesn't serve the file. It rewrites the request URL to the default document (for example, `/` to `/index.html`), and another component serves the file.
 
-:::moniker range=">= aspnetcore-9.0"
 
 Because <xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*> serves assets discovered at build time through endpoint routing, it doesn't serve default documents on its own. Call <xref:Microsoft.AspNetCore.Builder.DefaultFilesExtensions.UseDefaultFiles*> to rewrite the request, followed by <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> to serve the rewritten request for the default document:
 
@@ -685,17 +555,7 @@ app.MapStaticAssets();
 > [!IMPORTANT]
 > Configuring only <xref:Microsoft.AspNetCore.Builder.DefaultFilesExtensions.UseDefaultFiles*> and <xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*> (without <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>) returns a *404 - Not Found* response for a request to `/`. This behavior occurs because minimal hosting adds routing middleware at the start of the request processing pipeline, so endpoint routing matches the request before `UseDefaultFiles` rewrites it to the default document. The problem is especially apparent when you change the [web root](index.md#web-root) to a custom path with <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment.WebRootPath>, because files in a custom web root aren't part of the [build-time static assets manifest](#static-assets-manifest) that `MapStaticAssets` serves. Add a call to `UseStaticFiles` after `UseDefaultFiles`, as shown in the preceding example, to serve default documents.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-In the request processing pipeline before the existing call to <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>:
-
-```csharp
-app.UseDefaultFiles();
-```
-
-:::moniker-end
 
 With <xref:Microsoft.AspNetCore.Builder.DefaultFilesExtensions.UseDefaultFiles*>, requests to a folder in `wwwroot` search for:
 
@@ -729,7 +589,6 @@ Directory browsing isn't enabled for the preceding example.
 
 The following code enables the serving of static files, the default file, and directory browsing.
 
-:::moniker range=">= aspnetcore-6.0"
 
 Service registration:
 
@@ -743,23 +602,7 @@ In the request processing pipeline, after the existing call to <xref:Microsoft.A
 app.UseFileServer(enableDirectoryBrowsing: true);
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-In `Startup.ConfigureServices`:
-
-```csharp
-services.AddDirectoryBrowser();
-```
-
-In `Startup.Configure` after the existing call to <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>:
-
-```csharp
-app.UseFileServer(enableDirectoryBrowsing: true);
-```
-
-:::moniker-end
 
 For the host address (`/`), <xref:Microsoft.AspNetCore.Builder.FileServerExtensions.UseFileServer*> returns the default HTML document before the default Razor Page (`Pages/Index.cshtml`) or default MVC view (`Home/Index.cshtml`).
 
@@ -776,7 +619,6 @@ Consider the following directory hierarchy:
 
 The following code enables the serving of static files, the default file, and directory browsing of `ExtraStaticFiles`.
 
-:::moniker range=">= aspnetcore-6.0"
 
 Namespaces for the following API:
 
@@ -802,36 +644,7 @@ app.UseFileServer(new FileServerOptions
 });
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Namespaces for the following API:
-
-```csharp
-using Microsoft.Extensions.FileProviders;
-using System.IO;
-```
-
-In `Startup.ConfigureServices`:
-
-```csharp
-services.AddDirectoryBrowser();
-```
-
-In `Startup.Configure` after the existing call to <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>:
-
-```csharp
-app.UseFileServer(new FileServerOptions
-{
-    FileProvider = new PhysicalFileProvider(
-        Path.Combine(env.ContentRootPath, "ExtraStaticFiles")),
-    RequestPath = "/static-files",
-    EnableDirectoryBrowsing = true
-});
-```
-
-:::moniker-end
 
 <xref:Microsoft.Extensions.DependencyInjection.DirectoryBrowserServiceExtensions.AddDirectoryBrowser*> must be called when the `EnableDirectoryBrowsing` property value is `true`.
 
@@ -848,12 +661,6 @@ If no default-named file exists in the `ExtraStaticFiles` directory, `https://{H
 
 ## Map file extensions to MIME types
 
-:::moniker range="< aspnetcore-8.0"
-
-> [!NOTE]
-> For guidance that applies to Blazor apps, see [ASP.NET Core Blazor static files](../blazor/fundamentals/static-files.md#file-mappings-and-static-file-options).
-
-:::moniker-end
 
 Use <xref:Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider.Mappings?displayProperty=nameWithType> to add or modify file extension to MIME content type mappings.
 
@@ -862,7 +669,6 @@ Use <xref:Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider.Mapp
 
 In the following example, several file extensions are mapped to known MIME types. The `.rtf` extension is replaced, and `.mp4` is removed:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 using Microsoft.AspNetCore.StaticFiles;
@@ -902,47 +708,7 @@ builder.Services.Configure<StaticFileOptions>(options =>
 app.UseStaticFiles();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-In `Startup.Configure`:
-
-```csharp
-using Microsoft.AspNetCore.StaticFiles;
-using Microsoft.Extensions.FileProviders;
-using System.IO;
-
-...
-
-// Set up custom content types - associating file extension to MIME type
-var provider = new FileExtensionContentTypeProvider();
-// Add new mappings
-provider.Mappings[".myapp"] = "application/x-msdownload";
-provider.Mappings[".htm3"] = "text/html";
-provider.Mappings[".image"] = "image/png";
-// Replace an existing mapping
-provider.Mappings[".rtf"] = "application/x-msdownload";
-// Remove MP4 videos
-provider.Mappings.Remove(".mp4");
-
-app.UseStaticFiles(new StaticFileOptions
-{
-    FileProvider = new PhysicalFileProvider(
-        Path.Combine(env.WebRootPath, "images")),
-    RequestPath = "/images",
-    ContentTypeProvider = provider
-});
-
-app.UseDirectoryBrowser(new DirectoryBrowserOptions
-{
-    FileProvider = new PhysicalFileProvider(
-        Path.Combine(env.WebRootPath, "images")),
-    RequestPath = "/images"
-});
-```
-
-:::moniker-end
 
 For more information, see [MIME content types](https://www.iana.org/assignments/media-types/media-types.xhtml).
 
@@ -965,13 +731,11 @@ With the preceding code, a request for a file with an unknown content type is re
 > [!WARNING]
 > Enabling <xref:Microsoft.AspNetCore.Builder.StaticFileOptions.ServeUnknownFileTypes> is a security risk. It's disabled by default, and its use is discouraged. [Map file extensions to MIME types](#map-file-extensions-to-mime-types) provides a safer alternative to serving files with nonstandard extensions.
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Provide a custom static files manifest
 
 If [`staticAssetsManifestPath`](xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*) is `null`, the <xref:Microsoft.Extensions.Hosting.IHostEnvironment.ApplicationName?displayProperty=nameWithType> is used to locate the manifest. Alternatively, specify a full path to the manifest file. If you use a relative path, the framework searches for the file in the <xref:System.AppContext.BaseDirectory?displayProperty=nameWithType>.
 
-:::moniker-end
 
 ## Security considerations for static files
 
@@ -996,7 +760,6 @@ If [`staticAssetsManifestPath`](xref:Microsoft.AspNetCore.Builder.StaticAssetsEn
 
 * Place code files, including `.cs` and `.cshtml`, outside of the app project's [web root](index.md#web-root). This configuration creates a logical separation between the app's client-side content and server-based code. This separation prevents server-side code from being leaked.
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## MSBuild properties
 
@@ -1076,7 +839,6 @@ Configuration key | Description
 `EnableStaticAssetsDevelopmentCaching` | When `true`, preserves the original `Cache-Control` headers on asset descriptors. When `false` or absent, rewrites `Cache-Control` headers to `no-cache` to avoid aggressive client caching during development.
 `EnableStaticAssetsDevelopmentIntegrity` | When `true`, keeps integrity properties on asset descriptors. When `false` or absent, removes any integrity property to prevent mismatches when files change during development.
 
-:::moniker-end
 
 ## Related content
 
