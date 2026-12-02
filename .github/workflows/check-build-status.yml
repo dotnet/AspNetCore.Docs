@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   check-warnings:
-    name: Check OPS build warnings
+    name: Check OPS build status
     if: |
       github.event.sender.login == 'learn-build-service-prod[bot]' &&
       (github.event.state == 'pending' || github.event.state == 'success' ||
