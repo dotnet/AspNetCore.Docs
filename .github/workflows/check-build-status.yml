@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   check-warnings:
-    name: Learn warnings
+    name: Check OPS build status
     if: |
       github.event.sender.login == 'learn-build-service-prod[bot]' &&
       (github.event.state == 'pending' || github.event.state == 'success' ||
@@ -41,15 +41,27 @@ jobs:
           case "$status_state" in
             pending)
               state=pending
+              status_description="Build in progress"
               ;;
             success)
               case "$description" in
-                "Validation status: warnings"|"Validation status: errors") state=failure ;;
-                *) state=success ;;
+                "Validation status: warnings")
+                  state=failure
+                  status_description="Build warnings found"
+                  ;;
+                "Validation status: errors")
+                  state=failure
+                  status_description="Build errors found"
+                  ;;
+                *)
+                  state=success
+                  status_description="No build warnings"
+                  ;;
               esac
               ;;
             failure|error)
               state=failure
+              status_description="Build errors found"
               ;;
             *)
               echo "Unexpected OpenPublishing.Build state: $status_state" >&2
@@ -60,4 +72,5 @@ jobs:
           gh api --method POST "repos/$REPOSITORY/statuses/$SHA" \
             --raw-field state="$state" \
             --raw-field context="Learn warnings" \
+            --raw-field description="$status_description" \
             --raw-field target_url="$RUN_URL" > /dev/null
