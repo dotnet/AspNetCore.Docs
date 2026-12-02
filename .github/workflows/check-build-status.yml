@@ -41,27 +41,27 @@ jobs:
           case "$status_state" in
             pending)
               state=pending
-              status_description="Build in progress"
+              status_description="Build in progress."
               ;;
             success)
               case "$description" in
                 "Validation status: warnings")
                   state=failure
-                  status_description="Build warnings found"
+                  status_description="Build warnings found."
                   ;;
                 "Validation status: errors")
                   state=failure
-                  status_description="Build errors found"
+                  status_description="Build errors found."
                   ;;
                 *)
                   state=success
-                  status_description="No build warnings"
+                  status_description="No build warnings."
                   ;;
               esac
               ;;
             failure|error)
               state=failure
-              status_description="Build errors found"
+              status_description="Build errors found."
               ;;
             *)
               echo "Unexpected OpenPublishing.Build state: $status_state" >&2
@@ -71,6 +71,6 @@ jobs:
 
           gh api --method POST "repos/$REPOSITORY/statuses/$SHA" \
             --raw-field state="$state" \
-            --raw-field context="Learn warnings" \
+            --raw-field context="Check OPS build status" \
             --raw-field description="$status_description" \
             --raw-field target_url="$RUN_URL" > /dev/null
