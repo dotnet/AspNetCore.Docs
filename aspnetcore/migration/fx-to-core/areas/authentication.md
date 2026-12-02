@@ -2,7 +2,7 @@
 title: ASP.NET Framework to Core Authentication Migration
 ai-usage: ai-assisted
 description: ASP.NET Framework to Core Authentication Migration
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 12/10/2025
 ms.reviewer: tasou
 ms.topic: concept-article

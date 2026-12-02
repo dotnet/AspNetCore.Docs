@@ -11,7 +11,6 @@ By [Ryan Nowak](https://github.com/rynowak), [Kirk Larkin](https://twitter.com/s
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 ASP.NET Core controllers use the Routing [middleware](../../fundamentals/middleware/index.md) to match the URLs of incoming requests and map them to [actions](#action).  Route templates:
 
@@ -29,7 +28,7 @@ This document:
     * [Conventional routing](#cr6) typically used with controllers and views.
     * *Attribute routing* used with REST APIs. If you're primarily interested in routing for REST APIs, jump to the [Attribute routing for REST APIs](#ar6) section.
   * See [Routing](../../fundamentals/routing.md) for advanced routing details.
-* Refers to the default routing system as endpoint routing. You can use controllers with the previous version of routing for compatibility purposes. See the [2.2-3.0 migration guide](/previous-versions/aspnet/core/migration/22-to-30) for instructions.
+* Refers to the default routing system as endpoint routing.
 
 <a name="cr"></a>
 <a name="cr6"></a>
@@ -855,5 +854,3 @@ Public methods on a controller, except those with the [NonAction](xref:Microsoft
 * [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/controllers/routing/samples/10.x) ([how to download](../../fundamentals/index.md#how-to-download-a-sample))
 
 [!INCLUDE[](~/includes/dbg-route.md)]
-
-:::moniker-end

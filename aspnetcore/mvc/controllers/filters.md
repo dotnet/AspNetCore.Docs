@@ -8,7 +8,6 @@ ms.date: 10/27/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 By [Kirk Larkin](https://github.com/serpent5), [Rick Anderson](https://twitter.com/RickAndMSFT), [Tom Dykstra](https://github.com/tdykstra/), and [Steve Smith](https://ardalis.com/)
 
@@ -584,5 +583,3 @@ When passing an *instance* of a filter into `Add`, instead of its `Type`, the fi
 
 * [View or download sample](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/controllers/filters/samples) ([how to download](../../fundamentals/index.md#how-to-download-a-sample)).
 * [Filter methods for Razor Pages in ASP.NET Core](../../razor-pages/filter.md)
-
-:::moniker-end

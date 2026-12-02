@@ -2,12 +2,12 @@
 title: ASP.NET Core Blazor authentication and authorization
 ai-usage: ai-assisted
 description: Learn about Blazor authentication and authorization scenarios.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/18/2026
 ---
 # ASP.NET Core Blazor authentication and authorization
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes ASP.NET Core's support for the configuration and management of security in Blazor apps.
 
@@ -15,30 +15,16 @@ Blazor uses the existing ASP.NET Core authentication mechanisms to establish the
 
 Security scenarios differ between authorization code running server-side and client-side in Blazor apps. For authorization code that runs on the server, authorization checks are able to enforce access rules for areas of the app and components. Because client-side code execution can be tampered with, authorization code executing on the client can't be trusted to absolutely enforce access rules or control the display of client-side content.
 
-:::moniker range=">= aspnetcore-8.0"
 
 If authorization rule enforcement must be guaranteed, don't implement authorization checks in client-side code. Build a Blazor Web App that only relies on server-side rendering (SSR) for authorization checks and rule enforcement.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-If authorization rule enforcement and the security of data and code must be guaranteed, don't develop a client-side app. Build a Blazor Server app.
-
-:::moniker-end
 
 [Razor Pages authorization conventions](../../razor-pages/security/authorization/conventions.md) don't apply to routable Razor components. If a non-routable Razor component is [embedded in a page of a Razor Pages app](../components/integration.md), the page's authorization conventions indirectly affect the Razor component along with the rest of the page's content.
 
-:::moniker range="< aspnetcore-8.0"
-
-ASP.NET Core Identity is designed to work in the context of HTTP request and response communication, which generally isn't the Blazor app client-server communication model. ASP.NET Core apps that use ASP.NET Core Identity for user management should use Razor Pages instead of Razor components for Identity-related UI, such as user registration, login, logout, and other user management tasks. Building Razor components that directly handle Identity tasks is possible for several scenarios but isn't recommended or supported by Microsoft.
-
-ASP.NET Core abstractions, such as <xref:Microsoft.AspNetCore.Identity.SignInManager`1> and <xref:Microsoft.AspNetCore.Identity.UserManager`1>, aren't supported in Razor components. For more information on using ASP.NET Core Identity with Blazor, see [Scaffold ASP.NET Core Identity into a server-side Blazor app](../../security/authentication/scaffold-identity.md#scaffold-identity-into-a-server-side-blazor-app-with-authorization).
-
-:::moniker-end
 
 > [!NOTE]
-> The code examples in this article adopt [nullable reference types (NRTs) and .NET compiler null-state static analysis](/previous-versions/aspnet/core/migration/50-to-60#nullable-reference-types-nrts-and-net-compiler-null-state-static-analysis), which are supported in ASP.NET Core in .NET 6 or later. When targeting .NET 5 or earlier, remove the null type designation (`?`) from examples in this article.
+> The code examples in this article adopt [nullable reference types (NRTs) and .NET compiler null-state static analysis](/dotnet/csharp/nullable-references), which are supported in ASP.NET Core in .NET 6 or later. When targeting .NET 5 or earlier, remove the null type designation (`?`) from examples in this article.
 
 ## Securely maintain sensitive data and credentials
 
@@ -60,13 +46,11 @@ For Microsoft Azure services, we recommend using *managed identities*. Managed i
   * [Managed identities in Microsoft Entra for Azure SQL](/azure/azure-sql/database/authentication-azure-ad-user-assigned-managed-identity)
   * [How to use managed identities for App Service and Azure Functions](/azure/app-service/overview-managed-identity)
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Antiforgery support
 
 The Blazor project template:
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -111,7 +95,6 @@ For more information, see [Automatic CSRF protection](../../security/anti-reques
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 The <xref:Microsoft.AspNetCore.Components.Forms.AntiforgeryToken> component renders an antiforgery token as a hidden field, and this component is automatically added to form (<xref:Microsoft.AspNetCore.Components.Forms.EditForm>) instances. For more information, see [ASP.NET Core Blazor forms overview](../forms/index.md#antiforgery-support).
 
@@ -127,7 +110,6 @@ For more information, see the following resources:
 * [Prevent Cross-Site Request Forgery (XSRF/CSRF) attacks in ASP.NET Core](../../security/anti-request-forgery.md): This article is the primary ASP.NET Core article on the subject, which applies to server-side Blazor Server, the server project of Blazor Web Apps, and Blazor integration with MVC/Razor Pages.
 * [ASP.NET Core Blazor forms overview](../forms/index.md#antiforgery-support): The *Antiforgery support* section of the article pertains to Blazor forms antiforgery support.
 
-:::moniker-end
 
 ## Server-side Blazor authentication
 
@@ -143,7 +125,7 @@ Blazor differs from traditional server-rendered web apps that make new HTTP requ
 > Implementing a custom `NavigationManager` to achieve authentication validation during navigation isn't recommended. If the app must execute custom authentication state logic during navigation, use a [custom `AuthenticationStateProvider`](authentication-state.md#implement-a-custom-authenticationstateprovider).
 
 > [!NOTE]
-> The code examples in this article adopt [nullable reference types (NRTs) and .NET compiler null-state static analysis](/previous-versions/aspnet/core/migration/50-to-60#nullable-reference-types-nrts-and-net-compiler-null-state-static-analysis), which are supported in ASP.NET Core in .NET 6 or later. When targeting .NET 5 or earlier, remove the null type designation (`?`) from the examples in this article.
+> The code examples in this article adopt [nullable reference types (NRTs) and .NET compiler null-state static analysis](/dotnet/csharp/nullable-references), which are supported in ASP.NET Core in .NET 6 or later. When targeting .NET 5 or earlier, remove the null type designation (`?`) from the examples in this article.
 
 The built-in or custom <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> service obtains authentication state data from ASP.NET Core's <xref:Microsoft.AspNetCore.Http.HttpContext.User?displayProperty=nameWithType>. This is how authentication state integrates with existing ASP.NET Core authentication mechanisms.
 
@@ -168,21 +150,11 @@ Create a new server-side Blazor app by following the guidance in [Tooling for AS
 
 After choosing the server-side app template and configuring the project, select the app's authentication under **Authentication type**:
 
-:::moniker range=">= aspnetcore-8.0"
 
 * **None** (default): No authentication.
 * **Individual Accounts**: User accounts are stored within the app using ASP.NET Core [Identity](../../security/authentication/identity.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* **None** (default): No authentication.
-* **Individual Accounts**: User accounts are stored within the app using ASP.NET Core [Identity](../../security/authentication/identity.md).
-* **Microsoft identity platform**: For more information, see the links in the [Related content](#related-content) section.
-* **Windows**: Use Windows Authentication.
-
-:::moniker-end
 
 # [Visual Studio Code](#tab/visual-studio-code)
 
@@ -197,29 +169,13 @@ When issuing the .NET CLI command to create and configure the server-side Blazor
 
 Permissible authentication values for the `{AUTHENTICATION}` placeholder are shown in the following table.
 
-:::moniker range=">= aspnetcore-8.0"
 
 | Authentication mechanism | Description |
 | ------------------------ | ----------- |
 | `None` (default)         | No authentication |
 | `Individual`             | Users stored in the app with ASP.NET Core Identity |
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-| Authentication mechanism | Description |
-| ------------------------ | ----------- |
-| `None` (default)         | No authentication |
-| `Individual`             | Users stored in the app with ASP.NET Core Identity |
-| `IndividualB2C`          | Users stored in [Azure AD B2C](../../security/authentication/azure-ad-b2c.md) |
-| `SingleOrg`              | Organizational authentication for a single tenant |
-| `MultiOrg`               | Organizational authentication for multiple tenants |
-| `Windows`                | Windows Authentication |
-
-[!INCLUDE[](~/includes/azure-active-directory-b2c-eol-support-notice.md)]
-
-:::moniker-end
 
 For more information, see the [`dotnet new`](/dotnet/core/tools/dotnet-new) command in the .NET Guide.
 
@@ -236,29 +192,13 @@ When issuing the .NET CLI command to create and configure the server-side Blazor
 
 Permissible authentication values for the `{AUTHENTICATION}` placeholder are shown in the following table.
 
-:::moniker range=">= aspnetcore-8.0"
 
 | Authentication mechanism | Description |
 | ------------------------ | ----------- |
 | `None` (default)         | No authentication |
 | `Individual`             | Users stored in the app with ASP.NET Core Identity |
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-| Authentication mechanism | Description |
-| ------------------------ | ----------- |
-| `None` (default)         | No authentication |
-| `Individual`             | Users stored in the app with ASP.NET Core Identity |
-| `IndividualB2C`          | Users stored in [Azure AD B2C](../../security/authentication/azure-ad-b2c.md) |
-| `SingleOrg`              | Organizational authentication for a single tenant |
-| `MultiOrg`               | Organizational authentication for multiple tenants |
-| `Windows`                | Windows Authentication |
-
-[!INCLUDE[](~/includes/azure-active-directory-b2c-eol-support-notice.md)]
-
-:::moniker-end
 
 For more information:
 
@@ -273,7 +213,6 @@ For more information:
 
 ---
 
-:::moniker range=">= aspnetcore-8.0"
 
 ### Blazor Identity UI (Individual Accounts)
 
@@ -294,9 +233,7 @@ The template:
 
 To inspect the Blazor framework's Identity components, access them in the `Pages` and `Shared` folders of the `Components/Account` folder in the server project of the [Blazor Web App project template (`dotnet/aspnetcore` GitHub repository)](https://github.com/dotnet/aspnetcore/tree/main/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 When you choose the Interactive WebAssembly or Interactive Auto render modes, the server handles all authentication and authorization requests, and the Identity components render statically on the server in the Blazor Web App's main project.
 
@@ -304,21 +241,12 @@ The framework provides a custom <xref:Microsoft.AspNetCore.Components.Authorizat
 
 Only for Interactive Server solutions, `IdentityRevalidatingAuthenticationStateProvider` (`Components/Account/IdentityRevalidatingAuthenticationStateProvider.cs`) in the server project of the [Blazor Web App project template (`dotnet/aspnetcore` GitHub repository)](https://github.com/dotnet/aspnetcore/blob/v11.0.0/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp) is a server-side <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> that revalidates the security stamp for the connected user every 30 minutes an interactive circuit is connected.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-When you choose the Interactive WebAssembly or Interactive Auto render modes, the server handles all authentication and authorization requests, and the Identity components render statically on the server in the Blazor Web App's main project. The project template includes a [`PersistentAuthenticationStateProvider` class (reference source)](https://github.com/dotnet/aspnetcore/blob/release/8.0/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp/BlazorWeb-CSharp.Client/PersistentAuthenticationStateProvider.cs) in the `.Client` project to synchronize the user's authentication state between the server and the browser. The class is a custom implementation of <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider>. The provider uses the [Persistent Component State service](../state-management/prerendered-state-persistence.md) (<xref:Microsoft.AspNetCore.Components.PersistentComponentState>) to prerender the authentication state and persist it to the page.
-
-In the main project of a Blazor Web App, the authentication state provider is named either `IdentityRevalidatingAuthenticationStateProvider` in the `Components/Account` folder of the server project in the [Blazor Web App project template (`dotnet/aspnetcore` GitHub repository)](https://github.com/dotnet/aspnetcore/blob/v11.0.0/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp) (Server interactivity solutions only) or the `PersistingRevalidatingAuthenticationStateProvider` (WebAssembly or Auto interactivity solutions) in the same folder.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 Blazor Identity depends on <xref:Microsoft.EntityFrameworkCore.DbContext> instances not [created by a factory](../blazor-ef-core.md#new-dbcontext-instances), which is intentional because <xref:Microsoft.EntityFrameworkCore.DbContext> is sufficient for the project template's Identity components to render statically without supporting interactivity.
 
-For a description on how global interactive render modes are applied to non-Identity components while at the same time enforcing static SSR for the Identity components, see [ASP.NET Core Blazor render modes](../components/render-modes.md#area-folder-of-static-ssr-components).
+For a description on how global interactive render modes are applied to non-Identity components while at the same time enforcing static SSR for the Identity components, see [ASP.NET Core Blazor render modes](../components/render-modes.md#static-ssr-pages-in-an-interactive-app).
 
 For more information on persisting prerendered state, see [ASP.NET Core Blazor prerendered state persistence](../state-management/prerendered-state-persistence.md).
 
@@ -335,9 +263,7 @@ A client-side authentication state provider is only used within Blazor and isn't
 
 To address this, the best approach is to perform authentication within the ASP.NET Core authentication system. The client-side authentication state provider only takes care of reflecting the user's authentication state. Examples for how to accomplish this with authentication state providers are demonstrated by the Blazor Web App project template and described below.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 In the server project's `Program` file, call <xref:Microsoft.Extensions.DependencyInjection.WebAssemblyRazorComponentsBuilderExtensions.AddAuthenticationStateSerialization*>, which serializes the <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationState> returned by the server-side <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> using the [Persistent Component State service](../state-management/prerendered-state-persistence.md) (<xref:Microsoft.AspNetCore.Components.PersistentComponentState>):
 
@@ -364,40 +290,10 @@ builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddAuthenticationStateDeserialization();
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-* [`PersistingRevalidatingAuthenticationStateProvider` (`dotnet/aspnetcore` GitHub repository)](https://github.com/dotnet/aspnetcore/blob/release/8.0/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp/BlazorWeb-CSharp/Components/Account/PersistingRevalidatingAuthenticationStateProvider.cs): For Blazor Web Apps that adopt interactive server-side rendering (interactive SSR) and client-side rendering (CSR). This is a server-side <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> that revalidates the security stamp for the connected user every 30 minutes an interactive circuit is connected. It also uses the [Persistent Component State service](../state-management/prerendered-state-persistence.md) to flow the authentication state to the client, which is then fixed for the lifetime of CSR.
 
-* [`PersistingServerAuthenticationStateProvider` (`dotnet/aspnetcore` GitHub repository)](https://github.com/dotnet/aspnetcore/blob/release/8.0/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp/BlazorWeb-CSharp/Components/Account/PersistingServerAuthenticationStateProvider.cs): For Blazor Web Apps that only adopt CSR. This is a server-side <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> that uses the [Persistent Component State service](../state-management/prerendered-state-persistence.md) to flow the authentication state to the client, which is then fixed for the lifetime of CSR.
 
-* [`PersistentAuthenticationStateProvider` (`dotnet/aspnetcore` GitHub repository)](https://github.com/dotnet/aspnetcore/blob/release/8.0/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp/BlazorWeb-CSharp.Client/PersistentAuthenticationStateProvider.cs): For Blazor Web Apps that adopt CSR. This is a client-side <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> that determines the user's authentication state by looking for data persisted in the page when it was rendered on the server. This authentication state is fixed for the lifetime of CSR. If the user needs to log in or out, a full-page reload is required. This only provides a user name and email for display purposes. It doesn't include tokens that authenticate to the server when making subsequent requests, which is handled separately using a cookie that's included on `HttpClient` requests to the server.
-
-[!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-### Scaffold Identity
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-For more information on scaffolding Identity into a server-side Blazor app, see [Scaffold ASP.NET Core Identity into a server-side Blazor app](../../security/authentication/scaffold-identity.md#scaffold-identity-into-a-server-side-blazor-app-with-authorization).
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Scaffold Identity into a server-side Blazor app:
-
-* [Without existing authorization](../../security/authentication/scaffold-identity.md#scaffold-identity-into-a-server-side-blazor-app-without-existing-authorization).
-* [With authorization](../../security/authentication/scaffold-identity.md#scaffold-identity-into-a-server-side-blazor-app-with-authorization).
-
-:::moniker-end
 
 ### Additional claims and tokens from external providers
 
@@ -405,7 +301,7 @@ To store additional claims from external providers, see [Persist additional clai
 
 ### Azure App Service on Linux with Identity Server
 
-Specify the issuer explicitly when deploying to Azure App Service on Linux with Identity Server. For more information, see [Use Identity to secure a Web API backend for SPAs](../../security/authentication/identity-api-authorization.md#azure-app-service-on-linux).
+Specify the issuer explicitly when deploying to Azure App Service on Linux with Identity Server.
 
 ### Inject `AuthenticationStateProvider` for services scoped to a component
 
@@ -437,7 +333,6 @@ public class ExampleService
 
 Register the service as scoped. In a server-side Blazor app, scoped services have a lifetime equal to the duration of the client connection [circuit](../hosting-models.md#blazor-server).
 
-:::moniker range=">= aspnetcore-6.0"
 
 In the `Program` file:
 
@@ -445,17 +340,7 @@ In the `Program` file:
 builder.Services.AddScoped<ExampleService>();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-In `Startup.ConfigureServices` of `Startup.cs`:
-
-```csharp
-services.AddScoped<ExampleService>();
-```
-
-:::moniker-end
 
 In the following `InjectAuthStateProvider` component:
 
@@ -465,7 +350,6 @@ In the following `InjectAuthStateProvider` component:
 
 `InjectAuthStateProvider.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/inject-auth-state-provider"
@@ -489,33 +373,7 @@ In the following `InjectAuthStateProvider` component:
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/inject-auth-state-provider"
-@inject AuthenticationStateProvider AuthenticationStateProvider
-@inherits OwningComponentBase
-
-<h1>Inject <code>AuthenticationStateProvider</code> Example</h1>
-
-<p>@message</p>
-
-@code {
-    private string? message;
-    private ExampleService? ExampleService { get; set; }
-
-    protected override async Task OnInitializedAsync()
-    {
-        ExampleService = ScopedServices.GetRequiredService<ExampleService>();
-
-        message = await ExampleService.ExampleMethod(AuthenticationStateProvider);
-    }
-}
-```
-
-:::moniker-end
 
 For more information, see the guidance on <xref:Microsoft.AspNetCore.Components.OwningComponentBase> in [ASP.NET Core Blazor dependency injection](../fundamentals/dependency-injection.md#owningcomponentbase).
 
@@ -527,7 +385,6 @@ To avoid showing unauthorized content, for example content in an [`AuthorizeView
 
   [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 * Disable prerendering: Indicate the render mode with the `prerender` parameter set to `false` at the highest-level component in the app's component hierarchy that isn't a root component.
 
@@ -548,17 +405,7 @@ To avoid showing unauthorized content, for example content in an [`AuthorizeView
 
   You can also selectively control the render mode applied to the `Routes` component instance. For example, see [ASP.NET Core Blazor render modes](../components/render-modes.md#static-ssr-pages-in-an-interactive-app).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* Disable prerendering: Open the `_Host.cshtml` file and change the `render-mode` attribute of the [Component Tag Helper](../../mvc/views/tag-helpers/built-in/component-tag-helper.md) to <xref:Microsoft.AspNetCore.Mvc.Rendering.RenderMode.Server>:
-
-  ```cshtml
-  <component type="typeof(App)" render-mode="Server" />
-  ```
-
-:::moniker-end
 
 * Authenticate the user on the server before the app starts: To adopt this approach, the app must respond to a user's initial request with the Identity-based sign-in page or view and prevent any requests to Blazor endpoints until they're authenticated. For more information, see [Require global user authentication](../../security/authorization/policies.md#require-global-user-authentication). After authentication, unauthorized content in prerendered Razor components is only shown when the user is truly unauthorized to view the content.
 
@@ -667,7 +514,6 @@ For more information, see the following sections of the *Use cookie authenticati
 * [Sign out](../../security/authentication/cookie.md#sign-out)
 * [React to back-end changes](../../security/authentication/cookie.md#react-to-back-end-changes)
 
-:::moniker range=">= aspnetcore-8.0"
 
 ### Temporary redirection URL validity duration
 
@@ -683,7 +529,6 @@ builder.Services.AddRazorComponents(options =>
         TimeSpan.FromMinutes(7));
 ```
 
-:::moniker-end
 
 ## Client-side Blazor authentication
 
@@ -701,7 +546,6 @@ To handle authentication, use the built-in or custom <xref:Microsoft.AspNetCore.
 
 For more information on client-side authentication, see [Secure ASP.NET Core Blazor WebAssembly](webassembly/index.md).
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Secure data in Blazor Web Apps with Interactive Auto rendering
 
@@ -747,9 +591,7 @@ The client project maintains a `Weather` component that:
 * Enforces authorization with an [`[Authorize]` attribute](xref:Microsoft.AspNetCore.Authorization.AuthorizeAttribute).
 * Uses the [Persistent Component State service](../state-management/prerendered-state-persistence.md) (<xref:Microsoft.AspNetCore.Components.PersistentComponentState>) to persist weather forecast data when the component transitions from static to interactive SSR on the server. For more information, see [ASP.NET Core Blazor prerendered state persistence](../state-management/prerendered-state-persistence.md).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ```razor
 @page "/weather"
@@ -804,88 +646,8 @@ else
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
 
-```razor
-@page "/weather"
-@using Microsoft.AspNetCore.Authorization
-@using BlazorWebAppEntra.Client.Weather
-@attribute [Authorize]
-@implements IDisposable
-@inject PersistentComponentState ApplicationState
-@inject IWeatherForecaster WeatherForecaster
-
-<PageTitle>Weather</PageTitle>
-
-<h1>Weather</h1>
-
-<p>This component demonstrates showing data.</p>
-
-@if (forecasts == null)
-{
-    <p><em>Loading...</em></p>
-}
-else
-{
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th aria-label="Temperature in Celsius">Temp. (C)</th>
-                <th aria-label="Temperature in Fahrenheit">Temp. (F)</th>
-                <th>Summary</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var forecast in forecasts)
-            {
-                <tr>
-                    <td>@forecast.Date.ToShortDateString()</td>
-                    <td>@forecast.TemperatureC</td>
-                    <td>@forecast.TemperatureF</td>
-                    <td>@forecast.Summary</td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
-
-@code {
-    private IEnumerable<WeatherForecast>? forecasts;
-    private PersistingComponentStateSubscription persistingSubscription;
-
-    protected override async Task OnInitializedAsync()
-    {
-        if (!ApplicationState.TryTakeFromJson<IEnumerable<WeatherForecast>>(
-            nameof(forecasts), out var restoredData))
-        {
-            forecasts = await WeatherForecaster.GetWeatherForecastAsync();
-        }
-        else
-        {
-            forecasts = restoredData!;
-        }
-
-        // Call at the end to avoid a potential race condition at app shutdown
-        persistingSubscription = ApplicationState.RegisterOnPersisting(PersistData);
-    }
-
-    private Task PersistData()
-    {
-        ApplicationState.PersistAsJson(nameof(forecasts), forecasts);
-
-        return Task.CompletedTask;
-    }
-
-    void IDisposable.Dispose() => persistingSubscription.Dispose();
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 The server project implements `IWeatherForecaster` as `ServerWeatherForecaster`, which generates and returns weather data via its `GetWeatherForecastAsync` method:
 
@@ -988,21 +750,13 @@ Examples in the [Blazor samples GitHub repository (`dotnet/blazor-samples`)](htt
 * `BlazorWebAppEntra`
 * `BlazorWebAppEntraBff`
 
-:::moniker-end
 
 ## `AuthenticationStateProvider` service
 
-:::moniker range=">= aspnetcore-8.0"
 
 <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> is the underlying service used by the <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeView> component and cascading authentication services to obtain the authentication state for a user.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-<xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> is the underlying service used by the <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeView> component and <xref:Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState> component to obtain the authentication state for a user.
-
-:::moniker-end
 
 You don't typically use <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> directly. Use the [`AuthorizeView` component](#authorizeview-component) or [`Task<AuthenticationState>`](#expose-the-authentication-state-as-a-cascading-parameter) approaches described later in this article. The main drawback to using <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> directly is that the component isn't notified automatically if the underlying authentication state data changes.
 
@@ -1014,7 +768,6 @@ The <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvi
 
 `ClaimsPrincipalData.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/claims-principal-data"
@@ -1069,59 +822,7 @@ In the preceding example:
 * <xref:System.Security.Claims.ClaimsPrincipal.Claims?displayProperty=nameWithType> returns the user's claims (`claims`) for display in the UI.
 * The line that obtains the user's surname (`surname`) calls <xref:System.Security.Claims.ClaimsPrincipal.FindAll*?displayProperty=nameWithType> with a predicate to filter the user's claims.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/claims-principal-data"
-@using System.Security.Claims
-@inject AuthenticationStateProvider AuthenticationStateProvider
-
-<h1>ClaimsPrincipal Data</h1>
-
-<button @onclick="GetClaimsPrincipalData">Get ClaimsPrincipal Data</button>
-
-<p>@authMessage</p>
-
-@if (claims.Any())
-{
-    <ul>
-        @foreach (var claim in claims)
-        {
-            <li>@claim.Type: @claim.Value</li>
-        }
-    </ul>
-}
-
-<p>@surname</p>
-
-@code {
-    private string? authMessage;
-    private string? surname;
-    private IEnumerable<Claim> claims = Enumerable.Empty<Claim>();
-
-    private async Task GetClaimsPrincipalData()
-    {
-        var authState = await AuthenticationStateProvider
-            .GetAuthenticationStateAsync();
-        var user = authState.User;
-
-        if (user.Identity is not null && user.Identity.IsAuthenticated)
-        {
-            authMessage = $"{user.Identity.Name} is authenticated.";
-            claims = user.Claims;
-            surname = user.FindFirst(c => c.Type == ClaimTypes.Surname)?.Value;
-        }
-        else
-        {
-            authMessage = "The user is NOT authenticated.";
-        }
-    }
-}
-```
-
-:::moniker-end
 
 If `user.Identity.IsAuthenticated` is `true` and because the user is a <xref:System.Security.Claims.ClaimsPrincipal>, claims can be enumerated and membership in roles evaluated.
 
@@ -1133,7 +834,6 @@ If authentication state data is required for procedural logic, such as when perf
 
 `CascadeAuthState.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/cascade-auth-state"
@@ -1164,44 +864,10 @@ If authentication state data is required for procedural logic, such as when perf
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/cascade-auth-state"
-
-<h1>Cascade Auth State</h1>
-
-<p>@authMessage</p>
-
-@code {
-    private string authMessage = "The user is NOT authenticated.";
-
-    [CascadingParameter]
-    private Task<AuthenticationState>? authenticationState { get; set; }
-
-    protected override async Task OnInitializedAsync()
-    {
-        if (authenticationState is not null)
-        {
-            var authState = await authenticationState;
-            var user = authState?.User;
-
-            if (user?.Identity is not null && user.Identity.IsAuthenticated)
-            {
-                authMessage = $"{user.Identity.Name} is authenticated.";
-            }
-        }
-    }
-}
-```
-
-:::moniker-end
 
 If `user.Identity.IsAuthenticated` is `true`, claims can be enumerated and membership in roles evaluated.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Set up the `Task<`<xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationState>`>` [cascading parameter](../components/cascading-values-and-parameters.md) using the <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView> and cascading authentication state services.
 
@@ -1223,35 +889,9 @@ In the `Program` file, register cascading authentication state services:
 builder.Services.AddCascadingAuthenticationState();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-Set up the `Task<`<xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationState>`>` [cascading parameter](../components/cascading-values-and-parameters.md) using the <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView> and <xref:Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState> components.
 
-When you create a Blazor app from one of the Blazor project templates with authentication enabled, the app includes the <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView> and <xref:Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState> components shown in the following example. A client-side Blazor app includes the required service registrations as well. Additional information is presented in the [Customize unauthorized content with the `Router` component](#customize-unauthorized-content-with-the-router-component) section.
-
-```razor
-<CascadingAuthenticationState>
-    <Router ...>
-        <Found ...>
-            <AuthorizeRouteView RouteData="routeData"
-                DefaultLayout="typeof(MainLayout)" />
-            ...
-        </Found>
-    </Router>
-</CascadingAuthenticationState>
-```
-
-:::moniker-end
-
-:::moniker range="= aspnetcore-5.0"
-
-[!INCLUDE[](~/blazor/includes/prefer-exact-matches.md)]
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0"
 
 In a client-side Blazor app, add authorization services to the `Program` file:
 
@@ -1259,18 +899,7 @@ In a client-side Blazor app, add authorization services to the `Program` file:
 builder.Services.AddAuthorizationCore();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-In a client-side Blazor app, add options and authorization services to the `Program` file:
-
-```csharp
-builder.Services.AddOptions();
-builder.Services.AddAuthorizationCore();
-```
-
-:::moniker-end
 
 In a server-side Blazor app, services for options and authorization are already present, so no further steps are required.
 
@@ -1319,11 +948,9 @@ You can also supply different content for display if the user isn't authorized w
 
 Although the <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeView> component controls the visibility of elements based on the user's authorization status, it doesn't enforce security on the event handler itself. In the preceding example, the `HandleClick` method is only associated with a button visible to authorized users, but nothing prevents invoking this method from other places. To ensure method-level security, implement additional authorization logic within the handler itself or in the relevant API.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Razor components of Blazor Web Apps never display `<NotAuthorized>` content when authorization fails server-side during static server-side rendering (static SSR). The server-side ASP.NET Core pipeline processes authorization on the server. Use server-side techniques, such as configuring <xref:Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationOptions.LoginPath> to handle unauthorized requests. For more information, see [ASP.NET Core Blazor render modes](../components/render-modes.md#static-server-side-rendering-static-ssr).
 
-:::moniker-end
 
 > [!WARNING]
 > Client-side markup and methods associated with an <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeView> are only protected from view and execution in the ***rendered UI*** in client-side Blazor apps. In order to protect authorized content and secure methods in client-side Blazor, the content is usually supplied by a secure, authorized web API call to a server API and never stored in the app. For more information, see [Call a web API from an ASP.NET Core Blazor app](../call-web-api.md) and [ASP.NET Core Blazor WebAssembly additional security scenarios](webassembly/additional-scenarios.md).
@@ -1464,7 +1091,6 @@ When the user isn't authorized and if the app doesn't [customize unauthorized co
 Not authorized.
 ```
 
-:::moniker range=">= aspnetcore-5.0"
 
 ## Resource authorization
 
@@ -1525,9 +1151,7 @@ In the following `EditUser` component, the resource at `/users/{id}/edit` has a 
 
 `EditUser.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/users/{id}/edit"
@@ -1544,26 +1168,7 @@ In the following `EditUser` component, the resource at `/users/{id}/edit` has a 
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-8.0"
-
-```razor
-@page "/users/{id}/edit"
-@using Microsoft.AspNetCore.Authorization
-@attribute [Authorize(Policy = "EditUser")]
-
-<h1>Edit User</h1>
-
-<p>The "EditUser" policy is satisfied! <code>Id</code> starts with 'EMP'.</p>
-
-@code {
-    [Parameter]
-    public string? Id { get; set; }
-}
-```
-
-:::moniker-end
 
 ## Customize unauthorized content with the `Router` component
 
@@ -1572,7 +1177,6 @@ The <xref:Microsoft.AspNetCore.Components.Routing.Router> component, in conjunct
 * The user fails an [`[Authorize]`](xref:Microsoft.AspNetCore.Authorization.AuthorizeAttribute) condition applied to the component. The markup of the [`<NotAuthorized>`](xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView.NotAuthorized?displayProperty=nameWithType) element is displayed. The [`[Authorize]`](xref:Microsoft.AspNetCore.Authorization.AuthorizeAttribute) attribute is covered in the [`[Authorize]` attribute](#authorize-attribute) section.
 * Asynchronous authorization is in progress, which usually means that the process of authenticating the user is in progress. The markup of the [`<Authorizing>`](xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView.Authorizing?displayProperty=nameWithType) element is displayed.
 
-:::moniker range=">= aspnetcore-8.0"
 
 > [!IMPORTANT]
 > Blazor router features that display `<NotAuthorized>` and `<NotFound>` content aren't operational during static server-side rendering (static SSR) because request processing is entirely handled by ASP.NET Core middleware pipeline request processing and Razor components aren't rendered at all for unauthorized or bad requests. Use server-side techniques to handle unauthorized and bad requests during static SSR. For more information, see [ASP.NET Core Blazor render modes](../components/render-modes.md#static-server-side-rendering-static-ssr).
@@ -1601,30 +1205,7 @@ The content of <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeView
 > builder.Services.AddCascadingAuthenticationState();
 > ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-<CascadingAuthenticationState>
-    <Router ...>
-        <Found ...>
-            <AuthorizeRouteView ...>
-                <NotAuthorized>
-                    ...
-                </NotAuthorized>
-                <Authorizing>
-                    ...
-                </Authorizing>
-            </AuthorizeRouteView>
-        </Found>
-    </Router>
-</CascadingAuthenticationState>
-```
-
-The content of <xref:Microsoft.AspNetCore.Components.Routing.Router.NotFound>, <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeViewCore.Authorized>, and <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeViewCore.NotAuthorized> can include arbitrary items, such as other interactive components.
-
-:::moniker-end
 
 If <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeViewCore.NotAuthorized> content isn't specified, the <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView> uses the following fallback message:
 
@@ -1653,7 +1234,6 @@ A server-side Blazor app includes the appropriate namespaces when created from t
 
 `ProceduralLogic.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/procedural-logic"
@@ -1697,53 +1277,7 @@ A server-side Blazor app includes the appropriate namespaces when created from t
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/procedural-logic"
-@inject IAuthorizationService AuthorizationService
-
-<h1>Procedural Logic Example</h1>
-
-<button @onclick="@DoSomething">Do something important</button>
-
-@code {
-    [CascadingParameter]
-    private Task<AuthenticationState>? authenticationState { get; set; }
-
-    private async Task DoSomething()
-    {
-        if (authenticationState is not null)
-        {
-            var authState = await authenticationState;
-            var user = authState?.User;
-
-            if (user is not null)
-            {
-                if (user.Identity is not null && user.Identity.IsAuthenticated)
-                {
-                    // ...
-                }
-
-                if (user.IsInRole("Admin"))
-                {
-                    // ...
-                }
-
-                if ((await AuthorizationService.AuthorizeAsync(user, "content-editor"))
-                    .Succeeded)
-                {
-                    // ...
-                }
-            }
-        }
-    }
-}
-```
-
-:::moniker-end
 
 ## Troubleshoot errors
 
@@ -1804,7 +1338,6 @@ PII refers any information relating to an identified or identifiable natural per
 
 ## Related content
 
-:::moniker range=">= aspnetcore-6.0"
 
 * Server-side and Blazor Web App resources
   * [Authorization patterns](additional-scenarios.md#server-side-blazor-app-authorization-patterns)
@@ -1827,30 +1360,3 @@ PII refers any information relating to an identified or identifiable natural per
 * [ASP.NET Core Blazor Hybrid authentication and authorization](../hybrid/security/index.md)
 * [Opaque (reference) access token support](additional-scenarios.md#opaque-reference-access-token-support)
 * [Blazor WebAssembly authorization patterns](webassembly/index.md#blazor-webassembly-authorization-patterns)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-* Server-side Blazor resources
-  * [Authorization patterns](additional-scenarios.md#server-side-blazor-app-authorization-patterns)
-  * [Quickstart: Add sign-in with Microsoft to an ASP.NET Core web app](/entra/identity-platform/quickstart-v2-aspnet-core-webapp)
-  * [Quickstart: Protect an ASP.NET Core web API with Microsoft identity platform](/entra/identity-platform/quickstart-v2-aspnet-core-web-api)
-  * [Configure ASP.NET Core to work with proxy servers and load balancers](../../host-and-deploy/proxy-load-balancer.md): Includes guidance on:
-    * Using forwarded headers middleware to preserve HTTPS scheme information across proxy servers and internal networks.
-    * Additional scenarios and use cases, including manual scheme configuration, request path changes for correct request routing, and forwarding the request scheme for Linux and non-IIS reverse proxies.
-* Microsoft identity platform documentation
-  * [Overview](/entra/identity-platform/)
-  * [OAuth 2.0 and OpenID Connect protocols on the Microsoft identity platform](/entra/identity-platform/v2-protocols)
-  * [Microsoft identity platform and OAuth 2.0 authorization code flow](/entra/identity-platform/v2-oauth2-auth-code-flow)
-  * [Microsoft identity platform ID tokens](/entra/identity-platform/id-tokens)
-  * [Microsoft identity platform access tokens](/entra/identity-platform/access-tokens)
-* [ASP.NET Core security topics](../../security/index.md)
-* [IHttpContextAccessor/HttpContext in ASP.NET Core Blazor apps](../components/httpcontext.md)
-* [Configure Windows Authentication in ASP.NET Core](../../security/authentication/windowsauth.md)
-* [Replace the Microsoft Authentication Library for JavaScript (`MSAL.js`)](webassembly/additional-scenarios.md#replace-the-microsoft-authentication-library-for-javascript-msaljs)
-* [Awesome Blazor: Authentication](https://github.com/AdrienTorris/awesome-blazor#authentication) community sample links
-* [Opaque (reference) access token support](additional-scenarios.md#opaque-reference-access-token-support)
-* [Blazor WebAssembly authorization patterns](webassembly/index.md#blazor-webassembly-authorization-patterns)
-
-:::moniker-end

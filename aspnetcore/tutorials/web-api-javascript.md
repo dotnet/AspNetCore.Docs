@@ -10,7 +10,6 @@ ms.date: 11/24/2026
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT)
 
-:::moniker range=">= aspnetcore-8.0"
 
 This tutorial shows how to call an ASP.NET Core web API with JavaScript, using the [Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API).
 
@@ -92,5 +91,3 @@ Updating a to-do item is similar to adding one; however, there are two significa
 To delete a to-do item, set the request's `method` option to `DELETE` and specify the item's unique identifier in the URL.
 
 [!code-javascript[](~/tutorials/first-web-api/samples/6.0/TodoApi/wwwroot/js/site.js?name=snippet_DeleteItem)]
-
-:::moniker-end

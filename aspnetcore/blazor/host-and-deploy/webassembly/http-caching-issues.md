@@ -1,12 +1,12 @@
 ---
 title: Avoid HTTP caching issues when upgrading ASP.NET Core Blazor apps
 description: Learn how to avoid HTTP caching issues when upgrading Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Avoid HTTP caching issues when upgrading ASP.NET Core Blazor apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to avoid HTTP caching issues when upgrading Blazor apps.
 
@@ -49,27 +49,3 @@ Consider using the [`Clear-Site-Data` header](https://developer.mozilla.org/docs
 Usually the source of cache state problems is limited to the HTTP browser cache, so use of the `cache` directive should be sufficient. This action can help to ensure that the browser fetches the latest resources from the server, rather than serving stale content from the cache.
 
 You can optionally include the `storage` directive to clear local storage caches at the same time that you're clearing the HTTP browser cache. However, apps that use client storage might experience a loss of important information if the `storage` directive is used.
-
-:::moniker range="< aspnetcore-10.0"
-
-### Append a query string to the Blazor script tag
-
-If none of the previous recommended actions are effective, possible to use for your deployment, or apply to your app, consider temporarily appending a query string to the Blazor script's `<script>` tag source. This action should be enough in most situations to force the browser to bypass the local HTTP cache and download a new version of the app. There's no need to read or use the query string in the app.
-
-In the following example, the query string `temporaryQueryString=1` is temporarily applied to the `<script>` tag's relative external source URI:
-
-```html
-<script src="_framework/blazor.webassembly.js?temporaryQueryString=1"></script>
-```
-
-After all of the app's users have reloaded the app, the query string can be removed.
-
-Alternatively, you can apply a persistent query string with relevant versioning. The following example assumes that the version of the app matches the .NET release version (`8` for .NET 8):
-
-```html
-<script src="_framework/blazor.webassembly.js?version=8"></script>
-```
-
-For the location of the Blazor script `<script>` tag, see [ASP.NET Core Blazor project structure](../../project-structure.md#location-of-the-blazor-script).
-
-:::moniker-end

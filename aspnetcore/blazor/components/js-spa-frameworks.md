@@ -1,12 +1,12 @@
 ---
 title: Use Razor components in JavaScript apps and SPA frameworks
 description: Learn how to create and use Razor components in JavaScript apps and SPA frameworks.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Use Razor components in JavaScript apps and SPA frameworks
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article covers how to render Razor components from JavaScript, use Blazor custom elements, and generate Angular and React components.
 
@@ -25,11 +25,7 @@ The following sample apps demonstrate rendering a Razor component as a [Blazor c
 * [CustomElementsBlazorSample (Blazor Server) (`javiercn/CustomElementsBlazorSample` GitHub repository, branch: `blazor-server`)](https://github.com/javiercn/CustomElementsBlazorSample/tree/blazor-server)
 * [CustomElementsBlazorSample (Blazor WebAssembly) (`javiercn/CustomElementsBlazorSample` GitHub repository, branch: `blazor-wasm`)](https://github.com/javiercn/CustomElementsBlazorSample/tree/blazor-wasm)
 
-To migrate either of these .NET 7 samples, see the following resources:
-
-* [Migrate from ASP.NET Core in .NET 7 to .NET 8](/previous-versions/aspnet/core/migration/70-to-80)
-* [Migrate from ASP.NET Core in .NET 8 to ASP.NET Core in .NET 9](/previous-versions/aspnet/core/migration/80-to-90)
-* [Migrate from ASP.NET Core in .NET 9 to ASP.NET Core in .NET 10](../../migration/90-to-100.md)
+For migration guidance, see [Migrate from ASP.NET Core in .NET 9 to ASP.NET Core in .NET 10](../../migration/90-to-100.md).
 
 The principal updates to make are:
 
@@ -73,7 +69,6 @@ The following example demonstrates the dynamic registration of the preceding `Qu
 
 <!-- HOLD
 
-:::moniker range=">= aspnetcore-8.0"
 
 * In a Blazor Web App, modify the call to <xref:Microsoft.Extensions.DependencyInjection.ServerRazorComponentsBuilderExtensions.AddInteractiveServerComponents*> in the server-side `Program` file:
 
@@ -86,7 +81,6 @@ The following example demonstrates the dynamic registration of the preceding `Qu
       });
   ```
 
-:::moniker-end
 
 -->
 
@@ -201,7 +195,6 @@ Using a [JavaScript initializer](../fundamentals/startup.md#javascript-initializ
 
 <!-- HOLD
 
-:::moniker range=">= aspnetcore-8.0"
 
 For a Blazor Web App:
 
@@ -218,7 +211,6 @@ export function afterWebStarted(blazor) {
 
 For a Blazor Server or Blazor WebAssembly app:
 
-:::moniker-end
 
 -->
 
@@ -246,7 +238,6 @@ For an advanced example with additional features, see the example in the `BasicT
 
 ## Blazor custom elements
 
-:::moniker range=">= aspnetcore-7.0"
 
 Use Blazor custom elements to dynamically render Razor components from different JavaScript technologies, such as [Angular](https://angular.dev/), [React](https://react.dev/), and [Vue](https://vuejs.org/).
 
@@ -282,11 +273,9 @@ The following examples are based on the `Counter` component from the Blazor proj
 
 :::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Counter.razor":::
 
-:::moniker-end
 
 <!-- HOLD
 
-:::moniker range=">= aspnetcore-8.0"
 
 ### Blazor Web App registration
 
@@ -314,11 +303,9 @@ builder.Services.AddRazorComponents()
     });
 ```
 
-:::moniker-end
 
 -->
 
-:::moniker range=">= aspnetcore-7.0"
 
 ### Blazor Server registration
 
@@ -425,54 +412,7 @@ Supported parameter types:
 * Using JavaScript property syntax, you can pass objects of any JSON-serializable type.
 * Using HTML attributes, you are limited to passing objects of string, boolean, or numerical types.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-7.0"
-
-*Experimental* support is available for building custom elements using the [`Microsoft.AspNetCore.Components.CustomElements` NuGet package](https://www.nuget.org/packages/microsoft.aspnetcore.components.customelements). Custom elements use standard HTML interfaces to implement custom HTML elements.
-
-> [!WARNING]
-> Experimental features are provided for the purpose of exploring feature viability and may not ship in a stable version.
-
-Register a root component as a custom element:
-
-* In a Blazor Server app, modify the call to <xref:Microsoft.Extensions.DependencyInjection.ComponentServiceCollectionExtensions.AddServerSideBlazor*> in the `Program` file to call <xref:Microsoft.AspNetCore.Components.Web.CustomElementsJSComponentConfigurationExtensions.RegisterCustomElement*> on <xref:Microsoft.AspNetCore.Components.Server.CircuitOptions.RootComponents?displayProperty=nameWithType>:
-
-  ```csharp
-  builder.Services.AddServerSideBlazor(options =>
-  {
-      options.RootComponents.RegisterCustomElement<Counter>("my-counter");
-  });
-  ```
-  
-  > [!NOTE]
-  > The preceding code example requires a namespace for the app's components (for example, `using BlazorSample.Components.Pages;`) in the `Program` file.
-
-* In a Blazor WebAssembly app, call <xref:Microsoft.AspNetCore.Components.Web.CustomElementsJSComponentConfigurationExtensions.RegisterCustomElement*> on <xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.WebAssemblyHostBuilder.RootComponents?displayProperty=nameWithType> in the `Program` file:
-
-  ```csharp
-  builder.RootComponents.RegisterCustomElement<Counter>("my-counter");
-  ```
-  
-  > [!NOTE]
-  > The preceding code example requires a namespace for the app's components (for example, `using BlazorSample.Components.Pages;`) in the `Program` file.
-
-Include the following `<script>` tag in the app's HTML ***before*** the Blazor script tag:
-
-```html
-<script src="/_content/Microsoft.AspNetCore.Components.CustomElements/BlazorCustomElements.js"></script>
-```
-
-Use the custom element with any web framework. For example, the preceding counter custom element is used in a React app with the following markup:
-
-```html
-<my-counter increment-amount={incrementAmount}></my-counter>
-```
-
-> [!WARNING]
-> The custom elements feature is currently **experimental, unsupported, and subject to change or be removed at any time**. We welcome your feedback on how well this particular approach meets your requirements.
-
-:::moniker-end
 
 ## Generate Angular and React components
 

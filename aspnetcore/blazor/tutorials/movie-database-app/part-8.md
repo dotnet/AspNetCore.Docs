@@ -1,7 +1,7 @@
 ---
 title: Build a Blazor movie database app (Part 8 - Add interactivity)
 description: This part of the Blazor movie database app tutorial explains how to adopt interactive SSR rendering in the app.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 zone_pivot_groups: tooling
 ---

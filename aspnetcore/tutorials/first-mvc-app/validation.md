@@ -10,7 +10,6 @@ ms.date: 03/26/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 In this section:
 
@@ -175,5 +174,3 @@ For more information, see [Resetting all migrations](/ef/core/managing-schemas/m
 > [!div class="step-by-step"]
 > [Previous](~/tutorials/first-mvc-app/new-field.md)
 > [Next](~/tutorials/first-mvc-app/details.md)
-
-:::moniker-end

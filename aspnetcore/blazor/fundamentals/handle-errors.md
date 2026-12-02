@@ -1,12 +1,12 @@
 ---
 title: Handle errors in ASP.NET Core Blazor apps
 description: Discover how ASP.NET Core Blazor manages unhandled exceptions and how to develop apps that detect and handle errors.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Handle errors in ASP.NET Core Blazor apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes how Blazor manages unhandled exceptions and how to develop apps that detect and handle errors.
 
@@ -19,7 +19,6 @@ When a Blazor app isn't functioning properly during development, receiving detai
 
 The UI for this error handling experience is part of the [Blazor project templates](../project-structure.md). Not all versions of the Blazor project templates use the [`data-nosnippet` attribute](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) to signal to browsers not to cache the contents of the error UI, but all versions of the Blazor documentation apply the attribute.
 
-:::moniker range=">= aspnetcore-8.0"
 
 In a Blazor Web App, customize the experience in the `MainLayout` component. Because the [Environment Tag Helper](../../mvc/views/tag-helpers/built-in/environment-tag-helper.md) (for example, `<environment include="Production">...</environment>`) isn't supported in Razor components, the following example injects <xref:Microsoft.Extensions.Hosting.IHostEnvironment> to configure error messages for different environments.
 
@@ -46,44 +45,10 @@ Create or modify the Blazor error UI markup:
 </div>
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-In a Blazor Server app, customize the experience in the `Pages/_Host.cshtml` file. The following example uses the [Environment Tag Helper](../../mvc/views/tag-helpers/built-in/environment-tag-helper.md) to configure error messages for different environments.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-In a Blazor Server app, customize the experience in the `Pages/_Layout.cshtml` file. The following example uses the [Environment Tag Helper](../../mvc/views/tag-helpers/built-in/environment-tag-helper.md) to configure error messages for different environments.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-In a Blazor Server app, customize the experience in the `Pages/_Host.cshtml` file. The following example uses the [Environment Tag Helper](../../mvc/views/tag-helpers/built-in/environment-tag-helper.md) to configure error messages for different environments.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-Create or modify the Blazor error UI markup:
-
-```cshtml
-<div id="blazor-error-ui" data-nosnippet>
-    <environment include="Staging,Production">
-        An error has occurred.
-    </environment>
-    <environment include="Development">
-        An unhandled exception occurred.
-    </environment>
-    <a href="" class="reload">Reload</a>
-    <a class="dismiss">🗙</a>
-</div>
-```
-
-:::moniker-end
 
 In a Blazor WebAssembly app, customize the experience in the `wwwroot/index.html` file:
 
@@ -95,31 +60,17 @@ In a Blazor WebAssembly app, customize the experience in the `wwwroot/index.html
 </div>
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 The `blazor-error-ui` element is normally hidden due to the presence of the `display: none` style of the `blazor-error-ui` CSS class in the app's auto-generated stylesheet. When an error occurs, the framework applies `display: block` to the element.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-The `blazor-error-ui` element is normally hidden due to the presence of the `display: none` style of the `blazor-error-ui` CSS class in the site's stylesheet in the `wwwroot/css` folder. When an error occurs, the framework applies `display: block` to the element.
-
-:::moniker-end
 
 ## Detailed circuit errors
 
-:::moniker range=">= aspnetcore-8.0"
 
 *This section applies to Blazor Web Apps operating over a circuit.*
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-*This section applies to Blazor Server apps.*
-
-:::moniker-end
 
 Client-side errors don't include the call stack and don't provide detail on the cause of the error, but server logs do contain such information. For development purposes, sensitive circuit error information can be made available to the client by enabling detailed errors.
 
@@ -148,7 +99,6 @@ The <xref:Microsoft.AspNetCore.Components.Server.CircuitOptions.DetailedErrors> 
 > [!WARNING]
 > Always avoid exposing error information to clients on the Internet, which is a security risk.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Detailed errors for Razor component server-side rendering
 
@@ -168,7 +118,6 @@ builder.Services.AddRazorComponents(options =>
 >
 > The preceding example provides a degree of safety by setting the value of <xref:Microsoft.AspNetCore.Components.Endpoints.RazorComponentsServiceOptions.DetailedErrors> based on the value returned by <xref:Microsoft.Extensions.Hosting.HostEnvironmentEnvExtensions.IsDevelopment*>. When the app is in the `Development` environment, <xref:Microsoft.AspNetCore.Components.Endpoints.RazorComponentsServiceOptions.DetailedErrors> is set to `true`. This approach isn't foolproof because it's possible to host a production app on a public server in the `Development` environment.
 
-:::moniker-end
 
 ## Manage unhandled exceptions in developer code
 
@@ -200,7 +149,6 @@ The framework terminates a circuit when an unhandled exception occurs for the fo
 
 ## Global exception handling
 
-:::moniker range=">= aspnetcore-6.0"
 
 For approaches to handling exceptions globally, see the following sections:
 
@@ -234,9 +182,7 @@ In `MainLayout.razor`:
 </article>
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 In Blazor Web Apps with the error boundary only applied to a static `MainLayout` component, the boundary is only active during static server-side rendering (static SSR). The boundary doesn't activate just because a component further down the component hierarchy is interactive.
 
@@ -300,52 +246,8 @@ Consider the following example, where an exception thrown by an embedded counter
 </ErrorBoundary>
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Consider the following example, where an exception thrown by an embedded counter component is caught by an error boundary in the `Home` component.
-
-`EmbeddedCounter.razor`:
-
-```razor
-<h1>Embedded Counter</h1>
-
-<p role="status">Current count: @currentCount</p>
-<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
-
-@code {
-    private int currentCount = 0;
-
-    private void IncrementCount()
-    {
-        currentCount++;
-
-        if (currentCount > 5)
-        {
-            throw new InvalidOperationException("Current count is too big!");
-        }
-    }
-}
-```
-
-`Home.razor`:
-
-```razor
-@page "/"
-
-<PageTitle>Home</PageTitle>
-
-<h1>Home</h1>
-
-<ErrorBoundary>
-    <EmbeddedCounter />
-</ErrorBoundary>
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 If the unhandled exception is thrown for a `currentCount` over five:
 
@@ -509,15 +411,11 @@ Either of the preceding implementations used in a component:
 
 ## Alternative global exception handling
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 The approach described in this section applies to Blazor Server, Blazor WebAssembly, and Blazor Web Apps that adopt a global interactive render mode (`InteractiveServer`, `InteractiveWebAssembly`, or `InteractiveAuto`). The approach doesn't work with Blazor Web Apps that adopt per-page/component render modes or static server-side rendering (static SSR) because the approach relies on a [`CascadingValue`](../components/cascading-values-and-parameters.md#cascadingvalue-component)/[`CascadingParameter`](../components/cascading-values-and-parameters.md#cascadingparameter-attribute), which don't work across render mode boundaries or with components that adopt static SSR.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 An alternative to using [Error boundaries](#error-boundaries) (<xref:Microsoft.AspNetCore.Components.Web.ErrorBoundary>) is to pass a custom error component as a [`CascadingValue`](../components/cascading-values-and-parameters.md#cascadingvalue-component) to child components. An advantage of using a component over using an [injected service](dependency-injection.md) or a custom logger implementation is that a cascaded component can render content and apply CSS styles when an error occurs.
 
@@ -554,9 +452,7 @@ The following `ProcessError` component example merely logs errors, but methods o
 >
 > <xref:Microsoft.AspNetCore.Components.CascadingValue`1.IsFixed?displayProperty=nameWithType> is used to indicate that a cascading parameter doesn't change after initialization.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 When using this approach in a Blazor Web App, open the `Routes` component and wrap the <xref:Microsoft.AspNetCore.Components.Routing.Router> component (`<Router>...</Router>`) with the `ProcessError` component. This permits the `ProcessError` component to cascade down to any component of the app where the `ProcessError` component is received as a [`CascadingParameter`](../components/cascading-values-and-parameters.md#cascadingparameter-attribute).
 
@@ -570,9 +466,7 @@ In `Routes.razor`:
 </ProcessError>
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 When using this approach in a Blazor Server or Blazor WebAssembly app, open the `App` component, wrap the <xref:Microsoft.AspNetCore.Components.Routing.Router> component (`<Router>...</Router>`) with the `ProcessError` component. This permits the `ProcessError` component to cascade down to any component of the app where the `ProcessError` component is received as a [`CascadingParameter`](../components/cascading-values-and-parameters.md#cascadingparameter-attribute).
 
@@ -632,89 +526,10 @@ If the `LogError` method directly participates in rendering, such as showing a c
 
 Because the approaches in this section handle errors with a [`try-catch`](/dotnet/csharp/language-reference/keywords/try-catch) statement, an app's SignalR connection between the client and server isn't broken when an error occurs and the circuit remains alive. Other unhandled exceptions remain fatal to a circuit. For more information, see the section on [how a circuit reacts to unhandled exceptions](#unhandled-exceptions-for-circuits).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-An app can use an error processing component as a cascading value to process errors in a centralized way.
-
-The following `ProcessError` component passes itself as a [`CascadingValue`](../components/cascading-values-and-parameters.md#cascadingvalue-component) to child components. The following example merely logs the error, but methods of the component can process errors in any way required by the app, including through the use of multiple error processing methods. An advantage of using a component over using an [injected service](dependency-injection.md) or a custom logger implementation is that a cascaded component can render content and apply CSS styles when an error occurs.
-
-`ProcessError.razor`:
-
-```razor
-@using Microsoft.Extensions.Logging
-@inject ILogger<ProcessError> Logger
-
-<CascadingValue Value="this" IsFixed="true">
-    @ChildContent
-</CascadingValue>
-
-@code {
-    [Parameter]
-    public RenderFragment ChildContent { get; set; }
-
-    public void LogError(Exception ex)
-    {
-        Logger.LogError("ProcessError.LogError: {Type} Message: {Message}", 
-            ex.GetType(), ex.Message);
-    }
-}
-```
-
-> [!NOTE]
-> For more information on <xref:Microsoft.AspNetCore.Components.RenderFragment>, see [ASP.NET Core Razor components](../components/index.md#child-content-render-fragments).
->
-> <xref:Microsoft.AspNetCore.Components.CascadingValue`1.IsFixed?displayProperty=nameWithType> is used to indicate that a cascading parameter doesn't change after initialization.
-
-In the `App` component, wrap the <xref:Microsoft.AspNetCore.Components.Routing.Router> component with the `ProcessError` component. This permits the `ProcessError` component to cascade down to any component of the app where the `ProcessError` component is received as a [`CascadingParameter`](../components/cascading-values-and-parameters.md#cascadingparameter-attribute).
-
-`App.razor`:
-
-```razor
-<ProcessError>
-    <Router ...>
-        ...
-    </Router>
-</ProcessError>
-```
-
-To process errors in a component:
-
-* Designate the `ProcessError` component as a [`CascadingParameter`](../components/cascading-values-and-parameters.md#cascadingparameter-attribute) in the [`@code`](../../mvc/views/razor.md#code) block:
-
-  ```razor
-  [CascadingParameter]
-  private ProcessError ProcessError { get; set; }
-  ```
-
-* Call an error processing method in any `catch` block with an appropriate exception type. The example `ProcessError` component only offers a single `LogError` method, but the error processing component can provide any number of error processing methods to address alternative error processing requirements throughout the app.
-
-  ```csharp
-  try
-  {
-      ...
-  }
-  catch (Exception ex)
-  {
-      ProcessError.LogError(ex);
-  }
-  ```
-
-Using the preceding example `ProcessError` component and `LogError` method, the browser's developer tools console indicates the trapped, logged error:
-
-> :::no-loc text="fail: {COMPONENT NAMESPACE}.Shared.ProcessError[0]":::  
-> :::no-loc text="ProcessError.LogError: System.NullReferenceException Message: Object reference not set to an instance of an object.":::
-
-If the `LogError` method directly participates in rendering, such as showing a custom error message bar or changing the CSS styles of the rendered elements, call [`StateHasChanged`](../components/lifecycle.md#state-changes-statehaschanged) at the end of the `LogError` method to rerender the UI.
-
-Because the approaches in this section handle errors with a [`try-catch`](/dotnet/csharp/language-reference/keywords/try-catch) statement, a Blazor app's SignalR connection between the client and server isn't broken when an error occurs and the circuit remains alive. Any unhandled exception is fatal to a circuit. For more information, see the section on [how a circuit reacts to unhandled exceptions](#unhandled-exceptions-for-circuits).
-
-:::moniker-end
 
 ## Log errors with a persistent provider
 
-:::moniker range=">= aspnetcore-6.0"
 
 If an unhandled exception occurs, the exception is logged to <xref:Microsoft.Extensions.Logging.ILogger> instances configured in the service container. Blazor apps log console output with the Console Logging Provider. Consider logging to a location on the server (or backend web API for client-side apps) with a provider that manages log size and log rotation. Alternatively, the app can use an Application Performance Management (APM) service, such as [Azure Application Insights (Azure Monitor)](/azure/azure-monitor/app/app-insights-overview).
 
@@ -733,31 +548,12 @@ For more information, see the following articles:
 
 &Dagger;Applies to server-side Blazor apps and other server-side ASP.NET Core apps that are web API backend apps for Blazor. Client-side apps can trap and send error information on the client to a web API, which logs the error information to a persistent logging provider.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-If an unhandled exception occurs, the exception is logged to <xref:Microsoft.Extensions.Logging.ILogger> instances configured in the service container. Blazor apps log console output with the Console Logging Provider. Consider logging to a more permanent location on the server by sending error information to a backend web API that uses a logging provider with log size management and log rotation. Alternatively, the backend web API app can use an Application Performance Management (APM) service, such as [Azure Application Insights (Azure Monitor)&dagger;](/azure/azure-monitor/app/app-insights-overview), to record error information that it receives from clients.
-
-You must decide which incidents to log and the level of severity of logged incidents. Hostile users might be able to trigger errors deliberately. For example, don't log an incident from an error where an unknown `ProductId` is supplied in the URL of a component that displays product details. Not all errors should be treated as incidents for logging.
-
-For more information, see the following articles:
-
-* [ASP.NET Core Blazor logging](logging.md)
-* [Handle errors in ASP.NET Core](../../fundamentals/error-handling.md)&Dagger;
-* [Create web APIs with ASP.NET Core](../../web-api/index.md)
-
-&dagger;Native [Application Insights](/azure/azure-monitor/app/app-insights-overview) features to support client-side apps and native Blazor framework support for [Google Analytics](https://analytics.google.com/analytics/web/) might become available in future releases of these technologies. For more information, see [Support App Insights in Blazor WASM Client Side (`microsoft/ApplicationInsights-dotnet` #2143)](https://github.com/microsoft/ApplicationInsights-dotnet/issues/2143) and [Web analytics and diagnostics (includes links to community implementations) (`dotnet/aspnetcore` #5461)](https://github.com/dotnet/aspnetcore/issues/5461). In the meantime, a client-side app can use the [Application Insights JavaScript SDK](/azure/azure-monitor/app/javascript) with [JS interop](../javascript-interoperability/call-javascript-from-dotnet.md) to log errors directly to Application Insights from a client-side app.
-
-&Dagger;Applies to server-side ASP.NET Core apps that are web API backend apps for Blazor apps. Client-side apps trap and send error information to a web API, which logs the error information to a persistent logging provider.
-
-:::moniker-end
 
 ## Places where errors may occur
 
 Framework and app code may trigger unhandled exceptions in any of the following locations, which are described further in the following sections of this article:
 
-:::moniker range=">= aspnetcore-6.0"
 
 * [Component instantiation](#component-instantiation)
 * [Lifecycle methods](#lifecycle-methods)
@@ -767,19 +563,7 @@ Framework and app code may trigger unhandled exceptions in any of the following 
 * [JavaScript interop](#javascript-interop)
 * [Prerendering](#prerendering)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-* [Component instantiation](#component-instantiation)
-* [Lifecycle methods](#lifecycle-methods)
-* [Rendering logic](#rendering-logic)
-* [Event handlers](#event-handlers)
-* [Component disposal](#component-disposal)
-* [JavaScript interop](#javascript-interop)
-* [Prerendering](#prerendering)
-
-:::moniker-end
 
 ### Component instantiation
 
@@ -801,41 +585,14 @@ In the following example where <xref:Microsoft.AspNetCore.Components.ComponentBa
   * `loadFailed` is set to `true`, which is used to display an error message to the user.
   * The error is logged.
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/ProductDetails.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/ProductDetails.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_Server/Pages/handle-errors/ProductDetails.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_Server/Pages/handle-errors/ProductDetails.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_Server/Pages/handle-errors/ProductDetails.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_Server/Pages/handle-errors/ProductDetails.razor":::
-
-:::moniker-end
 
 ### Rendering logic
 
@@ -915,7 +672,6 @@ For more information, see the following articles:
 * [Call JavaScript functions from .NET methods in ASP.NET Core Blazor](../javascript-interoperability/call-javascript-from-dotnet.md)
 * [Call .NET methods from JavaScript functions in ASP.NET Core Blazor](../javascript-interoperability/call-dotnet-from-javascript.md)
 
-:::moniker range=">= aspnetcore-6.0"
 
 ### Prerendering
 
@@ -941,7 +697,6 @@ Under normal circumstances when prerendering fails, continuing to build and rend
 
 To tolerate errors that may occur during prerendering, error handling logic must be placed inside a component that may throw exceptions. Use [`try-catch`](/dotnet/csharp/language-reference/keywords/try-catch) statements with error handling and logging. Instead of wrapping the <xref:Microsoft.AspNetCore.Mvc.TagHelpers.ComponentTagHelper> in a [`try-catch`](/dotnet/csharp/language-reference/keywords/try-catch) statement, place error handling logic in the component rendered by the <xref:Microsoft.AspNetCore.Mvc.TagHelpers.ComponentTagHelper>.
 
-:::moniker-end
 
 ## Advanced scenarios
 
@@ -985,7 +740,6 @@ Consider manual render tree builder logic on the same level of complexity and wi
 
 ## Related content
 
-:::moniker range=">= aspnetcore-10.0"
 
 * [Handle caught exceptions outside of a Razor component's lifecycle](../components/synchronization-context.md#handle-caught-exceptions-outside-of-a-razor-components-lifecycle)
 * [Not Found responses](navigation.md#not-found-responses)
@@ -994,25 +748,7 @@ Consider manual render tree builder logic on the same level of complexity and wi
 * [Create web APIs with ASP.NET Core](../../web-api/index.md)
 * [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples) ([how to download](index.md#sample-apps))
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
 
-* [Handle caught exceptions outside of a Razor component's lifecycle](../components/synchronization-context.md#handle-caught-exceptions-outside-of-a-razor-components-lifecycle)
-* [ASP.NET Core Blazor logging](logging.md)
-* [Handle errors in ASP.NET Core](../../fundamentals/error-handling.md)&dagger;
-* [Create web APIs with ASP.NET Core](../../web-api/index.md)
-* [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples) ([how to download](index.md#sample-apps))
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-* [ASP.NET Core Blazor logging](logging.md)
-* [Handle errors in ASP.NET Core](../../fundamentals/error-handling.md)&dagger;
-* [Create web APIs with ASP.NET Core](../../web-api/index.md)
-* [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples) ([how to download](index.md#sample-apps))
-
-:::moniker-end
 
 &dagger;Applies to backend ASP.NET Core web API apps that client-side Blazor apps use for logging.

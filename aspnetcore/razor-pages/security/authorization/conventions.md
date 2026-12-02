@@ -1,7 +1,7 @@
 ---
 title: Razor Pages authorization conventions in ASP.NET Core
 description: Learn how to control access to pages with conventions that authorize users and allow anonymous users to access pages or folders of pages.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 03/25/2026
 ---
 # Razor Pages authorization conventions in ASP.NET Core
@@ -16,23 +16,11 @@ The sample app uses [cookie authentication without ASP.NET Core Identity](../../
 
 Use the <xref:Microsoft.Extensions.DependencyInjection.PageConventionCollectionExtensions.AuthorizePage*> convention to add an <xref:Microsoft.AspNetCore.Mvc.Authorization.AuthorizeFilter> to the page at the specified path:
 
-:::moniker range=">= aspnetcore-10.0"
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/RazorPagesAuthorization/10.x/AuthorizationSample/Program.cs" id="snippet1" highlight="3":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-3.0 < aspnetcore-10.0"
 
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/RazorPagesAuthorization/3.x/AuthorizationSample/Startup.cs" id="snippet1" highlight="3":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-3.0"
-
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/RazorPagesAuthorization/2.x/AuthorizationSample/Startup.cs" id="snippet1" highlight="2,4":::
-
-:::moniker-end
 
 The specified path is the View Engine path, which is the Razor Pages root relative path without an extension and containing only forward slashes.
 
@@ -49,23 +37,11 @@ options.Conventions.AuthorizePage("/Contact", "AtLeast21");
 
 Use the <xref:Microsoft.Extensions.DependencyInjection.PageConventionCollectionExtensions.AuthorizeFolder*> convention to add an <xref:Microsoft.AspNetCore.Mvc.Authorization.AuthorizeFilter> to all of the pages in a folder at the specified path:
 
-:::moniker range=">= aspnetcore-10.0"
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/RazorPagesAuthorization/10.x/AuthorizationSample/Program.cs" id="snippet1" highlight="4":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-3.0 < aspnetcore-10.0"
 
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/RazorPagesAuthorization/3.x/AuthorizationSample/Startup.cs" id="snippet1" highlight="4":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-3.0"
-
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/RazorPagesAuthorization/2.x/AuthorizationSample/Startup.cs" id="snippet1" highlight="2,5":::
-
-:::moniker-end
 
 The specified path is the View Engine path, which is the Razor Pages root relative path containing only forward slashes.
 
@@ -111,23 +87,11 @@ options.Conventions.AuthorizeAreaFolder("Identity", "/Manage", "AtLeast21");
 
 Use the <xref:Microsoft.Extensions.DependencyInjection.PageConventionCollectionExtensions.AllowAnonymousToPage*> convention to add an <xref:Microsoft.AspNetCore.Mvc.Authorization.AllowAnonymousFilter> to a page at the specified path:
 
-:::moniker range=">= aspnetcore-10.0"
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/RazorPagesAuthorization/10.x/AuthorizationSample/Program.cs" id="snippet1" highlight="5":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-3.0 < aspnetcore-10.0"
 
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/RazorPagesAuthorization/3.x/AuthorizationSample/Startup.cs" id="snippet1" highlight="5":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-3.0"
-
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/RazorPagesAuthorization/2.x/AuthorizationSample/Startup.cs" id="snippet1" highlight="2,6":::
-
-:::moniker-end
 
 The specified path is the View Engine path, which is the Razor Pages root relative path without an extension and containing only forward slashes.
 
@@ -135,23 +99,11 @@ The specified path is the View Engine path, which is the Razor Pages root relati
 
 Use the <xref:Microsoft.Extensions.DependencyInjection.PageConventionCollectionExtensions.AllowAnonymousToFolder*> convention to add an <xref:Microsoft.AspNetCore.Mvc.Authorization.AllowAnonymousFilter> to all of the pages in a folder at the specified path:
 
-:::moniker range=">= aspnetcore-10.0"
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/RazorPagesAuthorization/10.x/AuthorizationSample/Program.cs" id="snippet1" highlight="6":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-3.0 < aspnetcore-10.0"
 
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/RazorPagesAuthorization/3.x/AuthorizationSample/Startup.cs" id="snippet1" highlight="6":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-3.0"
-
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/RazorPagesAuthorization/2.x/AuthorizationSample/Startup.cs" id="snippet1" highlight="2,7":::
-
-:::moniker-end
 
 The specified path is the View Engine path, which is the Razor Pages root relative path without an extension and containing only forward slashes.
 

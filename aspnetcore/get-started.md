@@ -1,14 +1,13 @@
 ---
 title: Get started with ASP.NET Core
 description: A short tutorial using the .NET CLI to create and run a basic Hello World app using ASP.NET Core Blazor.
-monikerRange: ">= aspnetcore-3.1"
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/23/2025
 ---
 # Get started with ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 This tutorial shows how to create, run, and modify an ASP.NET Core Blazor Web App using the .NET CLI. *Blazor* is a .NET frontend web framework that supports both server-side rendering and client interactivity in a single programming model.
 
@@ -161,88 +160,7 @@ In this tutorial, you learned how to:
 > * Change the app.
 > * Shut the app down.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-This tutorial shows how to create and run an ASP.NET Core web app using the .NET CLI.
-
-For Blazor tutorials, see [ASP.NET Core Blazor tutorials](blazor/tutorials/index.md).
-
-You'll learn how to:
-
-> [!div class="checklist"]
-> * Create a Razor Pages app.
-> * Run the app.
-> * Change the app.
-> * Shut the app down.
-
-## Prerequisites
-
-Obtain and install the latest .NET SDK at [Download .NET](https://dotnet.microsoft.com/download/dotnet).
-
-## Create Razor Pages app
-
-Open a command shell to a suitable location for the sample app and use the following command to create a Razor Pages app. The `-o|--output` option creates a folder for the project and names the project `RazorPagesSample`:
-
-```dotnetcli
-dotnet new webapp -o RazorPagesSample
-```
-
-## Run the app
-
-Change the directory to the `RazorPagesSample` folder with the following command:
-
-```dotnetcli
-cd RazorPagesSample
-```
-
-The `dotnet watch` command runs the app and opens your default browser to the app's landing page:
-
-```dotnetcli
-dotnet watch
-```
-
-:::image source="get-started/static/razor-pages-app-running.png" alt-text="Web app home page":::
-
-## Change the app
-
-Open the `Pages/Index.cshtml` file in a text editor.
-
-After the line with the ":::no-loc text="Welcome":::" greeting, add the following line to display the local system date and time:
-
-```cshtml
-<p>The time on the server is @DateTime.Now</p>
-```
-
-Save the changes.
-
-As soon as you save the file, the running app is updated automatically because you used the `dotnet watch` command.
-
-Refresh the page in the browser to see the result:
-
-:::image source="get-started/static/razor-pages-app-date-time-display.png" alt-text="Web app home page showing the change that was made.":::
-
-## Shut the app down
-
-To shut down the app:
-
-* Close the browser window.
-* Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the command shell.
-
-*Congratulations!* You've successfully completed this tutorial.
-
-## Next steps
-
-In this tutorial, you learned how to:
-
-> [!div class="checklist"]
-> * Create a Razor Pages app.
-> * Run the app.
-> * Change the app.
-> * Shut the app down.
-
-:::moniker-end
 
 To learn more about the fundamentals of ASP.NET Core, see the following:
 
@@ -251,7 +169,6 @@ To learn more about the fundamentals of ASP.NET Core, see the following:
 
 ## Additional tutorials
 
-:::moniker range=">= aspnetcore-6.0"
 
 App type | Scenario | Tutorials
 -------- | -------- | ---------
@@ -260,18 +177,7 @@ Web API | Server-based data processing with Minimal APIs | [Tutorial: Create a M
 Remote Procedure Call (RPC) app | Contract-first services using Protocol Buffers | [Create a .NET gRPC client and server in ASP.NET Core](tutorials/grpc/grpc-start.md)
 Real-time app | Server/client bidirectional communication | [Get started with ASP.NET Core SignalR](tutorials/signalr.md)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-App type | Scenario | Tutorials
--------- | -------- | ---------
-Web app | New server and client web development with Blazor | [Build a Blazor todo list app](blazor/tutorials/build-a-blazor-app.md) and [Build a Blazor movie database app (Overview)](blazor/tutorials/movie-database-app/index.md)
-Web API | Server-based data processing | [Tutorial: Create a controller-based web API with ASP.NET Core](tutorials/first-web-api.md)
-Remote Procedure Call (RPC) app | Contract-first services using Protocol Buffers | [Create a .NET gRPC client and server in ASP.NET Core](tutorials/grpc/grpc-start.md)
-Real-time app | Server/client bidirectional communication | [Get started with ASP.NET Core SignalR](tutorials/signalr.md)
-
-:::moniker-end
 
 ## Related content
 
