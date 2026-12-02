@@ -2,6 +2,7 @@
 title: Prevent open redirect attacks in ASP.NET Core
 ai-usage: ai-assisted
 description: Shows how to prevent open redirect attacks against an ASP.NET Core app
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/24/2026
 ---
 # Prevent open redirect attacks in ASP.NET Core
@@ -37,7 +38,6 @@ When developing web applications, treat all user-provided data as untrustworthy.
 
 ### LocalRedirect
 
-:::moniker range=">= aspnetcore-6.0"
 
 Use the <xref:Microsoft.AspNetCore.Http.Results.LocalRedirect*> result in a Minimal API endpoint:
 
@@ -50,7 +50,6 @@ app.MapGet("/SomeEndpoint", (string redirectUri) =>
 });
 ```
 
-:::moniker-end
 
 Use the <xref:Microsoft.AspNetCore.Mvc.ControllerBase.LocalRedirect*> helper method in MVC actions:
 
@@ -85,7 +84,6 @@ private IActionResult RedirectToLocal(string returnUrl)
 
 The `IUrlHelper.IsLocalUrl` method protects users from being inadvertently redirected to a malicious site. You can log the details of the URL that was provided when a non-local URL is supplied in a situation where you expected a local URL. Logging redirect URLs may help in diagnosing redirection attacks.
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Detect if URL is local using `RedirectHttpResult.IsLocalUrl`
 
@@ -105,7 +103,6 @@ if (RedirectHttpResult.IsLocalUrl(url))
 }
 ```
 
-:::moniker-end
 
 ### Validate return URLs in Blazor apps
 

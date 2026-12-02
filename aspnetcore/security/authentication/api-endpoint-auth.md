@@ -8,7 +8,6 @@ ms.date: 09/16/2026
 
 # API endpoint authentication behavior in ASP.NET Core
 
-:::moniker range=">= aspnetcore-10.0"
 
 When using cookie authentication, API endpoints return the appropriate HTTP status codes (401 or 403) for authentication failures instead of redirecting unauthenticated requests to login pages. This behavior, which is more suitable for programmatic API access, was introduced in ASP.NET Core in .NET 10.
 
@@ -133,5 +132,3 @@ public async Task UnauthorizedApiRequest_Returns401()
 * [Create responses in Minimal API applications](../../fundamentals/minimal-apis/responses.md)
 * [SignalR authentication and authorization](../../signalr/authn-and-authz.md)
 * [Cookie login redirects are disabled for known API endpoints](../../breaking-changes/10/cookie-authentication-api-endpoints.md)
-
-:::moniker-end

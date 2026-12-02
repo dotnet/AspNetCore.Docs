@@ -6,7 +6,6 @@ ms.date: 02/18/2021
 ---
 # Persist additional claims and tokens from external providers in ASP.NET Core
 
-:::moniker range=">= aspnetcore-10.0"
 
 An ASP.NET Core app can establish additional claims and tokens from external authentication providers, such as Facebook, Google, Microsoft, and Twitter. Each provider reveals different information about users on its platform, but the pattern for receiving and transforming user data into additional claims is the same.
 
@@ -170,7 +169,6 @@ Authentication Properties
 
 [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/security/authentication/social/additional-claims/samples) ([how to download](../../../fundamentals/index.md#how-to-download-a-sample))
 
-:::moniker-end
 
 
 

@@ -1,6 +1,7 @@
 ---
 title: External OAuth authentication providers
 description: Discover External OAuth authentication providers that work with ASP.NET Core apps.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2018
 ---
 # External OAuth authentication providers

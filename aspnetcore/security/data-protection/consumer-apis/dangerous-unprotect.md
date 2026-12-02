@@ -1,6 +1,7 @@
 ---
 title: Unprotect payloads whose keys have been revoked in ASP.NET Core
 description: Learn how to unprotect data, protected with keys that have since been revoked, in an ASP.NET Core app.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/24/2018
 ---
 

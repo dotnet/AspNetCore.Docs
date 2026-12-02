@@ -2,7 +2,7 @@
 title: Twitter external sign-in setup with ASP.NET Core
 description: This tutorial demonstrates the integration of Twitter account user authentication into an existing ASP.NET Core app.
 ms.date: 12/08/2021
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ---
 # Twitter external sign-in setup with ASP.NET Core
 
@@ -53,19 +53,10 @@ These tokens can be found on the **Keys and Access Tokens** tab after creating a
 
 ## Configure Twitter Authentication
 
-:::moniker range="< aspnetcore-6.0"
 
-Add the Authentication service to the `Startup.ConfigureServices`:
-
-[!code-csharp[](./social-code/3.x/StartupTwitter3x.cs?name=snippet&highlight=10-15)]
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 [!code-csharp[](./social-code/6.x/ProgramTwitter.cs)]
 
-:::moniker-end
 
 [!INCLUDE [default settings configuration](includes/default-settings.md)]
 
