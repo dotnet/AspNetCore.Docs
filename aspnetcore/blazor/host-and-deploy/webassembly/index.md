@@ -1,13 +1,13 @@
 ---
 title: Host and deploy ASP.NET Core Blazor WebAssembly
 description: Learn how to host and deploy Blazor WebAssembly apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: linux-related-content
 ms.date: 11/11/2025
 ---
 # Host and deploy ASP.NET Core Blazor WebAssembly
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to host and deploy Blazor WebAssembly apps.
 
@@ -16,21 +16,10 @@ With the [Blazor WebAssembly hosting model](../../hosting-models.md#blazor-webas
 * The Blazor app, its dependencies, and the .NET runtime are downloaded to the browser in parallel.
 * The app is executed directly on the browser UI thread.
 
-:::moniker range=">= aspnetcore-8.0"
 
 This article pertains to the deployment scenario where the Blazor app is placed on a static hosting web server or service, .NET isn't used to serve the Blazor app. This strategy is covered in the [Standalone deployment](#standalone-deployment) section and other articles in this node for IIS, Azure services, Apache, Nginx, and GitHub Pages.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-The following deployment strategies are supported:
-
-* The Blazor app is served by an ASP.NET Core app. This strategy is covered in the [Hosted deployment with ASP.NET Core](#hosted-deployment-with-aspnet-core) section.
-* The Blazor app is placed on a static hosting web server or service, where .NET isn't used to serve the Blazor app. This strategy is covered in the [Standalone deployment](#standalone-deployment) section, which includes information on hosting a Blazor WebAssembly app as an IIS sub-app.
-* An ASP.NET Core app hosts multiple Blazor WebAssembly apps. For more information, see [Multiple hosted ASP.NET Core Blazor WebAssembly apps](multiple-hosted-webassembly.md).
-
-:::moniker-end
 
 ## Serve a Blazor WebAssembly app locally for testing
 
@@ -47,17 +36,10 @@ IIS sub-application hosting ***does*** require you to set the app base path. For
 
 ## Decrease maximum heap size for some mobile device browsers
 
-:::moniker range=">= aspnetcore-8.0"
 
 When building a Blazor app that runs on the client (`.Client` project of a Blazor Web App or standalone Blazor WebAssembly app) and targets mobile device browsers, especially Safari on iOS, decreasing the maximum memory for the app with the MSBuild property `EmccMaximumHeapSize` may be required. The default value is 2,147,483,648 bytes, which may be too large and result in the app crashing if the app attempts to allocate more memory with the browser failing to grant it. The following example sets the value to 268,435,456 bytes in the `Program` file:
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-When building a Blazor WebAssembly app that targets mobile device browsers, especially Safari on iOS, decreasing the maximum memory for the app with the MSBuild property `EmccMaximumHeapSize` may be required. The default value is 2,147,483,648 bytes, which may be too large and result in the app crashing if the app attempts to allocate more memory with the browser failing to grant it. The following example sets the value to 268,435,456 bytes in the `Program` file:
-
-:::moniker-end
 
 ```xml
 <EmccMaximumHeapSize>268435456</EmccMaximumHeapSize>
@@ -65,7 +47,6 @@ When building a Blazor WebAssembly app that targets mobile device browsers, espe
 
 For more information on [Mono](https://github.com/mono/mono)/WebAssembly MSBuild properties and targets, see [`WasmApp.Common.targets` (`dotnet/runtime` GitHub repository)](https://github.com/dotnet/runtime/blob/main/src/mono/wasm/build/WasmApp.Common.targets).
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Webcil packaging format for .NET assemblies
 
@@ -79,7 +60,6 @@ Webcil is the default packaging format when you publish a Blazor WebAssembly app
 </PropertyGroup>
 ```
 
-:::moniker-end
 
 ## Customize how boot resources are loaded
 
@@ -92,17 +72,10 @@ When a Blazor WebAssembly app is published, the output is statically compressed 
 * [Brotli](https://tools.ietf.org/html/rfc7932) (highest level)
 * [Gzip](https://tools.ietf.org/html/rfc1952)
 
-:::moniker range=">= aspnetcore-8.0"
 
 Blazor relies on the host to serve the appropriate compressed files. When hosting a Blazor WebAssembly standalone app, additional work might be required to ensure that statically-compressed files are served:
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Blazor relies on the host to serve the appropriate compressed files. When using an **ASP.NET Core Hosted** Blazor WebAssembly project, the host project is capable of performing content negotiation and serving the statically-compressed files. When hosting a Blazor WebAssembly standalone app, additional work might be required to ensure that statically-compressed files are served:
-
-:::moniker-end
 
 * For IIS `web.config` compression configuration, see the [IIS: Brotli and Gzip compression](iis.md#brotli-and-gzip-compression) section. 
 * When hosting on static hosting solutions that don't support statically-compressed file content negotiation, consider configuring the app to fetch and decode Brotli compressed files:
@@ -128,7 +101,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```html
 <script type="module">
@@ -157,7 +129,6 @@ Blazor Web App:
 </script>
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -196,7 +167,6 @@ Standalone Blazor WebAssembly:
 
 For more information on loading boot resources, see [ASP.NET Core Blazor startup](../../fundamentals/startup.md#load-client-side-boot-resources).
 
-:::moniker range=">= aspnetcore-8.0"
 
 To disable compression, add the `CompressionEnabled` MSBuild property to the app's project file and set the value to `false`:
 
@@ -212,25 +182,7 @@ The `CompressionEnabled` property can be passed to the [`dotnet publish`](/dotne
 dotnet publish -p:CompressionEnabled=false
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-To disable compression, add the `BlazorEnableCompression` MSBuild property to the app's project file and set the value to `false`:
-
-```xml
-<PropertyGroup>
-  <BlazorEnableCompression>false</BlazorEnableCompression>
-</PropertyGroup>
-```
-
-The `BlazorEnableCompression` property can be passed to the [`dotnet publish`](/dotnet/core/tools/dotnet-publish) command with the following syntax in a command shell:
-
-```dotnetcli
-dotnet publish -p:BlazorEnableCompression=false
-```
-
-:::moniker-end
 
 ## Rewrite URLs for correct routing
 
@@ -254,88 +206,6 @@ Because browsers make requests to Internet-based hosts for client-side pages, we
 
 When deploying to an IIS server, you can use the URL Rewrite Module with the app's published `web.config` file. For more information, see [Host and deploy ASP.NET Core Blazor WebAssembly with IIS](iis.md).
 
-:::moniker range="< aspnetcore-8.0"
-
-## Hosted deployment with ASP.NET Core
-
-A *hosted deployment* serves the Blazor WebAssembly app to browsers from an [ASP.NET Core app](../../../overview.md) that runs on a web server.
-
-The client Blazor WebAssembly app is published into the `/bin/Release/{TARGET FRAMEWORK}/publish/wwwroot` folder of the server app, along with any other static web assets of the server app. The two apps are deployed together. A web server that is capable of hosting an ASP.NET Core app is required. For a hosted deployment, Visual Studio includes the **Blazor WebAssembly App** project template (`blazorwasm` template when using the [`dotnet new`](/dotnet/core/tools/dotnet-new) command) with the **`Hosted`** option selected (`-ho|--hosted` when using the `dotnet new` command).
-
-For more information, see the following articles:
-
-* ASP.NET Core app hosting and deployment: [Host and deploy ASP.NET Core](../../../host-and-deploy/index.md)
-* Deployment to Azure App Service: [Publish an ASP.NET Core app to Azure with Visual Studio](../../../tutorials/publish-to-azure-webapp-using-vs.md)
-* Blazor project templates: [ASP.NET Core Blazor project structure](../../project-structure.md)
-
-## Hosted deployment of a framework-dependent executable for a specific platform
-
-To deploy a hosted Blazor WebAssembly app as a [framework-dependent executable for a specific platform](/dotnet/core/deploying/#publish-framework-dependent) (not self-contained) use the following guidance based on the tooling in use.
-
-### Visual Studio
-
-A [self-contained](/dotnet/core/deploying/#publish-self-contained) deployment is configured for a generated publish profile (`.pubxml`). Confirm that the **:::no-loc text="Server":::** project's publish profile contains the `<SelfContained>` MSBuild property set to `false`.
-
-In the `.pubxml` publish profile file in the **:::no-loc text="Server":::** project's `Properties` folder:
-
-```xml
-<SelfContained>false</SelfContained>
-```
-
-Set the [Runtime Identifier (RID)](/dotnet/core/rid-catalog) using the **Target Runtime** setting in the **Settings** area of the **Publish** UI, which generates the `<RuntimeIdentifier>` MSBuild property in the publish profile:
-  
-```xml
-<RuntimeIdentifier>{RID}</RuntimeIdentifier>
-```
-
-In the preceding configuration, the `{RID}` placeholder is the [Runtime Identifier (RID)](/dotnet/core/rid-catalog).
-
-Publish the **:::no-loc text="Server":::** project in the **Release** configuration.
-
-> [!NOTE]
-> It's possible to publish an app with publish profile settings using the .NET CLI by passing `/p:PublishProfile={PROFILE}` to the [`dotnet publish` command](/dotnet/core/tools/dotnet-publish), where the `{PROFILE}` placeholder is the profile. For more information, see the *Publish profiles* and *Folder publish example* sections in the [Visual Studio publish profiles (.pubxml) for ASP.NET Core app deployment](../../../host-and-deploy/visual-studio-publish-profiles.md#publish-profiles) article. If you pass the RID in the [`dotnet publish` command](/dotnet/core/tools/dotnet-publish) and not in the publish profile, use the MSBuild property (`/p:RuntimeIdentifier`) with the command, not with the `-r|--runtime` option.
-
-### .NET CLI
-
-Configure a [self-contained](/dotnet/core/deploying/#publish-self-contained) deployment by placing the `<SelfContained>` MSBuild property in a `<PropertyGroup>` in the **:::no-loc text="Server":::** project's project file set to `false`:
-
-```xml
-<SelfContained>false</SelfContained>
-```
-
-> [!IMPORTANT]
-> The `SelfContained` property must be placed in the **:::no-loc text="Server":::** project's project file. The property can't be set correctly with the [`dotnet publish` command](/dotnet/core/tools/dotnet-publish) using the `--no-self-contained` option or the MSBuild property `/p:SelfContained=false`.
-  
-Set the [Runtime Identifier (RID)](/dotnet/core/rid-catalog) using ***either*** of the following approaches:
-
-* Option 1: Set the RID in a `<PropertyGroup>` in the **:::no-loc text="Server":::** project's project file:
-  
-  ```xml
-  <RuntimeIdentifier>{RID}</RuntimeIdentifier>
-  ```
-    
-  In the preceding configuration, the `{RID}` placeholder is the [Runtime Identifier (RID)](/dotnet/core/rid-catalog).
-  
-  Publish the app in the Release configuration from the **:::no-loc text="Server":::** project:
-    
-  ```dotnetcli
-   dotnet publish -c Release
-  ```
-
-* Option 2: Pass the RID in the [`dotnet publish` command](/dotnet/core/tools/dotnet-publish) as the MSBuild property (`/p:RuntimeIdentifier`), not with the `-r|--runtime` option:
-  
-  ```dotnetcli
-  dotnet publish -c Release /p:RuntimeIdentifier={RID}
-  ```
-    
-  In the preceding command, the `{RID}` placeholder is the [Runtime Identifier (RID)](/dotnet/core/rid-catalog).
-
-For more information, see the following articles:
-
-* [.NET application publishing overview](/dotnet/core/deploying/)
-* [Host and deploy ASP.NET Core](../../../host-and-deploy/index.md)
-
-:::moniker-end
 
 ## Standalone deployment
 
@@ -343,7 +213,6 @@ A *standalone deployment* serves the Blazor WebAssembly app as a set of static f
 
 Standalone deployment assets are published into either the `/bin/Release/{TARGET FRAMEWORK}/publish/wwwroot` or `bin/Release/{TARGET FRAMEWORK}/browser-wasm/publish` folder, where the `{TARGET FRAMEWORK}` placeholder is the target framework.
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Publish without an HTML document
 
@@ -351,7 +220,6 @@ When an app isn't using an HTML document produced as part of the .NET build/publ
 
 To avoid problems loading app resources on the client, disable [fingerprinting](../../fundamentals/static-files.md#fingerprint-client-side-static-assets-in-standalone-blazor-webassembly-apps) for `blazor.webassembly.js` and `dotnet.js` by removing `<OverrideHtmlAssetPlaceholders>` MSBuild property (or set it to `false`) in the app's project file (`.csproj`).
 
-:::moniker-end
 
 ## Azure App Service
 
@@ -451,176 +319,13 @@ The `--urls` argument sets the IP addresses or host addresses with ports and pro
   --urls=http://127.0.0.1:0
   ```
 
-:::moniker range=">= aspnetcore-5.0"
 
 ## Configure the Trimmer
 
 Blazor performs Intermediate Language (IL) trimming on each Release build to remove unnecessary IL from the output assemblies. For more information, see [Configure the Trimmer for ASP.NET Core Blazor](../configure-trimmer.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
 
-## Configure the Linker
-
-Blazor performs Intermediate Language (IL) linking on each Release build to remove unnecessary IL from the output assemblies. For more information, see [Configure the Linker for ASP.NET Core Blazor](../configure-linker.md).
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-8.0"
-
-## Change the file name extension of DLL files
-
-*This section applies to .NET 5 through .NET 7. In .NET 8 or later, .NET assemblies are deployed as WebAssembly files (`.wasm`) using the Webcil file format.*
-
-If a firewall, anti-virus program, or network security appliance is blocking the transmission of the app's dynamic-link library (DLL) files (`.dll`), you can follow the guidance in this section to change the file name extensions of the app's published DLL files.
-
-Changing the file name extensions of the app's DLL files might not resolve the problem because many security systems scan the content of the app's files, not merely check file extensions.
-
-For a more robust approach in environments that block the download and execution of DLL files, take ***either*** of the following approaches:
-
-* Use .NET 8 or later, which packages .NET assemblies as WebAssembly files (`.wasm`) using the [Webcil](https://github.com/dotnet/runtime/blob/main/docs/design/mono/webcil.md) file format. For more information, see the *Webcil packaging format for .NET assemblies* section in a .NET 8 or later version of this article.
-* In .NET 6 or later, use a [custom deployment layout](deployment-layout.md).
-
-Third-party approaches exist for dealing with this problem. For more information, see the resources at [Awesome Blazor](https://github.com/AdrienTorris/awesome-blazor).
-
-After publishing the app, use a shell script or DevOps build pipeline to rename `.dll` files to use a different file extension in the directory of the app's published output.
-
-In the following examples:
-
-* PowerShell (PS) is used to update the file extensions.
-* `.dll` files are renamed to use the `.bin` file extension from the command line.
-* Files listed in the published Blazor boot manifest with a `.dll` file extension are updated to the `.bin` file extension.
-* If service worker assets are also in use, a PowerShell command updates the `.dll` files listed in the `service-worker-assets.js` file to the `.bin` file extension.
-
-To use a different file extension than `.bin`, replace `.bin` in the following commands with the desired file extension.
-
-# [Windows](#tab/windows)
-
-In the following commands, the `{PATH}` placeholder is the path to the published `_framework` folder in the [`publish` folder](../index.md#default-publish-locations).
-
-Rename file extensions in the folder:
-
-```powershell
-dir {PATH} | rename-item -NewName { $_.name -replace ".dll\b",".bin" }
-```
-
-Rename file extensions in the `blazor.boot.json` file:
-
-```powershell
-((Get-Content {PATH}\blazor.boot.json -Raw) -replace '.dll"','.bin"') | Set-Content {PATH}\blazor.boot.json
-```
-
-If service worker assets are also in use because the app is a [Progressive Web App (PWA)](../../progressive-web-app/index.md):
-
-```powershell
-((Get-Content {PATH}\service-worker-assets.js -Raw) -replace '.dll"','.bin"') | Set-Content {PATH}\service-worker-assets.js
-```
-
-In the preceding command, the `{PATH}` placeholder is the path to the published `service-worker-assets.js` file.
-
-# [Linux / macOS](#tab/linux-macos)
-
-In the following commands, the `{PATH}` placeholder is the path to the published `_framework` folder in the [`publish` folder](../index.md#default-publish-locations).
-
-Rename file extensions in the folder:
-
-```console
-for f in {PATH}/*; do mv "$f" "`echo $f | sed -e 's/\.dll/.bin/g'`"; done
-```
-
-Rename file extensions in the `blazor.boot.json` file:
-
-```console
-sed -i 's/\.dll"/.bin"/g' {PATH}/blazor.boot.json
-```
-
-If service worker assets are also in use because the app is a [Progressive Web App (PWA)](../../progressive-web-app/index.md):
-
-```console
-sed -i 's/\.dll"/.bin"/g' {PATH}/service-worker-assets.js
-```
-
-In the preceding command, the `{PATH}` placeholder is the path to the published `service-worker-assets.js` file.
-
----
-
-To address the compressed `blazor.boot.json` file, adopt either of the following approaches:
-
-* Recompress the updated `blazor.boot.json` file, producing new `blazor.boot.json.gz` and `blazor.boot.json.br` files. (*Recommended*)
-* Remove the compressed `blazor.boot.json.gz` and `blazor.boot.json.br` files. (*Compression is disabled with this approach.*)
-
-For a [Progressive Web App (PWA)](../../progressive-web-app/index.md)'s compressed `service-worker-assets.js` file, adopt either of the following approaches:
-
-* Recompress the updated `service-worker-assets.js` file, producing new `service-worker-assets.js.br` and `service-worker-assets.js.gz` files. (*Recommended*)
-* Remove the compressed `service-worker-assets.js.gz` and `service-worker-assets.js.br` files. (*Compression is disabled with this approach.*)
-
-To automate the extension change on Windows in .NET 6/7, the following approach uses a PowerShell script placed at the root of the project. The following script, which disables compression, is the basis for further modification if you wish to recompress the `blazor.boot.json` file and `service-worker-assets.js` file if the app is a [Progressive Web App (PWA)](../../progressive-web-app/index.md). The path to the [`publish` folder](../index.md#default-publish-locations) is passed to the script when it's executed.
-
-`ChangeDLLExtensions.ps1:`:
-
-```powershell
-param([string]$filepath)
-dir $filepath\wwwroot\_framework | rename-item -NewName { $_.name -replace ".dll\b",".bin" }
-((Get-Content $filepath\wwwroot\_framework\blazor.boot.json -Raw) -replace '.dll"','.bin"') | Set-Content $filepath\wwwroot\_framework\blazor.boot.json
-Remove-Item $filepath\wwwroot\_framework\blazor.boot.json.gz
-Remove-Item $filepath\wwwroot\_framework\blazor.boot.json.br
-```
-
-If service worker assets are also in use because the app is a [Progressive Web App (PWA)](../../progressive-web-app/index.md), add the following commands:
-
-```powershell
-((Get-Content $filepath\wwwroot\service-worker-assets.js -Raw) -replace '.dll"','.bin"') | Set-Content $filepath\wwwroot\service-worker-assets.js
-Remove-Item $filepath\wwwroot\service-worker-assets.js.gz
-Remove-Item $filepath\wwwroot\service-worker-assets.js.br
-```
-
-In the project file, the script is executed after publishing the app for the `Release` configuration:
-
-```xml
-<Target Name="ChangeDLLFileExtensions" AfterTargets="AfterPublish" Condition="'$(Configuration)'=='Release'">
-  <Exec Command="powershell.exe -command &quot;&amp; {.\ChangeDLLExtensions.ps1 '$(SolutionDir)'}&quot;" />
-</Target>
-```
-
-After publishing the app, manually recompress `blazor.boot.json`, and `service-worker-assets.js` if used, to re-enable compression.
-
-> [!NOTE]
-> When renaming and lazy loading the same assemblies, see the guidance in [Lazy load assemblies in ASP.NET Core Blazor WebAssembly](../../webassembly-lazy-load-assemblies.md#onnavigateasync-events-and-renamed-assembly-files).
-
-Usually, the app's server requires static asset configuration to serve the files with the updated extension. For an app hosted by IIS, add a MIME map entry (`<mimeMap>`) for the new file extension in the static content section (`<staticContent>`) in a custom `web.config` file. The following example assumes that the file extension is changed from `.dll` to `.bin`:
-
-```xml
-<staticContent>
-  ...
-  <mimeMap fileExtension=".bin" mimeType="application/octet-stream" />
-  ...
-</staticContent>
-```
-
-Include an update for compressed files if [compression](#compression) is in use:
-
-```
-<mimeMap fileExtension=".bin.br" mimeType="application/octet-stream" />
-<mimeMap fileExtension=".bin.gz" mimeType="application/octet-stream" />
-```
-
-Remove the entry for the `.dll` file extension:
-
-```diff
-- <mimeMap fileExtension=".dll" mimeType="application/octet-stream" />
-```
-
-Remove entries for compressed `.dll` files if [compression](#compression) is in use:
-
-```diff
-- <mimeMap fileExtension=".dll.br" mimeType="application/octet-stream" />
-- <mimeMap fileExtension=".dll.gz" mimeType="application/octet-stream" />
-```
-
-For more information on custom `web.config` files, see the [Use of a custom `web.config`](iis.md#use-of-a-custom-webconfig) section.
-
-:::moniker-end
 
 ## Prior deployment corruption
 

@@ -2,12 +2,12 @@
 title: gRPC on .NET supported platforms
 ai-usage: ai-assisted
 description: Learn about the supported platforms for gRPC on .NET.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/05/2026
 ---
 # gRPC on .NET supported platforms
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 
@@ -36,7 +36,6 @@ Hosting gRPC services with ASP.NET Core requires .NET Core 3.x or later.
 
 ASP.NET Core gRPC services can be hosted on all operating systems that .NET supports.
 
-:::moniker range=">= aspnetcore-8.0"
 
 > [!div class="checklist"]
 >
@@ -47,22 +46,7 @@ ASP.NET Core gRPC services can be hosted on all operating systems that .NET supp
 > [!NOTE]
 > macOS is supported for ASP.NET Core development, testing, continuous integration (CI), and local services without external access, but not for production server workloads. There is no server edition of macOS, and [Apple discontinued macOS Server](https://support.apple.com/101601). For production hosting, use Windows or Linux server distributions.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-> [!div class="checklist"]
->
-> * Windows
-> * Linux
-> * macOS&dagger;
-
-&dagger;[macOS doesn't support hosting ASP.NET Core apps with HTTPS](troubleshoot.md#unable-to-start-aspnet-core-grpc-app-on-macos).
-
-> [!NOTE]
-> macOS is supported for ASP.NET Core development, testing, continuous integration (CI), and local services without external access, but not for production server workloads. There is no server edition of macOS, and [Apple discontinued macOS Server](https://support.apple.com/101601). In addition, macOS [doesn't support hosting ASP.NET Core apps with HTTPS](troubleshoot.md#unable-to-start-aspnet-core-grpc-app-on-macos). For production hosting, use Windows or Linux server distributions.
-
-:::moniker-end
 
 ### Supported ASP.NET Core servers
 

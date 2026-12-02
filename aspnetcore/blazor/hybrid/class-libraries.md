@@ -1,12 +1,12 @@
 ---
 title: Share assets across web and native clients using a Razor class library (RCL)
 description: Learn how to share Razor components, C# code, and static assets across web and native clients using a Razor class library (RCL).
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Share assets across web and native clients using a Razor class library (RCL)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Use a Razor class library (RCL) to share Razor components, C# code, and static assets across web and native client projects.
 
@@ -24,25 +24,6 @@ The examples in this article share assets between a server-side Blazor app and a
 
 For guidance on creating an RCL, see [Consume ASP.NET Core Razor components from a Razor class library (RCL)](../components/class-libraries.md). Optionally, access the additional guidance on RCLs that apply broadly to ASP.NET Core apps in [Reusable Razor UI in class libraries with ASP.NET Core](../../razor-pages/ui-class.md).
 
-:::moniker range="= aspnetcore-6.0"
-
-## Target frameworks for ClickOnce deployments
-
-To publish a WPF or Windows Forms project with a Razor class library (RCL) in .NET 6 with [ClickOnce](/visualstudio/deployment/clickonce-security-and-deployment), the RCL must target `net6.0-windows` in addition to `net6.0`.
-
-Example:
-
-```xml
-<TargetFrameworks>net6.0;net6.0-windows</TargetFrameworks>
-```
-
-For more information, see the following articles:
-
-* [Target frameworks in SDK-style projects](/dotnet/standard/frameworks)
-* [ClickOnce security and deployment](/visualstudio/deployment/clickonce-security-and-deployment)
-* [Publish ClickOnce applications](/visualstudio/deployment/publishing-clickonce-applications)
-
-:::moniker-end
 
 ## Sample app
 

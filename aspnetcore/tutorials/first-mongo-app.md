@@ -10,7 +10,6 @@ ms.date: 05/06/2026
 
 By [Tim Deschryver](https://timdeschryver.dev)
 
-:::moniker range=">= aspnetcore-10.0"
 
 This tutorial creates a web API that runs Create, Read, Update, and Delete (CRUD) operations on a [MongoDB](https://www.mongodb.com/what-is-mongodb) NoSQL database.
 
@@ -526,5 +525,3 @@ The OpenAPI specification is a document in JSON format that describes the struct
 * [Create web APIs with ASP.NET Core](../web-api/index.md)
 * [Controller action return types in ASP.NET Core web API](../web-api/action-return-types.md)
 * [Create a minimal web API with ASP.NET Core](/training/modules/interact-api/)
-
-:::moniker-end

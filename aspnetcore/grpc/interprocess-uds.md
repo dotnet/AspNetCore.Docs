@@ -1,12 +1,12 @@
 ---
 title: Inter-process communication with gRPC and Unix domain sockets
 description: Learn how to use gRPC for inter-process communication with Unix domain sockets.
-monikerRange: '>= aspnetcore-5.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/18/2023
 ---
 # Inter-process communication with gRPC and Unix domain sockets
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 
@@ -40,7 +40,7 @@ The preceding example:
 
 * Configures Kestrel's endpoints in <xref:Microsoft.AspNetCore.Hosting.WebHostBuilderKestrelExtensions.ConfigureKestrel*>.
 * Calls <xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerOptions.ListenUnixSocket*> to listen to a UDS with the specified path.
-* Creates a UDS endpoint that isn't configured to use HTTPS. For information about enabling HTTPS, see [Kestrel HTTPS endpoint configuration](../fundamentals/servers/kestrel/endpoints.md#listenoptionsusehttps).
+* Creates a UDS endpoint that isn't configured to use HTTPS. For information about enabling HTTPS, see [Kestrel HTTPS endpoint configuration](../fundamentals/servers/kestrel/endpoints.md#configure-https-in-code).
 
 ## Client configuration
 

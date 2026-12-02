@@ -2,7 +2,7 @@
 title: SignalR API design considerations
 ai-usage: ai-assisted
 description: Learn how to design SignalR APIs for compatibility across versions of your app.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/06/2026
 ---
 # SignalR API design considerations
@@ -72,7 +72,3 @@ The older clients won't be expecting the `Sender` value, so they'll ignore it. A
 [!code-typescript[OnWithObjectNew](api-design/samples/Samples.ts?name=OnWithObjectNew&highlight=2-5)]
 
 In this case, the new client is also tolerant of an old server that doesn't provide the `Sender` value. Since the old server won't provide the `Sender` value, the client checks to see if it exists before accessing it.
-
-## Related content
-
-* [SignalR assemblies in shared framework](/previous-versions/aspnet/core/migration/22-to-30#signalr-assemblies-in-shared-framework)

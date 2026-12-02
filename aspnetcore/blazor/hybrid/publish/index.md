@@ -1,12 +1,12 @@
 ---
 title: Publish ASP.NET Core Blazor Hybrid apps
 description: Learn about publishing ASP.NET Core Blazor Hybrid apps.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Publish ASP.NET Core Blazor Hybrid apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to publish Blazor Hybrid apps.
 

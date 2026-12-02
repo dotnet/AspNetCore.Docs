@@ -1,6 +1,7 @@
 ---
 title: Handle requests with controllers in ASP.NET Core MVC
 description: Learn how ASP.NET Core MVC controllers and Actions handle requests and return responses.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/27/2026
 ---
 # Handle requests with controllers in ASP.NET Core MVC

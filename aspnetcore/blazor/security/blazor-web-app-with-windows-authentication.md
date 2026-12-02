@@ -2,14 +2,14 @@
 title: Secure an ASP.NET Core Blazor Web App with Windows Authentication
 ai-usage: ai-assisted
 description: Learn how to secure a Blazor Web App with Windows Authentication.
-monikerRange: '>= aspnetcore-9.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/18/2026
 ---
 # Secure an ASP.NET Core Blazor Web App with Windows Authentication
 
 <!-- UPDATE 11.0 - Activate ...
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 -->
 

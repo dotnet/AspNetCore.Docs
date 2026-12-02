@@ -1,0 +1,76 @@
+name: Check for OPS warnings
+
+on:
+  status:
+
+permissions:
+  statuses: write
+
+jobs:
+  check-warnings:
+    name: Check OPS build status
+    if: |
+      github.event.sender.login == 'learn-build-service-prod[bot]' &&
+      (github.event.state == 'pending' || github.event.state == 'success' ||
+       github.event.state == 'failure' || github.event.state == 'error') &&
+      github.event.context == 'OpenPublishing.Build'
+    concurrency:
+      group: learn-warnings-${{ github.event.sha }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Publish commit status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          SHA: ${{ github.event.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          status=$(gh api --paginate "repos/$REPOSITORY/commits/$SHA/statuses?per_page=100" \
+            --jq '.[] | select(.context == "OpenPublishing.Build" and .creator.login == "learn-build-service-prod[bot]") | {state, description}' \
+            | jq -sc 'first // empty')
+          if [ -z "$status" ]; then
+            echo "No trusted OpenPublishing.Build status found for $SHA" >&2
+            exit 1
+          fi
+
+          status_state=$(jq -r '.state' <<< "$status")
+          description=$(jq -r '.description // ""' <<< "$status")
+          echo "Learn Build: $description"
+          case "$status_state" in
+            pending)
+              state=pending
+              status_description="Build in progress"
+              ;;
+            success)
+              case "$description" in
+                "Validation status: warnings")
+                  state=failure
+                  status_description="Build warnings found"
+                  ;;
+                "Validation status: errors")
+                  state=failure
+                  status_description="Build errors found"
+                  ;;
+                *)
+                  state=success
+                  status_description="No build warnings"
+                  ;;
+              esac
+              ;;
+            failure|error)
+              state=failure
+              status_description="Build errors found"
+              ;;
+            *)
+              echo "Unexpected OpenPublishing.Build state: $status_state" >&2
+              exit 1
+              ;;
+          esac
+
+          gh api --method POST "repos/$REPOSITORY/statuses/$SHA" \
+            --raw-field state="$state" \
+            --raw-field context="Learn warnings" \
+            --raw-field description="$status_description" \
+            --raw-field target_url="$RUN_URL" > /dev/null

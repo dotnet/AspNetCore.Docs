@@ -2,12 +2,12 @@
 title: ASP.NET Core Blazor server-side state management
 ai-usage: ai-assisted
 description: Learn how to persist user data (state) in server-side Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/13/2026
 ---
 # ASP.NET Core Blazor server-side state management
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes common approaches for maintaining a user's data (state) in server-side Blazor scenarios.
 
@@ -44,7 +44,6 @@ Data persistence is typically only required for high-value state that users expe
 
 An app can only persist *app state*. UIs can't be persisted, such as component instances and their render trees. Components and render trees aren't generally serializable. To persist UI state, such as the expanded nodes of a tree view control, the app must use custom code to model the behavior of the UI state as serializable app state.
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Circuit state persistence
 
@@ -177,7 +176,6 @@ window.addEventListener('visibilitychange', () => {
 });
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -477,22 +475,6 @@ For more information on the [`[PersistentState]` attribute](xref:Microsoft.AspNe
 
 :::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
-
-## Persist state across circuits
-
-Generally, maintain state across circuits where users are actively creating data, not simply reading data that already exists.
-
-To preserve state across circuits, the app must persist the data to some other storage location than the server's memory. State persistence isn't automatic. You must take steps when developing the app to implement stateful data persistence.
-
-Data persistence is typically only required for high-value state that users expended effort to create. In the following examples, persisting state either saves time or aids in commercial activities:
-
-* Multi-step web forms: It's time-consuming for a user to re-enter data for several completed steps of a multi-step web form if their state is lost. A user loses state in this scenario if they navigate away from the form and return later.
-* Shopping carts: Any commercially important component of an app that represents potential revenue can be maintained. A user who loses their state, and thus their shopping cart, may purchase fewer products or services when they return to the site later.
-
-An app can only persist *app state*. UIs can't be persisted, such as component instances and their render trees. Components and render trees aren't generally serializable. To persist UI state, such as the expanded nodes of a tree view control, the app must use custom code to model the behavior of the UI state as serializable app state.
-
-:::moniker-end
 
 ## Server-side storage
 
