@@ -1,12 +1,12 @@
 ---
 title: Reliable gRPC services with deadlines and cancellation
 description: Learn how to create reliable gRPC services with deadlines and cancellation in .NET.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/07/2020
 ---
 # Reliable gRPC services with deadlines and cancellation
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 

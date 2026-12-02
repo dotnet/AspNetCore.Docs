@@ -2,12 +2,12 @@
 title: ASP.NET Core Blazor forms binding
 ai-usage: ai-assisted
 description: Learn how to use binding in Blazor forms.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/23/2026
 ---
 # ASP.NET Core Blazor forms binding
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to use binding in Blazor forms.
 
@@ -19,7 +19,6 @@ An <xref:Microsoft.AspNetCore.Components.Forms.EditForm> creates an <xref:Micros
 
 Assignment to <xref:Microsoft.AspNetCore.Components.Forms.EditForm.Model?displayProperty=nameWithType>:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 <EditForm ... Model="Model" ...>
@@ -34,26 +33,7 @@ Assignment to <xref:Microsoft.AspNetCore.Components.Forms.EditForm.Model?display
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-<EditForm ... Model="Model" ...>
-    ...
-</EditForm>
-
-@code {
-    public Starship? Model { get; set; }
-
-    protected override void OnInitialized() => Model ??= new();
-}
-```
-
-> [!NOTE]
-> Most of this article's form model examples bind forms to C# *properties*, but C# field binding is also supported.
-
-:::moniker-end
 
 When a different object instance is assigned to the <xref:Microsoft.AspNetCore.Components.Forms.EditForm.Model> parameter of `EditForm`, the form creates a new `EditContext`. The new context starts with no modified fields or validation messages.
 
@@ -61,7 +41,6 @@ When a different object instance is assigned to the <xref:Microsoft.AspNetCore.C
 
 Assignment to <xref:Microsoft.AspNetCore.Components.Forms.EditForm.EditContext?displayProperty=nameWithType>:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 <EditForm ... EditContext="editContext" ...>
@@ -82,33 +61,10 @@ Assignment to <xref:Microsoft.AspNetCore.Components.Forms.EditForm.EditContext?d
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-<EditForm ... EditContext="editContext" ...>
-    ...
-</EditForm>
-
-@code {
-    private EditContext? editContext;
-
-    public Starship? Model { get; set; }
-
-    protected override void OnInitialized()
-    {
-        Model ??= new();
-        editContext = new(Model);
-    }
-}
-```
-
-:::moniker-end
 
 Assign **either** an <xref:Microsoft.AspNetCore.Components.Forms.EditForm.EditContext> **or** a <xref:Microsoft.AspNetCore.Components.Forms.EditForm.Model> to an <xref:Microsoft.AspNetCore.Components.Forms.EditForm>. If both are assigned, a runtime error is thrown.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Supported types
 
@@ -241,21 +197,12 @@ The following example independently binds two forms to their models by form name
 
 `Starship6.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship6.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Starship6.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 ## Nest and bind forms
 
@@ -265,81 +212,45 @@ The following ship details class (`ShipDetails`) holds a description and length 
 
 `ShipDetails.cs`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="csharp" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/ShipDetails.cs":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="csharp" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/ShipDetails.cs":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 The following `Ship` class names an identifier (`Id`) and includes the ship details.
 
 `Ship.cs`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="csharp" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Ship.cs":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="csharp" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Ship.cs":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 The following subform is used for editing values of the `ShipDetails` type. This is implemented by inheriting <xref:Microsoft.AspNetCore.Components.Forms.Editor`1> at the top of the component. <xref:Microsoft.AspNetCore.Components.Forms.Editor`1> ensures that the child component generates the correct form field names based on the model (`T`), where `T` in the following example is `ShipDetails`.
 
 `StarshipSubform.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/StarshipSubform.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/StarshipSubform.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 The main form is bound to the `Ship` class. The `StarshipSubform` component is used to edit ship details, bound as `Model!.Details`.
 
 `Starship7.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship7.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Starship7.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 ## Initialize form data with static SSR
 
@@ -400,7 +311,6 @@ The framework instantiates and populates the <xref:Microsoft.AspNetCore.Componen
 
 Developers aren't expected to interact with <xref:Microsoft.AspNetCore.Components.Forms.FormMappingContext> directly, as it's mainly a source of data for <xref:Microsoft.AspNetCore.Components.Forms.InputBase`1>, <xref:Microsoft.AspNetCore.Components.Forms.EditContext>, and other internal implementations to show mapping errors as validation errors. In advanced custom scenarios, developers can access <xref:Microsoft.AspNetCore.Components.Forms.FormMappingContext> directly as a `[CascadingParameter]` to write custom code that consumes the attempted values and mapping errors.
 
-:::moniker-end
 
 ## `InputText` based on the input event
 
@@ -416,56 +326,11 @@ The `CustomInputText` component can be used anywhere <xref:Microsoft.AspNetCore.
 
 `Starship11.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship11.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Starship11.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/starship-11"
-@using System.ComponentModel.DataAnnotations
-@inject ILogger<Starship11> Logger
-
-<EditForm Model="Model" OnValidSubmit="Submit">
-    <DataAnnotationsValidator />
-    <ValidationSummary />
-    <CustomInputText @bind-Value="Model!.Id" />
-    <button type="submit">Submit</button>
-</EditForm>
-
-<div>
-    CurrentValue: @Model?.Id
-</div>
-
-@code {
-    public Starship? Model { get; set; }
-
-    protected override void OnInitialized() => Model ??= new();
-
-    private void Submit()
-    {
-        Logger.LogInformation("Submit called: Processing the form");
-    }
-
-    public class Starship
-    {
-        [Required]
-        [StringLength(10, ErrorMessage = "Id is too long.")]
-        public string? Id { get; set; }
-    }
-}
-```
-
-:::moniker-end
 
 ## Custom input components
 
@@ -644,7 +509,6 @@ The `EngineeringApprovalInputStandalone` component is also functional outside of
 
 ## Radio buttons
 
-:::moniker range=">= aspnetcore-5.0"
 
 The example in this section is based on the `Starfleet Starship Database` form (`Starship3` component) of the [Example form](input-components.md#example-form) section of this article.
 
@@ -796,125 +660,3 @@ Logger.LogInformation("Id = {Id} Description = {Description} " +
     Model?.ProductionDate, Model?.Manufacturer, Model?.Engine, 
     Model?.Color);
 ```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-When working with radio buttons in a form, data binding is handled differently than other elements because radio buttons are evaluated as a group. The value of each radio button is fixed, but the value of the radio button group is the value of the selected radio button. The following example shows how to:
-
-* Handle data binding for a radio button group.
-* Support validation using a custom <xref:Microsoft.AspNetCore.Components.Forms.InputRadio`1> component.
-
-`InputRadio.razor`:
-
-```razor
-@using System.Globalization
-@inherits InputBase<TValue>
-@typeparam TValue
-
-<input @attributes="AdditionalAttributes" type="radio" value="@SelectedValue" 
-       checked="@(SelectedValue.Equals(Value))" @onchange="OnChange" />
-
-@code {
-    [Parameter]
-    public TValue SelectedValue { get; set; }
-
-    private void OnChange(ChangeEventArgs args)
-    {
-        CurrentValueAsString = args.Value.ToString();
-    }
-
-    protected override bool TryParseValueFromString(string value, 
-        out TValue result, out string errorMessage)
-    {
-        var success = BindConverter.TryConvertTo<TValue>(
-            value, CultureInfo.CurrentCulture, out var parsedValue);
-        if (success)
-        {
-            result = parsedValue;
-            errorMessage = null;
-
-            return true;
-        }
-        else
-        {
-            result = default;
-            errorMessage = "The field isn't valid.";
-
-            return false;
-        }
-    }
-}
-```
-
-For more information on generic type parameters (`@typeparam`), see the following articles:
-
-* [Razor syntax reference for ASP.NET Core](../../mvc/views/razor.md#typeparam)
-* [ASP.NET Core Razor components](../components/generic-type-support.md#generic-type-parameter-support)
-* [ASP.NET Core Blazor templated components](../components/templated-components.md)
-
-Use the following example model.
-
-`StarshipModel.cs`:
-
-```csharp
-using System.ComponentModel.DataAnnotations;
-
-namespace BlazorServer80
-{
-    public class Model
-    {
-        [Range(1, 5)]
-        public int Rating { get; set; }
-    }
-}
-```
-
-The following `RadioButtonExample` component uses the preceding `InputRadio` component to obtain and validate a rating from the user:
-
-`RadioButtonExample.razor`:
-
-```razor
-@page "/radio-button-example"
-@using System.ComponentModel.DataAnnotations
-@using Microsoft.Extensions.Logging
-@inject ILogger<RadioButtonExample> Logger
-
-<h1>Radio Button Example</h1>
-
-<EditForm Model="Model" OnValidSubmit="HandleValidSubmit">
-    <DataAnnotationsValidator />
-    <ValidationSummary />
-
-    @for (int i = 1; i <= 5; i++)
-    {
-        <div>
-            <label>
-                <InputRadio name="rate" SelectedValue="i" 
-                    @bind-Value="Model.Rating" />
-                @i
-            </label>
-        </div>
-    }
-
-    <div>
-        <button type="submit">Submit</button>
-    </div>
-</EditForm>
-
-<div>@Model.Rating</div>
-
-@code {
-    public StarshipModel Model { get; set; }
-
-    protected override void OnInitialized() => Model ??= new();
-
-    private void HandleValidSubmit()
-    {
-        Logger.LogInformation("HandleValidSubmit called");
-    }
-}
-```
-
-:::moniker-end
