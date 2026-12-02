@@ -14,14 +14,13 @@ This article describes how to configure client and server options for ASP.NET Co
 
 For Blazor SignalR guidance, which adds to or supersedes the guidance in this article, see [ASP.NET Core Blazor SignalR guidance](../blazor/fundamentals/signalr.md).
 
-
 ## Configure serialization for encoding messages
 
 ASP.NET Core SignalR supports two protocols for encoding messages: [JSON](https://www.json.org/json-en.html) and [MessagePack](https://msgpack.org/index.html). Each protocol has serialization configuration options.
 
 ### JSON serialization options
 
-JSON serialization can be configured on the server by using the <xref:Microsoft.Extensions.DependencyInjection.JsonProtocolDependencyInjectionExtensions.AddJsonProtocol*> extension method. `AddJsonProtocol` can be added after the <xref:Microsoft.Extensions.DependencyInjection.SignalRDependencyInjectionExtensions.AddSignalR*> method in `Startup.ConfigureServices`. The `AddJsonProtocol` method takes a delegate that receives an `options` object. The <xref:Microsoft.AspNetCore.SignalR.JsonHubProtocolOptions.PayloadSerializerOptions> property on that object is a `System.Text.Json` <xref:System.Text.Json.JsonSerializerOptions> object that can be used to configure serialization of arguments and return values. For more information, see the [System.Text.Json documentation](xref:System.Text.Json).
+JSON serialization can be configured on the server by using the <xref:Microsoft.Extensions.DependencyInjection.JsonProtocolDependencyInjectionExtensions.AddJsonProtocol*> extension method. `AddJsonProtocol` can be added after the <xref:Microsoft.Extensions.DependencyInjection.SignalRDependencyInjectionExtensions.AddSignalR*> method in `Startup.ConfigureServices`. The `AddJsonProtocol` method takes a delegate that receives an `options` object. The <xref:Microsoft.AspNetCore.SignalR.JsonHubProtocolOptions.PayloadSerializerOptions> property on that object is a [System.Text.Json JsonSerializerOptions](xref:System.Text.Json.JsonSerializerOptions) object that can be used to configure serialization of arguments and return values. For more information, see <xref:System.Text.Json> and [How to write .NET objects as JSON](/dotnet/standard/serialization/system-text-json/how-to).
 
 For example, to configure the serializer to not change the casing of property names, rather than the default [camel case](https://wikipedia.org/wiki/Camel_case) names, use the following code in the _Program.cs_ file:
 
@@ -48,10 +47,6 @@ var connection = new HubConnectionBuilder()
 
 > [!NOTE]
 > It's not possible to configure JSON serialization in the JavaScript client at this time.
-
-#### Switch to Newtonsoft.Json
-
-If your app requires features in the [Newtonsoft.Json](https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.NewtonsoftJson) package that aren't supported in `System.Text.Json`, see [Switch to Newtonsoft.Json](/previous-versions/aspnet/core/migration/22-to-30#switch-to-newtonsoftjson).
 
 ### MessagePack serialization options
 
@@ -410,9 +405,9 @@ You can opt in to stateful reconnect at both the server hub endpoint and the cli
       .withStatefulReconnect({ bufferSize: 1000 });  // Optional, defaults to 100,000
    const connection = builder.build();
    ```
-  
+
    The `bufferSize` setting is optional with a default size of 100,000 bytes.
-  
+
 * On the .NET client, update the code to enable the `WithStatefulReconnect` option:
 
    ```csharp
@@ -482,7 +477,7 @@ let connection = new signalR.HubConnectionBuilder()
     .withUrl("/chathub", {
         // "Foo: Bar" will not be sent with WebSockets or Server-Sent Events requests
         headers: { "Foo": "Bar" },
-        transport: signalR.HttpTransportType.LongPolling 
+        transport: signalR.HttpTransportType.LongPolling
     })
     .build();
 ```
