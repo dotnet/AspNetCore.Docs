@@ -2,8 +2,8 @@
 title: View components in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how view components are used in ASP.NET Core and how to add them to apps.
-ms.date: 05/04/2026
 monikerRange: '>= aspnetcore-10.0'
+ms.date: 05/04/2026
 ---
 # View components in ASP.NET Core
 

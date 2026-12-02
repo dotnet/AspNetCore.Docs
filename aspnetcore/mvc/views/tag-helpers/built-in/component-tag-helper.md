@@ -10,22 +10,16 @@ The Component Tag Helper renders a Razor component in a Razor Pages page or MVC 
 
 ## Prerequisites
 
-
 Follow the guidance in the *Use non-routable components in pages or views* section of the [Integrate ASP.NET Core Razor components with MVC or Razor Pages](../../../../blazor/components/integration.md#render-components-from-a-page-or-view) article.
-
-
-
 
 ## Component Tag Helper
 
 To render a component from a page or view, use the [Component Tag Helper](xref:Microsoft.AspNetCore.Mvc.TagHelpers.ComponentTagHelper) (`<component>` tag).
 
-
 <xref:Microsoft.AspNetCore.Mvc.Rendering.RenderMode> configures whether the component:
 
 * Is prerendered into the page.
 * Is rendered as static HTML on the page or if it includes the necessary information to bootstrap a Blazor app from the user agent.
-
 
 Blazor WebAssembly app render modes are shown in the following table.
 
@@ -42,8 +36,6 @@ Render modes are shown in the following table.
 | <xref:Microsoft.AspNetCore.Mvc.Rendering.RenderMode.Server> | Renders a marker for a server-side Blazor app. Output from the component isn't included. When the user-agent starts, this marker is used to bootstrap a Blazor app. |
 | <xref:Microsoft.AspNetCore.Mvc.Rendering.RenderMode.Static> | Renders the component into static HTML. |
 
-
-
 Additional characteristics include:
 
 * Multiple Component Tag Helpers rendering multiple Razor components is allowed.
@@ -52,7 +44,6 @@ Additional characteristics include:
 * Rendering server components from a static HTML page isn't supported.
 
 The following Component Tag Helper renders the `EmbeddedCounter` component in a page or view in a server-side Blazor app with `ServerPrerendered`:
-
 
 ```cshtml
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
@@ -109,8 +100,6 @@ The `Size` (`int`) and `Color` (`string`) [component parameters](../../../../bla
 
 The preceding example assumes that the `ColorfulCheckbox` component is in the `Components` folder. The placeholder `{APP ASSEMBLY}` is the app's assembly name (for example, `@using BlazorSample.Components`).
 
-
-
 The following HTML is rendered in the page or view:
 
 ```html
@@ -150,7 +139,6 @@ public class MyClass
 
 **The class must have a public parameterless constructor.**
 
-
 `Components/ParameterComponent.razor`:
 
 ```razor
@@ -187,10 +175,7 @@ public class MyClass
 
 The preceding example assumes that the `ParameterComponent` component is in the app's `Components` folder. The placeholder `{APP ASSEMBLY}` is the app's assembly name (for example, `@using BlazorSample` and `@using BlazorSample.Components`). `MyClass` is in the app's namespace.
 
-
-
 ## Related content
-
 
 * [Persist Component State Tag Helper in ASP.NET Core](persist-component-state.md)
 * [Prerender ASP.NET Core Razor components](../../../../blazor/components/prerender.md)

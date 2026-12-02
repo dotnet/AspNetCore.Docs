@@ -9,7 +9,6 @@ ms.date: 10/03/2026
 
 By [Rutger Storm](https://github.com/rutix)
 
-
 ASP.NET Core supports uploading one or more files using buffered model binding for smaller files and unbuffered streaming for larger files.
 
 [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/models/file-uploads/samples/) ([how to download](../../fundamentals/index.md#how-to-download-a-sample))
@@ -839,15 +838,9 @@ If the controller is accepting uploaded files using <xref:Microsoft.AspNetCore.H
 
 The examples in this article rely upon <xref:System.IO.MemoryStream> to hold the uploaded file's content. The size limit of a `MemoryStream` is `int.MaxValue`. If the app's file upload scenario requires holding file content larger than 50 MB, use an alternative approach that doesn't rely upon a single `MemoryStream` for holding an uploaded file's content.
 
-
-
-
 ## Related content
 
-
 * [HTTP connection request draining](../../fundamentals/servers/kestrel/request-draining.md)
-
-
 * [Unrestricted File Upload](https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload)
 * [Azure Security: Security Frame: Input Validation | Mitigations](/azure/security/azure-security-threat-modeling-tool-input-validation)
 * [Azure Cloud Design Patterns: Valet Key pattern](/azure/architecture/patterns/valet-key)

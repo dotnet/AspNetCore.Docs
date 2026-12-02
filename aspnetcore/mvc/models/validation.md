@@ -6,12 +6,9 @@ ms.date: 10/26/2026
 ---
 # Model validation in ASP.NET Core MVC and Razor Pages
 
-
 This article explains how to validate user input in an ASP.NET Core MVC or Razor Pages app.
 
 [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/models/validation/samples) ([how to download](../../fundamentals/index.md#how-to-download-a-sample)).
-
-
 
 ## Model state
 
@@ -424,7 +421,6 @@ Other options to disable client-side validation:
 * Remove the contents of the *Pages\Shared\_ValidationScriptsPartial.cshtml* file.
 
 The preceding approach won't prevent client-side validation of ASP.NET Core Identity Razor class library. For more information, see [Scaffold Identity in ASP.NET Core projects](../../security/authentication/scaffold-identity.md).
-
 
 ## Problem details
 

@@ -64,7 +64,6 @@ Consider the following controller action:
 
 [!code-csharp[](samples/TagHelpersBuiltIn/Controllers/SpeakerController.cs?name=snippet_SpeakerDetailAction)]
 
-
 With a default route template defined in `Program.cs`:
 
 ```csharp
@@ -197,7 +196,6 @@ The generated HTML:
 <a href="/Sessions">View Sessions</a>
 ```
 
-
 > [!TIP]
 > To support areas in a Razor Pages app, ensure that area routing is enabled in your app's routing configuration. Use the minimal hosting model and configure area routes in *Program.cs* as needed.
 
@@ -227,7 +225,6 @@ The generated HTML:
 ```html
 <a href="/Blogs/Home/AboutBlog">About Blog</a>
 ```
-
 
 > [!TIP]
 > To support areas in an MVC app, the route template must include a reference to the area, if it exists. Configure area routes in *Program.cs* using `MapControllerRoute` with an area pattern, for example:

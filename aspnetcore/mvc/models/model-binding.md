@@ -10,7 +10,6 @@ ms.date: 10/26/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-
 This article explains what model binding is, how it works, and how to customize its behavior.
 
 ## What is Model binding
@@ -104,7 +103,10 @@ If the default source is not correct, use one of the following attributes to spe
 * [`[FromBody]`](xref:Microsoft.AspNetCore.Mvc.FromBodyAttribute) - Gets values from the request body.
 * [`[FromHeader]`](xref:Microsoft.AspNetCore.Mvc.FromHeaderAttribute) - Gets values from HTTP headers.
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 8ea1a9fc8515c21dec935056407f5ae4e7f2f02f
 :::moniker range=">= aspnetcore-11.0"
 
 > [!NOTE]
@@ -112,7 +114,10 @@ If the default source is not correct, use one of the following attributes to spe
 
 :::moniker-end
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 8ea1a9fc8515c21dec935056407f5ae4e7f2f02f
 These attributes:
 
 * Are added to model properties individually and not to the model class, as in the following example:
@@ -724,12 +729,18 @@ If an instance of the type isn't registered in the dependency injection containe
 
 For nullable parameters, ensure that the parameter isn't `null` before accessing it.
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 8ea1a9fc8515c21dec935056407f5ae4e7f2f02f
 ## Json+PipeReader deserialization in MVC
 
 [!INCLUDE [](~/includes/net10pipereader.md)]
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 8ea1a9fc8515c21dec935056407f5ae4e7f2f02f
 ## Related content
 
 * [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/models/model-binding/samples) ([how to download](../../fundamentals/index.md#how-to-download-a-sample))

@@ -10,13 +10,9 @@ The Persist Component State Tag Helper saves the state of non-routable Razor com
 
 ## Prerequisites
 
-
 Follow the guidance in the *Use non-routable components in pages or views* section of the [Integrate ASP.NET Core Razor components with MVC or Razor Pages](../../../../blazor/components/integration.md#render-components-from-a-page-or-view) article.
 
-
-
 ## Persist state for prerendered components
-
 
 To persist state for prerendered components, use the [Persist Component State Tag Helper](persist-component-state.md) ([reference source](https://github.com/dotnet/aspnetcore/blob/main/src/Mvc/Mvc.TagHelpers/src/PersistComponentStateTagHelper.cs)). Add the Tag Helper's tag, `<persist-component-state />`, inside the closing `</body>` tag of the layout in an app that prerenders components.
 
@@ -36,10 +32,7 @@ Decide what state to persist using the <xref:Microsoft.AspNetCore.Components.Per
 
 For more information and examples, see [ASP.NET Core Blazor prerendered state persistence](../../../../blazor/state-management/prerendered-state-persistence.md).
 
-
-
 ## Related content
-
 
 * [Component Tag Helper in ASP.NET Core](component-tag-helper.md)
 * [Prerender ASP.NET Core Razor components](../../../../blazor/components/prerender.md)
