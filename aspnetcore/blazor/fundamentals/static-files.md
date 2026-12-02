@@ -11,10 +11,7 @@ ms.date: 08/24/2026
 
 This article describes Blazor app configuration for serving static files.
 
-
 For general information on serving static files with Map Static Assets routing endpoint conventions, see [Serve static files in ASP.NET Core apps](../../fundamentals/static-files.md) before reading this article.
-
-
 
 ## Preloaded Blazor framework static assets
 
@@ -36,7 +33,6 @@ In standalone Blazor WebAssembly apps, framework assets are scheduled for high p
   <link rel="preload" id="webassembly" />
   ```
 
-
 :::moniker range=">= aspnetcore-11.0"
 
 > [!NOTE]
@@ -45,7 +41,6 @@ In standalone Blazor WebAssembly apps, framework assets are scheduled for high p
 :::moniker-end
 
 ## Static asset delivery in server-side Blazor apps
-
 
 Serving static assets is managed by either routing endpoint conventions or a middleware described in the following table.
 
@@ -70,7 +65,7 @@ Static file middleware (<xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.
 * Serving files from disk that aren't part of the build or publish process, for example, files added to the application folder during or after deployment.
 * Applying a path prefix to Blazor WebAssembly static asset files, which is covered in the [Prefix for Blazor WebAssembly assets](#prefix-for-blazor-webassembly-assets) section.
 * Configuring file mappings of extensions to specific content types and setting static file options, which is covered in the [Map file extensions to MIME types](../../fundamentals/static-files.md#map-file-extensions-to-mime-types) section.
-      
+
 For more information, see [Serve static files in ASP.NET Core apps](../../fundamentals/static-files.md).
 
 ## Deliver assets with Map Static Assets routing endpoint conventions
@@ -264,7 +259,7 @@ Specify the fingerprint expression with the `<StaticWebAssetFingerprintPattern>`
 
 ```xml
 <ItemGroup>
-  <StaticWebAssetFingerprintPattern Include="JSModule" Pattern="*.js" 
+  <StaticWebAssetFingerprintPattern Include="JSModule" Pattern="*.js"
     Expression="#[.{fingerprint}]!" />
 </ItemGroup>
 ```
@@ -279,7 +274,7 @@ To fingerprint additional JavaScript modules for CSR, use the `<StaticWebAssetFi
 
 ```xml
 <ItemGroup>
-  <StaticWebAssetFingerprintPattern Include="JSModule" Pattern="*.mjs" 
+  <StaticWebAssetFingerprintPattern Include="JSModule" Pattern="*.mjs"
     Expression="#[.{fingerprint}]!" />
 </ItemGroup>
 ```
@@ -314,8 +309,6 @@ The required `<StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>` se
 
 Changing the value (`Default`) of `<StaticWebAssetProjectMode>` or removing the property from the `.Client` project isn't supported.
 
-
-
 ## Prefix for Blazor WebAssembly assets
 
 *This section applies to Blazor Web Apps.*
@@ -324,7 +317,7 @@ Use the <xref:Microsoft.AspNetCore.Components.WebAssembly.Server.WebAssemblyComp
 
 ```csharp
 endpoints.MapRazorComponents<App>()
-    .AddInteractiveWebAssemblyRenderMode(options => 
+    .AddInteractiveWebAssemblyRenderMode(options =>
         options.PathPrefix = "{PATH PREFIX}");
 ```
 
@@ -334,13 +327,11 @@ In the following example, the path prefix is set to `/path-prefix`:
 
 ```csharp
 endpoints.MapRazorComponents<App>()
-    .AddInteractiveWebAssemblyRenderMode(options => 
+    .AddInteractiveWebAssemblyRenderMode(options =>
         options.PathPrefix = "/path-prefix");
 ```
 
-
 ## Static web asset base path
-
 
 *This section applies to standalone Blazor WebAssembly apps.*
 
@@ -371,10 +362,6 @@ In the standalone Blazor WebAssembly app's project file (`.csproj`):
 In published output, the path to the standalone Blazor WebAssembly app is `/BlazorStandaloneSample/bin/Release/{TFM}/publish/wwwroot/app1/`.
 
 In the preceding example, the `{TFM}` placeholder is the [Target Framework Moniker (TFM)](/dotnet/standard/frameworks).
-
-
-
-
 
 ## Serve files from multiple locations
 
@@ -419,9 +406,7 @@ In the preceding example:
 
 Run the app.
 
-
 ## Related content
-
 
 * [ASP.NET Core Blazor app base path](../host-and-deploy/app-base-path.md)
 * [Avoid file capture in a route parameter](routing.md#avoid-file-capture-in-a-route-parameter)

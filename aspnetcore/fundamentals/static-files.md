@@ -851,7 +851,7 @@ If no default-named file exists in the `ExtraStaticFiles` directory, `https://{H
 :::moniker range="< aspnetcore-8.0"
 
 > [!NOTE]
-> For guidance that applies to Blazor apps, see [ASP.NET Core Blazor static files](../blazor/fundamentals/static-files.md#file-mappings-and-static-file-options).
+> For guidance that applies to Blazor apps, see [ASP.NET Core Blazor static files](../blazor/fundamentals/static-files.md).
 
 :::moniker-end
 
