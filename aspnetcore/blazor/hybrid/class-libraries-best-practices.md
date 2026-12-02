@@ -2,12 +2,12 @@
 title: Combine Blazor Hybrid with .NET MAUI and Razor class libraries (RCLs)
 ai-usage: ai-assisted
 description: This guide demonstrates the recommended pattern for creating Razor class libraries (RCLs) that combine .NET MAUI and Razor functionality.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/05/2026
 ---
 # Combine Blazor Hybrid with .NET MAUI and Razor class libraries (RCLs)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains the recommended pattern for creating [Razor class libraries (RCLs)](../components/class-libraries.md) that combine .NET MAUI and Razor functionality. The architecture explained in this article is adopted by the [.NET MAUI Blazor Hybrid and Web solution template](tutorials/maui-blazor-web-app.md).
 

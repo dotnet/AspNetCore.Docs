@@ -1,12 +1,12 @@
 ---
 title: Use ASP.NET Core SignalR with Blazor
 description: Create a chat app that uses ASP.NET Core SignalR with Blazor.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Use ASP.NET Core SignalR with Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This tutorial provides a basic working experience for building a real-time app using SignalR with Blazor. This article is useful for developers who are already familiar with SignalR and are seeking to understand how to use SignalR in a Blazor app. For detailed guidance on the SignalR and Blazor frameworks, see the following reference documentation sets and the API documentation:
 
@@ -51,21 +51,13 @@ The Visual Studio Code instructions use the .NET CLI for ASP.NET Core developmen
 
 ## Sample app
 
-:::moniker range=">= aspnetcore-8.0"
 
 Downloading the tutorial's sample chat app isn't required for this tutorial. The sample app is the final, working app produced by following the steps of this tutorial. When you open the samples repository, open the version folder that you plan to target and find the sample named `BlazorSignalRApp`.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Downloading the tutorial's sample chat app isn't required for this tutorial. The sample app is the final, working app produced by following the steps of this tutorial. When you open the samples repository, open the version folder that you plan to target and find the sample named `BlazorWebAssemblySignalRApp`.
-
-:::moniker-end
 
 [View or download sample code](https://github.com/dotnet/blazor-samples) ([how to download](../fundamentals/index.md#sample-apps))
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Create a Blazor Web App
 
@@ -270,324 +262,21 @@ Choose either browser, enter a name and message, and select the button to send t
 
 Quotes: *Star Trek VI: The Undiscovered Country* &copy;1991 [Paramount](https://www.paramountmovies.com/movies/star-trek-vi-the-undiscovered-country)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-## Hosted Blazor WebAssembly experience
 
-### Create the app
 
-Follow the guidance for your choice of tooling to create a hosted Blazor WebAssembly app:
 
-# [Visual Studio](#tab/visual-studio)
 
-> [!NOTE]
-> Visual Studio 2022 or later and .NET or later 6 SDK are required.
 
-Create a new project.
 
-Choose the **Blazor WebAssembly App** template. Select **Next**.
 
-Type `BlazorWebAssemblySignalRApp` in the **Project name** field. Confirm the **Location** entry is correct or provide a location for the project. Select **Next**.
 
-In the **Additional information** dialog, select the **ASP.NET Core Hosted** checkbox.
 
-Select **Create**.
 
-Confirm that a hosted Blazor WebAssembly app was created: In **Solution Explorer**, confirm the presence of a **:::no-loc text="Client":::** project and a **:::no-loc text="Server":::** project. If the two projects aren't present, start over and confirm selection of the **ASP.NET Core Hosted** checkbox before selecting **Create**.
 
-# [Visual Studio Code](#tab/visual-studio-code)
 
-In a command shell, execute the following command:
 
-```dotnetcli
-dotnet new blazorwasm -ho -o BlazorWebAssemblySignalRApp
-```
-
-The `-ho|--hosted` option creates a hosted Blazor WebAssembly [solution](../tooling.md#visual-studio-solution-file-sln). For information on configuring VS Code assets in the `.vscode` folder, see the **Linux** operating system guidance in [Tooling for ASP.NET Core Blazor](../tooling.md).
-
-The `-o|--output` option creates a folder for the solution. If you've created a folder for the solution and the command shell is open in that folder, omit the `-o|--output` option and value to create the solution.
-
-In Visual Studio Code, open the app's project folder.
-
-Confirm that a hosted Blazor WebAssembly app was created: Confirm the presence of a **:::no-loc text="Client":::** project and a **:::no-loc text="Server":::** project in the app's solution folder. If the two projects aren't present, start over and confirm passing the `-ho` or `--hosted` option to the `dotnet new` command when creating the solution.
-
-To configure Visual Studio Code debugging assets, see:
-
-* [Tooling for ASP.NET Core Blazor](../tooling.md?pivots=linux-macos) (use the guidance for the *Linux / macOS* operating system regardless of platform)
-* [Debug ASP.NET Core Blazor apps](../debug.md)
-
-# [.NET CLI](#tab/net-cli)
-
-In a command shell, execute the following command:
-
-```dotnetcli
-dotnet new blazorwasm -ho -o BlazorWebAssemblySignalRApp
-```
-
-The `-ho|--hosted` option creates a hosted Blazor WebAssembly [solution](../tooling.md#visual-studio-solution-file-sln).
-
-The `-o|--output` option creates a folder for the solution. If you've created a folder for the solution and the command shell is open in that folder, omit the `-o|--output` option and value to create the solution.
-
-Confirm that a hosted Blazor WebAssembly app was created: Confirm the presence of a **:::no-loc text="Client":::** project and a **:::no-loc text="Server":::** project in the app's solution folder. If the two projects aren't present, start over and confirm passing the `-ho` or `--hosted` option to the `dotnet new` command when creating the solution.
-
----
-
-### Add the SignalR client library
-
-# [Visual Studio](#tab/visual-studio/)
-
-In **Solution Explorer**, right-click the `BlazorWebAssemblySignalRApp.Client` project and select **Manage NuGet Packages**.
-
-In the **Manage NuGet Packages** dialog, confirm that the **Package source** is set to `nuget.org`.
-
-With **Browse** selected, type `Microsoft.AspNetCore.SignalR.Client` in the search box.
-
-In the search results, select the [`Microsoft.AspNetCore.SignalR.Client` package](https://www.nuget.org/packages/Microsoft.AspNetCore.SignalR.Client). Set the version to match the shared framework of the app. Select **Install**.
-
-If the **Preview Changes** dialog appears, select **OK**.
-
-If the **License Acceptance** dialog appears, select **I Accept** if you agree with the license terms.
-
-# [Visual Studio Code](#tab/visual-studio-code/)
-
-In the **Terminal** (**Terminal** > **New Terminal** from the menu bar opened to the `BlazorWebAssemblySignalRApp.Client` project using `cd BlazorWebAssemblySignalRApp.Client`), execute the following command:
-
-```dotnetcli
-dotnet add Client package Microsoft.AspNetCore.SignalR.Client
-```
-
-To add an earlier version of the package, supply the `--version {VERSION}` option, where the `{VERSION}` placeholder is the version of the package to add.
-
-# [.NET CLI](#tab/net-cli/)
-
-In a command shell from the [solution's](../tooling.md#visual-studio-solution-file-sln) folder, execute the following command:
-
-```dotnetcli
-dotnet add Client package Microsoft.AspNetCore.SignalR.Client
-```
-
-To add an earlier version of the package, supply the `--version {VERSION}` option, where the `{VERSION}` placeholder is the version of the package to add.
-
----
-
-### Add a SignalR hub
-
-In the `BlazorWebAssemblySignalRApp.Server` project, create a `Hubs` (plural) folder and add the following `ChatHub` class (`Hubs/ChatHub.cs`):
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-:::code language="csharp" source="~/../blazor-samples/7.0/BlazorWebAssemblySignalRApp/Server/Hubs/ChatHub.cs":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="csharp" source="~/../blazor-samples/6.0/BlazorWebAssemblySignalRApp/Server/Hubs/ChatHub.cs":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="csharp" source="~/../blazor-samples/5.0/BlazorWebAssemblySignalRApp/Server/Hubs/ChatHub.cs":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="csharp" source="~/../blazor-samples/3.1/BlazorWebAssemblySignalRApp/Server/Hubs/ChatHub.cs":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-### Add services and an endpoint for the SignalR hub
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-In the `BlazorWebAssemblySignalRApp.Server` project, open the `Program.cs` file.
-
-Add the namespace for the `ChatHub` class to the top of the file:
-
-```csharp
-using BlazorWebAssemblySignalRApp.Server.Hubs;
-```
-
-Add SignalR and response compression middleware services:
-
-```csharp
-builder.Services.AddSignalR();
-builder.Services.AddResponseCompression(opts =>
-{
-      opts.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(
-         new[] { "application/octet-stream" });
-});
-```
-
-Use response compression middleware at the top of the processing pipeline's configuration immediately after the line that builds the app:
-
-```csharp
-app.UseResponseCompression();
-```
-
-Between the endpoints for controllers and the client-side fallback, add an endpoint for the hub. Immediately after the line `app.MapControllers();`, add the following line:
-
-```csharp
-app.MapHub<ChatHub>("/chathub");
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-In the `BlazorWebAssemblySignalRApp.Server` project, open the `Startup.cs` file.
-
-Add the namespace for the `ChatHub` class to the top of the file:
-
-```csharp
-using BlazorWebAssemblySignalRApp.Server.Hubs;
-```
-
-Add SignalR and response compression middleware services:
-
-```csharp
-services.AddSignalR();
-services.AddResponseCompression(opts =>
-{
-      opts.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(
-         new[] { "application/octet-stream" });
-});
-```
-
-Use response compression middleware at the top of the processing pipeline's configuration:
-
-```csharp
-app.UseResponseCompression();
-```
-
-Between the endpoints for controllers and the client-side fallback, add an endpoint for the hub immediately after the line `endpoints.MapControllers();`:
-
-```csharp
-endpoints.MapHub<ChatHub>("/chathub");
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-### Add Razor component code for chat
-
-In the `BlazorWebAssemblySignalRApp.Client` project, open the `Pages/Index.razor` file.
-
-Replace the markup with the following code:
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorWebAssemblySignalRApp/Client/Pages/Index.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorWebAssemblySignalRApp/Client/Pages/Index.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorWebAssemblySignalRApp/Client/Pages/Index.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorWebAssemblySignalRApp/Client/Pages/Index.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-> [!NOTE]
-> Disable response compression middleware in the `Development` environment when using [Hot Reload](../../test/hot-reload.md). For more information, see [ASP.NET Core Blazor SignalR guidance](../fundamentals/signalr.md#disable-response-compression-for-hot-reload).
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-### Run the app
-
-Follow the guidance for your tooling:
-
-# [Visual Studio](#tab/visual-studio)
-
-In **Solution Explorer**, select the `BlazorWebAssemblySignalRApp.Server` project. Press <kbd>F5</kbd> to run the app with debugging or <kbd>Ctrl</kbd>+<kbd>F5</kbd> to run the app without debugging.
-
-> [!IMPORTANT]
-> When executing a hosted Blazor WebAssembly app, run the app from the [solution's](../tooling.md#visual-studio-solution-file-sln) **:::no-loc text="Server":::** project.
->
-> Google Chrome or Microsoft Edge must be the selected browser for a debugging session.
->
-> If the app fails to start in the browser:
->
-> * In the .NET console, confirm that the solution is running from the ":::no-loc text="Server":::" project.
-> * Refresh the browser using the browser's reload button.
-
-# [Visual Studio Code](#tab/visual-studio-code)
-
-For information on configuring VS Code assets in the `.vscode` folder, see the **Linux** operating system guidance in [Tooling for ASP.NET Core Blazor](../tooling.md).
-
-Press <kbd>F5</kbd> to run the app with debugging or <kbd>Ctrl</kbd>+<kbd>F5</kbd> to run the app without debugging.
-
-> [!IMPORTANT]
-> When executing a hosted Blazor WebAssembly app, run the app from the [solution's](../tooling.md#visual-studio-solution-file-sln) **:::no-loc text="Server":::** project.
->
-> Google Chrome or Microsoft Edge must be the selected browser for a debugging session.
->
-> If the app fails to start in the browser:
->
-> * In the .NET console, confirm that the solution is running from the ":::no-loc text="Server":::" project.
-> * Refresh the browser using the browser's reload button.
-
-# [.NET CLI](#tab/net-cli/)
-
-In a command shell from the [solution's](../tooling.md#visual-studio-solution-file-sln) folder, execute the following command to change the directory to the `Server` project folder:
-
-```dotnetcli
-cd Server
-```
-
-Run the server project with the `dotnet watch` (or `dotnet run`) command:
-
-```dotnetcli
-dotnet watch
-```
-
-> [!IMPORTANT]
-> When executing a hosted Blazor WebAssembly app, run the app from the solution's **:::no-loc text="Server":::** project.
->
-> If the app fails to start in the browser:
->
-> * In the .NET console, confirm that the solution is running from the ":::no-loc text="Server":::" project.
-> * Refresh the browser using the browser's reload button.
-
----
-
-Copy the URL from the address bar, open another browser instance or tab, and paste the URL in the address bar.
-
-Choose either browser, enter a name and message, and select the button to send the message. The name and message are displayed on both pages instantly:
-
-![SignalR Blazor sample app open in two browser windows showing exchanged messages.](signalr-blazor/_static/signalr-blazor-finished-net-7-or-earlier.png)
-
-Quotes: *Star Trek VI: The Undiscovered Country* &copy;1991 [Paramount](https://www.paramountmovies.com/movies/star-trek-vi-the-undiscovered-country)
-
-:::moniker-end
 
 ## Next steps
 

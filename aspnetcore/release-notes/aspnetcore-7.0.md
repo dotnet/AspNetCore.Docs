@@ -96,7 +96,7 @@ In ASP.NET 7, binding query strings to an array of primitive types, string array
 
 [!code-csharp[](~/fundamentals/minimal-apis/bindingArrays/samples/todo/Program.cs?name=snippet_bqs2pa)]
 
-Binding query strings or header values to an array of complex types is supported when the type has `TryParse` implemented. For more information, see [Bind arrays and string values from headers and query strings](../fundamentals/minimal-apis.md?view=aspnetcore-7.0&preserve-view=true#bindar).
+Binding query strings or header values to an array of complex types is supported when the type has `TryParse` implemented. For more information, see [Bind arrays and string values from headers and query strings](../fundamentals/minimal-apis/parameter-binding.md?view=aspnetcore-7.0&preserve-view=true#bindar).
 
 For more information, see [Summary and description](../fundamentals/openapi/include-metadata.md#summary-and-description).
 
@@ -109,7 +109,7 @@ The request body can bind as a [`Stream`](/dotnet/api/system.io.stream) or [`Pip
 
 For example, the data might be enqueued to [Azure Queue storage](/azure/storage/queues/storage-queues-introduction) or stored in [Azure Blob storage](/azure/storage/blobs/storage-blobs-introduction).
 
-For more information, see [Bind the request body as a `Stream` or `PipeReader`](../fundamentals/minimal-apis.md#rbs)
+For more information, see [Bind the request body as a `Stream` or `PipeReader`](../fundamentals/minimal-apis/parameter-binding.md#rbs)
 
 ### New Results.Stream overloads
 
@@ -184,7 +184,7 @@ There is no built-in support for [antiforgery](/aspnet/core/security/anti-reques
 
 ### `[AsParameters]` attribute enables parameter binding for argument lists
 
-The [`[AsParameters]` attribute](xref:Microsoft.AspNetCore.Http.AsParametersAttribute) enables parameter binding for argument lists. For more information, see [Parameter binding for argument lists with `[AsParameters]`](../fundamentals/minimal-apis.md?view=aspnetcore-7.0&preserve-view=true#asparam7).
+The [`[AsParameters]` attribute](xref:Microsoft.AspNetCore.Http.AsParametersAttribute) enables parameter binding for argument lists. For more information, see [Parameter binding for argument lists with `[AsParameters]`](../fundamentals/minimal-apis/parameter-binding.md?view=aspnetcore-7.0&preserve-view=true#asparam7).
 
 ## Minimal APIs and API controllers
 
@@ -434,7 +434,7 @@ For more information, see [Developers targeting browser-wasm can use Web Crypto 
 
 You can now inject services into custom validation attributes. Blazor sets up the `ValidationContext` so that it can be used as a service provider.
 
-For more information, see [ASP.NET Core Blazor forms validation](../blazor/forms/validation.md?view=aspnetcore-7.0&preserve-view=true#inject-services-into-a-custom-validation-attribute).
+For more information, see [Resolve services in a validation attribute](../fundamentals/validation.md#resolve-services-in-a-validation-attribute).
 
 ### `Input*` components outside of an `EditContext`/`EditForm`
 
@@ -686,7 +686,7 @@ services.AddW3CLogging(logging =>
 });
 ```
 
-For more information, see [W3CLogger options](../fundamentals/w3c-logger/index.md#w3clogger-options-1).
+For more information, see [W3CLogger options](../fundamentals/w3c-logger/index.md#w3clogger-options).
 
 ### Request decompression
 

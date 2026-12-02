@@ -661,7 +661,6 @@ If no default-named file exists in the `ExtraStaticFiles` directory, `https://{H
 
 ## Map file extensions to MIME types
 
-
 Use <xref:Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider.Mappings?displayProperty=nameWithType> to add or modify file extension to MIME content type mappings.
 
 > [!NOTE]

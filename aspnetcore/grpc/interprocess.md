@@ -2,14 +2,13 @@
 title: Inter-process communication with gRPC
 ai-usage: ai-assisted
 description: Learn how to use gRPC for inter-process communication.
-monikerRange: '>= aspnetcore-5.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/07/2026
 ---
 # Inter-process communication with gRPC
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 Processes running on the same machine can be designed to communicate with each other. Operating systems provide technologies for enabling fast and efficient [inter-process communication (IPC)](https://wikipedia.org/wiki/Inter-process_communication). Popular examples of IPC technologies are Unix domain sockets and Named pipes.
 
@@ -152,7 +151,3 @@ The client and server must be configured to use an inter-process communication (
 > ```output
 > System.InvalidOperationException: Channel is configured with an HTTP transport doesn't support client-side load balancing or connectivity state tracking. The underlying HTTP transport must be a SocketsHttpHandler with no SocketsHttpHandler.ConnectCallback configured. The HTTP transport must be configured on the channel using GrpcChannelOptions.HttpHandler.
 > ```
-
-:::moniker-end
-
-[!INCLUDE[](~/grpc/interprocess/includes/interprocess5-7.md)]
