@@ -776,7 +776,7 @@ Use Swagger to send a DELETE request:
 
 There are many other tools that can be used to test web APIs, for example:
 
-* [http-repl](../web-api/http-repl/index.md)
+* [Visual Studio `.http` files](../test/http-files.md)
 * [curl](https://terminalcheatsheet.com/guides/curl-rest-api). Swagger uses `curl` and shows the `curl` commands it submits.
 * [Fiddler](https://www.telerik.com/fiddler)
 

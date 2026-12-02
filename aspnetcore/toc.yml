@@ -1201,12 +1201,6 @@ items:
           href: web-api/advanced/analyzers.md
         - name: Conventions
           href: web-api/advanced/conventions.md
-        - name: Test with HttpRepl
-          items:
-            - name: Overview
-              href: web-api/http-repl/index.md
-            - name: Telemetry
-              href: web-api/http-repl/telemetry.md
   - name: Real-time apps
     displayName: signalr
     items:
@@ -1663,14 +1657,6 @@ items:
       - name: Visual Studio .http files
         displayName: test, .rest, REST, HTTP
         href: test/http-files.md
-      - name: HttpRepl
-        items:
-          - name: Overview
-            displayName: test, httprepl
-            href: web-api/http-repl/index.md
-          - name: Telemetry
-            displayName: test, httprepl
-            href: web-api/http-repl/telemetry.md
       - name: Test Minimal API
         href: fundamentals/minimal-apis/test-min-api.md
       - name: Blazor tests

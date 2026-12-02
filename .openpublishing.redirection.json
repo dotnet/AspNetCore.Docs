@@ -1514,6 +1514,14 @@
             "redirect_url": "/aspnet/core/fundamentals/error-handling-api"
         },
         {
+            "source_path": "aspnetcore/web-api/http-repl/index.md",
+            "redirect_url": "/previous-versions/aspnet/core/web-api/http-repl/index"
+        },
+        {
+            "source_path": "aspnetcore/web-api/http-repl/telemetry.md",
+            "redirect_url": "/previous-versions/aspnet/core/web-api/http-repl/telemetry"
+        },
+        {
             "source_path": "aspnetcore/web-api/microsoft.dotnet-openapi.md",
             "redirect_url": "/aspnet/core/fundamentals/openapi/openapi-tools"
         },

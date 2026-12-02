@@ -4,11 +4,13 @@ ai-usage: ai-assisted
 description: Learn how to publish an ASP.NET Core app to Azure App Service using Visual Studio.
 monikerRange: '>= aspnetcore-10.0'
 ms.custom: devx-track-csharp, sfi-image-nochange
-ms.date: 02/03/2023
+ms.date: 12/01/2026
 ---
 # Publish an ASP.NET Core app to Azure with Visual Studio
 
 [!INCLUDE [Azure App Service Preview Notice](../includes/azure-apps-preview-notice.md)]
+
+This tutorial shows how to create a .NET 10 Razor Pages app with individual accounts and publish it with its database to Azure App Service using Visual Studio.
 
 To troubleshoot an App Service deployment issue, see [Troubleshoot ASP.NET Core on Azure App Service and IIS](../test/troubleshoot-azure-iis.md).
 
@@ -16,9 +18,11 @@ To troubleshoot an App Service deployment issue, see [Troubleshoot ASP.NET Core 
 
 Open a [free Azure account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) if you don't have one.
 
+Install [Visual Studio 2026 or later](https://visualstudio.microsoft.com/downloads/) with the **ASP.NET and web development** and **Azure development** workloads, and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
 ## Create a web app
 
-Start Visual Studio 2022 and select **Create a new project**.
+Start Visual Studio and select **Create a new project**.
 
 ![Create a new project from the start window](publish-to-azure-webapp-using-vs/_static/start-window-create-new-project.png)
 
@@ -30,10 +34,12 @@ In the **Configure your new project** dialog, name your project, and then select
 
 In the **Additional information** dialog:
 
-* In the **Framework** input, select **.NET 7.0 (Standard Term Support)**.
+* In the **Framework** input, select **.NET 10.0 (Long Term Support)**.
 * In the **Authentication type** input, select **Individual Accounts**, and then select **Create**.
 
-![Additional information](publish-to-azure-webapp-using-vs/_static/additional-info.png)
+The following screenshot shows an earlier version of the dialog. Select **.NET 10.0**, even if the screenshot shows a different version.
+
+![Additional information in an earlier version of Visual Studio](publish-to-azure-webapp-using-vs/_static/additional-info.png)
 
 Visual Studio creates the solution.
 

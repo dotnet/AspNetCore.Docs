@@ -29,7 +29,7 @@ By default, the built-in helper method <xref:Microsoft.AspNetCore.Mvc.Controller
 
 :::code language="csharp" source="formatting/samples/7.x/ResponseFormattingSample/Controllers/TodoItemsController.cs" id="snippet_Get":::
 
-The sample code returns a list of todo items. Using the F12 browser developer tools or [http-repl](../http-repl/index.md) with the previous code displays:
+The sample code returns a list of todo items. Using the F12 browser developer tools or [Visual Studio `.http` files](../../test/http-files.md) with the previous code displays:
 
 * The response header containing **content-type:** `application/json; charset=utf-8`.
 * The request headers. For example, the `Accept` header. The `Accept` header is ignored by the preceding code.
@@ -61,7 +61,7 @@ By default, ASP.NET Core supports the following media types:
 * `text/json`
 * `text/plain`
 
-Tools such as [Fiddler](https://www.telerik.com/fiddler) or [http-repl](../http-repl/index.md) can set the `Accept` request header to specify the return format. When the `Accept` header contains a type the server supports, that type is returned. The next section shows how to add additional formatters.
+Tools such as [Fiddler](https://www.telerik.com/fiddler) or [Visual Studio `.http` files](../../test/http-files.md) can set the `Accept` request header to specify the return format. When the `Accept` header contains a type the server supports, that type is returned. The next section shows how to add additional formatters.
 
 Controller actions can return POCOs (Plain Old CLR Objects). When a POCO is returned, the runtime automatically creates an `ObjectResult` that wraps the object. The client gets the formatted serialized object. If the object being returned is `null`, a `204 No Content` response is returned.
 

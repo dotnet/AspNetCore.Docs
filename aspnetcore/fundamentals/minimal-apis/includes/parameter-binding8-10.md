@@ -316,7 +316,7 @@ To test the preceding code, add the following endpoint to populate the database 
 
 :::code language="csharp" source="~/fundamentals/minimal-apis/bindingArrays/samples/todo/Program.cs" id="snippet_batch":::
 
-Use a tool like [`HttpRepl`](../../../web-api/http-repl/index.md) to pass the following data to the previous endpoint:
+Use an API testing tool, such as [Visual Studio `.http` files](../../../test/http-files.md), to pass the following data to the previous endpoint:
 
 :::code language="csharp" source="~/fundamentals/minimal-apis/bindingArrays/samples/todo/Program.cs" id="batch_post_payload":::
 

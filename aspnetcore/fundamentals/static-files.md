@@ -848,13 +848,6 @@ If no default-named file exists in the `ExtraStaticFiles` directory, `https://{H
 
 ## Map file extensions to MIME types
 
-:::moniker range="< aspnetcore-8.0"
-
-> [!NOTE]
-> For guidance that applies to Blazor apps, see [ASP.NET Core Blazor static files](../blazor/fundamentals/static-files.md).
-
-:::moniker-end
-
 Use <xref:Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider.Mappings?displayProperty=nameWithType> to add or modify file extension to MIME content type mappings.
 
 > [!NOTE]
