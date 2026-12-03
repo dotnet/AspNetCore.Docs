@@ -1,4 +1,3 @@
-:::moniker range=">= aspnetcore-8.0"
 
 Parameter binding is the process of converting request data into strongly typed parameters that are expressed by route handlers. A binding source determines where parameters are bound from. Binding sources can be explicit or inferred based on HTTP method and parameter type.
 
@@ -14,7 +13,7 @@ Supported binding sources:
 
 The following GET route handler uses some of these parameter binding sources:
 
-:::code language="csharp" source="~/fundamentals/minimal-apis/7.0-samples/WebMinAPIs/Program.cs" id="snippet_pbg" highlight="8-11":::
+:::code language="csharp" source="~/fundamentals/minimal-apis/samples/7.0/WebMinAPIs/Program.cs" id="snippet_pbg" highlight="8-11":::
 
 ### Key parameter binding features
 
@@ -28,7 +27,4 @@ The following GET route handler uses some of these parameter binding sources:
 
 ---
 
-**Learn more:** For detailed information on parameter binding including advanced scenarios, validation, binding precedence, and troubleshooting, see <xref:fundamentals/minimal-apis/parameter-binding>.
-
-
-:::moniker-end
+**Learn more:** For detailed information on parameter binding including advanced scenarios, validation, binding precedence, and troubleshooting, see [Parameter binding in Minimal API applications](../parameter-binding.md).

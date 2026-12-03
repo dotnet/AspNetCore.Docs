@@ -1,9 +1,7 @@
 ---
-uid: fundamentals/servers/yarp/queryparameter-routing
 title: YARP Query Parameter Based Routing
 description: YARP Query Parameter Based Routing
-author: wadepickett
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/19/2026
 ms.topic: concept-article
 content_well_notification: AI-contribution
@@ -12,7 +10,7 @@ ai-usage: ai-assisted
 
 # YARP Query Parameter Based Routing
 
-Proxy routes specified in [config](xref:fundamentals/servers/yarp/config-files) or via [code](xref:fundamentals/servers/yarp/config-providers) must include at least a path or host to match against. In addition to these, a route can also specify one or more query parameters that must be present on the request.
+Proxy routes specified in [config](config-files.md) or via [code](config-providers.md) must include at least a path or host to match against. In addition to these, a route can also specify one or more query parameters that must be present on the request.
 
 ### Precedence
 

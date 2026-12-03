@@ -1,16 +1,12 @@
 ---
 title: Use the generated OpenAPI documents
 ai-usage: ai-assisted
-author: wadepickett
 description: Learn how to use OpenAPI documents in an ASP.NET Core app.
-monikerRange: '>= aspnetcore-6.0'
-ms.author: wpickett
-ms.date: 02/02/2026
-uid: fundamentals/openapi/using-openapi-documents
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/24/2026
 ---
 # Use openAPI documents
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Use Swagger UI for local ad-hoc testing
 
@@ -19,7 +15,7 @@ By default, the `Microsoft.AspNetCore.OpenApi` package doesn't ship with built-i
 The `Swashbuckle.AspNetCore.SwaggerUi` package provides a bundle of Swagger UI's web assets for use in apps. This package can be used to render a UI for the generated document. To configure this:
 
 * Install the `Swashbuckle.AspNetCore.SwaggerUi` package.
-* Enable the swagger-ui middleware with a reference to the [OpenAPI route registered earlier](xref:fundamentals/openapi/aspnetcore-openapi#customize-the-openapi-endpoint-route).
+* Enable the swagger-ui middleware with a reference to the [OpenAPI route registered earlier](aspnetcore-openapi.md#customize-the-openapi-endpoint-route).
 
 [!code-csharp[](~/fundamentals/openapi/samples/9.x/WebMinOpenApi/Program.cs?name=snippet_swaggerui)]
 
@@ -66,7 +62,7 @@ Enable document generation at build time by setting the following properties in 
 ```xml
 <PropertyGroup>
   <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)</OpenApiDocumentsDirectory>
-  <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
+  <OpenApiGenerateDocumentsOnBuild>true</OpenApiGenerateDocumentsOnBuild>
 </PropertyGroup>
 ```
 
@@ -129,7 +125,7 @@ public class CustomDocumentService(
 }
 ```
 
-Register the service in your DI container. Note that the service key should match the document name passed to <xref:Microsoft.Extensions.DependencyInjection.OpenApiServiceCollectionExtensions.AddOpenApi%2A>:
+Register the service in your DI container. Note that the service key should match the document name passed to <xref:Microsoft.Extensions.DependencyInjection.OpenApiServiceCollectionExtensions.AddOpenApi*>:
 
 ```csharp
 builder.Services.AddOpenApi(); // Adds "v1" by default
@@ -140,8 +136,3 @@ builder.Services.AddScoped<CustomDocumentService>();
 This enables scenarios such as generating client SDKs, validating API contracts in background processes, or exporting documents to external systems.
 
 Support for injecting `IOpenApiDocumentProvider` was introduced in ASP.NET Core in .NET 10. For more information, see [dotnet/aspnetcore #61463](https://github.com/dotnet/aspnetcore/pull/61463).
-
-:::moniker-end
-
-[!INCLUDE[](~/fundamentals/openapi/includes/using-openapi-documents-6-8.md)]
-[!INCLUDE[](~/fundamentals/openapi/includes/using-openapi-documents-9.md)]

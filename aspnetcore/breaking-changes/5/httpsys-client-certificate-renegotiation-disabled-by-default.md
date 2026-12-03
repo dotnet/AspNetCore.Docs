@@ -1,7 +1,6 @@
 ---
 title: "Breaking change: HttpSys: Client certificate renegotiation disabled by default"
 description: "Learn about the breaking change in ASP.NET Core 5.0 titled HttpSys: Client certificate renegotiation disabled by default"
-ms.author: wpickett
 ms.date: 10/01/2020
 ms.custom: https://github.com/aspnet/Announcements/issues/422
 ---
@@ -35,9 +34,9 @@ If you need the old renegotiate behavior, set `HttpSysOptions.ClientCertificateM
 
 ## Affected APIs
 
-- <xref:Microsoft.AspNetCore.Http.ConnectionInfo.ClientCertificate%2A?displayProperty=nameWithType>
-- <xref:Microsoft.AspNetCore.Http.ConnectionInfo.GetClientCertificateAsync%2A?displayProperty=nameWithType>
-- <xref:Microsoft.AspNetCore.Server.HttpSys.HttpSysOptions.ClientCertificateMethod%2A?displayProperty=nameWithType>
+- <xref:Microsoft.AspNetCore.Http.ConnectionInfo.ClientCertificate?displayProperty=nameWithType>
+- <xref:Microsoft.AspNetCore.Http.ConnectionInfo.GetClientCertificateAsync*?displayProperty=nameWithType>
+- <xref:Microsoft.AspNetCore.Server.HttpSys.HttpSysOptions.ClientCertificateMethod?displayProperty=nameWithType>
 
 <!--
 

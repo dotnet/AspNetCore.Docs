@@ -1,11 +1,9 @@
 ---
 title: Use Identity to secure a Web API backend for SPAs
-author: tdykstra
+ai-usage: ai-assisted
 description: Learn how to use Identity to secure a Web API backend for single page applications (SPAs).
 monikerRange: '>= aspnetcore-3.0'
-ms.author: tdykstra
-ms.date: 03/23/2026
-uid: security/authentication/identity/spa
+ms.date: 10/26/2026
 ---
 # How to use Identity to secure a Web API backend for SPAs
 
@@ -13,9 +11,9 @@ uid: security/authentication/identity/spa
 
 :::moniker range=">= aspnetcore-8.0"
 
-[ASP.NET Core Identity](xref:security/authentication/identity) provides APIs that handle authentication, authorization, and identity management. The APIs make it possible to secure endpoints of a Web API backend with cookie-based authentication. A token-based option is available for clients that can't use cookies, but in using this you are responsible for ensuring the tokens are kept secure. We recommend using cookies for browser-based applications, because, by default, the browser automatically handles them without exposing them to JavaScript.
+[ASP.NET Core Identity](identity.md) provides APIs that handle authentication, authorization, and identity management. The APIs make it possible to secure endpoints of a Web API backend with cookie-based authentication. A token-based option is available for clients that can't use cookies, but in using this you are responsible for ensuring the tokens are kept secure. We recommend using cookies for browser-based applications, because, by default, the browser automatically handles them without exposing them to JavaScript.
 
-This article shows how to use Identity to secure a Web API backend for SPAs such as Angular, React, and Vue apps. The same backend APIs can be used to secure [Blazor WebAssembly apps](xref:blazor/security/webassembly/standalone-with-identity/index).
+This article shows how to use Identity to secure a Web API backend for SPAs such as Angular, React, and Vue apps. The same backend APIs can be used to secure [Blazor WebAssembly apps](../../blazor/security/webassembly/standalone-with-identity/index.md).
 
 ## Prerequisites
 
@@ -25,7 +23,7 @@ The steps shown in this article add authentication and authorization to an ASP.N
 * Targets `net8.0` or later.
 * Can be either Minimal API or controller-based API.
 
-Some of the testing instructions in this article use the [Swagger UI](/aspnet/core/tutorials/web-api-help-pages-using-swagger) that's included with the project template. The Swagger UI isn't required to use Identity with a Web API backend.
+Some of the testing instructions in this article use Swagger UI. Swagger UI isn't required to use Identity with a Web API backend.
 
 ## Install NuGet packages
 
@@ -45,9 +43,9 @@ Install these packages by using the [NuGet package manager in Visual Studio](/nu
 
 ## Create an `IdentityDbContext`
 
-Add a class named `ApplicationDbContext` that inherits from <xref:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext%601>:
+Add a class named `ApplicationDbContext` that inherits from <xref:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext`1>:
 
-:::code language="csharp" source="~\security\authentication\identity-api-authorization\8samples\APIforSPA\ApplicationDbContext.cs":::
+:::code language="csharp" source="~\security\authentication\identity-api-authorization\samples\8\APIforSPA\ApplicationDbContext.cs":::
 
 The code shown provides a special constructor that makes it possible to configure the database for different environments.
 
@@ -63,45 +61,46 @@ using Microsoft.EntityFrameworkCore;
 
 As noted earlier, the simplest way to get started is to use the in-memory database. With in-memory each run starts with a fresh database, and there's no need to use migrations. After the call to `WebApplication.CreateBuilder(args)`, add the following code to configure Identity to use an in-memory database:
 
-:::code language="csharp" source="~\security\authentication\identity-api-authorization\8samples\APIforSPA\Program.cs" id="snippetAppDbContext":::
+:::code language="csharp" source="~\security\authentication\identity-api-authorization\samples\8\APIforSPA\Program.cs" id="snippetAppDbContext":::
 
 To save user data between sessions when testing or for production use, change the database later to SQLite or SQL Server.
     
 ## Add Identity services to the container
 
-After the call to `WebApplication.CreateBuilder(args)`, call <xref:Microsoft.Extensions.DependencyInjection.AuthorizationServiceCollectionExtensions.AddAuthorization%2A> to add services to the dependency injection (DI) container:
+After the call to `WebApplication.CreateBuilder(args)`, call <xref:Microsoft.Extensions.DependencyInjection.AuthorizationServiceCollectionExtensions.AddAuthorization*> to add services to the dependency injection (DI) container:
 
-:::code language="csharp" source="~\security\authentication\identity-api-authorization\8samples\APIforSPA\Program.cs" id="snippetAddAuthorization":::
+:::code language="csharp" source="~\security\authentication\identity-api-authorization\samples\8\APIforSPA\Program.cs" id="snippetAddAuthorization":::
 
 ## Activate Identity APIs
 
-After the call to `WebApplication.CreateBuilder(args)`, call <xref:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionExtensions.AddIdentityApiEndpoints%60%601(Microsoft.Extensions.DependencyInjection.IServiceCollection)> and <xref:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions.AddEntityFrameworkStores%60%601(Microsoft.AspNetCore.Identity.IdentityBuilder)>.
+After the call to `WebApplication.CreateBuilder(args)`, call <xref:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionExtensions.AddIdentityApiEndpoints``1(Microsoft.Extensions.DependencyInjection.IServiceCollection)> and <xref:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions.AddEntityFrameworkStores``1(Microsoft.AspNetCore.Identity.IdentityBuilder)>.
 
-:::code language="csharp" source="~\security\authentication\identity-api-authorization\8samples\APIforSPA\Program.cs" id="snippetActivateAPIs":::
+:::code language="csharp" source="~\security\authentication\identity-api-authorization\samples\8\APIforSPA\Program.cs" id="snippetActivateAPIs":::
 
-By default, both cookies and proprietary tokens are activated. Cookies and tokens are issued at login if the `useCookies` query string parameter in the login endpoint is `true`.
+By default, both cookies and proprietary tokens are activated. Cookies are issued at login if either the `useCookies` or `useSessionCookies` query string parameter in the login endpoint is `true`.
+
 
 ## Map Identity routes
 
-After the call to `builder.Build()`, call <xref:Microsoft.AspNetCore.Routing.IdentityApiEndpointRouteBuilderExtensions.MapIdentityApi%60%601(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)> to map the Identity endpoints:
+After the call to `builder.Build()`, call <xref:Microsoft.AspNetCore.Routing.IdentityApiEndpointRouteBuilderExtensions.MapIdentityApi``1(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)> to map the Identity endpoints:
 
-:::code language="csharp" source="~\security\authentication\identity-api-authorization\8samples\APIforSPA\Program.cs" id="snippetMapEndpoints":::
+:::code language="csharp" source="~\security\authentication\identity-api-authorization\samples\8\APIforSPA\Program.cs" id="snippetMapEndpoints":::
 
 ## Secure selected endpoints
 
-To secure an endpoint, use the <xref:Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization%2A> extension method on the `Map{Method}` call that defines the route. For example:
+To secure an endpoint, use the <xref:Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization*> extension method on the `Map{Method}` call that defines the route. For example:
 
-:::code language="csharp" source="~\security\authentication\identity-api-authorization\8samples\APIforSPA\Program.cs" id="snippetRequireAuthorization" highlight="15":::
+:::code language="csharp" source="~\security\authentication\identity-api-authorization\samples\8\APIforSPA\Program.cs" id="snippetRequireAuthorization" highlight="15":::
 
 The `RequireAuthorization` method can also be used to:
 
 * Secure Swagger UI endpoints, as shown in the following example:
     
-   :::code language="csharp" source="~\security\authentication\identity-api-authorization\8samples\APIforSPA\Program.cs" id="snippetSwaggerAuth":::
+   :::code language="csharp" source="~\security\authentication\identity-api-authorization\samples\8\APIforSPA\Program.cs" id="snippetSwaggerAuth":::
  
 * Secure with a specific claim or permission, as shown in the following example:
 
-  :::code language="csharp" source="~\security\authentication\identity-api-authorization\8samples\APIforSPA\Program.cs" id="snippetRequireAdmin":::
+  :::code language="csharp" source="~\security\authentication\identity-api-authorization\samples\8\APIforSPA\Program.cs" id="snippetRequireAdmin":::
 
 In a controller-based web API project, secure endpoints by applying the [[`Authorize`]](xref:Microsoft.AspNetCore.Authorization.AuthorizeAttribute) attribute to a controller or action.
 
@@ -208,13 +207,14 @@ A custom token (one that is proprietary to the ASP.NET Core identity platform) i
 
 The tokens aren't standard JSON Web Tokens (JWTs). The use of custom tokens is intentional, as the built-in Identity API is meant primarily for simple scenarios. The token option isn't intended to be a full-featured identity service provider or token server, but instead an alternative to the cookie option for clients that can't use cookies.
 
-To use token-based authentication, set the `useCookies` query string parameter to `false` when calling the `/login` endpoint. Tokens use the _bearer_ authentication scheme. Using the token returned from the call to `/login`, subsequent calls to protected endpoints should add the header `Authorization: Bearer <token>` where `<token>` is the access token. For more information, see [Use the `POST /login` endpoint](#use-the-post-login-endpoint) later in this article.
+To use token-based authentication, set `useCookies` and `useSessionCookies` to `false` (or omit them) when calling the `/login` endpoint. Tokens use the *Bearer* authentication scheme. Using the token returned from the call to `/login`, subsequent calls to protected endpoints should add the header `Authorization: Bearer {TOKEN}`, where the `{TOKEN}` placeholder is the access token. For more information, see the [Use the `POST /login` endpoint](#use-the-post-login-endpoint) section.
+
 
 ## Log out
 
 To provide a way for the user to log out, define a `/logout` endpoint like the following example:
 
-:::code language="csharp" source="~\security\authentication\identity-api-authorization\8samples\APIforSPA\Program.cs" id="snippetLogout":::
+:::code language="csharp" source="~\security\authentication\identity-api-authorization\samples\8\APIforSPA\Program.cs" id="snippetLogout":::
 
 Provide an empty JSON object (`{}`) in the request body when calling this endpoint. The following code is an example of a call to the logout endpoint:
 
@@ -224,7 +224,12 @@ public signOut() {
     withCredentials: true,
     observe: 'response',
     responseType: 'text'
+  });
+}
 ```
+
+> [!NOTE]
+> <xref:Microsoft.AspNetCore.Identity.SignInManager`1.SignOutAsync*?displayProperty=nameWithType> clears cookie-based authentication by instructing the browser to delete the identity authentication cookie. Calling `SignOutAsync` does **not** invalidate stateless Bearer tokens on the server. When using token-based authentication (Bearer tokens), the client application must discard the access and refresh tokens from memory or client storage to completely sign the user out of the app. Issued access and refresh tokens remain valid until their respective expirations (`BearerTokenExpiration` for access tokens, 1 hour by default; `RefreshTokenExpiration` for refresh tokens, 14 days by default) unless custom server-side revocation or security stamp validation is implemented.
 
 ## SignOut everywhere
 
@@ -299,15 +304,18 @@ Here are request body examples with 2FA enabled:
   }
   ```
 
-The endpoint expects a query string parameter:
+The endpoint supports the following query string parameters:
 
-* `useCookies` - Set to `true` for cookie-based authentication. Set to `false` or omit for token-based authentication.
+* `useCookies`: Set to `true` to issue a persistent authentication cookie when `useSessionCookies` isn't `true`.
+* `useSessionCookies`: Set to `true` to issue a session (non-persistent) authentication cookie.
+
+If both `useCookies` and `useSessionCookies` are set to `true`, a session cookie is issued. If both parameters are `false` or omitted, token-based authentication is used.
 
 For more information about cookie-based authentication, see [Test login](#test-login) earlier in this article.
 
 ### Token-based authentication
 
-If `useCookies` is `false` or omitted, token-based authentication is enabled. The response body includes the following properties:
+If both `useCookies` and `useSessionCookies` are `false` or omitted, token-based authentication is enabled. The response body includes the following properties:
 
 ```json
 {
@@ -376,11 +384,11 @@ If the <xref:Microsoft.AspNetCore.Identity.SignInOptions.RequireConfirmedEmail> 
 
 To set up Identity for email confirmation, add code in `Program.cs` to set `RequireConfirmedEmail` to `true` and add a class that implements <xref:Microsoft.AspNetCore.Identity.UI.Services.IEmailSender> to the DI container. For example:
 
-:::code language="csharp" source="~/security/authentication/identity-api-authorization/8samples/APIforSPA/Program.cs" id="snippetConfigureEmail":::
+:::code language="csharp" source="~/security/authentication/identity-api-authorization/samples/8/APIforSPA/Program.cs" id="snippetConfigureEmail":::
 
-For more information, see <xref:security/authentication/accconfirm>.
+For more information, see [Account confirmation and password recovery](accconfirm.md).
 
-Identity provides default text for the other emails that need to be sent as well, such as for 2FA and password reset. To customize these emails, provide a custom implementation of the `IEmailSender` interface. In the preceding example, `EmailSender` is a class that implements `IEmailSender`. For more information, including an example of a class that implements `IEmailSender`, see <xref:security/authentication/accconfirm>.
+Identity provides default text for the other emails that need to be sent as well, such as for 2FA and password reset. To customize these emails, provide a custom implementation of the `IEmailSender` interface. In the preceding example, `EmailSender` is a class that implements `IEmailSender`. For more information, including an example of a class that implements `IEmailSender`, see [Account confirmation and password recovery](accconfirm.md).
 
 ## Use the `POST /resendConfirmationEmail` endpoint
 
@@ -446,7 +454,7 @@ To enable 2FA for the currently authenticated user:
   }
   ```
 
-* Use the shared key to get a Time-based one-time password (TOTP). For more information, see <xref:security/authentication/identity-enable-qrcodes>.
+* Use the shared key to get a Time-based one-time password (TOTP). For more information, see [Enable QR code generation for TOTP authentication](identity-enable-qrcodes.md).
 
 * Call the `/manage/2fa` endpoint, sending the TOTP and `"enable": true` in the request body. For example:
 
@@ -574,13 +582,13 @@ Here's an example of the response body:
 
 For more information, see the following resources:
 
-* <xref:security/how-to-choose-identity>
-* <xref:security/identity-management-solutions>
-* <xref:security/authorization/simple>
-* <xref:security/authentication/add-user-data>
-* <xref:security/authorization/secure-data>
-* <xref:security/authentication/accconfirm>
-* <xref:security/authentication/identity-enable-qrcodes>
+* [Choose an identity management solution](../how-to-choose-identity-solution.md)
+* [Identity management solutions for .NET web apps](../identity-management-solutions.md)
+* [Simple authorization in ASP.NET Core](../authorization/simple.md)
+* [Add, download, and delete user data to Identity in an ASP.NET Core project](add-user-data.md)
+* [Create an ASP.NET Core app with user data protected by authorization](../authorization/secure-data.md)
+* [Account confirmation and password recovery](accconfirm.md)
+* [Enable QR code generation for TOTP authentication](identity-enable-qrcodes.md)
 * [Sample Web API backend for SPAs](https://github.com/dotnet/AspNetCore.Docs.Samples/tree/main/samples/SimpleAuthCookiesAndTokens/SimpleAuthCookiesAndTokens)
   The .http file shows token-based authentication. For example:
   * Doesn't set `useCookies`

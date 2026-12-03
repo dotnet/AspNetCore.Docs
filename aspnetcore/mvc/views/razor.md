@@ -1,16 +1,15 @@
 ---
 title: Razor syntax reference for ASP.NET Core
-author: tdykstra
+ai-usage: ai-assisted
 description: Learn about Razor markup syntax for embedding server-based code into webpages.
-ms.author: tdykstra
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/30/2026
-uid: mvc/views/razor
 ---
 # Razor syntax reference for ASP.NET Core
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT), [Taylor Mullen](https://twitter.com/ntaylormullen), and [Dan Vicarel](https://github.com/Rabadash8820)
 
-Razor is a markup syntax for embedding .NET based code into webpages. The Razor syntax consists of Razor markup, C#, and HTML. Files containing Razor generally have a `.cshtml` file extension. Razor is also found in [Razor component](xref:blazor/components/index) files (`.razor`). Razor syntax is similar to the templating engines of various JavaScript single-page application (SPA) frameworks, such as Angular, React, VueJs, and Svelte. For more information, see <xref:client-side/spa-services>.
+Razor is a markup syntax for embedding .NET based code into webpages. The Razor syntax consists of Razor markup, C#, and HTML. Files containing Razor generally have a `.cshtml` file extension. Razor is also found in [Razor component](../../blazor/components/index.md) files (`.razor`). Razor syntax is similar to the templating engines of various JavaScript single-page application (SPA) frameworks, such as Angular, React, VueJs, and Svelte.
 
 [Introduction to ASP.NET Web Programming Using the Razor Syntax](/aspnet/web-pages/overview/getting-started/introducing-razor-syntax-c) provides many samples of programming with Razor syntax. Although the article was written for ASP.NET rather than ASP.NET Core, most of the samples apply to ASP.NET Core.
 
@@ -42,8 +41,6 @@ HTML attributes and content containing email addresses don't treat the `@` symbo
 <a href="mailto:Support@contoso.com">Support@contoso.com</a>
 ```
 
-:::moniker range=">= aspnetcore-6.0"
-
 ### Scalable Vector Graphics (SVG)
 
 [SVG](https://developer.mozilla.org/docs/Web/SVG) [foreignObject](https://developer.mozilla.org/docs/Web/SVG/Reference/Element/foreignObject) elements are supported:
@@ -54,15 +51,13 @@ HTML attributes and content containing email addresses don't treat the `@` symbo
 }
 
 <svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0" y="0" rx="10" ry="10" width="200" height="200" stroke="black" 
+    <rect x="0" y="0" rx="10" ry="10" width="200" height="200" stroke="black"
         fill="none" />
     <foreignObject x="20" y="20" width="160" height="160">
         <p>@message</p>
     </foreignObject>
 </svg>
 ```
-
-:::moniker-end
 
 ## Implicit Razor expressions
 
@@ -104,7 +99,7 @@ Any content within the `@()` parenthesis is evaluated and rendered to the output
 
 Implicit expressions, described in the previous section, generally can't contain spaces. In the following code, one week isn't subtracted from the current time:
 
-[!code-cshtml[](razor/sample/Views/Home/Contact.cshtml?range=17)]
+[!code-cshtml[](razor/samples/Views/Home/Contact.cshtml?range=17)]
 
 The code renders the following HTML:
 
@@ -435,7 +430,7 @@ In C#, a `using` statement is used to ensure an object is disposed. In Razor, th
 
 Exception handling is similar to C#:
 
-[!code-cshtml[](razor/sample/Views/Home/Contact7.cshtml)]
+[!code-cshtml[](razor/samples/Views/Home/Contact7.cshtml)]
 
 ### `@lock`
 
@@ -484,7 +479,7 @@ Razor directives are represented by implicit expressions with reserved keywords 
 
 Understanding how Razor generates code for a view makes it easier to understand how directives work.
 
-[!code-cshtml[](razor/sample/Views/Home/Contact8.cshtml)]
+[!code-cshtml[](razor/samples/Views/Home/Contact8.cshtml)]
 
 The code generates a class similar to the following:
 
@@ -523,7 +518,7 @@ The `@attribute` directive can also be used to supply a constant-based route tem
 
 *This scenario only applies to Razor components (`.razor`).*
 
-The `@code` block enables a [Razor component](xref:blazor/components/index) to add C# members (fields, properties, and methods) to a component:
+The `@code` block enables a [Razor component](../../blazor/components/index.md) to add C# members (fields, properties, and methods) to a component:
 
 ```razor
 @code {
@@ -543,11 +538,11 @@ The `@functions` directive enables adding C# members (fields, properties, and me
 }
 ```
 
-In [Razor components](xref:blazor/components/index), use `@code` over `@functions` to add C# members.
+In [Razor components](../../blazor/components/index.md), use `@code` over `@functions` to add C# members.
 
 For example:
 
-[!code-cshtml[](razor/sample/Views/Home/Contact6.cshtml)]
+[!code-cshtml[](razor/samples/Views/Home/Contact6.cshtml)]
 
 The code generates the following HTML markup:
 
@@ -557,7 +552,7 @@ The code generates the following HTML markup:
 
 The following code is the generated Razor C# class:
 
-[!code-csharp[](razor/sample/Classes/Views_Home_Test_cshtml.cs?range=1-19)]
+[!code-csharp[](razor/samples/Classes/Views_Home_Test_cshtml.cs?range=1-19)]
 
 `@functions` methods serve as templating methods when they have markup:
 
@@ -612,11 +607,11 @@ The `@inherits` directive provides full control of the class the view inherits:
 
 The following code is a custom Razor page type:
 
-[!code-csharp[](razor/sample/Classes/CustomRazorPage.cs)]
+[!code-csharp[](razor/samples/Classes/CustomRazorPage.cs)]
 
 The `CustomText` is displayed in a view:
 
-[!code-cshtml[](razor/sample/Views/Home/Contact10.cshtml)]
+[!code-cshtml[](razor/samples/Views/Home/Contact10.cshtml)]
 
 The code renders the following HTML:
 
@@ -629,11 +624,11 @@ The code renders the following HTML:
 
  `@model` and `@inherits` can be used in the same view. `@inherits` can be in a `_ViewImports.cshtml` file that the view imports:
 
-[!code-cshtml[](razor/sample/Views/_ViewImportsModel.cshtml)]
+[!code-cshtml[](razor/samples/Views/_ViewImportsModel.cshtml)]
 
 The following code is an example of a strongly-typed view:
 
-[!code-cshtml[](razor/sample/Views/Home/Login1.cshtml)]
+[!code-cshtml[](razor/samples/Views/Home/Login1.cshtml)]
 
 If "rick@contoso.com" is passed in the model, the view generates the following HTML markup:
 
@@ -647,13 +642,13 @@ If "rick@contoso.com" is passed in the model, the view generates the following H
 
 ### `@inject`
 
-The `@inject` directive enables the Razor Page to inject a service from the [service container](xref:fundamentals/dependency-injection) into a view. For more information, see [Dependency injection into views](xref:mvc/views/dependency-injection).
+The `@inject` directive enables the Razor Page to inject a service from the [service container](../../fundamentals/dependency-injection.md) into a view. For more information, see [Dependency injection into views](dependency-injection.md).
 
 ### `@layout`
 
 *This scenario only applies to Razor components (`.razor`).*
 
-The `@layout` directive specifies a layout for routable Razor components that have an [`@page`](#page) directive. Layout components are used to avoid code duplication and inconsistency. For more information, see <xref:blazor/components/layouts>.
+The `@layout` directive specifies a layout for routable Razor components that have an [`@page`](#page) directive. Layout components are used to avoid code duplication and inconsistency. For more information, see [ASP.NET Core Blazor layouts](../../blazor/components/layouts.md).
 
 ### `@model`
 
@@ -683,7 +678,7 @@ Razor exposes a `Model` property for accessing the model passed to the view:
 <div>The Login Email: @Model.Email</div>
 ```
 
-The `@model` directive specifies the type of the `Model` property. The directive specifies the `T` in `RazorPage<T>` that the generated class that the view derives from. If the `@model` directive isn't specified, the `Model` property is of type `dynamic`. For more information, see [Strongly typed models and the @model keyword](xref:tutorials/first-mvc-app/adding-model#strongly-typed-models-and-the--keyword).
+The `@model` directive specifies the type of the `Model` property. The directive specifies the `T` in `RazorPage<T>` that the generated class that the view derives from. If the `@model` directive isn't specified, the `Model` property is of type `dynamic`. For more information, see [Strongly typed models and the @model keyword](../../tutorials/first-mvc-app/adding-model.md#strongly-typed-models-and-the--keyword).
 
 ### `@namespace`
 
@@ -724,10 +719,8 @@ If the `EvenMorePages` folder in the preceding example has an imports file with 
 
 The `@page` directive has different effects depending on the type of the file where it appears. The directive:
 
-* In a `.cshtml` file indicates that the file is a Razor Page. For more information, see [Custom routes](xref:razor-pages/index#custom-routes) and <xref:razor-pages/index>.
-* Specifies that a Razor component should handle requests directly. For more information, see <xref:blazor/fundamentals/routing>.
-
-:::moniker range=">= aspnetcore-5.0"
+* In a `.cshtml` file indicates that the file is a Razor Page. For more information, see [Custom routes](../../razor-pages/index.md#custom-routes) and [Razor Pages architecture and concepts in ASP.NET Core](../../razor-pages/index.md).
+* Specifies that a Razor component should handle requests directly. For more information, see [ASP.NET Core Blazor routing](../../blazor/fundamentals/routing.md).
 
 ### `@preservewhitespace`
 
@@ -738,10 +731,6 @@ When set to `false` (default), whitespace in the rendered markup from Razor comp
 * Leading or trailing within an element.
 * Leading or trailing within a `RenderFragment` parameter. For example, child content passed to another component.
 * It precedes or follows a C# code block, such as `@if` or `@foreach`.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 ### `@rendermode`
 
@@ -766,7 +755,7 @@ In the component definition:
 ```
 
 > [!NOTE]
-> Blazor templates include a static `using` directive for <xref:Microsoft.AspNetCore.Components.Web.RenderMode> in the app's `_Imports` file (`Components/_Imports.razor`) for shorter `@rendermode` syntax:
+> Blazor templates include a static `using` directive for <xref:Microsoft.AspNetCore.Components.Web.RenderMode> in the app's imports file (`Components/_Imports.razor`) for shorter `@rendermode` syntax:
 >
 > ```razor
 > @using static Microsoft.AspNetCore.Components.Web.RenderMode
@@ -778,15 +767,13 @@ In the component definition:
 > <Dialog @rendermode="RenderMode.InteractiveServer" />
 > ```
 
-For more information, including guidance on disabling prerendering with the directive/directive attribute, see <xref:blazor/components/render-modes>.
-
-:::moniker-end
+For more information, including guidance on disabling prerendering with the directive/directive attribute, see [ASP.NET Core Blazor render modes](../../blazor/components/render-modes.md).
 
 ### `@section`
 
 *This scenario only applies to MVC views and Razor Pages (`.cshtml`).*
 
-The `@section` directive is used in conjunction with [MVC and Razor Pages layouts](xref:mvc/views/layout) to enable views or pages to render content in different parts of the HTML page. For more information, see <xref:mvc/views/layout>.
+The `@section` directive is used in conjunction with [MVC and Razor Pages layouts](layout.md) to enable views or pages to render content in different parts of the HTML page. For more information, see [Layout in ASP.NET Core](layout.md).
 
 ### `@typeparam`
 
@@ -798,28 +785,24 @@ The `@typeparam` directive declares a [generic type parameter](/dotnet/csharp/pr
 @typeparam TEntity
 ```
 
-:::moniker range=">= aspnetcore-6.0"
-
 Generic types with [`where`](/dotnet/csharp/language-reference/keywords/where-generic-type-constraint) type constraints are supported:
 
 ```razor
 @typeparam TEntity where TEntity : IEntity
 ```
 
-:::moniker-end
-
 For more information, see the following articles:
 
-* <xref:blazor/components/generic-type-support>
-* <xref:blazor/components/templated-components>
+* [ASP.NET Core Razor component generic type support](../../blazor/components/generic-type-support.md)
+* [ASP.NET Core Blazor templated components](../../blazor/components/templated-components.md)
 
 ### `@using`
 
 The `@using` directive adds the C# `using` directive to the generated view:
 
-[!code-cshtml[](razor/sample/Views/Home/Contact9.cshtml)]
+[!code-cshtml[](razor/samples/Views/Home/Contact9.cshtml)]
 
-In [Razor components](xref:blazor/components/index), `@using` also controls which components are in scope.
+In [Razor components](../../blazor/components/index.md), `@using` also controls which components are in scope.
 
 ## Directive attributes
 
@@ -829,40 +812,36 @@ Razor directive attributes are represented by implicit expressions with reserved
 
 *This scenario only applies to Razor components (`.razor`).*
 
-`@attributes` allows a component to render non-declared attributes. For more information, see <xref:blazor/components/attribute-splatting>.
+`@attributes` allows a component to render non-declared attributes. For more information, see [ASP.NET Core Blazor attribute splatting and arbitrary parameters](../../blazor/components/splat-attributes-and-arbitrary-parameters.md).
 
 ### `@bind`
 
 *This scenario only applies to Razor components (`.razor`).*
 
-Data binding in components is accomplished with the `@bind` attribute. For more information, see <xref:blazor/components/data-binding>.
+Data binding in components is accomplished with the `@bind` attribute. For more information, see [ASP.NET Core Blazor data binding](../../blazor/components/data-binding.md).
 
 ### `@bind:culture`
 
 *This scenario only applies to Razor components (`.razor`).*
 
-Use the `@bind:culture` attribute with the [`@bind`](#bind) attribute to provide a <xref:System.Globalization.CultureInfo?displayProperty=fullName> for parsing and formatting a value. For more information, see <xref:blazor/globalization-localization#globalization>.
-
-:::moniker range=">= aspnetcore-8.0"
+Use the `@bind:culture` attribute with the [`@bind`](#bind) attribute to provide a <xref:System.Globalization.CultureInfo?displayProperty=fullName> for parsing and formatting a value. For more information, see [ASP.NET Core Blazor globalization and localization](../../blazor/globalization-localization.md#globalization).
 
 ### `@formname`
 
 *This scenario only applies to Razor components (`.razor`).*
 
-`@formname` assigns a form name to a Razor component's plain HTML form or a form based on <xref:Microsoft.AspNetCore.Components.Forms.EditForm> ([`Editform` documentation](xref:blazor/forms/binding#editformeditcontext-model)). The value of `@formname` should be unique, which prevents form collisions in the following situations:
+`@formname` assigns a form name to a Razor component's plain HTML form or a form based on <xref:Microsoft.AspNetCore.Components.Forms.EditForm> ([`Editform` documentation](../../blazor/forms/binding.md#editformeditcontext-model)). The value of `@formname` should be unique, which prevents form collisions in the following situations:
 
 * A form is placed in a component with multiple forms.
 * A form is sourced from an external class library, commonly a NuGet package, for a component with multiple forms, and the app author doesn't control the source code of the library to set a different external form name than a name used by another form in the component.
 
-For more information and examples, see <xref:blazor/forms/index>.
-
-:::moniker-end
+For more information and examples, see [ASP.NET Core Blazor forms overview](../../blazor/forms/index.md).
 
 ### `@on{EVENT}`
 
 *This scenario only applies to Razor components (`.razor`).*
 
-Razor provides event handling features for components. For more information, see <xref:blazor/components/event-handling>.
+Razor provides event handling features for components. For more information, see [ASP.NET Core Blazor event handling](../../blazor/components/event-handling.md).
 
 ### `@on{EVENT}:preventDefault`
 
@@ -880,13 +859,13 @@ Stops event propagation for the event.
 
 *This scenario only applies to Razor components (`.razor`).*
 
-The `@key` directive attribute causes the components diffing algorithm to guarantee preservation of elements or components based on the key's value. For more information, see <xref:blazor/components/key>.
+The `@key` directive attribute causes the components diffing algorithm to guarantee preservation of elements or components based on the key's value. For more information, see [Retain element, component, and model relationships in ASP.NET Core Blazor](../../blazor/components/element-component-model-relationships.md).
 
 ### `@ref`
 
 *This scenario only applies to Razor components (`.razor`).*
 
-Component references (`@ref`) provide a way to reference a component instance so that you can issue commands to that instance. For more information, see <xref:blazor/components/index#capture-references-to-components>.
+Component references (`@ref`) provide a way to reference a component instance so that you can issue commands to that instance. For more information, see [ASP.NET Core Razor components](../../blazor/components/index.md#capture-references-to-components).
 
 ## Templated Razor delegates
 
@@ -898,7 +877,7 @@ Razor templates allow you to define a UI snippet with the following format:
 @<tag>...</tag>
 ```
 
-The following example illustrates how to specify a templated Razor delegate as a <xref:System.Func%602>. The [dynamic type](/dotnet/csharp/programming-guide/types/using-type-dynamic) is specified for the parameter of the method that the delegate encapsulates. An [object type](/dotnet/csharp/language-reference/builtin-types/reference-types) is specified as the return value of the delegate. The template is used with a <xref:System.Collections.Generic.List%601> of `Pet` that has a `Name` property.
+The following example illustrates how to specify a templated Razor delegate as a <xref:System.Func`2>. The [dynamic type](/dotnet/csharp/programming-guide/types/using-type-dynamic) is specified for the parameter of the method that the delegate encapsulates. An [object type](/dotnet/csharp/language-reference/builtin-types/reference-types) is specified as the return value of the delegate. The template is used with a <xref:System.Collections.Generic.List`1> of `Pet` that has a `Name` property.
 
 ```csharp
 public class Pet
@@ -963,7 +942,7 @@ You can also supply an inline Razor template as an argument to a method. In the 
 
 Using the list of pets from the prior example, the `Repeat` method is called with:
 
-* <xref:System.Collections.Generic.List%601> of `Pet`.
+* <xref:System.Collections.Generic.List`1> of `Pet`.
 * Number of times to repeat each pet.
 * Inline template to use for the list items of an unordered list.
 
@@ -993,13 +972,13 @@ Rendered output:
 
 *This scenario only applies to MVC views and Razor Pages (`.cshtml`).*
 
-There are three directives that pertain to [Tag Helpers](xref:mvc/views/tag-helpers/intro).
+There are three directives that pertain to [Tag Helpers](tag-helpers/intro.md).
 
 | Directive | Function |
 | --------- | -------- |
-| [`@addTagHelper`](xref:mvc/views/tag-helpers/intro#add-helper-label) | Makes Tag Helpers available to a view. |
-| [`@removeTagHelper`](xref:mvc/views/tag-helpers/intro#remove-razor-directives-label) | Removes Tag Helpers previously added from a view. |
-| [`@tagHelperPrefix`](xref:mvc/views/tag-helpers/intro#prefix-razor-directives-label) | Specifies a tag prefix to enable Tag Helper support and to make Tag Helper usage explicit. |
+| [`@addTagHelper`](tag-helpers/intro.md#add-helper-label) | Makes Tag Helpers available to a view. |
+| [`@removeTagHelper`](tag-helpers/intro.md#remove-razor-directives-label) | Removes Tag Helpers previously added from a view. |
+| [`@tagHelperPrefix`](tag-helpers/intro.md#prefix-razor-directives-label) | Specifies a tag prefix to enable Tag Helper support and to make Tag Helper usage explicit. |
 
 ## Razor reserved keywords
 
@@ -1040,9 +1019,7 @@ C# Razor keywords must be double-escaped with `@(@C# Razor Keyword)` (for exampl
 
 ## Inspect the Razor C# class generated for a view
 
-::: moniker range=">= aspnetcore-5.0"
-
-The [Razor SDK](xref:razor-pages/sdk) handles compilation of Razor files. By default, the generated code files aren't emitted. To enable emitting the code files, set the `EmitCompilerGeneratedFiles` directive in the project file (`.csproj`) to `true`:
+The [Razor SDK](../../razor-pages/sdk.md) handles compilation of Razor files. By default, the generated code files aren't emitted. To enable emitting the code files, set the `EmitCompilerGeneratedFiles` directive in the project file (`.csproj`) to `true`:
 
 ```xml
 <PropertyGroup>
@@ -1052,52 +1029,6 @@ The [Razor SDK](xref:razor-pages/sdk) handles compilation of Razor files. By def
 
 When building a 6.0 project (`net6.0`) in the `Debug` build configuration, the Razor SDK generates an `obj/Debug/net6.0/generated/` directory in the project root. Its subdirectory contains the emitted Razor page code files.
 
-::: moniker-end
-
-::: moniker range="< aspnetcore-5.0"
-
-The [Razor SDK](xref:razor-pages/sdk) handles compilation of Razor files. When building a project, the Razor SDK generates an `obj/{BUILD CONFIGURATION}/{TARGET FRAMEWORK MONIKER}/Razor` directory in the project root. The directory structure within the `Razor` directory mirrors the project's directory structure.
-
-Consider the following directory structure in an ASP.NET Core Razor Pages 2.1 project:
-
-```
- Areas/
-   Admin/
-     Pages/
-       Index.cshtml
-       Index.cshtml.cs
- Pages/
-   Shared/
-     _Layout.cshtml
-   _ViewImports.cshtml
-   _ViewStart.cshtml
-   Index.cshtml
-   Index.cshtml.cs
-```
-
-Building the project in `Debug` configuration yields the following `obj` directory:
-
-```
- obj/
-   Debug/
-     netcoreapp2.1/
-       Razor/
-         Areas/
-           Admin/
-             Pages/
-               Index.g.cshtml.cs
-         Pages/
-           Shared/
-             _Layout.g.cshtml.cs
-           _ViewImports.g.cshtml.cs
-           _ViewStart.g.cshtml.cs
-           Index.g.cshtml.cs
-```
-
-To view the generated class for `Pages/Index.cshtml`, open `obj/Debug/netcoreapp2.1/Razor/Pages/Index.g.cshtml.cs`.
-
-::: moniker-end
-
 ## View lookups and case sensitivity
 
 The Razor view engine performs case-sensitive lookups for views. However, the underlying file system determines the actual lookup:
@@ -1105,7 +1036,7 @@ The Razor view engine performs case-sensitive lookups for views. However, the un
 * File based source:
   * On operating systems with case insensitive file systems (for example, Windows), physical file provider lookups are case insensitive. For example, `return View("Test")` results in matches for `/Views/Home/Test.cshtml`, `/Views/home/test.cshtml`, and any other casing variant.
   * On case-sensitive file systems (for example, Linux, OSX, and with `EmbeddedFileProvider`), lookups are case-sensitive. For example, `return View("Test")` specifically matches `/Views/Home/Test.cshtml`.
-* Precompiled views: With ASP.NET Core 2.0 or later, looking up precompiled views is case insensitive on all operating systems. The behavior is identical to physical file provider's behavior on Windows. If two precompiled views differ only in case, the result of lookup is non-deterministic.
+* Precompiled views: Looking up precompiled views is case insensitive on all operating systems. The behavior is identical to physical file provider's behavior on Windows. If two precompiled views differ only in case, the result of lookup is non-deterministic.
 
 Developers are encouraged to match the casing of file and directory names to the casing of:
 
@@ -1128,6 +1059,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 ```
 
-## Additional resources
+## Related content
 
 [Introduction to ASP.NET Web Programming Using the Razor Syntax](/aspnet/web-pages/overview/getting-started/introducing-razor-syntax-c) provides many samples of programming with Razor syntax.

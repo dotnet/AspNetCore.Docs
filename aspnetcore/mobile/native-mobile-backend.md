@@ -1,11 +1,9 @@
 ---
 title: Create backend services for native mobile apps with ASP.NET Core
 ai-usage: ai-assisted
-author: wadepickett
 description: Learn how to create backend services using ASP.NET Core MVC to support native mobile apps.
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/12/2026
-uid: mobile/native-mobile-backend
 ---
 # Create backend services for native mobile apps with ASP.NET Core
 
@@ -162,8 +160,8 @@ The previous curl command includes the following components:
 
 * `-v`: Activates verbose mode, providing detailed information about the HTTP response and is useful for API testing and troubleshooting.
 * `-X GET`: Specifies the use of the HTTP `GET` method for the request. While curl can often infer the intended HTTP method, this option makes it explicit.
-* `'https://localhost:5001/api/todoitems/'`: This is the request’s target URL. In this instance, it’s a REST API endpoint.
-* `| jq`: This segment isn’t related to curl directly. The pipe `|` is a shell operator that takes the output from the command on its left and “pipes” it to the command on its right. `jq` is a command-line JSON processor. While not required, `jq` makes the returned JSON data easier to read.
+* `'https://localhost:5001/api/todoitems/'`: This is the request's target URL. In this instance, it's a REST API endpoint.
+* `| jq`: This segment isn't related to curl directly. The pipe `|` is a shell operator that takes the output from the command on its left and “pipes” it to the command on its right. `jq` is a command-line JSON processor. While not required, `jq` makes the returned JSON data easier to read.
 
 The `List` method returns a 200 OK response code and all of the Todo items, serialized as JSON:
 
@@ -308,7 +306,7 @@ A DTO may be used to:
 * Omit some properties to reduce payload size.
 * Flatten object graphs that contain nested objects. Flattened object graphs can be more convenient for clients.
 
-To demonstrate the DTO approach, see [Prevent over-posting](xref:tutorials/first-web-api#prevent-over-posting)
+To demonstrate the DTO approach, see [Prevent over-posting](../tutorials/first-web-api.md#prevent-over-posting)
 
 ## Common Web API conventions
 

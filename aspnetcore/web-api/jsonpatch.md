@@ -1,16 +1,11 @@
 ---
 title: JsonPatch in ASP.NET Core web API
-author: wadepickett
 description: "JSON Patch in ASP.NET Core web API: Learn how to handle JSON Patch requests, apply partial updates, and improve API efficiency with System.Text.Json."
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
-ms.reviewer: wpickett
-ms.date: 05/27/2026
-uid: web-api/jsonpatch
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 09/23/2026
 ---
 # JSON Patch support in ASP.NET Core web API
 
-:::moniker range=">= aspnetcore-10.0"
 
 This article explains how to handle JSON Patch requests in an ASP.NET Core web API.
 
@@ -41,7 +36,7 @@ JSON Patch support in ASP.NET Core web API is based on <xref:System.Text.Json> s
 
 * Requires the [`Microsoft.AspNetCore.JsonPatch.SystemTextJson`](https://www.nuget.org/packages/Microsoft.AspNetCore.JsonPatch.SystemTextJson) NuGet package. 
 * Aligns with modern .NET practices by leveraging the <xref:System.Text.Json> library, which is optimized for .NET.
-* Provides improved performance and reduced memory usage compared to the legacy `Newtonsoft.Json`-based implementation. For more information on the legacy `Newtonsoft.Json`-based implementation, see the [.NET 9 version of this article](?view=aspnetcore-9.0&preserve-view=true).
+* Provides improved performance and reduced memory usage compared to the legacy `Newtonsoft.Json`-based implementation.
 
 > [!NOTE]
 > The implementation of <xref:Microsoft.AspNetCore.JsonPatch> based on <xref:System.Text.Json?displayProperty=fullName> serialization isn't a drop-in replacement for the legacy `Newtonsoft.Json`-based implementation. It doesn't support dynamic types, such as <xref:System.Dynamic.ExpandoObject>.
@@ -57,14 +52,14 @@ To enable JSON Patch support with <xref:System.Text.Json>, install the [`Microso
 dotnet add package Microsoft.AspNetCore.JsonPatch.SystemTextJson
 ```
 
-This package provides a <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument%601> class to represent a JSON Patch document for objects of type `TModel` and custom logic for serializing and deserializing JSON Patch documents using <xref:System.Text.Json>. The key method of the <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument%601> class is <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument.ApplyTo(System.Object)>, which applies the patch operations to a target object of type `TModel`.
+This package provides a <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument`1> class to represent a JSON Patch document for objects of type `TModel` and custom logic for serializing and deserializing JSON Patch documents using <xref:System.Text.Json>. The key method of the <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument`1> class is <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument.ApplyTo(System.Object)>, which applies the patch operations to a target object of type `TModel`.
 
 ## Minimal API PATCH endpoint applying JSON Patch
 
 In a Minimal API, a PATCH endpoint for JSON Patch:
 
 * Uses `MapPatch` to define the route.
-* Accepts a <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument%601> parameter.
+* Accepts a <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument`1> parameter.
 * Calls <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument.ApplyTo(System.Object)> on the patch document to apply the changes.
 
 ### Example Minimal API PATCH endpoint
@@ -111,7 +106,7 @@ The following example shows the body of a validation problem response for a JSON
 
 The following examples demonstrate how to use the <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument.ApplyTo(System.Object)> method to apply a JSON Patch document to an object.
 
-### Example: Apply a <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument%601> to an object
+### Example: Apply a <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument`1> to an object
 
 The following example demonstrates:
 
@@ -181,12 +176,12 @@ The previous example results in the following output of the updated object:
 }
 ```
 
-The <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument.ApplyTo(System.Object)> method generally follows the conventions and options of <xref:System.Text.Json> for processing the <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument%601>, including the behavior controlled by the following options:
+The <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument.ApplyTo(System.Object)> method generally follows the conventions and options of <xref:System.Text.Json> for processing the <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument`1>, including the behavior controlled by the following options:
 
 * <xref:System.Text.Json.Serialization.JsonNumberHandling>: Whether numeric properties are read from strings.
 * <xref:System.Text.Json.JsonSerializerOptions.PropertyNameCaseInsensitive>: Whether property names are case-sensitive.
 
-Key differences between <xref:System.Text.Json> and the new <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument%601> implementation:
+Key differences between <xref:System.Text.Json> and the new <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument`1> implementation:
 
 * The runtime type of the target object, not the declared type, determines which properties <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument.ApplyTo(System.Object)> patches.
 * <xref:System.Text.Json> deserialization relies on the declared type to identify eligible properties.
@@ -260,6 +255,44 @@ to the test value 'Jane'.
 }
 ```
 
+### Example: Construct a JSON Patch document using strongly-typed lambda expressions
+
+In addition to specifying paths as string literals, <xref:Microsoft.AspNetCore.JsonPatch.SystemTextJson.JsonPatchDocument`1> supports defining patch operations using strongly-typed lambda expressions. Strongly-typed lambda expressions:
+
+* Provide compile-time verification that property paths and value types match the model.
+* Eliminate runtime typographical errors, such a casing error, that can occur with string-based JSON Pointer paths.
+* Automatically update property paths when renaming model properties during refactoring.
+
+The following example demonstrates building a patch document using lambda expressions:
+
+```csharp
+var person = new Person
+{
+    FirstName = "John",
+    LastName = "Doe",
+    Email = "johndoe@example.com"
+};
+
+// Create a strongly typed JSON Patch document
+var patchDoc = new JsonPatchDocument<Person>();
+
+// Add operations using lambda expressions
+patchDoc.Replace(p => p.FirstName, "Jane");
+patchDoc.Replace(p => p.LastName, "Smith");
+patchDoc.Replace(p => p.Email, "janesmith@example.com");
+
+// Apply the patch document to the target object
+patchDoc.ApplyTo(person);
+
+Console.WriteLine($"{person.FirstName} {person.LastName} ({person.Email})");
+```
+
+The previous example results in the following output:
+
+```output
+Jane Smith (janesmith@example.com)
+```
+
 ## Mitigating security risks
 
 When using the `Microsoft.AspNetCore.JsonPatch.SystemTextJson` package, it's critical to understand and mitigate potential security risks. The following sections outline the identified security risks associated with JSON Patch and provide recommended mitigations to ensure secure usage of the package.
@@ -313,17 +346,13 @@ public void Validate(JsonPatchDocument<T> patch)
 
 ## Get the code
 
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/web-api/jsonpatch/samples/10.x/JsonPatchSample). ([How to download](xref:fundamentals/index#how-to-download-a-sample)).
+[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/web-api/jsonpatch/samples/10.x/JsonPatchSample). ([How to download](../fundamentals/index.md#how-to-download-a-sample)).
 
 To test the sample, run the app and send HTTP requests by using the included `.http` file.
 
-## Additional resources
+## Related content
 
 * [IETF RFC 5789 PATCH method specification](https://tools.ietf.org/html/rfc5789)
 * [IETF RFC 6902 JSON Patch specification](https://tools.ietf.org/html/rfc6902)
 * [IETF RFC 6901 JSON Pointer](https://tools.ietf.org/html/rfc6901)
 * [ASP.NET Core JSON Patch source code](https://github.com/dotnet/aspnetcore/tree/main/src/Features/JsonPatch.SystemTextJson/src)
-
-:::moniker-end
-
-[!INCLUDE[](~/web-api/jsonpatch/includes/jsonpatch9.md)]

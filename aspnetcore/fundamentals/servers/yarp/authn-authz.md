@@ -1,16 +1,14 @@
 ---
-uid: fundamentals/servers/yarp/authn-authz
-title: YARP Authentication and Authorization
-description: YARP Authentication and Authorization
-author: wadepickett
-ms.author: wpickett
-ms.date: 2/6/2025
-ms.topic: concept-article
-content_well_notification: AI-contribution
+title: YARP authentication and authorization
 ai-usage: ai-assisted
+content_well_notification: AI-contribution
+description: Learn how to configure authentication and authorization for YARP routes.
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 09/18/2026
+ms.topic: concept-article
 ---
 
-# YARP Authentication and Authorization
+# YARP authentication and authorization
 
 ## Introduction
 The reverse proxy can be used to authenticate and authorize requests before they are proxied to the destination servers. This can reduce load on the destination servers, add a layer of protection, and ensure consistent policies are implemented across your applications.
@@ -48,7 +46,7 @@ Example:
 }
 ```
 
-[Authorization policies](/aspnet/core/security/authorization/policies) are an ASP.NET Core concept that the proxy utilizes. The proxy provides the above configuration to specify a policy per route and the rest is handled by existing ASP.NET Core authentication and authorization components.
+[Authorization policies](../../../security/authorization/policies.md) are an ASP.NET Core concept that the proxy utilizes. The proxy provides the above configuration to specify a policy per route and the rest is handled by existing ASP.NET Core authentication and authorization components.
 
 Authorization policies can be configured in the application as follows:
 
@@ -69,23 +67,23 @@ app.UseAuthorization();
 app.MapReverseProxy();
 ```
 
-See the [Authentication](/aspnet/core/security/authentication/) docs for setting up your preferred kind of authentication.
+See [Overview of ASP.NET Core Authentication](../../../security/authentication/index.md) for setting up your preferred type of authentication.
 
-### Special values:
+### Special values
 
-In addition to custom policy names, there are two special values that can be specified in a route's authorization parameter: `default` and `anonymous`. ASP.NET Core also has a FallbackPolicy setting that applies to routes that do not specify a policy.
+In addition to custom policy names, YARP supports two special values for a route's authorization parameter: `default` and `anonymous`. When a route doesn't specify the parameter, ASP.NET Core uses the fallback policy if one is configured.
 
-#### DefaultPolicy
+#### `default`
 
-Specifying the value `default` in a route's authorization parameter means that route will use the policy defined in [AuthorizationOptions.DefaultPolicy](/dotnet/api/microsoft.aspnetcore.authorization.authorizationoptions.defaultpolicy?#Microsoft_AspNetCore_Authorization_AuthorizationOptions_DefaultPolicy). That policy is pre-configured to require authenticated users.
+The `default` value uses the <xref:Microsoft.AspNetCore.Authorization.AuthorizationOptions.DefaultPolicy?displayProperty=nameWithType>. By default, this policy requires an authenticated user.
 
-#### Anonymous
+#### `anonymous`
 
-Specifying the value `anonymous` in a route's authorization parameter means that route will not require authorization regardless of any other configuration in the application such as the FallbackPolicy.
+The `anonymous` value allows anonymous access to the route regardless of the configured fallback policy.
 
-#### FallbackPolicy
+#### Fallback policy
 
-[AuthorizationOptions.FallbackPolicy](/dotnet/api/microsoft.aspnetcore.authorization.authorizationoptions.fallbackpolicy) is the policy that will be used for any request or route that was not configured with a policy. FallbackPolicy does not have a value by default, any request will be allowed.
+The <xref:Microsoft.AspNetCore.Authorization.AuthorizationOptions.FallbackPolicy?displayProperty=nameWithType> is used for a route that doesn't specify an authorization parameter. By default, the fallback policy is `null`, so such a route doesn't require authorization. For complete policy selection rules, see [Policy-based authorization in ASP.NET Core](../../../security/authorization/policies.md#default-and-fallback-policies).
 
 ## Flowing Credentials
 
@@ -105,10 +103,10 @@ These authentication types are often bound to a specific connection. They are no
 
 ### Client Certificates
 
-Client certificates are a TLS feature and are negotiated as part of a connection. See [these docs](/aspnet/core/security/authentication/certauth) for additional information. The certificate can be forwarded to the destination server as an HTTP header using the [ClientCert](xref:fundamentals/servers/yarp/transforms#clientcert) transform.
+Client certificates are a TLS feature and are negotiated as part of a connection. See [these docs](../../../security/authentication/certauth.md) for additional information. The certificate can be forwarded to the destination server as an HTTP header using the [ClientCert](transforms-request.md#clientcert) transform.
 
 ### Swapping authentication types
 
 Authentication types like Windows that don't flow naturally to the destination server will need to be converted in the proxy to an alternate form. For example a JWT bearer token can be created with the user information and set on the proxy request.
 
-These swaps can be performed using [custom request transforms](xref:fundamentals/servers/yarp/transforms#from-code). Detailed examples can be developed for specific scenarios if there is enough community interest. We need more community feedback on how you want to convert and flow identity information.
+These swaps can be performed using [custom request transforms](transforms.md#from-code). Detailed examples can be developed for specific scenarios if there is enough community interest. We need more community feedback on how you want to convert and flow identity information.

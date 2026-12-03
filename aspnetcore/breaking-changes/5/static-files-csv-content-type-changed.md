@@ -1,13 +1,12 @@
 ---
 title: "Breaking change: Static files: CSV content type changed to standards-compliant"
 description: "Learn about the breaking change in ASP.NET Core 5.0 titled Static files: CSV content type changed to standards-compliant"
-ms.author: wpickett
 ms.date: 10/01/2020
 ms.custom: https://github.com/aspnet/Announcements/issues/395
 ---
 # Static files: CSV content type changed to standards-compliant
 
-In ASP.NET Core 5.0, the default `Content-Type` response header value that the [static file middleware](/aspnet/core/fundamentals/static-files) uses for *.csv* files has changed to the standards-compliant value `text/csv`.
+In ASP.NET Core 5.0, the default `Content-Type` response header value that the [static file middleware](../../fundamentals/static-files.md) uses for *.csv* files has changed to the standards-compliant value `text/csv`.
 
 For discussion on this issue, see [dotnet/aspnetcore#17385](https://github.com/dotnet/AspNetCore/issues/17385).
 
@@ -29,7 +28,7 @@ Compliance with the [RFC 7111](https://tools.ietf.org/html/rfc7111#section-5.1) 
 
 ## Recommended action
 
-If this change impacts your app, you can customize the file extension-to-MIME type mapping. To revert to the `application/octet-stream` MIME type, modify the <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles%2A> method call in `Startup.Configure`. For example:
+If this change impacts your app, you can customize the file extension-to-MIME type mapping. To revert to the `application/octet-stream` MIME type, modify the <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> method call in `Startup.Configure`. For example:
 
 ```csharp
 var provider = new FileExtensionContentTypeProvider();
@@ -41,7 +40,7 @@ app.UseStaticFiles(new StaticFileOptions
 });
 ```
 
-For more information on customizing the mapping, see [FileExtensionContentTypeProvider](/aspnet/core/fundamentals/static-files#fileextensioncontenttypeprovider).
+For more information on customizing the mapping, see [Map file extensions to MIME types](../../fundamentals/static-files.md#map-file-extensions-to-mime-types).
 
 ## Affected APIs
 

@@ -1,19 +1,14 @@
 ---
 title: Overview of OpenAPI support in ASP.NET Core API apps
 ai-usage: ai-assisted
-author: wadepickett
 description: Learn how to integrate OpenAPI in ASP.NET Core API apps. Discover features, tools, and packages for generating and customizing OpenAPI documents.
-monikerRange: '>= aspnetcore-6.0'
-ms.author: wpickett
-ms.reviewer: wpickett
-ms.date: 03/20/2026
-uid: fundamentals/openapi/overview
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 08/28/2026
 ---
 # OpenAPI support in ASP.NET Core API apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 ASP.NET Core supports the generation of OpenAPI documents in controller-based and Minimal API apps.
 The [OpenAPI specification](https://spec.openapis.org/oas/latest.html) is a programming language-agnostic standard for documenting HTTP APIs. ASP.NET Core apps support this standard through a combination of built-in APIs and open-source libraries. There are three key aspects to OpenAPI integration in an application:
@@ -46,14 +41,14 @@ To use the `Microsoft.AspNetCore.OpenApi` package, add it as a PackageReference 
 
 [!code-xml[](~/fundamentals/openapi/samples/10.x/WebMinOpenApi/projectFile.xml?highlight=15)]
 
-To learn more about the `Microsoft.AspNetCore.OpenApi` package, see <xref:fundamentals/openapi/aspnetcore-openapi>.
+To learn more about the `Microsoft.AspNetCore.OpenApi` package, see [Generate OpenAPI documents](aspnetcore-openapi.md).
 
 ## `Microsoft.Extensions.ApiDescription.Server` NuGet package
 
 The [`Microsoft.Extensions.ApiDescription.Server`](https://www.nuget.org/packages/Microsoft.Extensions.ApiDescription.Server/) package supports generating OpenAPI documents at build time and serializing them.
 
 To use `Microsoft.Extensions.ApiDescription.Server`, add it as a PackageReference to a project file.
-Enable document generation at build time by setting the `OpenApiGenerateDocuments` property.
+Enable document generation at build time by setting the `OpenApiGenerateDocumentsOnBuild` property to `true`.
 By default, the generated OpenAPI document is saved to the `obj` directory, but you can customize
 the output directory by setting the `OpenApiDocumentsDirectory` property.
 
@@ -68,11 +63,6 @@ the output directory by setting the `OpenApiDocumentsDirectory` property.
 * [OpenApiDocumentService](https://github.com/dotnet/aspnetcore/blob/main/src/OpenApi/src/Services/OpenApiDocumentService.cs)
 * [OpenApiOptions](https://github.com/dotnet/aspnetcore/blob/main/src/OpenApi/src/Services/OpenApiOptions.cs)
 
-## Additional Resources
+## Related content
 
-* <xref:fundamentals/minimal-apis/security>
-
-:::moniker-end
-
-[!INCLUDE[](~/fundamentals/openapi/includes/overview-6-8.md)]
-[!INCLUDE[](~/fundamentals/openapi/includes/overview-9.md)]
+* [Authentication and authorization in Minimal APIs](../minimal-apis/security.md)

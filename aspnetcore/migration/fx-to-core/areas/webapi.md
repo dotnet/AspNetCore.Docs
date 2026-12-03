@@ -1,16 +1,14 @@
 ---
 title: Migrate from ASP.NET Web API to ASP.NET Core
-author: ardalis
+ai-usage: ai-assisted
 description: Learn how to migrate a web API implementation from ASP.NET 4.x Web API to ASP.NET Core MVC.
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/17/2025
-uid: migration/fx-to-core/areas/webapi
 ---
 # Migrate from ASP.NET Web API to ASP.NET Core
 
 ASP.NET Core combines ASP.NET 4.x's MVC and Web API app models into a single programming model known as ASP.NET Core MVC.
 
-:::moniker range=">= aspnetcore-6.0"
 This article shows how to migrate the Products controller created in [Getting Started with ASP.NET Web API 2](/aspnet/web-api/overview/getting-started-with-aspnet-web-api/tutorial-your-first-web-api) to ASP.NET Core.
 
 ## Prerequisites
@@ -61,18 +59,18 @@ This article shows how to migrate the Products controller created in [Getting St
 
 ## The configuration for ASP.NET Core Web API
 
-ASP.NET Core doesn't use the *App_Start* folder or the *Global.asax* file. The *web.config* file is added at publish time. For more information, see <xref:host-and-deploy/iis/web-config>.
+ASP.NET Core doesn't use the *App_Start* folder or the *Global.asax* file. The *web.config* file is added at publish time. For more information, see [web.config file](../../../host-and-deploy/iis/web-config.md).
 
 The `Program.cs` file:
 
 * Replaces *Global.asax*.
 * Handles all app startup tasks.
 
-For more information, see <xref:fundamentals/startup>.
+For more information, see [App startup in ASP.NET Core](../../../fundamentals/startup.md).
 
 The following shows the application startup code in the ASP.NET Core `Program.cs` file:
 
-[!code-csharp[](webapi/sample/6.x/ProductsCore/Program.cs)]
+[!code-csharp[](webapi/samples/6.x/ProductsCore/Program.cs)]
 
 ## Copy the *Product* model
 
@@ -89,7 +87,7 @@ The following shows the application startup code in the ASP.NET Core `Program.cs
 
 ---
 
-   [!code-csharp[](webapi/sample/6.x/ProductsCore/Models/Product.cs?highlight=6,7)]
+   [!code-csharp[](webapi/samples/6.x/ProductsCore/Models/Product.cs?highlight=6,7)]
 
 The preceding highlighted code changes the following:
 
@@ -117,7 +115,7 @@ ASP.NET Core in .NET 6 projects enable nullable reference types by default. For 
 
 ---
 
-   [!code-csharp[](webapi/sample/6.x/ProductsCore/Controllers/ProductsController.cs?highlight=1,2,4,6,7,8,26,32,33,40)]
+   [!code-csharp[](webapi/samples/6.x/ProductsCore/Controllers/ProductsController.cs?highlight=1,2,4,6,7,8,26,32,33,40)]
 
 The preceding highlighted code changes the following, to migrate to ASP.NET Core:
 
@@ -131,7 +129,7 @@ The preceding highlighted code changes the following, to migrate to ASP.NET Core
 * Sets the root namespace to `ProductsCore`.
 * Changes `ApiController` to <xref:Microsoft.AspNetCore.Mvc.ControllerBase>.
 * Adds `using Microsoft.AspNetCore.Mvc;` to resolve the `ControllerBase` reference.
-* Changes the `GetProduct` action's return type from `IHttpActionResult` to `ActionResult<Product>`. For more info, see [Controller action return types](/aspnet/core/web-api/action-return-types).
+* Changes the `GetProduct` action's return type from `IHttpActionResult` to `ActionResult<Product>`. For more info, see [Controller action return types](../../../web-api/action-return-types.md).
 * Simplifies the `GetProduct` action's `return` statement to the following statement:
 
     ```csharp
@@ -146,11 +144,11 @@ The preceding highlighted code changes the following, to migrate to ASP.NET Core
 
 ## Routing
 
-ASP.NET Core provides a minimal hosting model in which the endpoint routing middleware wraps the entire middleware pipeline, therefore routes can be added directly to the <xref:Microsoft.AspNetCore.Builder.WebApplication> without an explicit call to <xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseEndpoints%2A> or <xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting%2A> to register routes.
+ASP.NET Core provides a minimal hosting model in which the endpoint routing middleware wraps the entire middleware pipeline, therefore routes can be added directly to the <xref:Microsoft.AspNetCore.Builder.WebApplication> without an explicit call to <xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseEndpoints*> or <xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting*> to register routes.
 
 `UseRouting` can still be used to specify where route matching happens, but `UseRouting` doesn't need to be explicitly called if routes should be matched at the beginning of the middleware pipeline.
 
-[!code-csharp[](webapi/sample/6.x/ProductsCore/Program.cs?highlight=15)]
+[!code-csharp[](webapi/samples/6.x/ProductsCore/Program.cs?highlight=15)]
 
 **Note:** Routes added directly to the <xref:Microsoft.AspNetCore.Builder.WebApplication> execute at the ***end*** of the pipeline.
 
@@ -158,12 +156,12 @@ ASP.NET Core provides a minimal hosting model in which the endpoint routing midd
 
 The migrated `ProductsController` contains the following highlighted attributes:
 
-[!code-csharp[](webapi/sample/6.x/ProductsCore/Controllers/ProductsController.cs?highlight=6,7,26,32)]
+[!code-csharp[](webapi/samples/6.x/ProductsCore/Controllers/ProductsController.cs?highlight=6,7,26,32)]
 
-* The [`[Route]`](xref:Microsoft.AspNetCore.Mvc.RouteAttribute) attribute [configures the controller's attribute routing](xref:fundamentals/routing) pattern.
+* The [`[Route]`](xref:Microsoft.AspNetCore.Mvc.RouteAttribute) attribute [configures the controller's attribute routing](../../../fundamentals/routing.md) pattern.
 * The [`[ApiController]`](xref:Microsoft.AspNetCore.Mvc.ApiControllerAttribute) attribute makes attribute routing a requirement for all actions in this controller.
 
-* [Attribute routing supports tokens](xref:mvc/controllers/routing#token-replacement-in-route-templates-controller-action-area), such as `[controller]` and `[action]`. At runtime, each token is replaced with the name of the controller or action, respectively, to which the attribute has been applied. The tokens:
+* [Attribute routing supports tokens](../../../mvc/controllers/routing.md#token-replacement-in-route-templates-controller-action-area), such as `[controller]` and `[action]`. At runtime, each token is replaced with the name of the controller or action, respectively, to which the attribute has been applied. The tokens:
 
   * Reduces or eliminates the need to use hard coded strings for the route.
   * Ensure routes remain synchronized with the corresponding controllers and actions when automatic rename refactorings are applied.
@@ -175,136 +173,10 @@ The migrated `ProductsController` contains the following highlighted attributes:
 
 Run the migrated project, and browse to `/api/products`.  For example: https://localhost:`<port>`/api/products. A full list of three products appears. Browse to `/api/products/1`. The first product appears.
 
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/migration/) ([how to download](xref:fundamentals/index#how-to-download-a-sample))
+[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/1f1f858829b6e63555546c1e30e5d7f3b9b57e47/aspnetcore/migration/) ([how to download](../../../fundamentals/index.md#how-to-download-a-sample))
 
 ## Additional resources
 
-* <xref:web-api/index>
-* <xref:web-api/action-return-types>
-* <xref:mvc/compatibility-version>
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-This article demonstrates the steps required to migrate from ASP.NET 4.x Web API to ASP.NET Core MVC.
-
-## Prerequisites
-
-[!INCLUDE [prerequisites](../../../includes/net-core-prereqs-vs-3.1.md)]
-
-## Review ASP.NET 4.x Web API project
-
-This article uses the *ProductsApp* project created in [Getting Started with ASP.NET Web API 2](/aspnet/web-api/overview/getting-started-with-aspnet-web-api/tutorial-your-first-web-api). In that project, a basic ASP.NET 4.x Web API project is configured as follows.
-
-In `Global.asax.cs`, a call is made to `WebApiConfig.Register`:
-
-[!code-csharp[](webapi/sample/3.x/ProductsApp/Global.asax.cs?highlight=14)]
-
-The `WebApiConfig` class is found in the *App_Start* folder and has a static `Register` method:
-
-[!code-csharp[](webapi/sample/3.x/ProductsApp/App_Start/WebApiConfig.cs)]
-
-The preceding class:
-
-* Configures [attribute routing](/aspnet/web-api/overview/web-api-routing-and-actions/attribute-routing-in-web-api-2), although it's not actually being used.
-* Configures the routing table.
-The sample code expects URLs to match the format `/api/{controller}/{id}`, with `{id}` being optional.
-
-The following sections demonstrate migration of the Web API project to ASP.NET Core MVC.
-
-## Create the destination project
-
-Create a new blank solution in Visual Studio and add the ASP.NET 4.x Web API project to migrate:
-
-1. From the **File** menu, select **New** > **Project**.
-1. Select the **Blank Solution** template and select **Next**.
-1. Name the solution *WebAPIMigration*. Select **Create**.
-1. Add the existing *ProductsApp* project to the solution.
-
-Add a new API project to migrate to:
-
-1. Add a new **ASP.NET Core Web Application** project to the solution.
-1. In the **Configure your new project** dialog, Name the project *ProductsCore*, and select **Create**.
-1. In the **Create a new ASP.NET Core Web Application** dialog, confirm that **.NET Core** and **ASP.NET Core 3.1** are selected. Select the **API** project template, and select **Create**.
-1. Remove the `WeatherForecast.cs` and `Controllers/WeatherForecastController.cs` example files from the new *ProductsCore* project.
-
-The solution now contains two projects. The following sections explain migrating the *ProductsApp* project's contents to the *ProductsCore* project.
-
-## Migrate configuration
-
-ASP.NET Core doesn't use the *App_Start* folder or the *Global.asax* file. Additionally, the *web.config* file is added at publish time.
-
-The `Startup` class:
-
-* Replaces *Global.asax*.
-* Handles all app startup tasks.
-
-For more information, see <xref:fundamentals/startup>.
-
-## Migrate models and controllers
-
-The following code shows the `ProductsController` to be updated for ASP.NET Core:
-
-[!code-csharp[](webapi/sample/3.x/ProductsApp/Controllers/ProductsController.cs)]
-
-Update the `ProductsController` for ASP.NET Core:
-
-1. Copy `Controllers/ProductsController.cs` and the *Models* folder from the original project to the new one.
-1. Change the copied files' root namespace to `ProductsCore`.
-1. Update the `using ProductsApp.Models;` statement to `using ProductsCore.Models;`.
-
-The following components don't exist in ASP.NET Core:
-
-* `ApiController` class
-* `System.Web.Http` namespace
-* `IHttpActionResult` interface
-
-Make the following changes:
-
-1. Change `ApiController` to <xref:Microsoft.AspNetCore.Mvc.ControllerBase>. Add `using Microsoft.AspNetCore.Mvc;` to resolve the `ControllerBase` reference.
-1. Delete `using System.Web.Http;`.
-1. Change the `GetProduct` action's return type from `IHttpActionResult` to `ActionResult<Product>`.
-1. Simplify the `GetProduct` action's `return` statement to the following:
-
-    ```csharp
-    return product;
-    ```
-
-## Configure routing
-
-The ASP.NET Core *API* project template includes endpoint routing configuration in the generated code.
-
-The following <xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting%2A> and <xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseEndpoints%2A> calls:
-
-* Register route matching and endpoint execution in the [middleware](xref:fundamentals/middleware/index) pipeline.
-* Replace the *ProductsApp* project's `App_Start/WebApiConfig.cs` file.
-
-[!code-csharp[](webapi/sample/3.x/ProductsCore/Startup.cs?name=snippet_Configure&highlight=10,14)]
-
-Configure routing as follows:
-
-1. Mark the `ProductsController` class with the following attributes:
-
-    ```csharp
-    [Route("api/[controller]")]
-    [ApiController]
-    ```
-
-    The preceding [`[Route]`](xref:Microsoft.AspNetCore.Mvc.RouteAttribute) attribute configures the controller's attribute routing pattern. The [`[ApiController]`](xref:Microsoft.AspNetCore.Mvc.ApiControllerAttribute) attribute makes attribute routing a requirement for all actions in this controller.
-
-    Attribute routing supports tokens, such as `[controller]` and `[action]`. At runtime, each token is replaced with the name of the controller or action, respectively, to which the attribute has been applied. The tokens:
-    * Reduce the number of magic strings in the project.
-    * Ensure routes remain synchronized with the corresponding controllers and actions when automatic rename refactorings are applied.
-1. Enable HTTP Get requests to the `ProductsController` actions:
-    * Apply the [`[HttpGet]`](xref:Microsoft.AspNetCore.Mvc.HttpGetAttribute) attribute to the `GetAllProducts` action.
-    * Apply the `[HttpGet("{id}")]` attribute to the `GetProduct` action.
-
-Run the migrated project, and browse to `/api/products`. A full list of three products appears. Browse to `/api/products/1`. The first product appears.
-
-## Additional resources
-
-* <xref:web-api/index>
-* <xref:web-api/action-return-types>
-* <xref:mvc/compatibility-version>
-:::moniker-end
-
+* [Create web APIs with ASP.NET Core](../../../web-api/index.md)
+* [Controller action return types in ASP.NET Core web API](../../../web-api/action-return-types.md)
+* [Compatibility version for ASP.NET Core MVC](../../../mvc/compatibility-version.md)

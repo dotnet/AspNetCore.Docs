@@ -1,21 +1,19 @@
 ---
 title: ASP.NET Core SignalR Java client
-author: mikaelm12
+ai-usage: ai-assisted
 description: Learn how to use the ASP.NET Core SignalR Java client.
-monikerRange: '>= aspnetcore-2.2'
-ms.author: wpickett
-ms.date: 11/12/2019
-uid: signalr/java-client
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 10/02/2026
 ---
 # ASP.NET Core SignalR Java client
 
 By [Mikael Mengistu](https://twitter.com/MikaelM_12)
 
-The Java client enables connecting to an ASP.NET Core SignalR server from Java code, including Android apps. Like the [JavaScript client](xref:signalr/javascript-client) and the [.NET client](xref:signalr/dotnet-client), the Java client enables you to receive and send messages to a hub in real time. The Java client is available in ASP.NET Core 2.2 or later.
+The Java client enables connecting to an ASP.NET Core SignalR server from Java code, including Android apps. Like the [JavaScript client](javascript-client.md) and the [.NET client](dotnet-client.md), the Java client enables you to receive and send messages to a hub in real time. The Java client is available in ASP.NET Core 2.2 or later.
 
 The sample Java console app referenced in this article uses the SignalR Java client.
 
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/signalr/java-client/sample) ([how to download](xref:fundamentals/index#how-to-download-a-sample))
+[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/signalr/java-client/samples) ([how to download](../fundamentals/index.md#how-to-download-a-sample))
 
 ## Install the SignalR Java client package
 
@@ -29,28 +27,28 @@ implementation 'com.microsoft.signalr:signalr:7.0.0'
 
 If using Maven, add the following lines inside the `<dependencies>` element of your `pom.xml` file:
 
-[!code-xml[pom.xml dependency element](java-client/sample/pom.xml?name=snippet_dependencyElement)]
+[!code-xml[pom.xml dependency element](java-client/samples/pom.xml?name=snippet_dependencyElement)]
 
 ## Connect to a hub
 
 To establish a `HubConnection`, the `HubConnectionBuilder` should be used. The hub URL and log level can be configured while building a connection. Configure any required options by calling any of the `HubConnectionBuilder` methods before `build`. Start the connection with `start`.
 
-[!code-java[Build hub connection](java-client/sample/src/main/java/Chat.java?range=16-17)]
+[!code-java[Build hub connection](java-client/samples/src/main/java/Chat.java?range=16-17)]
 
 ## Call hub methods from client
 
 A call to `send` invokes a hub method. Pass the hub method name and any arguments defined in the hub method to `send`.
 
-[!code-java[send method](java-client/sample/src/main/java/Chat.java?range=28)]
+[!code-java[send method](java-client/samples/src/main/java/Chat.java?range=28)]
 
 > [!NOTE]
-> Calling hub methods from a client is only supported when using the Azure SignalR Service in *Default* mode. For more information, see [Frequently Asked Questions (azure-signalr GitHub repository)](https://github.com/Azure/azure-signalr/blob/dev/docs/faq.md#what-is-the-meaning-of-service-mode-defaultserverlessclassic-how-can-i-choose).
+> Calling hub methods from a client is only supported when using the Azure SignalR Service in [*Default* mode](/azure/azure-signalr/concept-service-mode#default-mode).
 
 ## Call client methods from hub
 
 Use `hubConnection.on` to define methods on the client that the hub can call. Define the methods after building but before starting the connection.
 
-[!code-java[Define client methods](java-client/sample/src/main/java/Chat.java?range=19-21)]
+[!code-java[Define client methods](java-client/samples/src/main/java/Chat.java?range=19-21)]
 
 ## Add logging
 
@@ -72,10 +70,11 @@ This can safely be ignored.
 
 ## Android development notes
 
-With regards to Android SDK compatibility for the SignalR client features, consider the following items when specifying your target Android SDK version:
+With regard to Android SDK compatibility for the SignalR client features, consider the following items when specifying your target Android SDK version:
 
-* The SignalR Java Client will run on Android API Level 16 or later.
-* Connecting through the Azure SignalR Service will require Android API Level 20 or later because the [Azure SignalR Service](/azure/azure-signalr/signalr-overview) requires TLS 1.2 and doesn't support SHA-1-based cipher suites. Android [added support for SHA-256 (and above) cipher suites](https://developer.android.com/reference/javax/net/ssl/SSLSocket) in API Level 20.
+* The SignalR Java client runs on Android API Level 16 or later.
+* Connecting through the Azure SignalR Service requires Android API Level 20 or later because the [Azure SignalR Service](/azure/azure-signalr/signalr-overview) requires TLS 1.2 and doesn't support SHA-1-based cipher suites. Android [added support for SHA-256 (and above) cipher suites](https://developer.android.com/reference/javax/net/ssl/SSLSocket) in API Level 20.
+* When using [MessagePack](messagepackhubprotocol.md) for the Java client, see [MessagePack considerations: Android device support](messagepackhubprotocol.md#android-device-support).
 
 ## Configure bearer token authentication
 
@@ -89,7 +88,6 @@ HubConnection hubConnection = HubConnectionBuilder.create("YOUR HUB URL HERE")
     })).build();
 ```
 
-:::moniker range=">= aspnetcore-5.0"
 
 ### Passing Class information in Java
 
@@ -112,35 +110,19 @@ hubConnection.<String, Foo<String>>on("func", (param1, param2) ->{
 
 This convention is necessary because we can not retrieve complete information about complex types with the `Object.getClass` method due to type erasure in Java. For example, calling `getClass` on an `ArrayList<String>` would not return `Class<ArrayList<String>>`, but rather `Class<ArrayList>`, which does not give the deserializer enough information to correctly deserialize an incoming message. The same is true for custom objects.
 
-:::moniker-end
 
 ## Known limitations
 
-:::moniker range=">= aspnetcore-5.0"
 
 * Transport fallback and the Server Sent Events transport aren't supported.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-3.0 < aspnetcore-5.0"
 
-* Transport fallback and the Server Sent Events transport aren't supported.
-* Only the JSON protocol is supported.
 
-:::moniker-end
-
-:::moniker range="< aspnetcore-3.0"
-
-* Only the JSON protocol is supported.
-* Only the WebSockets transport is supported.
-* Streaming isn't supported yet.
-
-:::moniker-end
-
-## Additional resources
+## Related content
 
 * [Java API reference](/java/api/com.microsoft.signalr?view=aspnet-signalr-java&preserve-view=true)
-* <xref:signalr/hubs>
-* <xref:signalr/javascript-client>
-* <xref:signalr/publish-to-azure-web-app>
+* [Use hubs in ASP.NET Core SignalR](hubs.md)
+* [ASP.NET Core SignalR JavaScript client](javascript-client.md)
+* [Publish an ASP.NET Core SignalR app to Azure App Service](publish-to-azure-web-app.md)
 * [Azure SignalR Service serverless documentation](/azure/azure-signalr/signalr-concept-serverless-development-config)

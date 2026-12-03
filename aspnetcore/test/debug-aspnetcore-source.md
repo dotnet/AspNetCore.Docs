@@ -1,11 +1,8 @@
 ---
 title: Debug .NET and ASP.NET Core source code with Visual Studio
-author: wadepickett
 description: Debug .NET and ASP.NET Core source code with Visual Studio
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 3/5/2022
-uid: test/debug-aspnetcore-source
 ---
 # Debug .NET and ASP.NET Core source code with Visual Studio
 
@@ -44,10 +41,10 @@ If you have debugged an app before with the previous version of .NET, delete the
 * [Debugging .NET Core on Unix over SSH](https://devblogs.microsoft.com/devops/debugging-net-core-on-unix-over-ssh/)
 * [Debugging ASP Core on Linux with Visual Studio 2017](https://devblogs.microsoft.com/premier-developer/debugging-asp-core-on-linux-with-visual-studio-2017/)
 
-## Additional resources
+## Related content
 
 * [JIT Optimization and Debugging](/visualstudio/debugger/jit-optimization-and-debugging)
 * [Limitations of the 'Suppress JIT optimization' option](/visualstudio/debugger/jit-optimization-and-debugging#limitations-of-the-suppress-jit-optimization-option) To set `COMPlus_ReadyToRun` to `0`
-* <xref:test/hot-reload>
+* [.NET Hot Reload support for ASP.NET Core](hot-reload.md)
 * [Test Execution with Hot Reload](/visualstudio/test/test-execution-with-hot-reload)
-* <xref:blazor/debug>
+* [Debug ASP.NET Core Blazor apps](../blazor/debug.md)

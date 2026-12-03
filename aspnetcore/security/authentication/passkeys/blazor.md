@@ -1,11 +1,9 @@
 ---
 title: Implement passkeys in ASP.NET Core Blazor Web Apps
-author: guardrex
+ai-usage: ai-assisted
 description: Learn how to implement passkeys authentication in ASP.NET Core Blazor Web Apps.
-ms.author: wpickett
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/30/2025
-uid: security/authentication/passkeys/blazor
+ms.date: 09/01/2026
 zone_pivot_groups: implementation
 ---
 # Implement passkeys in ASP.NET Core Blazor Web Apps
@@ -14,9 +12,9 @@ zone_pivot_groups: implementation
                    locations for links in this article are
                    still correct for release -->
 
-This guide explains how to implement [passkey support](xref:security/authentication/passkeys/index) for a new or existing Blazor Web App with ASP.NET Core Identity.
+This guide explains how to implement [passkey support](index.md) for a new or existing Blazor Web App with ASP.NET Core Identity.
 
-For an overview of passkeys and general configuration guidance, see <xref:security/authentication/passkeys/index>.
+For an overview of passkeys and general configuration guidance, see [Enable Web Authentication API (WebAuthn) passkeys](index.md).
 
 :::zone pivot="new-development"
 
@@ -114,18 +112,18 @@ dotnet watch
 
 :::zone pivot="existing-app"
 
-The following guidance relies upon an app that was created with **Individual Accounts** for the app's **Authentication type** or [scaffolding Identity into an existing app](xref:security/authentication/scaffold-identity#scaffold-identity-into-a-blazor-project).
+The following guidance relies upon an app that was created with **Individual Accounts** for the app's **Authentication type** or [scaffolding Identity into an existing app](../scaffold-identity.md#scaffold-identity-into-a-blazor-project).
 
 ## Prerequisites
 
 * An existing Blazor Web App (.NET 10 or later) with ASP.NET Core Identity
 * [.NET SDK](https://dotnet.microsoft.com/download) (.NET 10 or later)
 
-For migration guidance, see <xref:migration/index>.
+For migration guidance, see [Migrate an ASP.NET Core app](../../../migration/index.md).
 
 ## Reference source guidance
 
-The links in this article to .NET reference source load the repository's default branch, which represents the current development for the next release of .NET. To select a tag for a specific release, use the **Switch branches or tags** dropdown list. For more information, see [How to select a version tag of ASP.NET Core source code (dotnet/AspNetCore.Docs #26205)](https://github.com/dotnet/AspNetCore.Docs/discussions/26205).
+The links in this article to .NET reference source load the repository's default branch, which represents the current development for the next release of .NET. To select a tag for a specific release, use the **Switch branches or tags** dropdown list.
 
 ## Update Identity schema version
 
@@ -189,7 +187,14 @@ dotnet ef database update
 Add the following model classes to the project in the `Components/Account` folder and update the `BlazorWebCSharp._1.Components.Account` namespace to match the app (for example: `Contoso.Components.Account`):
 
 * [`Components/Account/PasskeyInputModel.cs`](https://github.com/dotnet/aspnetcore/blob/main/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp/BlazorWebCSharp.1/Components/Account/PasskeyInputModel.cs): Holds the JSON passkey credential for passkey sign-in operations (`Login` component) and adding passkeys (`Passkeys` component).
+
 * [`Components/Account/PasskeyOperation.cs`](https://github.com/dotnet/aspnetcore/blob/main/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp/BlazorWebCSharp.1/Components/Account/PasskeyOperation.cs): Defines the authentication action to be performed (`PassKeySubmit` component), either registering a new passkey (`Create`/0) or authenticating with an existing passkey (`Request`/1).
+
+:::moniker range=">= aspnetcore-11.0"
+
+* [`Components/Account/PasskeyAuthenticators.cs`](https://github.com/dotnet/aspnetcore/blob/main/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp/BlazorWebCSharp.1/Components/Account/PasskeyAuthenticators.cs): Maps Authenticator Attestation GUIDs (AAGUIDs) to friendly display names, so a new passkey from a known authenticator is named automatically instead of prompting the user.
+
+:::moniker-end
 
 ## Create the `PasskeySubmit` component
 
@@ -207,25 +212,13 @@ Add the following JavaScript file to handle WebAuthn API interactions:
 
 Update the `IdentityComponentsEndpointRouteBuilderExtensions.cs` file (or create the file if it doesn't exist and call `MapAdditionalIdentityEndpoints` in the [`Program` file](https://github.com/dotnet/aspnetcore/blob/main/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp/BlazorWebCSharp.1/Program.cs#L129-L130)) to include the passkey-specific endpoints:
 
-[`/PasskeyCreationOptions` and `/PasskeyRequestOptions` endpoints](https://github.com/dotnet/aspnetcore/blob/main/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp/BlazorWebCSharp.1/Components/Account/IdentityComponentsEndpointRouteBuilderExtensions.cs#L53-L90)
+[`/PasskeyCreationOptions` and `/PasskeyRequestOptions` endpoints](https://github.com/dotnet/aspnetcore/blob/main/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp/BlazorWebCSharp.1/Components/Account/IdentityComponentsEndpointRouteBuilderExtensions.cs#L80-L132)
 
 ## Update the Login page
 
 Replace the existing `Login` component with the following component and update the `BlazorWebCSharp._1.Data` namespace to match the app (for example: `Contoso.Components.Account.Data`):
 
 [`Components/Account/Pages/Login.razor`](https://github.com/dotnet/aspnetcore/blob/main/src/ProjectTemplates/Web.ProjectTemplates/content/BlazorWeb-CSharp/BlazorWebCSharp.1/Components/Account/Pages/Login.razor)
-
-## Add a redirect method to the `IdentityRedirectManager` class
-
-Add the following method to the `IdentityRedirectManager` class in `Components/Account/IdentityRedirectManager.cs`:
-
-```csharp
-public void RedirectToInvalidUser(
-    UserManager<ApplicationUser> userManager, HttpContext context) =>
-        RedirectToWithStatus("Account/InvalidUser",
-            $"Error: Unable to load user with ID '{userManager.GetUserId(context.User)}'.",
-            context);
-```
 
 ## Create passkey management pages for adding and renaming passkeys
 
@@ -241,7 +234,7 @@ Add the following `RenamePasskey` component for renaming passkeys and update the
 
 Add a link to the passkey management page in the app's `ManageNavMenu` component.
 
-In `Components/Account/Shared/ManageNavMenu.razor`, add the following [`NavLink` component](xref:blazor/fundamentals/navigation#navlink-component) for the `Passkeys` component:
+In `Components/Account/Shared/ManageNavMenu.razor`, add the following [`NavLink` component](../../../blazor/fundamentals/navigation.md#navlink-component) for the `Passkeys` component:
 
 ```razor
 <li class="nav-item">
@@ -251,16 +244,16 @@ In `Components/Account/Shared/ManageNavMenu.razor`, add the following [`NavLink`
 
 ## Include the JavaScript file
 
-In the `App` component (`Components/App.razor`), locate the [Blazor script](xref:blazor/project-structure#location-of-the-blazor-script) tag:
+In the `App` component (`Components/App.razor`), locate the [Blazor script](../../../blazor/project-structure.md#location-of-the-blazor-script) tag:
 
 ```razor
-<script src="_framework/blazor.web.js"></script>
+<script src="@Assets["_framework/blazor.web.js"]"></script>
 ```
 
 Immediately after the Blazor script tag, add a reference to the `PasskeySubmit` JavaScript module:
 
 ```razor
-<script src="Components/Account/Shared/PasskeySubmit.razor.js" type="module"></script>
+<script src="@Assets["Components/Account/Shared/PasskeySubmit.razor.js"]" type="module"></script>
 ```
 
 :::zone-end
@@ -282,7 +275,7 @@ After a passkey is registered:
 1. Sign out of the app.
 1. On the login page, enter your email address.
 1. Select **Log in with a passkey**.
-4. Follow the browser's prompts to authenticate with your passkey.
+1. Follow the browser's prompts to authenticate with your passkey.
 1. Navigate to `Account/Manage/Passkeys` to add, rename, or delete passkeys.
 1. If the passkey supports passkey autofill (conditional UI) for login, test the passkey autofill feature by selecting the email input field when you have saved passkeys.
 
@@ -292,9 +285,9 @@ Some password managers don't implement the [`PublicKeyCredential.toJSON` method]
 
 > :::no-loc text="Error: Could not add a passkey: Illegal invocation":::
 
-For guidance on mitigating this error, see <xref:security/authentication/passkeys/index#mitigate-publickeycredentialtojson-error-typeerror-illegal-invocation>.
+For guidance on mitigating this error, see [Enable Web Authentication API (WebAuthn) passkeys](index.md#mitigate-publickeycredentialtojson-error-typeerror-illegal-invocation).
 
-## Additional resources
+## Related content
 
 * [Web Authentication API (MDN documentation)](https://developer.mozilla.org/docs/Web/API/Web_Authentication_API)
 * [Get started with phishing-resistant passwordless authentication deployment in Microsoft Entra ID](/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication)

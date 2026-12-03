@@ -1,26 +1,19 @@
 ---
 title: "Tutorial: Create a Minimal API with ASP.NET Core"
-author: wadepickett
 description: Create a Minimal API with ASP.NET Core using Visual Studio or Visual Studio Code. This tutorial covers GET, POST, PUT, PATCH, and DELETE endpoints for a to-do app.
 ai-usage: ai-assisted
-ms.author: wpickett
-ms.reviewer: wpickett
 ms.date: 06/28/2026
-monikerRange: '>= aspnetcore-6.0'
-uid: tutorials/min-web-api
+monikerRange: '>= aspnetcore-10.0'
 ---
 
 # Tutorial: Create a Minimal API with ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
-
 By [Wade Pickett](https://github.com/wadepickett) and [Tom Dykstra](https://github.com/tdykstra)
 
-:::moniker range=">= aspnetcore-10.0"
 
 Minimal APIs are designed to create HTTP APIs with minimal dependencies. They're ideal for microservices and apps that want to include only the minimum files, features, and dependencies in ASP.NET Core.
 
-This tutorial teaches the basics of building a Minimal API with ASP.NET Core. Another approach to creating APIs in ASP.NET Core is to use controllers. For help with choosing between Minimal APIs and controller-based APIs, see <xref:fundamentals/apis>. For a tutorial on creating an API project based on [controllers](xref:web-api/index) that contains more features, see [Create a web API](xref:tutorials/first-web-api).
+This tutorial teaches the basics of building a Minimal API with ASP.NET Core. Another approach to creating APIs in ASP.NET Core is to use controllers. For help with choosing between Minimal APIs and controller-based APIs, see [APIs overview](../fundamentals/apis.md). For a tutorial on creating an API project based on [controllers](../web-api/index.md) that contains more features, see [Create a web API](first-web-api.md).
 
 ## Overview
 
@@ -126,7 +119,7 @@ Add NuGet packages to support the database used in this tutorial.
 
 ---
 
-<a name="model-db-classes"></a> 
+<a name="model-db-classes"></a>
 
 ## The model and database context classes
 
@@ -166,7 +159,7 @@ The pasted code also includes `using Scalar.AspNetCore;` and `app.MapScalarApiRe
 
 The OpenAPI lines that the template adds (`builder.Services.AddOpenApi()` and `app.MapOpenApi()`) stay in place. They now describe the Todo endpoints instead of the sample weather endpoint.
 
-The following highlighted code registers the app's services in the [dependency injection (DI)](xref:fundamentals/dependency-injection) container: the database context (`AddDbContext`) and the OpenAPI document generator (`AddOpenApi`):
+The following highlighted code registers the app's services in the [dependency injection (DI)](../fundamentals/dependency-injection.md) container: the database context (`AddDbContext`) and the OpenAPI document generator (`AddOpenApi`):
 
 # [Visual Studio](#tab/visual-studio)
 
@@ -182,11 +175,11 @@ The DI container provides access to the database context and other services.
 
 # [Visual Studio](#tab/visual-studio)
 
-This tutorial uses [Endpoints Explorer and .http files](xref:test/http-files#use-endpoints-explorer) to test the API.
+This tutorial uses [Endpoints Explorer and .http files](../test/http-files.md#use-endpoints-explorer) to test the API.
 
 # [Visual Studio Code](#tab/visual-studio-code)
 
-<a name="add-a-browser-ui-to-view-the-openapi-document"></a> 
+<a name="add-a-browser-ui-to-view-the-openapi-document"></a>
 
 ### Add a browser UI to view the OpenAPI document
 
@@ -231,7 +224,7 @@ The following code in `Program.cs` creates an HTTP POST endpoint `/todoitems` th
 
 # [Visual Studio](#tab/visual-studio)
 
-* Press <kbd>Ctrl</kbd>+<kbd>F5</kbd> to run the app without debugging. Visual Studio launches the [Kestrel web server](xref:fundamentals/servers/kestrel) and trusts the development certificate if needed.
+* Press <kbd>Ctrl</kbd>+<kbd>F5</kbd> to run the app without debugging. Visual Studio launches the [Kestrel web server](../fundamentals/servers/kestrel.md) and trusts the development certificate if needed.
 
 [!INCLUDE[](~/includes/trustCertVS26.md)]
 
@@ -260,26 +253,26 @@ Use the POST endpoint to add data to the app.
 
 ```
   Content-Type: application/json
-  
+
   {
     "name":"walk dog",
     "isComplete":true
   }
 ```
-  
+
   The preceding code adds a Content-Type header and a JSON request body. The TodoApi.http file should now look like the following example, but with your port number:
-  
+
 ```http
   @TodoApi_HostAddress = https://localhost:7057
-  
+
   POST {{TodoApi_HostAddress}}/todoitems
   Content-Type: application/json
-  
+
   {
     "name":"walk dog",
     "isComplete":true
   }
-  
+
   ###
 ```
 
@@ -406,7 +399,7 @@ Test the app by calling the `GET` endpoints from a browser or by using **Endpoin
     "secret": null
   }
 ```
-  
+
 # [Visual Studio Code](#tab/visual-studio-code)
 
 Test the app by calling the endpoints from a browser or the Scalar UI.
@@ -455,7 +448,7 @@ ASP.NET Core automatically serializes the object to [JSON](https://www.json.org)
 
 The return types can represent a wide range of HTTP status codes. For example, `GET /todoitems/{id}` can return two different status values:
 
-* If no item matches the requested ID, the method returns a [404 status](https://developer.mozilla.org/docs/Web/HTTP/Status/404) <xref:Microsoft.AspNetCore.Mvc.ControllerBase.NotFound%2A> error code.
+* If no item matches the requested ID, the method returns a [404 status](https://developer.mozilla.org/docs/Web/HTTP/Status/404) <xref:Microsoft.AspNetCore.Mvc.ControllerBase.NotFound*> error code.
 * Otherwise, the method returns 200 with a JSON response body. Returning `item` results in an HTTP 200 response.
 
 ## Examine the PUT endpoint
@@ -509,7 +502,7 @@ Update the Todo item that has `Id = 1` and set its name to `"feed fish"`.
   The preceding code adds a Content-Type header and a JSON request body.
 
 * Select the **Send request** link that is above the new PUT request line.
-  
+
 # [Visual Studio Code](#tab/visual-studio-code)
 
 Use the Scalar UI to send a PUT request:
@@ -575,7 +568,7 @@ The `TodoPatchDto` class uses nullable properties (`string?` and `bool?`) to dis
 This method is similar to the `MapPut` method, but it uses HTTP PATCH and only updates the fields provided in the request. A successful response returns [204 (No Content)](https://www.rfc-editor.org/rfc/rfc9110#status.204).
 
 > [!NOTE]
-> PATCH operations allow partial updates to resources. For more advanced partial updates using JSON Patch documents, see <xref:web-api/jsonpatch>.
+> PATCH operations allow partial updates to resources. For more advanced partial updates using JSON Patch documents, see [JsonPatch in ASP.NET Core web API](../web-api/jsonpatch.md).
 
 ## Test the PATCH endpoint
 
@@ -621,7 +614,7 @@ Update only the `name` property of the Todo item that has `Id = 1` and set its n
   The preceding code adds a Content-Type header and a JSON request body with only the field to update.
 
 * Select the **Send request** link that is above the new PATCH request line.
-  
+
 # [Visual Studio Code](#tab/visual-studio-code)
 
 Use the Scalar UI to send a PATCH request:
@@ -677,7 +670,7 @@ Your `Program.cs` file includes a single DELETE endpoint, defined with `MapDelet
 ```
 
 * Select the **Send request** link for the DELETE request.
-  
+
 # [Visual Studio Code](#tab/visual-studio-code)
 
 Use the Scalar UI to send a DELETE request:
@@ -703,7 +696,7 @@ The DELETE request is sent to the app and the response is displayed in the **Res
 
 ---
 
-The `Program.cs` file you wrote repeats the `todoitems` URL prefix each time it sets up an endpoint. APIs often have groups of endpoints with a common URL prefix, and the <xref:Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapGroup%2A> method helps organize such groups. It reduces repetitive code and allows you to customize entire groups of endpoints with a single call to methods like <xref:Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization%2A> and <xref:Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata%2A>.
+The `Program.cs` file you wrote repeats the `todoitems` URL prefix each time it sets up an endpoint. APIs often have groups of endpoints with a common URL prefix, and the <xref:Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapGroup*> method helps organize such groups. It reduces repetitive code and allows you to customize entire groups of endpoints with a single call to methods like <xref:Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization*> and <xref:Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata*>.
 
 * Replace the contents of `Program.cs` with the following code:
 
@@ -729,7 +722,7 @@ The preceding code has the following changes:
 
 The next steps modify the `Program.cs` file, so stop the app before making these changes. Leave the scalar page in the browser running.
 
-Returning <xref:Microsoft.AspNetCore.Http.TypedResults> rather than <xref:Microsoft.AspNetCore.Http.Results> has several advantages, including testability and automatically returning the response type metadata for OpenAPI to describe the endpoint. For more information, see [`TypedResults` versus `Results`](xref:fundamentals/minimal-apis/responses#typedresults-versus-results).
+Returning <xref:Microsoft.AspNetCore.Http.TypedResults> rather than <xref:Microsoft.AspNetCore.Http.Results> has several advantages, including testability and automatically returning the response type metadata for OpenAPI to describe the endpoint. For more information, see [`TypedResults` versus `Results`](../fundamentals/minimal-apis/responses.md#typedresults-versus-results).
 
 * The `Map<HttpVerb>` methods can call route handler methods instead of using lambdas. To see an example, update *Program.cs* with the following code:
 
@@ -755,7 +748,7 @@ Unit tests can call these methods and test that they return the correct type. Fo
 
 :::code language="csharp" source="~/tutorials/min-web-api/samples/10.x/TodoApi_VS_EndpointExplorer/Program.cs" id="snippet_typed_getalltodos":::
 
-Unit test code can verify that an object of type [Ok\<Todo[]>](xref:Microsoft.AspNetCore.Http.HttpResults.Ok%601.Value) is returned from the handler method. For example:
+Unit test code can verify that an object of type [Ok\<Todo[]>](xref:Microsoft.AspNetCore.Http.HttpResults.Ok`1.Value) is returned from the handler method. For example:
 
 ```csharp
 public async Task GetAllTodos_ReturnsOkOfTodosResult()
@@ -810,23 +803,17 @@ This app needs to hide the `Secret` field, but an administrative app could choos
 
 ## Troubleshooting with the completed sample
 
-If you run into a problem you can't resolve, compare your code to the completed project. [View or download completed project](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/tutorials/min-web-api/samples) ([how to download](xref:fundamentals/index#how-to-download-a-sample)).
+If you run into a problem you can't resolve, compare your code to the completed project. [View or download completed project](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/tutorials/min-web-api/samples) ([how to download](../fundamentals/index.md#how-to-download-a-sample)).
 
 ## Next steps
 
-* [Configure JSON serialization options](xref:fundamentals/minimal-apis/responses#configure-json-serialization-options).
-* Handle errors and exceptions: The [developer exception page](xref:fundamentals/error-handling-api#developer-exception-page) is enabled by default in the `Development` environment for Minimal API apps. For information about how to handle errors and exceptions, see [Handle errors in ASP.NET Core APIs](xref:fundamentals/error-handling-api).
+* [Configure JSON serialization options](../fundamentals/minimal-apis/responses.md#configure-json-serialization-options).
+* Handle errors and exceptions: The [developer exception page](../fundamentals/error-handling-api.md#developer-exception-page) is enabled by default in the `Development` environment for Minimal API apps. For information about how to handle errors and exceptions, see [Handle errors in ASP.NET Core APIs](../fundamentals/error-handling-api.md).
 * For an example of testing a Minimal API app, see [this GitHub sample](https://github.com/dotnet/AspNetCore.Docs.Samples/tree/main/fundamentals/minimal-apis/samples/MinApiTestsSample).
-* [OpenAPI support in Minimal APIs](xref:fundamentals/openapi/aspnetcore-openapi).
+* [OpenAPI support in Minimal APIs](../fundamentals/openapi/aspnetcore-openapi.md).
 * [Quickstart: Publish to Azure](/azure/app-service/quickstart-dotnetcore).
 * [Organizing ASP.NET Core Minimal APIs](https://www.tessferrandez.com/blog/2023/10/31/organizing-minimal-apis.html).
 
 ### Learn more
 
-See <xref:fundamentals/minimal-apis>
-
-:::moniker-end
-
-[!INCLUDE[](~/tutorials/min-web-api/includes/min-web-api-6-7.md)]
-[!INCLUDE[](~/tutorials/min-web-api/includes/min-web-api-8.md)]
-[!INCLUDE[](~/tutorials/min-web-api/includes/min-web-api-9.md)]
+See [Minimal APIs quick reference](../fundamentals/minimal-apis.md)

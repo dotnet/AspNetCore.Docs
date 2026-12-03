@@ -1,10 +1,8 @@
 ---
 title: Mobile development with ASP.NET Core
-author: tdykstra
 description: Find out about topics that pertain to mobile development with ASP.NET Core.
-ms.author: tdykstra
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
-uid: mobile/index
 ---
 # Mobile development with ASP.NET Core
 

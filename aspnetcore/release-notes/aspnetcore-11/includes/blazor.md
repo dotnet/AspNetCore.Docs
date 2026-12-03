@@ -1,26 +1,24 @@
 ### New `DisplayName` component and support for `[Display]` and `[DisplayName]` attributes
 
-<!-- UPDATE 11.0 - API cross-link 
+The <xref:Microsoft.AspNetCore.Components.Forms.DisplayName`1> component can be used to display property names from metadata attributes.
 
-<xref:Microsoft.AspNetCore.Components.Forms.DisplayName%601>
--->
-The `DisplayName` component can be used to display property names from metadata attributes:
-
-```csharp
-[Required, DisplayName("Production Date")]
-public DateTime ProductionDate { get; set; }
-```
-
-The [`[Display]` attribute](xref:System.ComponentModel.DataAnnotations.DisplayAttribute) on the model class property is supported:
+Use the [`[Display]` attribute](xref:System.ComponentModel.DataAnnotations.DisplayAttribute) on the model class property:
 
 ```csharp
 [Required, Display(Name = "Production Date")]
 public DateTime ProductionDate { get; set; }
 ```
 
-Of the two approaches, the `[Display]` attribute is recommended, which makes additional properties available. The `[Display]` attribute also enables assigning a resource type for localization. When both attributes are present, `[Display]` takes precedence over `[DisplayName]`. If neither attribute is present, the component falls back to the property name.
+The [`[DisplayName]` attribute](xref:System.ComponentModel.DisplayNameAttribute) is also supported:
 
-Use the `DisplayName` component in labels or table headers:
+```csharp
+[Required, DisplayName("Production Date")]
+public DateTime ProductionDate { get; set; }
+```
+
+The `[Display]` attribute is recommended, which makes additional properties available. The `[Display]` attribute also enables assigning a resource type for localization. When both attributes are present, `[Display]` takes precedence over the `[DisplayName]` attribute. If neither attribute is present, the component falls back to the property name.
+
+Use the <xref:Microsoft.AspNetCore.Components.Forms.DisplayName`1> component in labels or table headers:
 
 ```razor
 <label>
@@ -65,21 +63,21 @@ Blazor.start({
 });
 ```
 
-For more information, see <xref:blazor/fundamentals/startup?view=aspnetcore-11.0#startup-process-and-configuration>.
+For more information, see [ASP.NET Core Blazor startup](../../../blazor/fundamentals/startup.md?view=aspnetcore-11.0&preserve-view=true#startup-process-and-configuration).
 
 ### New `BasePath` component
 
-Blazor Web Apps can use the new `BasePath` component (`<BasePath />`) to render the app's app base path (`<base href>`) HTML tag automatically. For more information, see <xref:blazor/host-and-deploy/app-base-path?view=aspnetcore-11.0>.
+Blazor Web Apps can use the new `BasePath` component (`<BasePath />`) to render the app's app base path (`<base href>`) HTML tag automatically. For more information, see [ASP.NET Core Blazor app base path](../../../blazor/host-and-deploy/app-base-path.md?view=aspnetcore-11.0&preserve-view=true).
 
 ### Inline JS event handler removed from the `NavMenu` component
 
-The inline JS event handler that toggles the display of navigation links is no longer present in the `NavMenu` component of the Blazor Web App project template. Apps generated from the project template now use a [collocated JS module](xref:blazor/js-interop/javascript-location?view=aspnetcore-11.0#load-a-script-from-an-external-javascript-file-js-collocated-with-a-component) approach to show or hide the navigation bar on the rendered page. The new approach improves [Content Security Policy (CSP) compliance](xref:blazor/security/content-security-policy?view=aspnetcore-11.0) because it doesn't require the CSP to include an unsafe hash for the inline JS.
+The inline JS event handler that toggles the display of navigation links is no longer present in the `NavMenu` component of the Blazor Web App project template. Apps generated from the project template now use a [collocated JS module](../../../blazor/javascript-interoperability/location-of-javascript.md?view=aspnetcore-11.0&preserve-view=true#load-a-script-from-an-external-javascript-file-js-collocated-with-a-component) approach to show or hide the navigation bar on the rendered page. The new approach improves [Content Security Policy (CSP) compliance](../../../blazor/security/content-security-policy.md?view=aspnetcore-11.0&preserve-view=true) because it doesn't require the CSP to include an unsafe hash for the inline JS.
 
-To migrate an existing app to .NET 11, including adopting the new JS module approach for the navigation bar toggler, see <xref:migration/100-to-110>.
+To migrate an existing app to .NET 11, including adopting the new JS module approach for the navigation bar toggler, see [Migrate from ASP.NET Core in .NET 10 to ASP.NET Core in .NET 11](../../../migration/100-to-110.md).
 
 ### `NavigateTo` and `NavLink` support for relative navigation
 
-The new `RelativeToCurrentUri` parameter (default: `false`) for <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo%2A?displayProperty=nameWithType> and the [`NavLink` component](xref:blazor/fundamentals/routing?view=aspnetcore-11.0#navlink-component) allows you to navigate to URIs relative to the current page path rather than the app's base URI.
+The new `RelativeToCurrentUri` parameter (default: `false`) for <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*?displayProperty=nameWithType> and the [`NavLink` component](../../../blazor/fundamentals/navigation.md?view=aspnetcore-11.0&preserve-view=true#navlink-component) allows you to navigate to URIs relative to the current page path rather than the app's base URI.
 
 Consider the following nested endpoints:
 
@@ -88,7 +86,7 @@ Consider the following nested endpoints:
     * `/installation`
     * `/configuration`
 
-When the browser's URI is `/docs/getting-started/installation` and you want to navigate the user to `/docs/getting-started/configuration`, `NavigateTo("/configuration")` redirects to `/configuration` at the app's root instead of the relative path at `/docs/getting-started/configuration`. Set the `RelativeToCurrentUri` with <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo%2A> or the [`NavLink` component](xref:blazor/fundamentals/routing?view=aspnetcore-11.0#navlink-component) for the desired navigation:
+When the browser's URI is `/docs/getting-started/installation` and you want to navigate the user to `/docs/getting-started/configuration`, `NavigateTo("/configuration")` redirects to `/configuration` at the app's root instead of the relative path at `/docs/getting-started/configuration`. Set the `RelativeToCurrentUri` with <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> or the [`NavLink` component](../../../blazor/fundamentals/navigation.md?view=aspnetcore-11.0&preserve-view=true#navlink-component) for the desired navigation:
 
 ```csharp
 Navigation.NavigateTo("/configuration", new NavigationOptions
@@ -105,7 +103,7 @@ Navigation.NavigateTo("/configuration", new NavigationOptions
 
 To persist temporary data between HTTP requests during static server-side rendering (static SSR), Blazor supports TempData. TempData is ideal for scenarios such as flash messages after form submissions, passing data during redirects (POST-Redirect-GET pattern), and one-time notifications.
 
-TempData is available when <xref:Microsoft.Extensions.DependencyInjection.RazorComponentsServiceCollectionExtensions.AddRazorComponents%2A> is called in the app's `Program` file and is provided as a cascading value with the [`[CascadingParameter]` attribute](xref:blazor/components/cascading-values-and-parameters#cascadingparameter-attribute).
+TempData is available when <xref:Microsoft.Extensions.DependencyInjection.RazorComponentsServiceCollectionExtensions.AddRazorComponents*> is called in the app's `Program` file and is provided as a cascading value with the [`[CascadingParameter]` attribute](../../../blazor/components/cascading-values-and-parameters.md#cascadingparameter-attribute).
 
 ```csharp
 [CascadingParameter]
@@ -119,7 +117,7 @@ When supplied to a parameter for simple read/write of a single value, use the `[
 public string? Message { get; set; }
 ```
 
-For more information, see <xref:blazor/state-management/server?view=aspnetcore-11.0#temporary-data-persistence>.
+For more information, see [ASP.NET Core Blazor server-side state management](../../../blazor/state-management/server.md?view=aspnetcore-11.0&preserve-view=true#temporary-data-persistence).
 
 ### New Blazor Web Worker template (`blazorwebworker`)
 
@@ -134,22 +132,22 @@ Existing projects created with the old template continue to work. The rename onl
 
 For more information, see the following resources:
 
-* <xref:blazor/blazor-web-workers?view=aspnetcore-11.0>
+* [ASP.NET Core Blazor with .NET on Web Workers](../../../blazor/blazor-with-dotnet-on-web-workers.md?view=aspnetcore-11.0&preserve-view=true)
 * [.NET Web Worker template update to Blazor Web Worker template (`dotnet/aspnetcore` #66070)](https://github.com/dotnet/aspnetcore/pull/66070) (Please don't comment on closed issues and PRs.)
 
 ### Virtualization enhancements
 
-* The <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize%601> component no longer assumes every item has the same height. Previously, the component disabled the browser's native scroll anchoring (to avoid an infinite rendering loop), which meant any height change above the viewport&mdash;item expansion, data updates, lazy-loaded content&mdash;caused visible items to jump on screen. The `Virtualize` component now adapts to measured item sizes at runtime, which reduces incorrect spacing and scrolling when item heights vary.
+* The <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1> component no longer assumes every item has the same height. Previously, the component disabled the browser's native scroll anchoring (to avoid an infinite rendering loop), which meant any height change above the viewport&mdash;item expansion, data updates, lazy-loaded content&mdash;caused visible items to jump on screen. The `Virtualize` component now adapts to measured item sizes at runtime, which reduces incorrect spacing and scrolling when item heights vary.
 
   The updates use a hybrid approach: native CSS scroll anchoring on browsers that support it for non-`<table>` layouts with a manual `ResizeObserver`-based scroll-compensation fallback for `<table>` layouts and Safari, where native anchoring miscalculates positions on `<tr>` elements.
-  
+
   Apps using the `Virtualize` component receive the benefits of these updates automatically. No developer API changes are required.
 
-  These updates include an update to the default value of <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize%601.OverscanCount%2A?displayProperty=nameWithType>, which was `3` in .NET 10 or earlier and now changes to `15` in .NET 11 or later. The change in default value increases the precision of average item height calculations.
+  These updates include an update to the default value of <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1.OverscanCount?displayProperty=nameWithType>, which was `3` in .NET 10 or earlier and now changes to `15` in .NET 11 or later. The change in default value increases the precision of average item height calculations.
 
   For more information, see the following resources:
-  
-  * [*Item size* section](xref:blazor/components/virtualization?view=aspnetcore-11.0#item-size) and [*Overscan count* section](xref:blazor/components/virtualization?view=aspnetcore-11.0#overscan-count) of the *Virtualization* article.
+
+  * [*Item size* section](../../../blazor/components/virtualization.md?view=aspnetcore-11.0&preserve-view=true#item-size) and [*Overscan count* section](../../../blazor/components/virtualization.md?view=aspnetcore-11.0&preserve-view=true#overscan-count) of the *Virtualization* article.
   * [[Virtualization] Visible content does not shift when in-DOM items above the viewport change height (`dotnet/aspnetcore` #65951)](https://github.com/dotnet/aspnetcore/pull/65951) (Please don't comment on closed issues and PRs).
 
 * Use the new `AnchorMode` parameter to control how the viewport behaves at list edges when items are dynamically added:
@@ -167,8 +165,8 @@ For more information, see the following resources:
   ```
 
   For more information, see the following resources:
-  
-  * <xref:blazor/components/virtualization?view=aspnetcore-11.0#control-viewport-scroll-position-behavior-when-items-are-dynamically-added>
+
+  * [ASP.NET Core Razor component virtualization](../../../blazor/components/virtualization.md?view=aspnetcore-11.0&preserve-view=true#control-viewport-scroll-position-behavior-when-items-are-dynamically-added)
   * [[release/11.0-preview4] Virtualization AnchorMode with variable-height support (`dotnet/aspnetcore` #66521)](https://github.com/dotnet/aspnetcore/pull/66521) (Please don't comment on closed issues and PRs.)
 
 * Content Security Policy (CSP) compliance
@@ -177,21 +175,18 @@ For more information, see the following resources:
 
   Now, CSP violations are avoided because `Virtualize` components:
 
-  * Render CSS styles in a `data-blazor-style` attribute instead of a `style` attribute.
-  * Use a JS [`MutationObserver`](https://developer.mozilla.org/docs/Web/API/MutationObserver) to read the attribute's value and apply each declaration via the [CSS Object Model (CSSOM)](https://developer.mozilla.org/docs/Web/API/CSS_Object_Model): `element.style.setProperty(name, value)`.
+  * Render calculated spacer and placeholder heights as numeric values in `data-blazor-virtualize-reserved-height` attributes.
+  * When required, render the trailing spacer's vertical offset as a numeric value in a `data-blazor-virtualize-loop-breaker-transform` attribute to hide the spacer.
 
 ### New service defaults library project template for Blazor WebAssembly apps
 
-The `blazor-wasm-servicedefaults` project template creates a service defaults library for Blazor WebAssembly apps with [Aspire](/dotnet/aspire/get-started/aspire-overview) integration. For more information, see <xref:blazor/tooling?view=aspnetcore-11.0#service-defaults-library-for-blazor-webassembly-apps>.
+The `blazor-wasm-servicedefaults` project template creates a service defaults library for Blazor WebAssembly apps with [Aspire](/dotnet/aspire/get-started/aspire-overview) integration. For more information, see [Tooling for ASP.NET Core Blazor](../../../blazor/tooling.md?view=aspnetcore-11.0&preserve-view=true#service-defaults-library-for-blazor-webassembly-apps).
 
 ### New development server for Blazor WebAssembly apps
 
 [`Microsoft.AspNetCore.Components.Gateway`](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.Gateway) is a lightweight ASP.NET Core host that replaces [`Microsoft.AspNetCore.Components.WebAssembly.DevServer`](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.WebAssembly.DevServer) for serving standalone Blazor WebAssembly apps during development and production.
 
-<!-- UPDATE 11.0 - Update the word "preview" in the following remark at RC
-                   to "release candidate." Remove entirely at GA. -->
-
-To adopt the Gateway in an existing standalone Blazor WebAssembly app, reference the preview `Microsoft.AspNetCore.Components.Gateway` package in the app's project file.
+To adopt the Gateway in an existing standalone Blazor WebAssembly app, reference the `Microsoft.AspNetCore.Components.Gateway` package in the app's project file.
 
 [!INCLUDE[](~/includes/package-reference.md)]
 
@@ -220,7 +215,7 @@ For more information, see [[Blazor] Replace DevServer with BlazorGateway for sta
 
 *This feature applies to server-side Blazor apps.*
 
-Blazor already supports graceful circuit pause and resume with [`Blazor.pauseCircuit()` and `Blazor.resumeCircuit()`](xref:blazor/state-management/server#pause-and-resume-circuits). .NET 11 introduces a symmetric server-side pause and resume capability, where the server can request that connected clients begin the graceful circuit-pause flow.
+Blazor already supports graceful circuit pause and resume with [`Blazor.pauseCircuit()` and `Blazor.resumeCircuit()`](../../../blazor/state-management/server.md#pause-and-resume-circuits). .NET 11 introduces a symmetric server-side pause and resume capability, where the server can request that connected clients begin the graceful circuit-pause flow.
 
 `Circuit.RequestCircuitPauseAsync(CancellationToken)` is used to request that the connected client begin the graceful circuit-pause flow. The `CancellationToken` cancels the request before it is accepted by the framework. The method returns `true` if the request was accepted and the client was asked to begin pausing.
 
@@ -230,7 +225,7 @@ This feature is useful in the following scenarios:
 * Instance draining.
 * App maintenance windows.
 
-For more information and an implementation example for server restarts, see <xref:blazor/state-management/server?view=aspnetcore-11.0#server-triggered-circuit-pause>.
+For more information and an implementation example for server restarts, see [ASP.NET Core Blazor server-side state management](../../../blazor/state-management/server.md?view=aspnetcore-11.0&preserve-view=true#server-triggered-circuit-pause).
 
 ### Smaller Blazor WebAssembly publish output
 
@@ -245,7 +240,7 @@ Apps that use OTEL or Hot Reload aren't affected by the preceding updates.
 
 The [`QuickGrid` component](xref:Microsoft.AspNetCore.Components.QuickGrid) receives several new features in .NET 11.
 
-For more information on the following features, see <xref:blazor/components/quickgrid?view=aspnetcore-11.0>.
+For more information on the following features, see [ASP.NET Core Blazor \`QuickGrid\` component](../../../blazor/components/quickgrid.md?view=aspnetcore-11.0&preserve-view=true).
 
 #### Pagination modes
 
@@ -253,7 +248,7 @@ Prior to the release of .NET 11, pagination and sort state is managed in memory 
 
 With the release of .NET 11, `QuickGrid` supports *URL-based navigation*.
 
-Pagination and sort state is persisted in the URL query string. When users paginate or sort, the URL updates (example: `?page=2&sort=Name&order=asc`). This enables link sharing, browser back/forward, and static SSR without interactivity.
+Pagination and sort state is persisted in the URL query string. When users paginate or sort, the URL updates (example: `?page=2&sort=Name&direction=asc`). This enables link sharing, browser back/forward, and static SSR without interactivity.
 
 Sortable column headers and paginator controls render as `<a>` elements with `href` attributes. The `StaticHtmlRenderer` renders these anchors. On each request, the server reads the query string to determine current page and sort state&mdash;no JavaScript runtime required.
 
@@ -261,7 +256,7 @@ Query string parameters:
 
 * `page`: One-based page number. The first page omits the parameter for clean URLs.
 * `sort`: Column title for sorting the grid.
-* `order`: Ascending (`asc`) or descending (`desc`).
+* `direction`: Ascending (`asc`) or descending (`desc`).
 
 The `sort` column is identified by the column's `Title` property. Columns without a `Title` render a non-clickable `<div>` header.
 
@@ -269,11 +264,49 @@ The `sort` column is identified by the column's `Title` property. Columns withou
 
 Disabled paginator links use `aria-disabled="true"` and `pointer-events: none` instead of the HTML `disabled` attribute, which doesn't exist on `<a>` elements.
 
+#### Query parameter names
+
+The new `QueryParameterNameOptions` parameter of the `QuickGrid` component controls the names of the query string parameters that persist grid state in the URL. The `QueryParameterNameOptions` class has three settable properties:
+
+* `Sort`: Name of the query string parameter that holds the sort column. The default value is `sort`.
+* `Direction`: Name of the query string parameter that holds the sort direction. The default value is `direction`.
+* `Page`: Name of the query string parameter that holds the page number. The default value is `page`.
+
+The constructor takes an optional prefix argument that's prepended to all three default names. The prefix must include any separator character that you want to appear between the prefix and the name. In the following example, the query string parameters are named `products_sort`, `products_direction`, and `products_page`:
+
+```razor
+@using Microsoft.AspNetCore.Components.QuickGrid
+
+<QuickGrid ...
+    QueryParameterNameOptions="@(new QueryParameterNameOptions("products_"))">
+    ...
+</QuickGrid>
+```
+
+To control the names individually, set the properties of the class. Properties set explicitly take precedence over a prefix passed to the constructor, so the two approaches can be combined:
+
+```razor
+@using Microsoft.AspNetCore.Components.QuickGrid
+
+<QuickGrid ... QueryParameterNameOptions="@queryParameterNames">
+    ...
+</QuickGrid>
+
+@code {
+    private QueryParameterNameOptions queryParameterNames = new()
+    {
+        Sort = "orderBy",
+        Direction = "orderDir",
+        Page = "p"
+    };
+}
+```
+
 #### Multiple grids on the same page
 
-Multiple `QuickGrid` components on the same page require unique `QueryParameterNamePrefix` values to avoid query string conflicts. The default prefix is an empty string, producing parameters named `page`, `sort`, `order`. For example, setting the prefix to "`cities`" produces `cities_page`, `cities_sort`, and `cities_order`.
+Multiple `QuickGrid` components on the same page require unique query parameter names to avoid query string conflicts. Assign a `QueryParameterNameOptions` parameter to all but one of the grids.
 
-Each `QuickGrid` must have its own `PaginationState` instance. Multiple grids must not share a `PaginationState` if they have different prefixes&mdash;the last grid to render overwrites the query parameter name on the shared state, causing the `Paginator` to read from the wrong parameter.
+Each `QuickGrid` must have its own `PaginationState` instance. Multiple grids must not share a `PaginationState` if they use different query parameter names&mdash;the last grid to render overwrites the query parameter name on the shared state, causing the `Paginator` to read from the wrong parameter.
 
 In releases prior to .NET 11, the following `QuickGrid` components worked implicitly:
 
@@ -287,14 +320,15 @@ In releases prior to .NET 11, the following `QuickGrid` components worked implic
 </QuickGrid>
 ```
 
-With the release of .NET 11, the following `QuickGrid` components require a unique `QueryParameterNamePrefix`. The first `QuickGrid` uses the default empty string prefix, while the second one sets `cities` as the prefix:
+With the release of .NET 11, the following `QuickGrid` components require unique query parameter names. The first `QuickGrid` uses the default names, while the second one uses a `cities_` prefix:
 
 ```razor
 <QuickGrid ... Pagination="@pagination1">
     ...
 </QuickGrid>
 
-<QuickGrid ... Pagination="@pagination2" QueryParameterNamePrefix="cities">
+<QuickGrid ... Pagination="@pagination2"
+    QueryParameterNameOptions="@(new QueryParameterNameOptions("cities_"))">
     ...
 </QuickGrid>
 ```
@@ -302,16 +336,16 @@ With the release of .NET 11, the following `QuickGrid` components require a uniq
 Example query string for the preceding `QuickGrid` components:
 
 ```
-?page=2&sort=Name&order=asc&cities_page=3&cities_sort=Country&cities_order=desc
+?page=2&sort=Name&direction=asc&cities_page=3&cities_sort=Population&cities_direction=desc
 ```
 
 #### Sort by column
 
-Add `Sortable="true"` to a `PropertyColumn`. With URL-based navigation, selecting a header navigates to a URL with updated `sort` and `order` parameters. With inner-state navigation, selecting a header triggers `@onclick`, which calls `SortByColumnAsync`. In both cases, `SortByColumnAsync` navigates via `NavigationManager.NavigateTo(GetSortQueryStringUrl(...))`, so the URL always reflects the sort state.
+Add `Sortable="true"` to a `PropertyColumn`. With URL-based navigation, selecting a header navigates to a URL with updated `sort` and `direction` parameters. With inner-state navigation, selecting a header triggers `@onclick`, which calls `SortByColumnAsync`. In both cases, `SortByColumnAsync` navigates via `NavigationManager.NavigateTo(GetSortQueryStringUrl(...))`, so the URL always reflects the sort state.
 
 #### Title-based sort identification
 
-Sort state in the URL uses the column's `Title` property as the identifier. The `sort` query parameter is set to `column.Title` (example for column title `Name`: `?sort=Name&order=asc`). On a URL change, `QuickGrid` matches the `sort` value back to a column by executing `_columns.FirstOrDefault(c => c.Title == sort.ColumnTitle)`. If no column title matches, the sort is ignored and the grid falls back to its default sort.
+Sort state in the URL uses the column's `Title` property as the identifier. The `sort` query parameter is set to `column.Title` (example for column title `Name`: `?sort=Name&direction=asc`). On a URL change, `QuickGrid` matches the `sort` value back to a column by executing `_columns.FirstOrDefault(c => c.Title == sort.ColumnTitle)`. If no column title matches, the sort is ignored and the grid falls back to its default sort.
 
 Renaming a column's `Title` is a URL-breaking change. Any bookmarked or shared URLs containing the old title in the `sort` parameter stop matching, and the grid silently falls back to the default sort instead of sorting by the intended column. For `PropertyColumn`, the `Title` defaults to the property name (example: `Property="@(p => p.FirstName)"` produces `Title="First Name"`), so renaming the property or explicitly changing the `Title` parameter both break existing URLs.
 
@@ -320,6 +354,16 @@ Renaming a column's `Title` is a URL-breaking change. Any bookmarked or shared U
 `Paginator` injects `NavigationManager`, subscribes to `LocationChanged`, and reads the page index from the query string on every location change. `GoToPageAsync` navigates to the target URL rather than directly mutating `PaginationState`. State is updated through the `LocationChanged` callback flow.
 
 `GetPageUrl` returns a URL with the one-based page number. Page index 0 (page 1) omits the query parameter entirely.
+
+<!-- UPDATE 11.0 - Hold for December servicing release
+
+The `Paginator` component now supports passing custom attributes to its rendered navigation element (`<nav>`). In the following example, the [`aria-label` attribute](https://developer.mozilla.org/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) and value are passed:
+
+```razor
+<Paginator State="@pagination" aria-label="Orders page" />
+```
+
+-->
 
 #### CSS breaking change
 
@@ -341,13 +385,13 @@ The switch only controls the rendered HTML element (`<a>` versus `<button>`). Ev
 
 #### Row click event (`OnRowClick`)
 
-The `QuickGrid` component now supports row click events through the new <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid%601.OnRowClick%2A> parameter. When set, the grid automatically applies appropriate styling (cursor pointer) and invokes the callback with the clicked item:
+The `QuickGrid` component now supports row click events through the new <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.OnRowClick> parameter. When set, the grid automatically applies appropriate styling (cursor pointer) and invokes the callback with the clicked item:
 
 ```razor
 @using Microsoft.AspNetCore.Components.QuickGrid
 @inject NavigationManager NavigationManager
 
-<QuickGrid Items="@people.AsQueryable()" 
+<QuickGrid Items="@people.AsQueryable()"
     OnRowClick="@((Person args) => HandleRowClick(args))">
     <PropertyColumn Property="@(p => p.Name)" />
     <PropertyColumn Property="@(p => p.Email)" />
@@ -376,15 +420,17 @@ The feature includes built-in CSS styling that applies a pointer cursor to click
 
 By default, client-side prerendering on the server (`.Client` project in a Blazor Web App) persists the server's <xref:System.Globalization.CultureInfo.CurrentCulture> and <xref:System.Globalization.CultureInfo.CurrentUICulture> into component state and applies them on the client before satellite assemblies load.
 
-Apps that require the client to choose a culture independently of the server can opt out with `WebAssemblyComponentsOptions.UseCultureFromServer` in the Blazor Web App's `Program` file:
+The server's culture is persisted when localization services are registered in the server project (<xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>). To turn the behavior on or off explicitly, set the `Components:UseCultureFromServer` configuration value to `true` or `false`. For example, in the server project's `appsettings.json` file:
 
-```csharp
-builder.Services.AddRazorComponents()
-    .AddInteractiveWebAssemblyComponents(options =>
-    {
-        options.UseCultureFromServer = false;
-    });
+```json
+{
+  "Components": {
+    "UseCultureFromServer": false
+  }
+}
 ```
+
+The stored culture is applied after the code in the `.Client` project's `Program` file runs. It replaces a culture set there, for example from browser local storage as shown in the [Dynamically set the client-side culture by user preference](../../../blazor/globalization-localization.md#dynamically-set-the-client-side-culture-by-user-preference) section. Apps that choose the culture on the client must either set `Components:UseCultureFromServer` to `false` or make the server use the same culture, for example with a localization cookie and the request localization middleware (<xref:Microsoft.AspNetCore.Builder.ApplicationBuilderExtensions.UseRequestLocalization*>).
 
 ### Persist session data between HTTP requests during static server-side rendering (static SSR)
 
@@ -412,7 +458,7 @@ public string? Message { get; set; }
 public string? FlashMessage { get; set; }
 ```
 
-For more information, see <xref:blazor/state-management/server?view=aspnetcore-11.0#session-data-persistence>.
+For more information, see [ASP.NET Core Blazor server-side state management](../../../blazor/state-management/server.md?view=aspnetcore-11.0&preserve-view=true#session-data-persistence).
 
 ### `GetUriWithFragment` extension method
 
@@ -563,7 +609,7 @@ Blazor WebAssembly now supports `IHostedService` for running background services
 public class DataRefreshService : IHostedService
 {
     private Timer? _timer;
-    
+
     public Task StartAsync(CancellationToken cancellationToken)
     {
         _timer = new Timer(RefreshData, null, TimeSpan.Zero, TimeSpan.FromMinutes(5));
@@ -590,37 +636,9 @@ Hosted services are started when the app starts and stopped when it shuts down, 
 
 ### Configure Blazor client behavior from the server
 
-<!-- UPDATE 11.0 - We need reference article coverage for this. 
-                   I'll open an issue and try to resolve it by
-                   EOD. -->
+Blazor apps can configure browser startup behavior in server-side C# instead of writing `Blazor.start` JavaScript. The new <xref:Microsoft.AspNetCore.Builder.RazorComponentsEndpointConventionBuilderExtensions.WithBrowserOptions*> API configures browser startup options for Razor component endpoints, Interactive Server reconnection, and WebAssembly runtime behavior. The <xref:Microsoft.AspNetCore.Components.ConfigureBrowser> component supports request-specific options.
 
-Blazor apps can now configure client-side startup behavior from the server in C# when mapping Razor components instead of hand-writing `Blazor.start` JavaScript. `WithBrowserOptions` sets options that the server serializes into the rendered page and the Blazor script applies in the browser, across the Server, WebAssembly, and Auto render modes. The options cover the client log level, interactive Server reconnection, whether enhanced navigation preserves the DOM, and a WebAssembly runtime's environment name, culture, and environment variables:
-
-```csharp
-app.MapRazorComponents<App>()
-    .AddInteractiveServerRenderMode()
-    .WithBrowserOptions(options =>
-    {
-        options.LogLevel = LogLevel.Warning;
-        options.Server.ReconnectionMaxRetries = 10;
-        options.Server.ReconnectionRetryInterval = TimeSpan.FromSeconds(1.5);
-        options.Ssr.PreserveDom = true;
-        options.WebAssembly.EnvironmentName = "Staging";
-        options.WebAssembly.EnvironmentVariables["OTEL_EXPORTER_OTLP_ENDPOINT"] = 
-            "https://localhost:4318";
-    });
-```
-
-You can also set the options from a component with `<ConfigureBrowser>` or read the resolved options from `HttpContext` with `GetBrowserOptions()`.
-
-The API was introduced in Preview 4 and reshaped in Preview 6 to follow options conventions. If you adopted the earlier shape, `WithBrowserConfiguration` is now `WithBrowserOptions`, `BrowserConfiguration` is now `BrowserOptions`, `ServerBrowserOptions` is now `InteractiveServerBrowserOptions`, `SsrBrowserOptions.DisableDomPreservation` is now `PreserveDom` (with the opposite meaning), and `CircuitInactivityTimeoutMs` is now `CircuitInactivityTimeout` (a `TimeSpan`).
-
-For more information, see the following resources:
-
-* [API Proposal: BrowserOptions for server-to-client configuration (`dotnet/aspnetcore` #66393)](https://github.com/dotnet/aspnetcore/issues/66393)
-* [Reshape BrowserConfiguration API per review (BrowserOptions) while preserving the JS wire format (`dotnet/aspnetcore` #67337)](https://github.com/dotnet/aspnetcore/pull/67337)
-
-Please don't comment on closed issues and PRs. Open a new issue to provide feedback on this API.
+For more information, see [Configure Blazor client behavior from the server](../../../blazor/fundamentals/startup.md?view=aspnetcore-11.0&preserve-view=true#configure-blazor-client-behavior-from-the-server).
 
 ### Environment variables in Blazor WebAssembly configuration
 
@@ -651,7 +669,7 @@ Blazor static server-side rendering (static SSR) forms now get instant, in-brows
 
 The feature is enabled by default for all static SSR forms that include the `DataAnnotationsValidator` component. Both enhanced and non-enhanced forms are supported.
 
-Complete feature coverage is available in <xref:blazor/forms/validation?view=aspnetcore-11.0#client-side-validation-in-static-ssr-forms>.
+Complete feature coverage is available in [ASP.NET Core Blazor client-side form validation in static SSR](../../../blazor/forms/validation-client-side.md?view=aspnetcore-11.0&preserve-view=true).
 
 For more information, see the following resources:
 
@@ -662,12 +680,14 @@ Please don't comment on closed issues and PRs. If you have feedback on this feat
 
 ### Asynchronous form validation support
 
-Blazor forms receive support for async validation rules, such as database lookups or remote API calls. In any rendering mode, `EditForm` submit validation now properly awaits async validators end-to-end. In interactive modes, validator components can register per-field async validation via `EditContext.RegisterAsyncFieldValidator`. The framework tracks them, cancels superseded validations, and exposes progress status via `IsValidationPending(field)` and `IsValidationFaulted(field)`.
+Blazor forms receive support for async validation rules, such as database lookups or remote API calls. In any rendering mode, `EditForm` submit validation awaits async validators end-to-end.
 
 The built-in `DataAnnotationsValidator` component runs the asynchronous `DataAnnotations` APIs (`AsyncValidationAttribute` and `IAsyncValidatableObject`), so asynchronous rules declared on the model work without additional configuration.
 
+Validator components register asynchronous work with `ValidationRequestedEventArgs.AddAsyncValidator` for the whole form and `EditContext.RegisterAsyncFieldValidator` for a single field. The framework owns the cancellation token source, cancels superseded validations, and exposes progress with `IsValidationPending(field)` and `IsValidationFaulted(field)`.
+
 ```razor
-<EditForm EditContext="editContext" OnSubmit="HandleSubmit">
+<EditForm EditContext="editContext" OnValidSubmit="HandleSubmit">
     <InputText @bind-Value="model.Username" />
     @if (editContext.IsValidationPending(() => model.Username))
     {
@@ -708,72 +728,13 @@ The built-in `DataAnnotationsValidator` component runs the asynchronous `DataAnn
         editContext.NotifyValidationStateChanged();
     }
 
-    private async Task HandleSubmit() => await editContext.ValidateAsync();
+    private Task HandleSubmit() => RegisterAsync();
 }
 ```
 
-Complete feature coverage is available in <xref:blazor/forms/validation?view=aspnetcore-11.0#asynchronous-validation>.
+Complete feature coverage is available in [ASP.NET Core Blazor advanced form validation](../../../blazor/forms/validation-advanced.md?view=aspnetcore-11.0&preserve-view=true#asynchronous-validation).
 
 For more information, see [Add built-in support for async form validation in Blazor (`dotnet/aspnetcore` #66526)](https://github.com/dotnet/aspnetcore/pull/66526).
-
-Please don't comment on closed issues and PRs. If you have feedback on this feature, please open a new issue on the `dotnet/aspnetcore` GitHub repository.
-
-### Blazor and Minimal APIs support error localization
-
-Validation of Blazor forms and Minimal API endpoints receives first-class support for localization of error messages and property names. Localization activates automatically once an `IStringLocalizerFactory` is available. By default, localization registered by `AddLocalization` uses language-specific RESX files deployed as part of the assembly.
-
-```csharp
-builder.Services.AddLocalization();
-builder.Services.AddValidation();
-```
-
-```csharp
-[ValidatableType]
-public class ContactModel
-{
-    // Values of ErrorMessage are used as localization keys.
-    [Required(ErrorMessage = "RequiredError")]
-    [EmailAddress(ErrorMessage = "EmailError")]
-    [Display(Name = "ContactEmail")]
-    public string? Email { get; set; }
-}
-```
-
-Apps can also register custom `IStringLocalizerFactory` implementations to read the localized strings from other sources, such as databases or JSON files. A user registered type takes precedence over the default RESX localization.
-
-```csharp
-builder.Services.AddSingleton<IStringLocalizerFactory, DbStringLocalizerFactory>();
-builder.Services.AddValidation();
-```
-
-To resolve keys from a shared resource file instead of the validated type's own resources, set `ValidationOptions.LocalizerProvider`:
-
-```csharp
-builder.Services.AddValidation(options =>
-{
-    options.LocalizerProvider = (_, factory) => factory.Create(typeof(ValidationMessages));
-});
-```
-
-When an attribute doesn't set `ErrorMessage`, conventional lookup keys are tried from most to least specific, removing the need to specify localization keys on every validation attribute:
-
-```csharp
-[ValidatableType]
-public class ContactModel
-{
-    // Looks up 'ContactModel_Username_RequiredAttribute_Error', then
-    // 'ContactModel_RequiredAttribute_Error', then 'RequiredAttribute_Error'.
-    [Required]
-    public string? Username { get; set; }
-}
-```
-
-Complete feature coverage is available in the following articles:
-
-* <xref:fundamentals/localization/make-content-localizable?view=aspnetcore-11.0#dataannotations-localization-in-minimal-apis-and-blazor>
-* <xref:fundamentals/minimal-apis?view=aspnetcore-11.0#localizing-validation-messages>
-
-For more information, see [Add localization support to Microsoft.Extensions.Validation (`dotnet/aspnetcore` #66646)](https://github.com/dotnet/aspnetcore/pull/66646).
 
 Please don't comment on closed issues and PRs. If you have feedback on this feature, please open a new issue on the `dotnet/aspnetcore` GitHub repository.
 
@@ -785,37 +746,25 @@ For more information, see [Fix TempData and SupplyParameterFromSession persisten
 
 ### Antiforgery middleware (`app.UseAntiforgery()`) optional in Blazor Web Apps
 
-<!-- HOLD FOR PREVIEW 7 language changes ...
-
-    Redundant `app.UseAntiforgery()` removed from Blazor Web App templates
-
-    Next paragraph: ... has been removed.
-
-    Next paragraph: Remove the last sentence.
-    
--->
-
-[CSRF protection](xref:security/anti-request-forgery#automatic-csrf-protection-in-aspnet-core) is enabled by default via the auto-injected CSRF protection middleware, so the explicit `app.UseAntiforgery()` call in Blazor Web App templates is optional, unless required in specific use cases. In a future preview release, the middleware will be removed from the request processing pipeline for apps created from the Blazor Web App project template.
+[CSRF protection](../../../security/anti-request-forgery.md#automatic-csrf-protection-in-aspnet-core) is enabled by default via the auto-injected CSRF protection middleware, so an explicit `app.UseAntiforgery()` call in a Blazor Web App is usually unnecessary and should only be added for specific use cases. The call no longer appears in apps created from the Blazor Web App project template.
 
 For more information, see the following resources:
 
-* <xref:migration/100-to-110>
-* [Blazor server-side rendering defers antiforgery validation to middleware (breaking change announcement)](/aspnet/core/breaking-changes/11/blazor-server-side-rendering-deferred-cross-site-request-forgery-protection)
+* [Migrate from ASP.NET Core in .NET 10 to ASP.NET Core in .NET 11](../../../migration/100-to-110.md)
+* [Blazor server-side rendering defers antiforgery validation to middleware (breaking change announcement)](../../../breaking-changes/11/blazor-server-side-rendering-deferred-cross-site-request-forgery-protection.md)
 
 General coverage for the new automatic CSRF protection in ASP.NET Core:
 
-* <xref:security/anti-request-forgery?view=aspnetcore-11.0>
-* <xref:blazor/forms/index?view=aspnetcore-11.0#antiforgery-support>
-* <xref:blazor/security/index?view=aspnetcore-11.0#antiforgery-support>
+* [Prevent Cross-Site Request Forgery (XSRF/CSRF) attacks in ASP.NET Core](../../../security/anti-request-forgery.md?view=aspnetcore-11.0&preserve-view=true)
+* [ASP.NET Core Blazor forms overview](../../../blazor/forms/index.md?view=aspnetcore-11.0&preserve-view=true#antiforgery-support)
+* [ASP.NET Core Blazor authentication and authorization](../../../blazor/security/index.md?view=aspnetcore-11.0&preserve-view=true#antiforgery-support)
 
 ### Blazor Virtualize can scroll to an item
-
-<!-- UPDATE 11.0 - Cross-link to ref content -->
 
 The `Virtualize<TItem>` component can now open at a specific item and scroll to any item on demand. Two new public APIs make this possible:
 
 * `InitialItemIndex` positions the list at a given item on the first interactive render, so the list opens at that item without a flash of the first item.
-* `ScrollToIndexAsync(int itemIndex, CancellationToken cancellationToken = default)` scrolls to an item at any time after the first render and returns a `Task` that completes when the target is aligned to the top of the viewport.
+* `ScrollToItemAsync(int itemIndex, CancellationToken cancellationToken = default)` scrolls to an item at any time after the first render and returns a `Task` that completes when the target is aligned to the top of the viewport.
 
 ```razor
 <Virtualize TItem="Product" Items="products" InitialItemIndex="500" @ref="list">
@@ -828,13 +777,16 @@ The `Virtualize<TItem>` component can now open at a specific item and scroll to 
     private Virtualize<Product> list = default!;
     private List<Product> products = ProductCatalog.All;
 
-    private async Task GoToTop() => await list.ScrollToIndexAsync(0);
+    private async Task GoToTop() => await list.ScrollToItemAsync(0);
 }
 ```
 
-Out-of-range indexes are clamped to the valid range. If a second `ScrollToIndexAsync` call starts while one is still in flight, the last call wins. Calling `ScrollToIndexAsync` before the first interactive render throws `InvalidOperationException`; use `InitialItemIndex` to set the starting position instead.
+Out-of-range indexes are clamped to the valid range. If a second `ScrollToItemAsync` call starts while one is still in flight, the last call wins. Calling `ScrollToItemAsync` before the first interactive render throws `InvalidOperationException`; use `InitialItemIndex` to set the starting position instead.
 
-For more information, see [Add `InitialIndex` (sic) parameter and `ScrollToIndexAsync` API to `Virtualize<TItem>` (`dotnet/aspnetcore` #66753)](https://github.com/dotnet/aspnetcore/pull/66753). (Please don't comment on closed issues and PRs.)
+For more information, see the following resources:
+
+* [ASP.NET Core Razor component virtualization](../../../blazor/components/virtualization.md#scroll-to-a-specific-item)
+* [Add `InitialIndex` (sic&dagger;) parameter and `ScrollToIndexAsync` (sic&dagger;) API to `Virtualize<TItem>` (`dotnet/aspnetcore` #66753)](https://github.com/dotnet/aspnetcore/pull/66753). (Please don't comment on closed issues and PRs. *sic*&dagger;: API naming was changed without updating the title of the PR.)
 
 ### Automatic circuit pause on tab inactivity
 
@@ -847,33 +799,24 @@ app.MapRazorComponents<App>()
 
 After the tab is hidden for a configurable delay period (default: 2 minutes), the circuit pauses. If the user returns before the delay elapses, the pause doesn't occur.
 
-For more information, see <xref:blazor/state-management/server?view=aspnetcore-11.0#automatic-circuit-pause-on-tab-inactivity>.
+For more information, see [ASP.NET Core Blazor server-side state management](../../../blazor/state-management/server.md?view=aspnetcore-11.0&preserve-view=true#automatic-circuit-pause-on-tab-inactivity).
 
 ### Wider support for `AuthorizationPolicy` and `IAuthorizationRequirementData`
 
-Starting in .NET 11, you can apply <xref:Microsoft.AspNetCore.Authorization.IAuthorizationRequirementData> attributes to SignalR hubs and hub methods, MVC controllers and actions, and Blazor's [`AuthorizeView`](xref:blazor/security/index#authorizeview-component) and [`AuthorizeRouteView`](xref:blazor/security/authentication-state?pivots=server#implement-a-custom-authenticationstateprovider) components, not just to endpoints. For apps that target releases earlier than .NET 11, these attributes are only enforced on Minimal API and routed endpoints.
+Starting in .NET 11, you can apply <xref:Microsoft.AspNetCore.Authorization.IAuthorizationRequirementData> attributes to SignalR hubs and hub methods, MVC controllers and actions, and Blazor's [`AuthorizeView`](../../../blazor/security/index.md#authorizeview-component) and [`AuthorizeRouteView`](../../../blazor/security/authentication-state.md?pivots=server#implement-a-custom-authenticationstateprovider) components, not just to endpoints. For apps that target releases earlier than .NET 11, these attributes are only enforced on Minimal API and routed endpoints.
 
-For more information, see <xref:security/authorization/iard?view=aspnetcore-11.0>.
+For more information, see [Custom authorization policies with \`IAuthorizationRequirementData\`](../../../security/authorization/custom-authorization-policies-with-iauthorizationrequirementdata.md?view=aspnetcore-11.0&preserve-view=true).
 
 ### QuickGrid APIs from Virtualize are exposed
 
-The following new [`QuickGrid` component](xref:Microsoft.AspNetCore.Components.QuickGrid) APIs are exposed when a grid is virtualized (<xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid%601.Virtualize%2A> set to `true`):
+The following new [`QuickGrid` component](xref:Microsoft.AspNetCore.Components.QuickGrid) APIs are exposed when a grid is virtualized (<xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.Virtualize> set to `true`):
 
-* `InitialItemIndex`: Scrolls the grid to the given zero-based row index on the first interactive render. The value is applied once and clamped to the valid range. This forwards to the inner `Virtualize` component. For more information, see <xref:blazor/components/virtualization?view=aspnetcore-11.0#scroll-to-a-specific-item>.
-* `ScrollToItemAsync`: Programmatically scrolls the grid to the given zero-based row index, aligning it to the top. The last call wins, and the method throws an <xref:System.InvalidOperationException> when virtualization is disabled or the grid isn't rendered yet. This forwards to the inner `Virtualize` component. For more information, see <xref:blazor/components/virtualization?view=aspnetcore-11.0#scroll-to-a-specific-item>.
-* `AnchorMode`: Controls how the viewport behaves at list edges when items are dynamically added (default: `Start`). This is an experimental API that requires opting in to the `ASP0030` diagnostic, and it forwards to the inner `Virtualize` component. For more information, see <xref:blazor/components/virtualization?view=aspnetcore-11.0#control-viewport-scroll-position-behavior-when-items-are-dynamically-added>.
-* `ItemComparer`: A comparer used to detect whether items were prepended or appended between data loads, which is useful for class-typed items supplied by an <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid%601.ItemsProvider%2A>. This is an experimental API that requires opting in to the `ASP0030` diagnostic, and it forwards to the inner `Virtualize` component. For more information, see <xref:blazor/components/virtualization?view=aspnetcore-11.0#control-viewport-scroll-position-behavior-when-items-are-dynamically-added>.
+* `InitialItemIndex`: Scrolls the grid to the given zero-based row index on the first interactive render. The value is applied once and clamped to the valid range. This forwards to the inner `Virtualize` component. For more information, see [ASP.NET Core Razor component virtualization](../../../blazor/components/virtualization.md?view=aspnetcore-11.0&preserve-view=true#scroll-to-a-specific-item).
+* `ScrollToItemAsync`: Programmatically scrolls the grid to the given zero-based row index, aligning it to the top. The last call wins, and the method throws an <xref:System.InvalidOperationException> when virtualization is disabled or the grid isn't rendered yet. This forwards to the inner `Virtualize` component. For more information, see [ASP.NET Core Razor component virtualization](../../../blazor/components/virtualization.md?view=aspnetcore-11.0&preserve-view=true#scroll-to-a-specific-item).
+* `AnchorMode`: Controls how the viewport behaves at list edges when items are dynamically added (default: `Start`). This is an experimental API that requires opting in to the `ASP0030` diagnostic, and it forwards to the inner `Virtualize` component. For more information, see [ASP.NET Core Razor component virtualization](../../../blazor/components/virtualization.md?view=aspnetcore-11.0&preserve-view=true#control-viewport-scroll-position-behavior-when-items-are-dynamically-added).
+* `ItemComparer`: A comparer used to detect whether items were prepended or appended between data loads, which is useful for class-typed items supplied by an <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.ItemsProvider>. This is an experimental API that requires opting in to the `ASP0030` diagnostic, and it forwards to the inner `Virtualize` component. For more information, see [ASP.NET Core Razor component virtualization](../../../blazor/components/virtualization.md?view=aspnetcore-11.0&preserve-view=true#control-viewport-scroll-position-behavior-when-items-are-dynamically-added).
 
-For more information, see <xref:blazor/components/quickgrid?view=aspnetcore-11.0#quickgrid-implementation>.
-
-### `ValidatableTypeAttribute` and `SkipValidationAttribute` are no longer experimental
-
-The <xref:Microsoft.Extensions.Validation.ValidatableTypeAttribute> and <xref:Microsoft.Extensions.Validation.SkipValidationAttribute> attributes from the [`Microsoft.Extensions.Validation` NuGet package](https://www.nuget.org/packages/Microsoft.Extensions.Validation) are no longer experimental.
-
-For more information, see the following resources:
-
-* <xref:blazor/forms/validation?view=aspnetcore-11.0#nested-objects-and-collection-types>
-* <xref:fundamentals/validation?view=aspnetcore-11.0#force-generate-validatable-type-information>
+For more information, see [ASP.NET Core Blazor \`QuickGrid\` component](../../../blazor/components/quickgrid.md?view=aspnetcore-11.0&preserve-view=true#quickgrid-implementation).
 
 ### Cache rendered output of a component subtree during static SSR
 
@@ -887,4 +830,73 @@ The new `CacheView` component caches the rendered output of a Razor component su
 </CacheView>
 ```
 
-For more information, see <xref:blazor/state-management/cacheview-component?view=aspnetcore-11.0>.
+For more information, see [ASP.NET Core Blazor CacheView component](../../../blazor/state-management/cacheview-component.md?view=aspnetcore-11.0&preserve-view=true).
+
+### Blazor Server circuits update after authentication refresh
+
+Interactive Server components can now receive the refreshed `ClaimsPrincipal` without reconnecting the circuit. The Blazor component hub and client enable authentication refresh automatically, so no additional configuration is required.
+
+After the connection refreshes its authentication, Blazor updates the authentication state and raises `AuthenticationStateChanged`. Components that consume `AuthenticationStateProvider`, including `AuthorizeView`, rerender using the refreshed identity and claims. This behavior is useful when a user's roles or permissions change during an active circuit or when a component should reload user-specific content after claims are refreshed. The UI can reflect the new authentication state without forcing the user to reconnect or reload the page.
+
+For more information, see the following resources:
+
+* [[Blazor] Propagate SignalR authentication refresh to server circuits (`dotnet/aspnetcore` #68221)](https://github.com/dotnet/aspnetcore/pull/68221)
+* [[release/11.0-rc1] Harden SignalR authentication refresh (`dotnet/aspnetcore` #68593)](https://github.com/dotnet/aspnetcore/pull/68593)
+
+Please don't comment on closed issues and PRs. If you have feedback on this feature, please open a new issue on the `dotnet/aspnetcore` GitHub repository.
+
+### Experimental Blazor AI components for agentic user interfaces
+
+Modern AI apps increasingly provide rich interactions with agents. A complete agentic user interface may need to stream ongoing work, visualize agent reasoning and progress, request approval before tools act, accept multimodal input, and synchronize state between the app and the agent. The Blazor AI components are designed to provide building blocks for creating these experiences using Blazor's component model.
+
+The new [`Microsoft.AspNetCore.Components.AI` NuGet package](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.AI) includes an initial set of Blazor AI components for streaming chat, rich-text and tool rendering, human approval flows, and typed, shared, and predictive UI state.
+
+Blazor AI chat interface showing a conversation with a travel planning agent:
+
+![Conversation with a travel planning agent](~/release-notes/aspnetcore-11/static/blazor-ai-chat.png)
+
+For more information, see [ASP.NET Core Blazor AI components for agentic user interfaces](../../../blazor/components/ai-components.md).
+
+#### Render content blocks
+
+An `IChatClient` streams model-facing content, such as `TextContent`, `RichTextContent`, and `FunctionCallContent`, in `ChatResponseUpdate` values. `UIAgent` maps this response content into UI-facing `ContentBlock` objects that retain rendering state and can update in place while the response streams. For example, both plain-text fragments and structured rich-text snapshots map to a `RichContentBlock`.
+
+The built-in block types include:
+
+* `RichContentBlock` for streamed text and structured rich content.
+* `FunctionInvocationContentBlock` for a server function call and its eventual result.
+* `UIActionBlock` for a function that runs in the Blazor app.
+* `FunctionApprovalBlock` for a function call that is waiting for user approval.
+* `ActivityContentBlock` for application-defined progress that updates in place.
+
+`ChatPage` and `MessageList` include default rendering for `RichContentBlock` and `FunctionApprovalBlock`. Add a `BlockRenderer<TBlock>` to `ChatPage.MessageListContent` to replace this default rendering or render another block type. Its child content receives the matching block as `context`, including its current properties as they change during streaming.
+
+The following example replaces the default rendering for conversational content:
+
+```razor
+<ChatPage Agent="agent">
+    <MessageListContent>
+        <BlockRenderer TBlock="RichContentBlock" Context="block">
+            <div class="agent-response">@block.RawText</div>
+        </BlockRenderer>
+    </MessageListContent>
+</ChatPage>
+```
+
+Use the renderer's `When` predicate to only handle selected blocks of a type. If multiple renderers match, the most recently registered renderer takes precedence. Apps can also define custom `ContentBlock` types and map response content to them with a `ContentBlockHandler<TState>`.
+
+
+
+
+
+
+
+### Validation attributes are no longer experimental
+
+<xref:Microsoft.Extensions.Validation.ValidatableTypeAttribute> and <xref:Microsoft.Extensions.Validation.SkipValidationAttribute> from the [`Microsoft.Extensions.Validation` package](https://www.nuget.org/packages/Microsoft.Extensions.Validation) are no longer marked experimental. If you suppressed `ASP0029` to use either attribute, remove the suppression.
+
+For more information, see the following resources:
+
+* [Upgrade from the experimental `ValidatableTypeAttribute` and `SkipValidationAttribute` in .NET 10](../../../migration/100-to-110.md#upgrade-from-the-experimental-validatabletypeattribute-and-skipvalidationattribute-in-net-10)
+* [Validation in ASP.NET Core](../../../fundamentals/validation.md?view=aspnetcore-11.0&preserve-view=true#nested-objects-and-collections)
+* [Validation in ASP.NET Core](../../../fundamentals/validation.md?view=aspnetcore-11.0&preserve-view=true#force-generate-validatable-type-information)

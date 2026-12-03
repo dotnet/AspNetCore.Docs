@@ -1,16 +1,13 @@
 ---
 title: Google external login setup in ASP.NET Core
-author: wadepickett
 description: This tutorial demonstrates the integration of Google account user authentication into an existing ASP.NET Core app.
-ms.author: wpickett
-ms.date: 04/09/2026
-uid: security/authentication/google-logins
+ms.date: 10/08/2026
 ---
 # Google external login setup in ASP.NET Core
 
 By [Valeriy Novytskyy](https://github.com/01binary), [Rick Anderson](https://twitter.com/RickAndMSFT), and [Sharaf Abacery](https://github.com/sharafabacery)
 
-This tutorial shows how to enable user sign in with Google accounts using a sample ASP.NET Core project created in <xref:security/authentication/social/index>. Follow Google's official guidance in [Sign in with Google for Web: Setup](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) to create a Google API client ID.
+This tutorial shows how to enable user sign in with Google accounts using a sample ASP.NET Core project created in [Using external login providers with Identity in ASP.NET Core](index.md). Follow Google's official guidance in [Sign in with Google for Web: Setup](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) to create a Google API client ID.
 
 ## Create the app in Google
 
@@ -45,7 +42,7 @@ Create the client credentials for the app by opening the **Clients** sidebar men
 * Save the **Client ID** and **Client secret**, which are used later in the ASP.NET app configuration.
 
 > [!NOTE]
-> The URI segment `/signin-google` is set as the default callback of the Google authentication provider. It's possible to change the default callback URI while configuring the Google authentication middleware via the inherited <xref:Microsoft.AspNetCore.Authentication.RemoteAuthenticationOptions.CallbackPath%2A?displayProperty=nameWithType> property.
+> The URI segment `/signin-google` is set as the default callback of the Google authentication provider. It's possible to change the default callback URI while configuring the Google authentication middleware via the inherited <xref:Microsoft.AspNetCore.Authentication.RemoteAuthenticationOptions.CallbackPath?displayProperty=nameWithType> property.
 
 When deploying the app, either:
 
@@ -54,9 +51,9 @@ When deploying the app, either:
 
 ## Store the Google client ID and secret
 
-Store sensitive settings, such as the Google client ID and secret values, with [Secret Manager](xref:security/app-secrets). For this sample, follow these steps:
+Store sensitive settings, such as the Google client ID and secret values, with [Secret Manager](../../app-secrets.md). For this sample, follow these steps:
 
-1. Initialize the project for secret storage according to the instructions in <xref:security/app-secrets>.
+1. Initialize the project for secret storage according to the instructions in [Safe storage of app secrets in development](../../app-secrets.md).
 1. Store the sensitive settings in the local secret store with the secret keys `Authentication:Google:ClientId` (value: `{CLIENT ID}` placeholder) and `Authentication:Google:ClientSecret` (value: `{CLIENT SECRET}` placeholder):
 
     ```dotnetcli
@@ -72,7 +69,7 @@ Manage API credentials and usage in the [API Console](https://console.developers
 
 :::moniker range=">= aspnetcore-6.0"
 
-Add the [`Google.Apis.Auth.AspNetCore3` NuGet package](https://www.nuget.org/packages/Google.Apis.Auth.AspNetCore3) to the app:
+To use Google authentication with OpenID Connect, add the [`Google.Apis.Auth.AspNetCore3` NuGet package](https://www.nuget.org/packages/Google.Apis.Auth.AspNetCore3) to the app:
 
 ```dotnetcli
 dotnet add package Google.Apis.Auth.AspNetCore3
@@ -81,6 +78,22 @@ dotnet add package Google.Apis.Auth.AspNetCore3
 Add the authentication service to the `Program` file:
 
 :::code language="csharp" source="~/security/authentication/social/social-code/6.x/ProgramGoogle.cs" id="snippet1":::
+
+Alternatively, to use Google OAuth authentication with `AddGoogle`, add the [`Microsoft.AspNetCore.Authentication.Google` NuGet package](https://www.nuget.org/packages/Microsoft.AspNetCore.Authentication.Google) to the app:
+
+```dotnetcli
+dotnet add package Microsoft.AspNetCore.Authentication.Google
+```
+
+Add the authentication service to the `Program` file:
+
+```csharp
+builder.Services.AddAuthentication().AddGoogle(googleOptions =>
+{
+    googleOptions.ClientId = builder.Configuration["Authentication:Google:ClientId"];
+    googleOptions.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+});
+```
 
 :::moniker-end
 
@@ -125,10 +138,10 @@ The user is now logged in using Google credentials.
 
 ## Next steps
 
-* This article demonstrates authentication with Google. For information on authenticating with other external providers, see <xref:security/authentication/social/index>.
+* This article demonstrates authentication with Google. For information on authenticating with other external providers, see [Using external login providers with Identity in ASP.NET Core](index.md).
 * After the app is deployed to Azure, reset the `ClientSecret` in the Google API console.
 * Set the `Authentication:Google:ClientId` and `Authentication:Google:ClientSecret` as app settings in the Azure portal. The configuration system is set up to read keys from the environment variables.
 
-## Additional resources
+## Related content
 
-[Multiple authentication providers](xref:security/authentication/social/index#multiple-authentication-providers)
+[Multiple authentication providers](index.md#multiple-authentication-providers)

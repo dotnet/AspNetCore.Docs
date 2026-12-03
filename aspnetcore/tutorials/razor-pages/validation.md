@@ -1,18 +1,13 @@
 ---
 title: Part 8, add validation
-author: wadepickett
+ai-usage: ai-assisted
 description: Part 8 of tutorial series on Razor Pages.
-ms.author: wpickett
-ms.date: 01/09/2026
-uid: tutorials/razor-pages/validation
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 10/06/2026
 ---
 # Part 8 of tutorial series on Razor Pages
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
-
 By [Rick Anderson](https://twitter.com/RickAndMSFT)
-
-:::moniker range=">= aspnetcore-10.0"
 
 In this section, you add validation logic to the `Movie` model. The app enforces the validation rules any time a user creates or edits a movie.
 
@@ -57,7 +52,7 @@ The <xref:System.ComponentModel.DataAnnotations> namespace provides:
 
 Update the `Movie` class to take advantage of the built-in `[Required]`, `[StringLength]`, `[RegularExpression]`, and `[Range]` validation attributes.
 
-[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/Models/MovieDateRatingDA.cs?name=snippet1)]
+[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/Models/MovieDateRatingDA.cs?name=snippet1)]
 
 The validation attributes specify behavior to enforce on the model properties they're applied to:
 
@@ -85,7 +80,7 @@ By having ASP.NET Core automatically enforce validation rules, you can:
 
 ### Validation error UI in Razor Pages
 
-Run the app and go to **Pages/Movies**.
+Run the app and go to **Pages/MoviePages**.
 
 Select the **Create New** link. Complete the form with some invalid values. When jQuery client-side validation detects the error, it displays an error message.
 
@@ -120,17 +115,17 @@ To test server-side validation:
        return Page();
     }
    ```
-  
-Alternatively, [disable client-side validation on the server](xref:mvc/models/validation#disable-client-side-validation).
+
+Alternatively, [disable client-side validation on the server](../../mvc/models/validation.md#disable-client-side-validation).
 
 The following code shows a portion of the `Create.cshtml` page scaffolded earlier in the tutorial. The Create and Edit pages use this code to:
 
 * Display the initial form.
 * Redisplay the form in the event of an error.
 
-[!code-cshtml[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/Pages/Movies/Create.cshtml?range=14-20)]
+[!code-cshtml[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/Pages/MoviePages/Create.cshtml?range=14-20)]
 
-The [Input Tag Helper](xref:mvc/views/working-with-forms) uses the [DataAnnotations](/aspnet/mvc/overview/older-versions/mvc-music-store/mvc-music-store-part-6) attributes and produces HTML attributes needed for jQuery Validation on the client. The [Validation Tag Helper](xref:mvc/views/working-with-forms#the-validation-tag-helpers) displays validation errors. For more information, see [Validation](xref:mvc/models/validation).
+The [Input Tag Helper](../../mvc/views/working-with-forms.md) uses the [DataAnnotations](/aspnet/mvc/overview/older-versions/mvc-music-store/mvc-music-store-part-6) attributes and produces HTML attributes needed for jQuery Validation on the client. The [Validation Tag Helper](../../mvc/views/working-with-forms.md#the-validation-tag-helpers) displays validation errors. For more information, see [Validation](../../mvc/models/validation.md).
 
 The Create and Edit pages don't contain validation rules. The validation rules and the error strings are specified only in the `Movie` class. These validation rules automatically apply to Razor Pages that edit the `Movie` model.
 
@@ -140,7 +135,7 @@ When you need to change validation logic, change it only in the model. By defini
 
 Examine the `Movie` class. The `System.ComponentModel.DataAnnotations` namespace provides formatting attributes in addition to the built-in set of validation attributes. The `[DataType]` attribute is applied to the `ReleaseDate` and `Price` properties.
 
-[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/Models/MovieDateRatingDA.cs?highlight=2,6&name=snippet2)]
+[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/Models/MovieDateRatingDA.cs?highlight=2,7&name=snippet2)]
 
 The `[DataType]` attributes provide:
 
@@ -149,7 +144,7 @@ The `[DataType]` attributes provide:
 
 Use the `[RegularExpression]` attribute to validate the format of the data. Use the `[DataType]` attribute to specify a data type that's more specific than the database intrinsic type. `[DataType]` attributes aren't validation attributes. In the sample app, only the date is displayed, without time.
 
-The `DataType` enumeration provides many data types, such as `Date`, `Time`, `PhoneNumber`, `Currency`, `EmailAddress`, and more. 
+The `DataType` enumeration provides many data types, such as `Date`, `Time`, `PhoneNumber`, `Currency`, `EmailAddress`, and more.
 
 The `[DataType]` attributes:
 
@@ -183,19 +178,19 @@ The `[DisplayFormat]` attribute can be used by itself, but it's generally a good
 [Range(typeof(DateTime), "1/1/1966", "1/1/2020")]
    ```
 
-It's a best practice to avoid compiling hard dates in models, so using the `[Range]` attribute and `DateTime` is discouraged. Use [Configuration](xref:fundamentals/configuration/index) for date ranges and other values that are subject to frequent change rather than specifying it in code.
+It's a best practice to avoid compiling hard dates in models, so using the `[Range]` attribute and `DateTime` is discouraged. Use [Configuration](../../fundamentals/configuration/index.md) for date ranges and other values that are subject to frequent change rather than specifying it in code.
 
 The following code shows combining attributes on one line:
 
-[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/Models/MovieDateRatingDAmult.cs?name=snippet1)]
+[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/Models/MovieDateRatingDAmult.cs?name=snippet1)]
 
-[Get started with Razor Pages and EF Core](xref:data/ef-rp/intro) shows advanced EF Core operations with Razor Pages.
+[Get started with Razor Pages and EF Core](../../data/ef-rp/intro.md) shows advanced EF Core operations with Razor Pages.
 
 ### Apply migrations
 
 The DataAnnotations you apply to the class change the schema. For example, the DataAnnotations you apply to the `Title` field:
 
-[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/Models/MovieDateRatingDA.cs?name=snippet11)]
+[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/Models/MovieDateRatingDA.cs?name=snippet11)]
 
 * Limit the characters to 60.
 * Doesn't allow a `null` value.
@@ -243,7 +238,7 @@ dotnet ef database update
 
 Examine the `Up` method:
 
-[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/Migrations/20230606012811_New_DataAnnotations.cs?name=snippet_1)]
+[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/Migrations/20230606012811_New_DataAnnotations.cs?name=snippet_1)]
 
 The updated `Movie` table has the following schema:
 
@@ -259,31 +254,23 @@ CREATE TABLE [dbo].[Movie] (
 );
 ```
 
+> [!NOTE]
+> The preceding `Up` method and schema show SQL Server output. If you're using SQLite instead of SQL Server, the generated migration and schema differ. SQLite has a minimal type system that maps `string` properties to `TEXT` and doesn't apply the `[StringLength]` maximum length to the schema. Columns such as `Title`, `Genre`, and `Rating` are created as `TEXT` with no length. The maximum length is still enforced by ASP.NET Core model validation, not by the database schema. For more information, see [SQLite EF Core Database Provider Limitations](/ef/core/providers/sqlite/limitations).
+
 ### Publish to Azure
 
 For information on deploying to Azure, see [Tutorial: Build an ASP.NET Core app in Azure with SQL Database](/azure/app-service/tutorial-dotnetcore-sqldb-app).
 
-Thanks for completing this introduction to Razor Pages. [Get started with Razor Pages and EF Core](xref:data/ef-rp/intro) is an excellent follow up to this tutorial.
+Thanks for completing this introduction to Razor Pages. [Get started with Razor Pages and EF Core](../../data/ef-rp/intro.md) is an excellent follow up to this tutorial.
 
-## Additional resources
+## Related content
 
-* <xref:mvc/views/working-with-forms>
-* <xref:fundamentals/localization>
-* <xref:mvc/views/tag-helpers/intro>
-* <xref:mvc/views/tag-helpers/authoring>
+* [Tag Helpers in forms in ASP.NET Core](../../mvc/views/working-with-forms.md)
+* [Globalization and localization in ASP.NET Core](../../fundamentals/localization.md)
+* [Tag Helpers in ASP.NET Core](../../mvc/views/tag-helpers/intro.md)
+* [Author Tag Helpers in ASP.NET Core](../../mvc/views/tag-helpers/authoring.md)
 
 ## Next steps
 
 > [!div class="step-by-step"]
-> [Previous: Add a new field](xref:tutorials/razor-pages/new-field)
-:::moniker-end
-
-[!INCLUDE[](~/tutorials/razor-pages/validation/includes/validation9.md)]
-
-[!INCLUDE[](~/tutorials/razor-pages/validation/includes/validation8.md)]
-
-[!INCLUDE[](~/tutorials/razor-pages/validation/includes/validation7.md)]
-
-[!INCLUDE[](~/tutorials/razor-pages/validation/includes/validation6.md)]
-
-[!INCLUDE[](~/tutorials/razor-pages/validation/includes/validation3-5.md)]
+> [Previous: Add a new field](new-field.md)

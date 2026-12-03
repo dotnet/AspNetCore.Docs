@@ -1,10 +1,8 @@
 ---
 title: Use Grunt in ASP.NET Core
-author: wadepickett
 description: Use Grunt in ASP.NET Core
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 12/05/2019
-uid: client-side/using-grunt
 ---
 # Use Grunt in ASP.NET Core
 

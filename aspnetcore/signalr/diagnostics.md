@@ -1,12 +1,9 @@
 ---
 title: Logging and diagnostics in ASP.NET Core SignalR
-author: wadepickett
 description: Learn how to gather diagnostics from your ASP.NET Core SignalR app.
-monikerRange: '>= aspnetcore-2.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: devx-track-csharp, signalr, linux-related-content
-ms.date: 07/06/2026
-uid: signalr/diagnostics
+ms.date: 10/07/2026
 ---
 # Logging and diagnostics in ASP.NET Core SignalR
 
@@ -19,7 +16,7 @@ This article provides guidance for gathering diagnostics from your ASP.NET Core 
 > [!WARNING]
 > Server-side logs may contain sensitive information from your app. **Never** post raw logs from production apps to public forums like GitHub.
 
-Since SignalR is part of ASP.NET Core, it uses the ASP.NET Core logging system. In the default configuration, SignalR logs minimal information, but the logging level can be configured. See the documentation on [ASP.NET Core logging](xref:fundamentals/logging/index) for details on configuring ASP.NET Core logging.
+Since SignalR is part of ASP.NET Core, it uses the ASP.NET Core logging system. In the default configuration, SignalR logs minimal information, but the logging level can be configured. See the documentation on [ASP.NET Core logging](../fundamentals/logging/index.md) for details on configuring ASP.NET Core logging.
 
 SignalR uses two logger categories:
 
@@ -49,7 +46,7 @@ How server-side logs are accessed depends on the environment in which the app is
 
 ### As a console app outside IIS
 
-If you're running in a console app, the [Console logger](xref:fundamentals/logging/index#console) should be enabled by default. SignalR logs appear in the console.
+If you're running in a console app, the [Console logger](../fundamentals/logging/index.md#console) should be enabled by default. SignalR logs appear in the console.
 
 ### Within IIS Express from Visual Studio
 
@@ -57,11 +54,11 @@ Visual Studio displays the log output in the **Output** window. Select the **ASP
 
 ### Azure App Service
 
-Enable the **Application Logging (Filesystem)** option in the **Diagnostics logs** section of the Azure App Service portal and configure the **Level** to `Verbose`. Logs should be available from the **Log streaming** service and in logs on the file system of the App Service. For more information, see [Azure log streaming](xref:fundamentals/logging/index#azure-log-streaming).
+Enable the **Application Logging (Filesystem)** option in the **Diagnostics logs** section of the Azure App Service portal and configure the **Level** to `Verbose`. Logs should be available from the **Log streaming** service and in logs on the file system of the App Service. For more information, see [Azure log streaming](../fundamentals/logging/index.md#azure-log-streaming).
 
 ### Other environments
 
-For more information on configuring logging providers suitable for different deployment environments, such as Docker, Kubernetes, or Windows Service, see <xref:fundamentals/logging/index>.
+For more information on configuring logging providers suitable for different deployment environments, such as Docker, Kubernetes, or Windows Service, see [Logging in .NET and ASP.NET Core](../fundamentals/logging/index.md).
 
 ## JavaScript client logging
 
@@ -90,17 +87,10 @@ Once you've configured the verbosity, the logs will be written to the Browser Co
 
 If you want to send logs to a custom logging system, you can provide a JavaScript object implementing the `ILogger` interface. The only method that needs to be implemented is `log`, which takes the level of the event and the message associated with the event. For example:
 
-:::moniker range=">= aspnetcore-3.0"
 
 [!code-typescript[](diagnostics/3.x/custom-logger.ts?highlight=3-7,13)]
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-3.0"
-
-[!code-typescript[](diagnostics/2.x/custom-logger.ts?highlight=3-7,13)]
-
-:::moniker-end
 
 ## .NET client logging
 
@@ -109,7 +99,7 @@ If you want to send logs to a custom logging system, you can provide a JavaScrip
 
 To get logs from the .NET client, you can use the `ConfigureLogging` method on `HubConnectionBuilder`. This works the same way as the `ConfigureLogging` method on `WebHostBuilder` and `HostBuilder`. You can configure the same logging providers you use in ASP.NET Core. However, you have to manually install and enable the NuGet packages for the individual logging providers.
 
-To add .NET client logging to a Blazor WebAssembly app, see <xref:blazor/fundamentals/logging#signalr-net-client-logging>.
+To add .NET client logging to a Blazor WebAssembly app, see [ASP.NET Core Blazor logging](../blazor/fundamentals/logging.md#signalr-client-logging-with-app-configuration).
 
 ### Console logging
 
@@ -137,7 +127,7 @@ When logging from other places in the app, changing the default level to `Debug`
 
 ## Tracing in SignalR
 
-SignalR hub server and the SignalR client provide information about SignalR connections and messages using <xref:System.Diagnostics.DiagnosticSource> and <xref:System.Diagnostics.Activity>. SignalR has an ActivitySource for both the hub server and client, avaialble starting with .NET 9.
+SignalR hub server and the SignalR client provide information about SignalR connections and messages using <xref:System.Diagnostics.DiagnosticSource> and <xref:System.Diagnostics.Activity>. SignalR has an ActivitySource for both the hub server and client, available starting with .NET 9.
 
 An ActivitySource is a component used in distributed tracing to create and manage activities (or spans) that represent operations in your application. These activities can be used to:
 
@@ -154,14 +144,14 @@ The SignalR ActivitySource named `Microsoft.AspNetCore.SignalR.Server` emits eve
 The following example uses the [Aspire dashboard](/dotnet/aspire/fundamentals/dashboard/overview?tabs=bash#use-the-dashboard-with-aspire-projects) and the [OpenTelemetry](https://www.nuget.org/packages/OpenTelemetry.Extensions.Hosting) packages:
 
 ```xml
-<PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.9.0" />
-<PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.9.0" />
-<PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.9.0" />
+<PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.20.1" />
+<PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.20.1" />
+<PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.20.2" />
 ```
 
 Add the following startup code to the `Program.cs` file:
 
-[!code-csharp[](~/signalr/diagnostics/samples/9.x/SignalRChatTraceExample/Program.cs?name=snippet_trace_signalr_server&highlight=1,10-23)]
+[!code-csharp[](~/signalr/diagnostics/samples/SignalRChatTraceExample/Program.cs?name=snippet_trace_signalr_server&highlight=1,10-23)]
 
 The following example output is from the Aspire Dashboard:
 
@@ -215,11 +205,9 @@ Replace `[interface]` with the network interface you wish to capture on. Usually
 
 This method only works for browser-based apps.
 
-Most browser developer tools consoles have a "Network" tab that allows network activity to be captured between the browser and the server. However, these traces don't include WebSocket and Server-Sent Event messages. When using those transports, using a tool like Fiddler or TcpDump is a better approach, as described later in this article.
+Most browser developer tools consoles have a "Network" tab that allows network activity to be captured between the browser and the server. In modern browsers, you can inspect WebSocket messages by selecting the connection under the **WS** filter and opening the messages tab. For Server-Sent Events, select the request and inspect the event stream tab. However, exported HAR files might not include full WebSocket message frames depending on browser support. When full payload capture of those transports is needed, using a tool like Fiddler or tcpdump is recommended.
 
-### Microsoft Edge and Internet Explorer
-
-(The instructions are the same for both Microsoft Edge and Internet Explorer)
+### Microsoft Edge
 
 1. Open the Dev Tools by pressing F12
 1. Select the Network Tab
@@ -289,8 +277,8 @@ Press p to pause, r to resume, q to quit.
     Total Connections Timed Out                 0
 ```
 
-## Additional resources
+## Related content
 
-* <xref:signalr/configuration>
-* <xref:signalr/javascript-client>
-* <xref:signalr/dotnet-client>
+* [ASP.NET Core SignalR configuration](configuration.md)
+* [ASP.NET Core SignalR JavaScript client](javascript-client.md)
+* [ASP.NET Core SignalR .NET client](dotnet-client.md)

@@ -1,9 +1,7 @@
 ---
-uid: fundamentals/servers/yarp/rate-limiting
 title: YARP Rate Limiting
 description: YARP Rate Limiting
-author: wadepickett
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 2/6/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution
@@ -56,7 +54,7 @@ Example:
 }
 ```
 
-[RateLimiter policies](/aspnet/core/performance/rate-limit) are an ASP.NET Core concept that the proxy utilizes. The proxy provides the above configuration to specify a policy per route and the rest is handled by existing ASP.NET Core rate limiting middleware.
+[RateLimiter policies](../../../performance/rate-limit.md) are an ASP.NET Core concept that the proxy utilizes. The proxy provides the above configuration to specify a policy per route and the rest is handled by existing ASP.NET Core rate limiting middleware.
 
 RateLimiter policies can be configured in services as follows:
 
@@ -81,7 +79,7 @@ app.UseRateLimiter();
 app.MapReverseProxy();
 ```
 
-See the [Rate Limiting](/aspnet/core/performance/rate-limit) docs for setting up your preferred kind of rate limiting.
+See the [Rate Limiting](../../../performance/rate-limit.md) docs for setting up your preferred kind of rate limiting.
 
 ### Disable Rate Limiting
 

@@ -1,9 +1,7 @@
 ---
-uid: fundamentals/servers/yarp/dests-health-checks
 title: YARP Destination health checks
 description: YARP Destination health checks
-author: tdykstra
-ms.author: tdykstra
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/06/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution

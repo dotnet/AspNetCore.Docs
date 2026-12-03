@@ -1,15 +1,12 @@
 ---
 title: ASP.NET Core Blazor Progressive Web Application (PWA)
-author: guardrex
 description: Learn how to build a Blazor Progressive Web Application (PWA) that use modern browser features to behave like a desktop app.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/progressive-web-app/index
 ---
 # ASP.NET Core Blazor Progressive Web Application (PWA)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 A Blazor Progressive Web Application (PWA) is a single-page application (SPA) that uses modern browser APIs and capabilities to behave like a desktop app.
 
@@ -44,11 +41,6 @@ In the preceding command, the `-o|--output` option creates a new folder for the 
 
 ---
 
-:::moniker range="< aspnetcore-8.0"
-
-Optionally, PWA can be configured for an app created from the **ASP.NET Core Hosted** Blazor WebAssembly project template. The PWA scenario is independent of the hosting model.
-
-:::moniker-end
 
 ## Convert an existing Blazor WebAssembly app into a PWA
 
@@ -89,7 +81,6 @@ To obtain static assets, use **one** of the following approaches:
   dotnet new blazorwasm -o MyBlazorPwa --pwa -f net5.0
   ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 * Navigate to the ASP.NET Core GitHub repository at the following URL, which links to `main` branch reference source and assets. Select the release that you're working with from the **Switch branches or tags** dropdown list that applies to your app.
 
@@ -115,36 +106,7 @@ In the app's `wwwroot/index.html` file:
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
   ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* Navigate to the ASP.NET Core GitHub repository at the following URL, which links to the `v7.0.0` tag reference source and assets. If you're using .NET 8 or later, change the document version selector at the top of this article to see the updated guidance for this section. Select the release that you're working with from the **Switch branches or tags** dropdown list that applies to your app.
-
-  [Blazor WebAssembly project template `wwwroot` folder (`v7.0.0` tag)](https://github.com/dotnet/aspnetcore/tree/v7.0.0/src/ProjectTemplates/Web.ProjectTemplates/content/ComponentsWebAssembly-CSharp/Client/wwwroot)
-
-  [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
-
-  From the source `wwwroot` folder either in the app that you created or from the reference assets in the `dotnet/aspnetcore` GitHub repository, copy the following files into the app's `wwwroot` folder:
-
-  * `favicon.png`
-  * `icon-192.png`
-  * `icon-512.png`
-  * `manifest.json`
-  * `service-worker.js`
-  * `service-worker.published.js`
-
-In the app's `wwwroot/index.html` file:
-
-* Add `<link>` elements for the manifest and app icon:
-
-  ```html
-  <link href="manifest.json" rel="manifest" />
-  <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-  ```
-
-:::moniker-end
 
 * Add the following JavaScript inside the closing `</body>` tag immediately after the `blazor.webassembly.js` script tag:
 
@@ -188,7 +150,7 @@ Apps created using the PWA template option have support for running offline. A u
 
 To see how offline support works:
 
-1. Publish the app. For more information, see <xref:blazor/host-and-deploy/index#publish-the-app>.
+1. Publish the app. For more information, see [Host and deploy ASP.NET Core Blazor](../host-and-deploy/index.md#publish-the-app).
 1. Deploy the app to a server that supports HTTPS, and access the app in a browser at its secure HTTPS address.
 1. Open the browser's dev tools and verify that a *Service Worker* is registered for the host on the **Application** tab:
 
@@ -335,7 +297,7 @@ The `AssetUrl` metadata specifies the base-relative URL that the browser should 
 
 ## Push notifications
 
-Like any other PWA, a Blazor WebAssembly PWA can receive push notifications from a backend server. The mechanism is independent of Blazor WebAssembly, and the server can send push notifications at any time, even when the user isn't actively using the app. For more information, see <xref:blazor/progressive-web-app/push-notifications>.
+Like any other PWA, a Blazor WebAssembly PWA can receive push notifications from a backend server. The mechanism is independent of Blazor WebAssembly, and the server can send push notifications at any time, even when the user isn't actively using the app. For more information, see [Push notifications for ASP.NET Core Blazor Progressive Web Applications (PWAs)](push-notifications.md).
 
 ## Caveats for offline PWAs
 
@@ -404,7 +366,7 @@ When an app that's designed for online and offline use is online again:
 
 To create an offline PWA app that interacts with authentication:
 
-* Replace the <xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.AccountClaimsPrincipalFactory%601> with a factory that stores the last signed-in user and uses the stored user when the app is offline.
+* Replace the <xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.AccountClaimsPrincipalFactory`1> with a factory that stores the last signed-in user and uses the stored user when the app is offline.
 * Enqueue operations while the app is offline and apply them when the app returns online.
 * During sign out, clear the stored user.
 
@@ -414,17 +376,7 @@ The [`CarChecker`](https://github.com/SteveSandersonMS/CarChecker) sample app de
 * `LocalVehiclesStore` (`Client/Data/LocalVehiclesStore.cs`)
 * `LoginStatus` component (`Client/Shared/LoginStatus.razor`)
 
-## Additional resources
+## Related content
 
-:::moniker range=">= aspnetcore-10.0"
 
-[Client-side SignalR cross-origin negotiation for authentication](xref:blazor/fundamentals/signalr#client-side-signalr-cross-origin-negotiation-for-authentication)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-10.0"
-
-* [Troubleshoot integrity PowerShell script](xref:blazor/host-and-deploy/webassembly/bundle-caching-and-integrity-check-failures#troubleshoot-integrity-powershell-script)
-* [Client-side SignalR cross-origin negotiation for authentication](xref:blazor/fundamentals/signalr#client-side-signalr-cross-origin-negotiation-for-authentication)
-
-:::moniker-end
+[Client-side SignalR cross-origin negotiation for authentication](../fundamentals/signalr.md#client-side-signalr-cross-origin-negotiation-for-authentication)

@@ -1,19 +1,16 @@
 ---
 title: Display images and documents in ASP.NET Core Blazor
-author: guardrex
 description: Learn how to display images and documents in ASP.NET Core Blazor apps.
-monikerRange: '>= aspnetcore-6.0'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/images-and-documents
 ---
 # Display images and documents in ASP.NET Core Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes approaches for displaying images and documents in Blazor apps.
 
-The examples in this article are available for inspection and use in the [Blazor sample apps](xref:blazor/fundamentals/index#sample-apps):
+The examples in this article are available for inspection and use in the [Blazor sample apps](fundamentals/index.md#sample-apps):
 
 [`dotnet/blazor-samples` GitHub repository](https://github.com/dotnet/blazor-samples): Navigate to the app named `BlazorSample_BlazorWebApp` (8.0 or later), `BlazorSample_Server` (7.0 or earlier), or `BlazorSample_WebAssembly`.
 
@@ -31,29 +28,12 @@ In the following `ShowImage1` component:
 
 `ShowImage1.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/ShowImage1.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/ShowImage1.razor":::
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/images/ShowImage1.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/images/ShowImage1.razor":::
-
-:::moniker-end
 
 The preceding example uses a C# field to hold the image's source data, but you can also use a C# property to hold the data.
 
@@ -62,7 +42,7 @@ Avoid using a loop variable directly in a lambda expression, such as `i` in the 
 * The loop variable `i` is assigned to `imageId`.
 * `imageId` is used in the lambda expression.
 
-Alternatively, use a `foreach` loop with <xref:System.Linq.Enumerable.Range%2A?displayProperty=nameWithType>, which doesn't suffer from the preceding problem:
+Alternatively, use a `foreach` loop with <xref:System.Linq.Enumerable.Range*?displayProperty=nameWithType>, which doesn't suffer from the preceding problem:
 
 ```razor
 @foreach (var imageId in Enumerable.Range(1, 3))
@@ -73,13 +53,13 @@ Alternatively, use a `foreach` loop with <xref:System.Linq.Enumerable.Range%2A?d
 }
 ```
 
-For more information on lambda expressions with event handling, see <xref:blazor/components/event-handling#lambda-expressions>.
+For more information on lambda expressions with event handling, see [ASP.NET Core Blazor event handling](components/event-handling.md#lambda-expressions).
 
 ## Stream image or document data
 
 An image or other document type, such as a PDF, can be directly transmitted to the client using Blazor's streaming interop features instead of hosting the file at a public URL.
 
-The example in this section streams source data using [JavaScript (JS) interop](xref:blazor/js-interop/index). The following `setSource` JS function:
+The example in this section streams source data using [JavaScript (JS) interop](javascript-interoperability/index.md). The following `setSource` JS function:
 
 * Can be used to stream content for the following elements: `<body>`, `<embed>`, `<iframe>`, `<img>`, `<link>`, `<object>`, `<script>`, `<style>`, and `<track>`.
 * Accepts an element `id` to display the file's contents, a data stream for the document, the content type, and a title for the display element.
@@ -113,7 +93,7 @@ The function:
 ```
 
 > [!NOTE]
-> For general guidance on JS location and our recommendations for production apps, see <xref:blazor/js-interop/javascript-location>.
+> For general guidance on JS location and our recommendations for production apps, see [JavaScript location in ASP.NET Core Blazor apps](javascript-interoperability/location-of-javascript.md).
 
 The following `ShowImage2` component:
 
@@ -126,33 +106,16 @@ The following `ShowImage2` component:
   * Invokes the `setSource` JavaScript function, which accepts the data on the client.
 
 > [!NOTE]
-> Server-side apps use a dedicated <xref:System.Net.Http.HttpClient> service to make requests, so no action is required by the developer of a server-side Blazor app to register an <xref:System.Net.Http.HttpClient> service. Client-side apps have a default <xref:System.Net.Http.HttpClient> service registration when the app is created from a Blazor project template. If an <xref:System.Net.Http.HttpClient> service registration isn't present in the `Program` file of a client-side app, provide one by adding `builder.Services.AddHttpClient();`. For more information, see <xref:fundamentals/http-requests>.
+> Server-side apps use a dedicated <xref:System.Net.Http.HttpClient> service to make requests, so no action is required by the developer of a server-side Blazor app to register an <xref:System.Net.Http.HttpClient> service. Client-side apps have a default <xref:System.Net.Http.HttpClient> service registration when the app is created from a Blazor project template. If an <xref:System.Net.Http.HttpClient> service registration isn't present in the `Program` file of a client-side app, provide one by adding `builder.Services.AddHttpClient();`. For more information, see [HTTP requests with IHttpClientFactory - ASP.NET Core](../fundamentals/http-requests.md).
 
 `ShowImage2.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/ShowImage2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/ShowImage2.razor":::
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/images/ShowImage2.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/images/ShowImage2.razor":::
-
-:::moniker-end
 
 The following `ShowFile` component loads either a text file (`files/quote.txt`) or a PDF file (`files/quote.pdf`) into an [`<iframe>` element](https://developer.mozilla.org/docs/Web/HTML/Element/iframe).
 
@@ -163,37 +126,20 @@ The following `ShowFile` component loads either a text file (`files/quote.txt`) 
 
 `ShowFile.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/ShowFile.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/ShowFile.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
+In the preceding example, the `using` statement for the `response` variable doesn't dispose of the <xref:System.Net.Http.HttpResponseMessage> instance until the scope of `ShowFileAsync` ends. The open stream is maintained long enough to transfer the file data to the `setSource` function via JavaScript interop. For general guidance on the importance of disposing of <xref:System.Net.Http.HttpResponseMessage> instances, see [Call a web API from an ASP.NET Core Blazor app](call-web-api.md#disposal-of-httprequestmessage-httpresponsemessage-and-httpclient).
 
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/images/ShowFile.razor":::
+## Related content
 
-:::moniker-end
-
-:::moniker range="< aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/images/ShowFile.razor":::
-
-:::moniker-end
-
-In the preceding example, the `using` statement for the `response` variable doesn't dispose of the <xref:System.Net.Http.HttpResponseMessage> instance until the scope of `ShowFileAsync` ends. The open stream is maintained long enough to transfer the file data to the `setSource` function via JavaScript interop. For general guidance on the importance of disposing of <xref:System.Net.Http.HttpResponseMessage> instances, see <xref:blazor/call-web-api#disposal-of-httprequestmessage-httpresponsemessage-and-httpclient>.
-
-## Additional resources
-
-* <xref:blazor/file-uploads>
-* [File uploads: Upload image preview](xref:blazor/file-uploads#upload-image-preview)
-* <xref:blazor/file-downloads>
-* <xref:blazor/js-interop/call-dotnet-from-javascript#stream-from-javascript-to-net>
-* <xref:blazor/js-interop/call-javascript-from-dotnet#stream-from-net-to-javascript>
-* [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples) ([how to download](xref:blazor/fundamentals/index#sample-apps))
+* [ASP.NET Core Blazor file uploads](file-uploads.md)
+* [File uploads: Upload image preview](file-uploads.md#upload-image-preview)
+* [ASP.NET Core Blazor file downloads](file-downloads.md)
+* [Call .NET methods from JavaScript functions in ASP.NET Core Blazor](javascript-interoperability/call-dotnet-from-javascript.md#stream-from-javascript-to-net)
+* [Call JavaScript functions from .NET methods in ASP.NET Core Blazor](javascript-interoperability/call-javascript-from-dotnet.md#stream-from-net-to-javascript)
+* [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples) ([how to download](fundamentals/index.md#sample-apps))

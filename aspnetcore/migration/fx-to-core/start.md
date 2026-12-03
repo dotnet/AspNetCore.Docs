@@ -1,18 +1,16 @@
 ---
 title: Get started with incremental ASP.NET to ASP.NET Core migration
+ai-usage: ai-assisted
 description: Get started with incremental ASP.NET to ASP.NET Core migration
-author: wadepickett
-ms.author: wpickett
-monikerRange: '>= aspnetcore-6.0'
-ms.date: 12/04/2025
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 12/01/2026
 ms.topic: concept-article
-uid: migration/fx-to-core/start
 ---
 
 # Get started with incremental ASP.NET to ASP.NET Core migration
 
 > [!IMPORTANT]
-> **Before you begin**: This article assumes you have read the [ASP.NET Core migration overview](xref:migration/fx-to-core/index). If you haven't read it yet, please start there to understand the concepts, approach, and benefits of incremental migration.
+> **Before you begin**: This article assumes you have read the [ASP.NET Core migration overview](index.md). If you haven't read it yet, please start there to understand the concepts, approach, and benefits of incremental migration.
 
 For a large migration, we recommend setting up an ASP.NET Core app that proxies to the original .NET Framework app. The new proxy enabled app is shown in the following image:
 
@@ -24,10 +22,10 @@ This article provides the practical steps to proceed with an incremental migrati
 
 Before starting your incremental migration, ensure you have:
 
-1. **Read the overview**: [Incremental ASP.NET to ASP.NET Core migration](xref:migration/fx-to-core/index)
+1. **Read the overview**: [Incremental ASP.NET to ASP.NET Core migration](index.md)
 2. **A working ASP.NET Framework application** that you want to migrate
-3. **Visual Studio 2022** with the latest updates
-4. **.NET 8 or later SDK** installed
+3. **Visual Studio 2026 or later** with the **ASP.NET and web development** workload
+4. **[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or later** installed
 5. **Understanding of your application's dependencies** and third-party libraries
 
 ## Migration Steps Overview
@@ -49,8 +47,8 @@ The first step is to create the new ASP.NET Core application that will serve as 
 * Set up the basic infrastructure for incremental migration
 
 **Detailed instructions:**
-* See <xref:migration/fx-to-core/inc/remote-app-setup> to understand how to set up an application for incremental migration.
-* See <xref:migration/fx-to-core/tooling> for help in setting up projects required for incremental migration using Visual Studio tooling.
+* See [Remote app setup](inc/remote-app-setup.md) to understand how to set up an application for incremental migration.
+* See [Learn to upgrade from ASP.NET MVC, Web API, and Web Forms to ASP.NET Core](tooling.md) for help in setting up projects required for incremental migration using Visual Studio tooling.
 
 ## Remediate Technical Debt
 
@@ -99,17 +97,17 @@ The following sections cover the most common cross-cutting concerns. Configure o
 
 **Configure this if:** Your ASP.NET Framework application uses session state.
 
-See the general [session migration documentation](xref:migration/fx-to-core/areas/session#remote-app-session-state) for guidance here.
+See the general [session migration documentation](areas/session.md#remote-app-session-state) for guidance here.
 
-Session is a commonly used feature of ASP.NET that shares the name with a feature in ASP.NET Core, but the APIs are much different. When upgrading libraries that use session state, you'll need to configure session support. See the documentation on [remote session support](xref:migration/fx-to-core/areas/session) for detailed guidance on how to enable session state sharing between your applications.
+Session is a commonly used feature of ASP.NET that shares the name with a feature in ASP.NET Core, but the APIs are much different. When upgrading libraries that use session state, you'll need to configure session support. See the documentation on [remote session support](areas/session.md) for detailed guidance on how to enable session state sharing between your applications.
 
 ### Authentication Configuration
 
 **Configure this if:** Your ASP.NET Framework application uses authentication and you want to share authentication state between the old and new applications.
 
-See the general [authentication migration documentation](xref:migration/fx-to-core/areas/authentication) for guidance here.
+See the general [authentication migration documentation](areas/authentication.md) for guidance here.
 
-It is possible to share authentication between the original ASP.NET app and the new ASP.NET Core app by using the System.Web adapters remote authentication feature. This feature allows the ASP.NET Core app to defer authentication to the original ASP.NET app. See the documentation on [remote authentication](xref:migration/fx-to-core/areas/authentication#remote-authentication) for more details.
+It is possible to share authentication between the original ASP.NET app and the new ASP.NET Core app by using the System.Web adapters remote authentication feature. This feature allows the ASP.NET Core app to defer authentication to the original ASP.NET app. See the documentation on [remote authentication](areas/authentication.md#remote-authentication) for more details.
 
 ### Other Cross-Cutting Concerns to Consider
 
@@ -147,13 +145,13 @@ Depending on your application, you may also need to address:
 
 **Upgrade process for each library:**
 
-If you have supporting libraries in your solution that you will need to use for the routes you're migrating, they should be upgraded to .NET Standard 2.0, if possible. [GitHub Copilot app modernization](/dotnet/core/porting/github-copilot-app-modernization/overview) can help you with this. If libraries are unable to target .NET Standard, you can target .NET 8 or later either along with the .NET Framework target in the original project or in a new project alongside the original.
+If you have supporting libraries in your solution that you will need to use for the routes you're migrating, they should be upgraded to .NET Standard 2.0, if possible. [GitHub Copilot app modernization](/dotnet/core/porting/github-copilot-app-modernization/overview) can help you with this. If libraries are unable to target .NET Standard, you can target .NET 10 or later either along with the .NET Framework target in the original project or in a new project alongside the original.
 
 The [System.Web adapters](~/migration/fx-to-core/inc/systemweb-adapters.md) can be used in these libraries to enable support for <xref:System.Web.HttpContext> usage in class libraries. In order to enable <xref:System.Web.HttpContext> usage in a library:
 
 1. Remove reference to `System.Web` in the project file
 2. Add the `Microsoft.AspNetCore.SystemWebAdapters` package
-3. Enable multi-targeting and add a .NET 8 target or later, or convert the project to .NET Standard 2.0.
+3. Enable multi-targeting and add a .NET 10 target or later, or convert the project to .NET Standard 2.0.
 
 This step may require a number of projects to change depending on your solution structure and which routes you're migrating. [GitHub Copilot app modernization](/dotnet/core/porting/github-copilot-app-modernization/overview) can help you identify which ones need to change and automate a number of steps in the process.
 

@@ -9,12 +9,12 @@ Creating performant web apps requires optimizing asset delivery to the browser. 
 * Serve a given asset once until the file changes or the browser clears its cache. Set the [ETag](https://developer.mozilla.org/docs/Web/HTTP/Headers/ETag) header.
 * Prevent the browser from using old or stale assets after an app is updated. Set the [Last-Modified](https://developer.mozilla.org/docs/Web/HTTP/Headers/Last-Modified) header.
 * Set up proper [caching headers](https://developer.mozilla.org/docs/Web/HTTP/Headers/Cache-Control).
-* Use [caching middleware](xref:performance/caching/middleware).
-* Serve [compressed](/aspnet/core/performance/response-compression) versions of the assets when possible.
+* Use [caching middleware](../../../performance/caching/middleware.md).
+* Serve [compressed](../../../performance/response-compression.md) versions of the assets when possible.
 * Use a [CDN](/microsoft-365/enterprise/content-delivery-networks?view=o365-worldwide&preserve-view=true) to serve the assets closer to the user.
 * Minimize the size of assets served to the browser. This optimization doesn't include minification.
 
-<xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets%2A> is a new feature that optimizes the delivery of static assets in an app. It's designed to work with all UI frameworks, including Blazor, Razor Pages, and MVC. It's typically a drop-in replacement for [`UseStaticFiles`](/dotnet/api/microsoft.aspnetcore.builder.staticfileextensions.usestaticfiles):
+<xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*> is a new feature that optimizes the delivery of static assets in an app. It's designed to work with all UI frameworks, including Blazor, Razor Pages, and MVC. It's typically a drop-in replacement for [`UseStaticFiles`](/dotnet/api/microsoft.aspnetcore.builder.staticfileextensions.usestaticfiles):
 
 ```diff
 var builder = WebApplication.CreateBuilder(args);
@@ -84,14 +84,39 @@ Optimization happens automatically when using `MapStaticAssets`. When a library 
 
 For more information on the new file delivery features, see the following resources:
 
-* <xref:fundamentals/static-files?view=aspnetcore-9.0>
-* <xref:blazor/fundamentals/static-files?view=aspnetcore-9.0>
+* [Serve static files in ASP.NET Core apps](../../../fundamentals/static-files.md?view=aspnetcore-9.0&preserve-view=true)
+* [ASP.NET Core Blazor static files](../../../blazor/fundamentals/static-files.md?view=aspnetcore-9.0&preserve-view=true)
+
+### Customize build-time compression with MSBuild properties
+
+Several MSBuild properties can be used to customize or disable build-time compression behavior:
+
+* `CompressionEnabled`: Completely disables compression when set to `false`.
+* `CompressionExcludePatterns`: Semicolon-delimited list of glob patterns (for example, `**\*.js`) to exclude specific files from being considered for compression.
+
+The following example excludes JavaScript files from compression:
+
+```xml
+<PropertyGroup>
+  <CompressionExcludePatterns>$(CompressionExcludePatterns);**\*.js</CompressionExcludePatterns>
+</PropertyGroup>
+```
+
+To completely disable compression:
+
+```xml
+<PropertyGroup>
+  <CompressionEnabled>false</CompressionEnabled>
+</PropertyGroup>
+```
+
+For more information, see [Serve static files in ASP.NET Core apps](../../../fundamentals/static-files.md?view=aspnetcore-9.0&preserve-view=true#msbuild-properties).
 
 ### Enabling dynamic compression on the server vs using `MapStaticAssets`
 
 `MapStaticAssets` has the following advantages over dynamic compression on the server:
 
-<!-- 
+<!--
 I'm confused about the following:
 If we take MudBlazor as an example, IIS will compress the CSS bundle at around 90Kb, while brotli with max settings will result in 37Kb. That is still a whopping 59% size reduction or 41% of its dynamically compressed size -->
 

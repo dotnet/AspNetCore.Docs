@@ -1,15 +1,12 @@
 ---
 title: Test Razor components in ASP.NET Core Blazor
-author: guardrex
 description: Learn how to test Razor components in Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/test
 ---
 # Test Razor components in ASP.NET Core Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Egil Hansen](https://egilhansen.com/)
 
@@ -83,7 +80,7 @@ bUnit works with general-purpose testing frameworks, such as [MSTest](/dotnet/co
 > [!NOTE]
 > Test concepts and test implementations across different test frameworks are similar but not identical. Refer to the test framework's documentation for guidance.
 
-The following demonstrates the structure of a bUnit test on the `Counter` component in an app based on a [Blazor project template](xref:blazor/project-structure). The `Counter` component displays and increments a counter based on the user selecting a button in the page:
+The following demonstrates the structure of a bUnit test on the `Counter` component in an app based on a [Blazor project template](project-structure.md). The `Counter` component displays and increments a counter based on the user selecting a button in the page:
 
 ```razor
 @page "/counter"
@@ -160,7 +157,7 @@ The following actions take place at each step of the test:
 > [!NOTE]
 > The `MarkupMatches` assert method differs from a regular string comparison assertion (for example, `Assert.Equal("Current count: 1", paraElmText);`). `MarkupMatches` performs a semantic comparison of the input and expected HTML markup. A semantic comparison is aware of HTML semantics, meaning things like insignificant whitespace is ignored. This results in more stable tests. For more information, see [Customizing the Semantic HTML Comparison](https://bunit.egilhansen.com/docs/verification/semantic-html-comparison).
 
-## Additional resources
+## Related content
 
 * [Getting Started with bUnit](https://bunit.dev/docs/getting-started/): bUnit instructions include guidance on creating a test project, referencing testing framework packages, and building and running tests.
 * [Blazor Testing from A to Z - Egil Hansen - NDC London 2025](https://www.youtube.com/watch?v=p-H5fEMCB8s) ([NDC London](https://ndclondon.com/))

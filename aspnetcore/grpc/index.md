@@ -1,21 +1,17 @@
 ---
 title: Overview for gRPC on .NET
-author: jamesnk
 description: Learn about gRPC services with Kestrel server and the ASP.NET Core stack.
-monikerRange: '>= aspnetcore-3.0'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/24/2026
-uid: grpc/index
 
 # customer intent: As an ASP.NET developer, I want to explore gRPC services with Kestrel server and the ASP.NET Core stack, so I can use gRPC in my project.
 ---
 # Overview for gRPC on .NET
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 
-:::moniker range=">= aspnetcore-6.0"
 
 [gRPC](https://grpc.io) is a language agnostic, high-performance Remote Procedure Call (RPC) framework.
 
@@ -64,7 +60,7 @@ message HelloReply {
 </ItemGroup>
 ```
 
-For more information on gRPC tooling support, see [gRPC services with C#](xref:grpc/basics).
+For more information on gRPC tooling support, see [gRPC services with C#](basics.md).
 
 ## gRPC services on ASP.NET Core
 
@@ -72,15 +68,13 @@ gRPC services can be hosted on ASP.NET Core. Services have full integration with
 
 ### Add gRPC services to an ASP.NET Core app
 
-gRPC requires the [Grpc.AspNetCore](https://www.nuget.org/packages/Grpc.AspNetCore) package. For information on configuring gRPC in a .NET app, see [Configure gRPC](xref:grpc/aspnetcore#configure-grpc).
+gRPC requires the [Grpc.AspNetCore](https://www.nuget.org/packages/Grpc.AspNetCore) package. For information on configuring gRPC in a .NET app, see [Configure gRPC](aspnetcore.md#configure-grpc).
 
 ### The gRPC service project template
 
 The **ASP.NET Core gRPC Service** project template provides a starter service:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ```csharp
 public class GreeterService(ILogger<GreeterService> logger) : Greeter.GreeterBase
@@ -98,35 +92,7 @@ public class GreeterService(ILogger<GreeterService> logger) : Greeter.GreeterBas
 }
 ```
 
-:::moniker-end
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-10.0"
 
-```csharp
-public class GreeterService : Greeter.GreeterBase
-{
-    private readonly ILogger<GreeterService> _logger;
-
-    public GreeterService(ILogger<GreeterService> logger)
-    {
-        _logger = logger;
-    }
-
-    public override Task<HelloReply> SayHello(HelloRequest request,
-        ServerCallContext context)
-    {
-        _logger.LogInformation("Saying hello to {Name}", request.Name);
-
-        return Task.FromResult(new HelloReply 
-        {
-            Message = "Hello " + request.Name
-        });
-    }
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 `GreeterService` inherits from the `GreeterBase` type, which is generated from the `Greeter` service in the _.proto_ file. The service is made accessible to clients in the _Program.cs_ file:
 
@@ -134,11 +100,11 @@ public class GreeterService : Greeter.GreeterBase
 app.MapGrpcService<GreeterService>();
 ```
 
-To learn more, see [gRPC services with ASP.NET Core](xref:grpc/aspnetcore).
+To learn more, see [gRPC services with ASP.NET Core](aspnetcore.md).
 
 ## gRPC service calls with a .NET client
 
-gRPC clients are concrete client types that are [generated from .proto files](xref:grpc/basics#generated-c-assets). The concrete gRPC client has methods that translate to the gRPC service in the _.proto_ file.
+gRPC clients are concrete client types that are [generated from .proto files](basics.md#generated-c-assets). The concrete gRPC client has methods that translate to the gRPC service in the _.proto_ file.
 
 ```csharp
 var channel = GrpcChannel.ForAddress("https://localhost:5001");
@@ -152,134 +118,10 @@ Console.WriteLine(response.Message);
 
 A gRPC client is created by using a channel, which represents a long-lived connection to a gRPC service. A channel can be created by using `GrpcChannel.ForAddress`.
 
-For more information on creating clients, and calling different service methods, see [Call gRPC services with the .NET client](xref:grpc/client).
+For more information on creating clients, and calling different service methods, see [Call gRPC services with the .NET client](client.md).
 
 ## Related content
 
-* [gRPC services with ASP.NET Core](xref:grpc/aspnetcore)
-* [gRPC client factory integration in .NET](xref:grpc/clientfactory)
-* [Create a .NET gRPC client and server in ASP.NET Core](xref:tutorials/grpc/grpc-start)
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-3.0 < aspnetcore-6.0"
-
-[gRPC](https://grpc.io) is a language agnostic, high-performance Remote Procedure Call (RPC) framework.
-
-The main benefits of gRPC are:
-* Modern, high-performance, lightweight RPC framework.
-* Contract-first API development, using Protocol Buffers by default, allowing for language agnostic implementations.
-* Tooling available for many languages to generate strongly typed servers and clients.
-* Supports client, server, and bi-directional streaming calls.
-* Reduced network usage with Protobuf binary serialization.
-
-These benefits make gRPC ideal for:
-* Lightweight microservices where efficiency is critical.
-* Polyglot systems where multiple languages are required for development.
-* Point-to-point real-time services that need to handle streaming requests or responses.
-
-## C# Tooling support for `.proto` files
-
-gRPC uses a contract-first approach to API development. Services and messages are defined in `.proto` files:
-
-```protobuf
-syntax = "proto3";
-
-service Greeter {
-  rpc SayHello (HelloRequest) returns (HelloReply);
-}
-
-message HelloRequest {
-  string name = 1;
-}
-
-message HelloReply {
-  string message = 1;
-}
-```
-
-.NET types for services, clients, and messages are automatically generated by including `.proto` files in a project:
-
-* Add a package reference to [Grpc.Tools](https://www.nuget.org/packages/Grpc.Tools/) package.
-* Add `.proto` files to the `<Protobuf>` item group.
-
-```xml
-<ItemGroup>
-  <Protobuf Include="Protos\greet.proto" />
-</ItemGroup>
-```
-
-For more information on gRPC tooling support, see <xref:grpc/basics>.
-
-## gRPC services on ASP.NET Core
-
-gRPC services can be hosted on ASP.NET Core. Services have full integration with ASP.NET Core features such as logging, dependency injection (DI), authentication, and authorization.
-
-### Add gRPC services to an ASP.NET Core app
-
-gRPC requires the [Grpc.AspNetCore](https://www.nuget.org/packages/Grpc.AspNetCore) package. For information on configuring gRPC in a .NET app, see [Configure gRPC](xref:grpc/aspnetcore#configure-grpc).
-
-### The gRPC service project template
-
-The gRPC service project template provides a starter service:
-
-```csharp
-public class GreeterService : Greeter.GreeterBase
-{
-    private readonly ILogger<GreeterService> _logger;
-
-    public GreeterService(ILogger<GreeterService> logger)
-    {
-        _logger = logger;
-    }
-
-    public override Task<HelloReply> SayHello(HelloRequest request,
-        ServerCallContext context)
-    {
-        _logger.LogInformation("Saying hello to {Name}", request.Name);
-        return Task.FromResult(new HelloReply 
-        {
-            Message = "Hello " + request.Name
-        });
-    }
-}
-```
-
-`GreeterService` inherits from the `GreeterBase` type, which is generated from the `Greeter` service in the `.proto` file. The service is made accessible to clients in `Startup.cs`:
-
-```csharp
-app.UseEndpoints(endpoints =>
-{
-    endpoints.MapGrpcService<GreeterService>();
-});
-```
-
-To learn more about gRPC services on ASP.NET Core, see <xref:grpc/aspnetcore>.
-
-## Call gRPC services with a .NET client
-
-gRPC clients are concrete client types that are [generated from `.proto` files](xref:grpc/basics#generated-c-assets). The concrete gRPC client has methods that translate to the gRPC service in the `.proto` file.
-
-```csharp
-var channel = GrpcChannel.ForAddress("https://localhost:5001");
-var client = new Greeter.GreeterClient(channel);
-
-var response = await client.SayHelloAsync(
-    new HelloRequest { Name = "World" });
-
-Console.WriteLine(response.Message);
-```
-
-A gRPC client is created using a channel, which represents a long-lived connection to a gRPC service. A channel can be created using `GrpcChannel.ForAddress`.
-
-For more information on creating clients, and calling different service methods, see <xref:grpc/client>.
-
-## Related content
-
-* <xref:grpc/basics>
-* <xref:grpc/aspnetcore>
-* <xref:grpc/client>
-* <xref:grpc/clientfactory>
-* <xref:tutorials/grpc/grpc-start>
-
-:::moniker-end
+* [gRPC services with ASP.NET Core](aspnetcore.md)
+* [gRPC client factory integration in .NET](clientfactory.md)
+* [Create a .NET gRPC client and server in ASP.NET Core](../tutorials/grpc/grpc-start.md)

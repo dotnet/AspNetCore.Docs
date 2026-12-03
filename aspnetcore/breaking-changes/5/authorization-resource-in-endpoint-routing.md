@@ -1,7 +1,6 @@
 ---
 title: "Breaking change: Authorization: Resource in endpoint routing is HttpContext"
 description: "Learn about the breaking change in ASP.NET Core 5.0 titled Authorization: Resource in endpoint routing is HttpContext"
-ms.author: wpickett
 ms.date: 10/01/2020
 ms.custom: https://github.com/aspnet/Announcements/issues/423
 ---
@@ -27,9 +26,9 @@ You can get to the endpoint from the `HttpContext`. However, there was no way to
 
 ## Recommended action
 
-If your app uses the endpoint resource, call <xref:Microsoft.AspNetCore.Http.EndpointHttpContextExtensions.GetEndpoint%2A> on the `HttpContext` to continue accessing the endpoint.
+If your app uses the endpoint resource, call <xref:Microsoft.AspNetCore.Http.EndpointHttpContextExtensions.GetEndpoint*> on the `HttpContext` to continue accessing the endpoint.
 
-You can revert to the old behavior with <xref:System.AppContext.SetSwitch%2A>. For example:
+You can revert to the old behavior with <xref:System.AppContext.SetSwitch*>. For example:
 
 ```csharp
 AppContext.SetSwitch(

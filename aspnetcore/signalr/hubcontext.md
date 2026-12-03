@@ -1,11 +1,9 @@
 ---
 title: SignalR HubContext
-author: wadepickett
+ai-usage: ai-assisted
 description: Learn how to use the ASP.NET Core SignalR HubContext service for sending notifications to clients from outside a hub.
-monikerRange: '>= aspnetcore-2.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 02/20/2023
-uid: signalr/hubcontext
 ---
 # Send messages from outside a hub
 
@@ -14,7 +12,7 @@ The SignalR hub is the core abstraction for sending messages to clients connecte
 > [!NOTE]
 > The `IHubContext` is for sending notifications to clients, it is not used to call methods on the `Hub`.
 
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/signalr/hubcontext/sample/) [(how to download)](xref:fundamentals/index#how-to-download-a-sample)
+[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/signalr/hubcontext/samples/) [(how to download)](../fundamentals/index.md#how-to-download-a-sample)
 
 ## Get an instance of `IHubContext`
 
@@ -24,11 +22,11 @@ In ASP.NET Core SignalR, you can access an instance of `IHubContext` via depende
 
 You can inject an instance of `IHubContext` into a controller by adding it to your constructor:
 
-[!code-csharp[](hubcontext/sample/Controllers/HomeController.cs?range=12-19,57)]
+[!code-csharp[](hubcontext/samples/Controllers/HomeController.cs?range=12-19,57)]
 
 With access to an instance of `IHubContext`, call client methods as if you were in the hub itself:
 
-[!code-csharp[](hubcontext/sample/Controllers/HomeController.cs?range=21-25)]
+[!code-csharp[](hubcontext/samples/Controllers/HomeController.cs?range=21-25)]
 
 ### Get an instance of `IHubContext` in middleware
 
@@ -53,8 +51,8 @@ app.Use(async (context, next) =>
 >
 > Apps that need to map a user to the connection ID and persist that mapping can do one of the following:
 >
-> * Persist mapping of single or multiple connections as groups. See [Groups in SignalR](xref:signalr/groups#groups-in-signalr) for more information.
-> * Retain connection and user information through a singleton service. See [Inject services into a hub](xref:signalr/hubs#inject-services-into-a-hub) for more information. The singleton service can use any storage method, such as:
+> * Persist mapping of single or multiple connections as groups. See [Groups in SignalR](groups.md#groups-in-signalr) for more information.
+> * Retain connection and user information through a singleton service. See [Inject services into a hub](hubs.md#inject-services-into-a-hub) for more information. The singleton service can use any storage method, such as:
 >   * In-memory storage in a dictionary.
 >   * Permanent external storage.  For example, a database or Azure Table storage using the [Azure.Data.Tables NuGet package](https://www.nuget.org/packages/Azure.Data.Tables/).
 > * Pass the connection ID between clients.
@@ -103,9 +101,8 @@ public class ChatController : Controller
 }
 ```
 
-See [Use strongly typed hubs](xref:signalr/hubs#use-strongly-typed-hubs) for more information.
+See [Use strongly typed hubs](hubs.md#use-strongly-typed-hubs) for more information.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ### Use `IHubContext` in generic code
 
@@ -141,11 +138,9 @@ This is useful when:
 * Writing libraries that don't have a reference to the specific `Hub` type the app is using.
 * Writing code that is generic and can apply to multiple different `Hub` implementations
 
-:::moniker-end
 
-## Additional resources
+## Related content
 
-* [SignalR assemblies in shared framework](xref:migration/22-to-30#signalr-assemblies-in-shared-framework)
-* <xref:tutorials/signalr>
-* <xref:signalr/hubs>
-* <xref:signalr/publish-to-azure-web-app>
+[Get started with ASP.NET Core SignalR](../tutorials/signalr.md)
+* [Use hubs in ASP.NET Core SignalR](hubs.md)
+* [Publish an ASP.NET Core SignalR app to Azure App Service](publish-to-azure-web-app.md)

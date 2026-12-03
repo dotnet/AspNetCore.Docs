@@ -1,12 +1,9 @@
 ---
 title: Cloud authentication with Azure Active Directory B2C in ASP.NET Core
 ai-usage: ai-assisted
-author: wadepickett
 description: Discover how to set up Azure Active Directory B2C authentication with ASP.NET Core.
-ms.author: wpickett
 ms.custom: devx-track-csharp
 ms.date: 03/25/2026
-uid: security/authentication/azure-ad-b2c
 ---
 # Cloud authentication with Azure Active Directory B2C in ASP.NET Core
 
@@ -50,11 +47,11 @@ After completing identity provider setup using the Entra or Azure AD B2C documen
 
 1. **Add configuration:** Add the `AzureADB2C` section in `appsettings.json` with values that match your tenant and app registration. See [Configure authentication in a sample ASP.NET Core web app](/azure/active-directory-b2c/configure-authentication-sample-web-app) for the complete schema and sample.
 
-## Additional resources
+## Related content
 
 * [Microsoft Entra External ID for customers overview](/entra/external-id/customers/overview-customers-ciam)
 * [Azure AD B2C documentation](/azure/active-directory-b2c/)
 * [Customize the Azure AD B2C user interface](/azure/active-directory-b2c/customize-ui)
 * [Configure password complexity in Azure AD B2C](/azure/active-directory-b2c/password-complexity)
 * [Microsoft Graph API with Azure AD B2C](/azure/active-directory-b2c/microsoft-graph-operations)
-* <xref:security/authentication/index>
+* [Overview of ASP.NET Core Authentication](index.md)

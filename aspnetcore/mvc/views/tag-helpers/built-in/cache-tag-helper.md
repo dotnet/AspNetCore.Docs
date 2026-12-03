@@ -1,10 +1,8 @@
 ---
 title: Cache Tag Helper in ASP.NET Core MVC
-author: pkellner
 description: Learn how to use the Cache Tag Helper.
-ms.author: tdykstra
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/22/2025
-uid: mvc/views/tag-helpers/builtin-th/cache-tag-helper
 ---
 # Cache Tag Helper in ASP.NET Core MVC
 
@@ -12,7 +10,7 @@ By [Peter Kellner](https://peterkellner.net)
 
 The Cache Tag Helper provides the ability to improve the performance of your ASP.NET Core app by caching its content to the internal ASP.NET Core cache provider.
 
-For an overview of Tag Helpers, see <xref:mvc/views/tag-helpers/intro>.
+For an overview of Tag Helpers, see [Tag Helpers in ASP.NET Core](../intro.md).
 
 The following Razor markup caches the current date:
 
@@ -106,9 +104,9 @@ Example:
 </cache>
 ```
 
-The `priority` attribute doesn't guarantee a specific level of cache retention. `CacheItemPriority` is only a suggestion. Setting this attribute to `NeverRemove` doesn't guarantee that cached items are always retained. See the topics in the [Additional Resources](#additional-resources) section for more information.
+The `priority` attribute doesn't guarantee a specific level of cache retention. `CacheItemPriority` is only a suggestion. Setting this attribute to `NeverRemove` doesn't guarantee that cached items are always retained. See the topics in the [Related content](#related-content) section for more information.
 
-The Cache Tag Helper is dependent on the [memory cache service](xref:performance/caching/memory). The Cache Tag Helper adds the service if it hasn't been added.
+The Cache Tag Helper is dependent on the [memory cache service](../../../../performance/caching/memory.md). The Cache Tag Helper adds the service if it hasn't been added.
 
 ### `vary-by`
 
@@ -163,7 +161,7 @@ The following example monitors the cookie associated with ASP.NET Core Identity.
 | -------------- | --------------- | :-----: |
 | Boolean        | `true`, `false` | `false` |
 
-`vary-by-culture` varys the cached result by request culture. Setting the attribute to `true` means the result is varied by <xref:System.Globalization.CultureInfo.CurrentCulture%2A?displayProperty=nameWithType> and <xref:System.Globalization.CultureInfo.CurrentUICulture%2A?displayProperty=nameWithType>.
+`vary-by-culture` varys the cached result by request culture. Setting the attribute to `true` means the result is varied by <xref:System.Globalization.CultureInfo.CurrentCulture?displayProperty=nameWithType> and <xref:System.Globalization.CultureInfo.CurrentUICulture?displayProperty=nameWithType>.
 
 Example:
 
@@ -195,7 +193,7 @@ The following example monitors the header value `User-Agent`. The example caches
 | -------------- | -------------------- |
 | String         | `Make`, `Make,Model` |
 
-`vary-by-query` accepts a comma-delimited list of <xref:Microsoft.AspNetCore.Http.IQueryCollection.Keys*> in a query string (<xref:Microsoft.AspNetCore.Http.HttpRequest.Query*>) that trigger a cache refresh when the value of any listed key changes.
+`vary-by-query` accepts a comma-delimited list of <xref:Microsoft.AspNetCore.Http.IQueryCollection.Keys> in a query string (<xref:Microsoft.AspNetCore.Http.HttpRequest.Query>) that trigger a cache refresh when the value of any listed key changes.
 
 The following example monitors the values of `Make` and `Model`. The example caches the content for every different `Make` and `Model` presented to the web server:
 
@@ -249,7 +247,7 @@ The following example monitors the current logged in user to trigger a cache ref
 
 Using this attribute maintains the contents in cache through a sign-in and sign-out cycle. When the value is `true`, an authentication cycle invalidates the cache for the authenticated user. The cache is invalidated because a new unique cookie value is generated when a user is authenticated. Cache is maintained for the anonymous state when no cookie is present or the cookie has expired. If the user is **not** authenticated, the cache is maintained.
 
-## Additional resources
+## Related content
 
-* <xref:performance/caching/memory>
-* <xref:security/authentication/identity>
+* [Cache in-memory in ASP.NET Core](../../../../performance/caching/memory.md)
+* [Introduction to Identity on ASP.NET Core](../../../../security/authentication/identity.md)

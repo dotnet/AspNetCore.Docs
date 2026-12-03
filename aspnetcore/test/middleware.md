@@ -1,11 +1,9 @@
 ---
 title: Test ASP.NET Core middleware
-author: tratcher
+ai-usage: ai-assisted
 description: Learn how to test ASP.NET Core middleware with TestServer.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: tdykstra
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/18/2022
-uid: test/middleware
 ---
 # Test ASP.NET Core middleware
 
@@ -32,7 +30,7 @@ In the test project, create a test:
 * Add a package reference to the project for the [`Microsoft.AspNetCore.TestHost`](https://www.nuget.org/packages/Microsoft.AspNetCore.TestHost/) NuGet package.
 * Configure the processing pipeline to use the middleware for the test.
 
-  [!code-csharp[](middleware/samples_snapshot/3.x/setup.cs?highlight=4-18)]
+  [!code-csharp[](middleware/samples/snapshot/3.x/setup.cs?highlight=4-18)]
 
 [!INCLUDE[](~/includes/package-reference.md)]
 
@@ -40,21 +38,21 @@ In the test project, create a test:
 
 Send a request using <xref:System.Net.Http.HttpClient>:
 
-[!code-csharp[](middleware/samples_snapshot/3.x/request.cs?highlight=20)]
+[!code-csharp[](middleware/samples/snapshot/3.x/request.cs?highlight=20)]
 
 Assert the result. First, make an assertion the opposite of the result that you expect. An initial run with a false positive assertion confirms that the test fails when the middleware is performing correctly. Run the test and confirm that the test fails.
 
 In the following example, the middleware should return a 404 status code (*Not Found*) when the root endpoint is requested. Make the first test run with `Assert.NotEqual( ... );`, which should fail:
 
-[!code-csharp[](middleware/samples_snapshot/3.x/false-failure-check.cs?highlight=22)]
+[!code-csharp[](middleware/samples/snapshot/3.x/false-failure-check.cs?highlight=22)]
 
 Change the assertion to test the middleware under normal operating conditions. The final test uses `Assert.Equal( ... );`. Run the test again to confirm that it passes.
 
-[!code-csharp[](middleware/samples_snapshot/3.x/final-test.cs?highlight=22)]
+[!code-csharp[](middleware/samples/snapshot/3.x/final-test.cs?highlight=22)]
 
 ## Send requests with HttpContext
 
-A test app can also send a request using [SendAsync(Action\<HttpContext>, CancellationToken)](xref:Microsoft.AspNetCore.TestHost.TestServer.SendAsync%2A). In the following example, several checks are made when `https://example.com/A/Path/?and=query` is processed by the middleware:
+A test app can also send a request using [SendAsync(Action\<HttpContext>, CancellationToken)](xref:Microsoft.AspNetCore.TestHost.TestServer.SendAsync*). In the following example, several checks are made when `https://example.com/A/Path/?and=query` is processed by the middleware:
 
 ```csharp
 [Fact]
@@ -103,7 +101,7 @@ public async Task TestMiddleware_ExpectedResponse()
 }
 ```
 
-<xref:Microsoft.AspNetCore.TestHost.TestServer.SendAsync%2A> permits direct configuration of an <xref:Microsoft.AspNetCore.Http.HttpContext> object rather than using the <xref:System.Net.Http.HttpClient> abstractions. Use <xref:Microsoft.AspNetCore.TestHost.TestServer.SendAsync%2A> to manipulate structures only available on the server, such as [HttpContext.Items](xref:Microsoft.AspNetCore.Http.HttpContext.Items) or [HttpContext.Features](xref:Microsoft.AspNetCore.Http.HttpContext.Features).
+<xref:Microsoft.AspNetCore.TestHost.TestServer.SendAsync*> permits direct configuration of an <xref:Microsoft.AspNetCore.Http.HttpContext> object rather than using the <xref:System.Net.Http.HttpClient> abstractions. Use <xref:Microsoft.AspNetCore.TestHost.TestServer.SendAsync*> to manipulate structures only available on the server, such as [HttpContext.Items](xref:Microsoft.AspNetCore.Http.HttpContext.Items) or [HttpContext.Features](xref:Microsoft.AspNetCore.Http.HttpContext.Features).
 
 As with the earlier example that tested for a *404 - Not Found* response, check the opposite for each `Assert` statement in the preceding test. The check confirms that the test fails correctly when the middleware is operating normally. After you've confirmed that the false positive test works, set the final `Assert` statements for the expected conditions and values of the test. Run it again to confirm that the test passes.
 

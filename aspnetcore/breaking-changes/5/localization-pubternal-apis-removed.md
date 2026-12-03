@@ -1,7 +1,6 @@
 ---
 title: "Breaking change: Pubternal APIs removed"
 description: "Learn about the breaking change in ASP.NET Core 5.0 where some pubternal localization APIs were removed"
-ms.author: wpickett
 ms.date: 10/01/2020
 ms.custom: https://github.com/aspnet/Announcements/issues/377
 ---
@@ -49,7 +48,7 @@ If you've identified a scenario which the public API allowed before this change 
 
 - `Microsoft.Extensions.Localization.Internal.AssemblyWrapper`
 - `Microsoft.Extensions.Localization.Internal.IResourceStringProvider`
-- <xref:Microsoft.Extensions.Localization.ResourceManagerStringLocalizer.%23ctor%2A?displayProperty=nameWithType>
+- <xref:Microsoft.Extensions.Localization.ResourceManagerStringLocalizer.%23ctor*?displayProperty=nameWithType>
 
 <!--
 

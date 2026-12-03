@@ -1,10 +1,8 @@
 ---
 title: Image Tag Helper in ASP.NET Core
-author: tdykstra
 description: Shows how to work with Image Tag Helper.
-ms.author: tdykstra
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/06/2019
-uid: mvc/views/tag-helpers/builtin-th/image-tag-helper
 ---
 # Image Tag Helper in ASP.NET Core
 
@@ -19,7 +17,7 @@ If the image source (`src`) is a static file on the host web server:
 * A unique cache-busting string is appended as a query parameter to the image source.
 * If the file on the host web server changes, a unique request URL is generated that includes the updated request parameter.
 
-For an overview of Tag Helpers, see <xref:mvc/views/tag-helpers/intro>.
+For an overview of Tag Helpers, see [Tag Helpers in ASP.NET Core](../intro.md).
 
 ## Image Tag Helper Attributes
 
@@ -53,6 +51,6 @@ The value assigned to the parameter `v` is the hash value of the `asplogo.png` f
 
 The Image Tag Helper uses the cache provider on the local web server to store the calculated `Sha512` hash of a given file. If the file is requested multiple times, the hash isn't recalculated. The cache is invalidated by a file watcher that's attached to the file when the file's `Sha512` hash is calculated. When the file changes on disk, a new hash is calculated and cached.
 
-## Additional resources
+## Related content
 
-* <xref:performance/caching/memory>
+* [Cache in-memory in ASP.NET Core](../../../../performance/caching/memory.md)

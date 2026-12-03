@@ -1,16 +1,13 @@
 ---
 title: Tooling for ASP.NET Core Blazor
-author: guardrex
 description: Learn about the tools available to build Blazor apps and how to use them.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/tooling
 zone_pivot_groups: tooling
 ---
 # Tooling for ASP.NET Core Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes tools for building Blazor apps using several tools:
 
@@ -24,7 +21,6 @@ Select the pivot of this article that matches your tooling choice.
 
 To create a Blazor app with Visual Studio, use the following guidance:
 
-:::moniker range=">= aspnetcore-8.0"
 
 * Install the latest version of [Visual Studio](https://visualstudio.microsoft.com/downloads/?utm_medium=microsoft&utm_source=learn.microsoft.com&utm_campaign=inline+link&utm_content=download+vs2022) with the **ASP.NET and web development** workload.
 
@@ -35,37 +31,13 @@ To create a Blazor app with Visual Studio, use the following guidance:
 
 Select **Next**.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-* Install the latest version of [Visual Studio](https://visualstudio.microsoft.com) with the **ASP.NET and web development** workload.
-
-* Create a new project:
-  * For a Blazor Server experience, choose the **Blazor Server App** template, which includes demonstration code and [Bootstrap](https://getbootstrap.com/), or the **Blazor Server App Empty** template without demonstration code and Bootstrap. Select **Next**.
-  * For a standalone Blazor WebAssembly experience, choose the **Blazor WebAssembly App** template, which includes demonstration code and Bootstrap, or the **Blazor WebAssembly App Empty** template without demonstration code and Bootstrap. Select **Next**.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-7.0"
-
-* Install the latest version of [Visual Studio](https://visualstudio.microsoft.com) with the **ASP.NET and web development** workload.
-
-* Create a new project:
-  * For a Blazor Server experience, choose the **Blazor Server App** template. Select **Next**.
-  * For a Blazor WebAssembly experience, choose the **Blazor WebAssembly App** template. Select **Next**.
-
-:::moniker-end
 
 * Provide a **Project name** and confirm that the **Location** is correct.
 
 * For more information on the options in the **Additional information** dialog, see the [Blazor project templates and template options](#blazor-project-templates-and-template-options) section.
 
-:::moniker range="< aspnetcore-8.0"
-
-* For a *hosted* Blazor WebAssembly app, select the **ASP.NET Core Hosted** checkbox in the **Additional information** dialog.
-
-:::moniker-end
 
 * Select **Create**.
 
@@ -77,13 +49,13 @@ Select **Next**.
 
 Install the latest version of [Visual Studio Code](https://code.visualstudio.com/Download) for your platform.
 
-Install the [C# Dev Kit for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit). For more information, see <xref:blazor/debug#visual-studio-code-prerequisites>.
+Install the [C# Dev Kit for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit). For more information, see [Debug ASP.NET Core Blazor apps](debug.md#visual-studio-code-prerequisites).
 
 If you're new to VS Code, see the [VS Code documentation](https://code.visualstudio.com/docs). If you're new to the .NET SDK, see [What is the .NET SDK?](/dotnet/core/sdk) and the associated articles in the .NET SDK documentation.
 
 Create a new project:
 
-* Open VS Code. 
+* Open VS Code.
 
 * Go to the **Explorer** view and select the **Create .NET Project** button. Alternatively, you can bring up the **Command Palette** using <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, and then type "`.NET`" and find and select the **.NET: New Project** command.
 
@@ -107,158 +79,8 @@ The Visual Studio Code (VS Code) instructions for ASP.NET Core development in so
 
 For more information on Visual Studio Code configuration and use, see the [Visual Studio Code documentation](https://code.visualstudio.com/docs).
 
-:::moniker range="< aspnetcore-8.0"
 
-**Hosted Blazor WebAssembly launch and task configuration**
 
-For hosted Blazor WebAssembly [solutions](#visual-studio-solution-file-sln), add (or move) the `.vscode` folder with `launch.json` and `tasks.json` files to the solution's parent folder, which is the folder that contains the typical project folders: :::no-loc text="Client":::, :::no-loc text="Server":::, and `Shared`. Update or confirm that the configuration in the `launch.json` and `tasks.json` files execute a hosted Blazor WebAssembly app from the **:::no-loc text="Server":::** project.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-Examine the `Properties/launchSettings.json` file and determine the URL of the app from the `applicationUrl` property. Depending on the framework version, the URL protocol is either secure (HTTPS) `https://localhost:{PORT}` or insecure (HTTP) `http://localhost:{PORT}`, where the `{PORT}` placeholder is an assigned port. Note the URL for use in the `launch.json` file.
-
-In the launch configuration of the `.vscode/launch.json` file:
-
-* Set the current working directory (`cwd`) to the **:::no-loc text="Server":::** project folder.
-* Indicate the app's URL with the `url` property. Use the value recorded earlier from the `Properties/launchSettings.json` file.
-
-```json
-"cwd": "${workspaceFolder}/{SERVER APP FOLDER}",
-"url": "{URL}"
-```
-
-In the preceding configuration:
-
-* The `{SERVER APP FOLDER}` placeholder is the **:::no-loc text="Server":::** project's folder, typically :::no-loc text="Server":::.
-* The `{URL}` placeholder is the app's URL, which is specified in the app's `Properties/launchSettings.json` file in the `applicationUrl` property.
-
-If Google Chrome is preferred over Microsoft Edge, update or add an additional property of `"browser": "chrome"` to the configuration.
-
-The following example `.vscode/launch.json` file:
-
-* Sets the current working directory to the :::no-loc text="Server"::: folder.
-* Sets the URL for the app to `http://localhost:7268`.
-* Changes the default browser from Microsoft Edge to Google Chrome.
-
-```json
-"cwd": "${workspaceFolder}/Server",
-"url": "http://localhost:7268",
-"browser": "chrome"
-```
-
-The complete `.vscode/launch.json` file:
-
-```json
-{
-  "version": "0.2.0",
-  "configurations": [
-    {
-      "type": "blazorwasm",
-      "name": "Launch and Debug Blazor WebAssembly Application",
-      "request": "launch",
-      "cwd": "${workspaceFolder}/Server",
-      "url": "http://localhost:7268",
-      "browser": "chrome"
-    }
-  ]
-}
-```
-
-In `.vscode/tasks.json`, add a `build` argument that specifies the path to the **:::no-loc text="Server":::** app's project file:
-
-```json
-"${workspaceFolder}/{SERVER APP FOLDER}/{PROJECT NAME}.csproj",
-```
-
-In the preceding argument:
-
-* The `{SERVER APP FOLDER}` placeholder is the **:::no-loc text="Server":::** project's folder, typically :::no-loc text="Server":::.
-* The `{PROJECT NAME}` placeholder is the app's name, typically based on the solution's name followed by `.Server` in an app generated from the Blazor WebAssembly project template.
-
-An example `.vscode/tasks.json` file with a **:::no-loc text="Server":::** project named `BlazorHosted` in the :::no-loc text="Server"::: folder of the solution:
-
-```json
-{
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "build",
-      "command": "dotnet",
-      "type": "process",
-        "args": [
-          "build",
-          "${workspaceFolder}/Server/BlazorHosted.Server.csproj",
-          "/property:GenerateFullPaths=true",
-          "/consoleloggerparameters:NoSummary",
-        ],
-        "group": "build",
-        "presentation": {
-          "reveal": "silent"
-        },
-        "problemMatcher": "$msCompile"
-    }
-  ]
-}
-```
-
-> [!NOTE]
-> Only [browser debugging](xref:blazor/debug#debug-in-the-browser) is supported at this time.
->
-> You can't automatically rebuild the backend **:::no-loc text="Server":::** app of a hosted Blazor WebAssembly solution during debugging, for example by running the app with [`dotnet watch run`](xref:tutorials/dotnet-watch).
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-**`.vscode/launch.json`** (`launch` configuration):
-
-```json
-...
-"cwd": "${workspaceFolder}/{SERVER APP FOLDER}",
-...
-```
-
-In the preceding configuration for the current working directory (`cwd`), the `{SERVER APP FOLDER}` placeholder is the **:::no-loc text="Server":::** project's folder, typically ":::no-loc text="Server":::".
-
-If Microsoft Edge is used and Google Chrome isn't installed on the system, add an additional property of `"browser": "edge"` to the configuration.
-
-Example for a project folder of :::no-loc text="Server"::: and that spawns Microsoft Edge as the browser for debug runs instead of the default browser Google Chrome:
-
-```json
-...
-"cwd": "${workspaceFolder}/Server",
-"browser": "edge"
-...
-```
-
-**`.vscode/tasks.json`** ([`dotnet` command](/dotnet/core/tools/dotnet) arguments):
-
-```json
-...
-"${workspaceFolder}/{SERVER APP FOLDER}/{PROJECT NAME}.csproj",
-...
-```
-
-In the preceding argument:
-
-* The `{SERVER APP FOLDER}` placeholder is the **:::no-loc text="Server":::** project's folder, typically ":::no-loc text="Server":::".
-* The `{PROJECT NAME}` placeholder is the app's name, typically based on the solution's name followed by "`.Server`" in an app generated from the [Blazor project template](xref:blazor/project-structure).
-
-The following example from the [tutorial for using SignalR with a Blazor WebAssembly app](xref:blazor/tutorials/signalr-blazor) uses a project folder name of :::no-loc text="Server"::: and a project name of `BlazorWebAssemblySignalRApp.Server`:
-
-```json
-...
-"args": [
-  "build",
-    "${workspaceFolder}/Server/BlazorWebAssemblySignalRApp.Server.csproj",
-    ...
-],
-...
-```
-
-:::moniker-end
 
 :::zone-end
 
@@ -276,7 +98,6 @@ dotnet --version
 
 If you're new to the .NET SDK, see [What is the .NET SDK?](/dotnet/core/sdk) and the associated articles in the .NET SDK documentation.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Create a new project:
 
@@ -294,73 +115,8 @@ Create a new project:
   dotnet new blazorwasm -o BlazorApp
   ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-Create a new project:
-
-* Change to the directory using the `cd` command to where you want to create the project folder (for example, `cd c:/users/Bernie_Kopell/Documents`).
-
-* For a Blazor Server experience with demonstration code and [Bootstrap](https://getbootstrap.com/), execute the following command:
-
-  ```dotnetcli
-  dotnet new blazorserver -o BlazorApp
-  ```
-
-* For a standalone Blazor WebAssembly experience with demonstration code and Bootstrap, execute the following command:
-
-  ```dotnetcli
-  dotnet new blazorwasm -o BlazorApp
-  ```
-
-* For a hosted Blazor WebAssembly experience with demonstration code and Bootstrap, add the hosted option (`-ho`/`--hosted`) to the command:
-
-  ```dotnetcli
-  dotnet new blazorwasm -o BlazorApp -ho
-  ```
-
-  > [!NOTE]
-  > The Hosted Blazor WebAssembly project template isn't available in .NET 8 or later. To create a hosted Blazor WebAssembly app using a .NET 8 or later SDK, pass the `-f|--framework` option with a .NET 7 target framework (`net7.0`):
-  >
-  > ```dotnet cli
-  > dotnet new blazorwasm -o BlazorApp -ho -f net7.0
-  > ```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-7.0"
-
-Create a new project:
-
-* Change to the directory using the `cd` command to where you want to create the project folder (for example, `cd c:/users/Bernie_Kopell/Documents`).
-
-* For a Blazor WebAssembly experience, execute the following command:
-
-  ```dotnetcli
-  dotnet new blazorwasm -o BlazorApp
-  ```
-
-* For a hosted Blazor WebAssembly experience, add the hosted option (`-ho` or `--hosted`) option to the command:
-
-  ```dotnetcli
-  dotnet new blazorwasm -o BlazorApp -ho
-  ```
-
-  > [!NOTE]
-  > The hosted Blazor WebAssembly project template isn't available in .NET 8 or later. To create a hosted Blazor WebAssembly app using a .NET 8 or later SDK, pass the `-f|--framework` option with the target framework moniker (for example, `net6.0`):
-  >
-  > ```dotnet cli
-  > dotnet new blazorwasm -o BlazorApp -ho -f net6.0
-  > ```
-
-* For a Blazor Server experience, execute the following command:
-
-  ```dotnetcli
-  dotnet new blazorserver -o BlazorApp
-  ```
-
-:::moniker-end
 
 For more information on the templates and options, see the [Blazor project templates and template options](#blazor-project-templates-and-template-options) section.
 
@@ -368,19 +124,11 @@ For more information on the templates and options, see the [Blazor project templ
 
 ## Run the app
 
-:::moniker range=">= aspnetcore-8.0"
 
 > [!IMPORTANT]
 > When executing a Blazor Web App, run the app from the solution's server project, which is the project with a name that doesn't end in `.Client`.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-> [!IMPORTANT]
-> When executing a hosted Blazor WebAssembly app, run the app from the solution's **:::no-loc text="Server":::** project.
-
-:::moniker-end
 
 :::zone pivot="vs"
 
@@ -479,11 +227,6 @@ A *solution* is a container to organize one or more related code projects. Solut
 
 [Visual Studio](https://visualstudio.microsoft.com/vs/) and [Visual Studio Code (VS Code)](https://code.visualstudio.com) use a solution file (`.sln`) to store settings for a solution. The [.NET CLI](/dotnet/core/tools/) doesn't organize projects using a solution file, but it can create solution files and list/modify the projects in solution files via the [`dotnet sln` command](/dotnet/core/tools/dotnet-sln). Other .NET CLI commands use the path of the solution file for various publishing, testing, and packaging commands.
 
-:::moniker range="< aspnetcore-8.0"
-
-Throughout the Blazor documentation, *solution* is used to describe apps created from the Blazor WebAssembly project template with the **ASP.NET Core Hosted** option enabled or from a Blazor Hybrid project template. Apps produced from these project templates include a solution file (`.sln`). For hosted Blazor WebAssembly apps where the developer isn't using Visual Studio, the solution file can be ignored or deleted if it isn't used with .NET CLI commands.
-
-:::moniker-end
 
 For more information, see the following resources:
 
@@ -500,12 +243,10 @@ For more information, see the following resources:
 * [Service defaults library for Blazor WebAssembly apps](#service-defaults-library-for-blazor-webassembly-apps): `blazor-wasm-servicedefaults`
 
 > [!NOTE]
-> The "Hosted" Blazor WebAssembly project template option isn't available in .NET 8 or later. To create a hosted Blazor WebAssembly app, a **Framework** option earlier than .NET 8 must be selected with the **ASP.NET Core Hosted** checkbox. However, we recommend a Blazor Web App for all new Blazor development in .NET 8 or later. For more information, see the following resources:
+> The "Hosted" Blazor WebAssembly project template option isn't available. We recommend a Blazor Web App for new Blazor development. For more information, see the following resources:
 >
-> * <xref:blazor/index#build-a-full-stack-web-app-with-blazor>
-> * <xref:aspnetcore-8#new-blazor-web-app-template>
-> * <xref:blazor/project-structure#blazor-web-app>
-> * <xref:migration/70-to-80#convert-a-hosted-blazor-webassembly-app-into-a-blazor-web-app>
+> * [ASP.NET Core Blazor](index.md#build-a-full-stack-web-app-with-blazor)
+> * [ASP.NET Core Blazor project structure](project-structure.md#blazor-web-app)
 
 :::moniker-end
 
@@ -517,40 +258,25 @@ The Blazor framework provides project templates for creating new apps. The templ
 * Standalone Blazor WebAssembly app project template: `blazorwasm`
 
 > [!NOTE]
-> The "Hosted" Blazor WebAssembly project template option isn't available in .NET 8 or later. To create a hosted Blazor WebAssembly app, a **Framework** option earlier than .NET 8 must be selected with the **ASP.NET Core Hosted** checkbox. However, we recommend a Blazor Web App for all new Blazor development in .NET 8 or later. For more information, see the following resources:
+> The "Hosted" Blazor WebAssembly project template option isn't available. We recommend a Blazor Web App for new Blazor development. For more information, see the following resources:
 >
-> * <xref:blazor/index#build-a-full-stack-web-app-with-blazor>
-> * <xref:aspnetcore-8#new-blazor-web-app-template>
-> * <xref:blazor/project-structure#blazor-web-app>
-> * <xref:migration/70-to-80#convert-a-hosted-blazor-webassembly-app-into-a-blazor-web-app>
+> * [ASP.NET Core Blazor](index.md#build-a-full-stack-web-app-with-blazor)
+> * [ASP.NET Core Blazor project structure](project-structure.md#blazor-web-app)
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-* Blazor Server project templates: `blazorserver`, `blazorserver-empty`
-* Blazor WebAssembly project templates: `blazorwasm`, `blazorwasm-empty`
 
-:::moniker-end
+For more information on Blazor project templates, see [ASP.NET Core Blazor project structure](project-structure.md).
 
-:::moniker range="< aspnetcore-7.0"
-
-* Blazor Server project template: `blazorserver`
-* Blazor WebAssembly project template: `blazorwasm`
-
-:::moniker-end
-
-For more information on Blazor project templates, see <xref:blazor/project-structure>.
-
-:::moniker range=">= aspnetcore-8.0"
 
 Rendering terms and concepts used in the following subsections are introduced in the following sections of the *Fundamentals* overview article:
 
-* [Client and server rendering concepts](xref:blazor/fundamentals/index#client-and-server-rendering-concepts)
-* [Static and interactive rendering concepts](xref:blazor/fundamentals/index#static-and-interactive-rendering-concepts)
-* [Render modes](xref:blazor/fundamentals/index#render-modes)
+* [Client and server rendering concepts](fundamentals/index.md#client-and-server-rendering-concepts)
+* [Static and interactive rendering concepts](fundamentals/index.md#static-and-interactive-rendering-concepts)
+* [Render modes](fundamentals/index.md#render-modes)
 
-Detailed guidance on render modes is provided by the <xref:blazor/components/render-modes> article.
+Detailed guidance on render modes is provided by the [ASP.NET Core Blazor render modes](components/render-modes.md) article.
 
 ### Interactive render mode
 
@@ -581,7 +307,7 @@ To include sample pages and a layout based on Bootstrap styling, use the **Inclu
 
 ### Additional guidance on template options
 
-* <xref:blazor/components/render-modes>
+* [ASP.NET Core Blazor render modes](components/render-modes.md)
 * The *.NET default templates for dotnet new* article in the .NET documentation:
   * [`blazor`](/dotnet/core/tools/dotnet-new-sdk-templates#blazor)
   * [`blazorwasm`](/dotnet/core/tools/dotnet-new-sdk-templates#blazorwasm)
@@ -589,35 +315,8 @@ To include sample pages and a layout based on Bootstrap styling, use the **Inclu
   * `dotnet new blazor -h`
   * `dotnet new blazorwasm -h`
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-For more information on template options, see the following resources:
-
-* The *.NET default templates for dotnet new* article in the .NET documentation:
-  * [`blazorserver`](/dotnet/core/tools/dotnet-new-sdk-templates#blazorserver) (includes `blazorserver-empty` options)
-  * [`blazorwasm`](/dotnet/core/tools/dotnet-new-sdk-templates#blazorwasm) (includes `blazorwasm-empty` options)
-* Passing the help option (`-h` or `--help`) to the [`dotnet new`](/dotnet/core/tools/dotnet-new) CLI command in a command shell:
-  * `dotnet new blazorserver -h`
-  * `dotnet new blazorserver-empty -h`
-  * `dotnet new blazorwasm -h`
-  * `dotnet new blazorwasm-empty -h`
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-7.0"
-
-For more information on template options, see the following resources:
-
-* The *.NET default templates for dotnet new* article in the .NET documentation:
-  * [`blazorserver`](/dotnet/core/tools/dotnet-new-sdk-templates#blazorserver)
-  * [`blazorwasm`](/dotnet/core/tools/dotnet-new-sdk-templates#blazorwasm)
-* Passing the help option (`-h` or `--help`) to the [`dotnet new`](/dotnet/core/tools/dotnet-new) CLI command in a command shell:
-  * `dotnet new blazorserver -h`
-  * `dotnet new blazorwasm -h`
-
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -645,29 +344,15 @@ builder.AddBlazorClientServiceDefaults();
 
 :::moniker-end
 
-## Additional resources
+## Related content
 
-:::moniker range=">= aspnetcore-6.0"
-
-* [Visual Studio](https://visualstudio.microsoft.com)
-* [Visual Studio Code](https://code.visualstudio.com)
-* <xref:blazor/tooling/webassembly>
-* [.NET command-line interface (CLI)](/dotnet/core/tools/)
-* [.NET SDK](/dotnet/core/sdk)
-* <xref:test/hot-reload>
-* <xref:blazor/hosting-models>
-* <xref:blazor/project-structure>
-* <xref:blazor/hybrid/tutorials/index>
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
 
 * [Visual Studio](https://visualstudio.microsoft.com)
 * [Visual Studio Code](https://code.visualstudio.com)
+* [ASP.NET Core Blazor WebAssembly build tools and ahead-of-time (AOT) compilation](webassembly-build-tools-and-aot.md)
 * [.NET command-line interface (CLI)](/dotnet/core/tools/)
 * [.NET SDK](/dotnet/core/sdk)
-* <xref:blazor/hosting-models>
-* <xref:blazor/project-structure>
-
-:::moniker-end
+* [ASP.NET Core Blazor hosting models](hosting-models.md)
+* [.NET Hot Reload support for ASP.NET Core](../test/hot-reload.md)
+* [ASP.NET Core Blazor project structure](project-structure.md)
+* [ASP.NET Core Blazor Hybrid tutorials](hybrid/tutorials/index.md)

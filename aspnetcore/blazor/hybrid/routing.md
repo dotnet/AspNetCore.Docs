@@ -1,16 +1,14 @@
 ---
 title: ASP.NET Core Blazor Hybrid routing and navigation
-author: guardrex
+ai-usage: ai-assisted
 description: Learn how to manage request routing and navigation in Blazor Hybrid apps.
-monikerRange: '>= aspnetcore-6.0'
-ms.author: wpickett
-ms.date: 11/11/2025
-uid: blazor/hybrid/routing
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 08/31/2026
 zone_pivot_groups: blazor-hybrid-frameworks
 ---
 # ASP.NET Core Blazor Hybrid routing and navigation
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to manage request routing and navigation in Blazor Hybrid apps.
 
@@ -111,7 +109,6 @@ blazorWebView.UrlLoading +=
 
 :::zone-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Get or set a path for initial navigation
 
@@ -157,7 +154,6 @@ blazorWebView1.StartPath = "/welcome";
 
 :::zone-end
 
-:::moniker-end
 
 :::zone pivot="maui"
 
@@ -169,7 +165,7 @@ The .NET MAUI Blazor hybrid project template isn't a [Shell-based app](/dotnet/m
 
 In the following example:
 
-* The namespace of the app is `MauiBlazor`, which matches the suggested project name of the <xref:blazor/hybrid/tutorials/maui> tutorial.
+* The namespace of the app is `MauiApp1`, which matches the suggested project name of the [Build your first app](/dotnet/maui/get-started/first-app) tutorial.
 * A <xref:Microsoft.Maui.Controls.ContentPage> is placed in a new folder added to the app named `Views`.
 
 In `App.xaml.cs`, create the `MainPage` as a <xref:Microsoft.Maui.Controls.NavigationPage> by making the following change:
@@ -184,8 +180,8 @@ In `App.xaml.cs`, create the `MainPage` as a <xref:Microsoft.Maui.Controls.Navig
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:local="clr-namespace:MauiBlazor"
-             x:Class="MauiBlazor.Views.NavigationExample"
+             xmlns:local="clr-namespace:MauiApp1"
+             x:Class="MauiApp1.Views.NavigationExample"
              Title="Navigation Example"
              BackgroundColor="{DynamicResource PageBackgroundColor}">
     <StackLayout>
@@ -200,12 +196,12 @@ In `App.xaml.cs`, create the `MainPage` as a <xref:Microsoft.Maui.Controls.Navig
 </ContentPage>
 ```
 
-In the following `NavigationExample` code file, the `CloseButton_Clicked` event handler for the close button calls <xref:Microsoft.Maui.Controls.INavigation.PopAsync%2A> to pop the <xref:Microsoft.Maui.Controls.ContentPage> off of the navigation stack.
+In the following `NavigationExample` code file, the `CloseButton_Clicked` event handler for the close button calls <xref:Microsoft.Maui.Controls.INavigation.PopAsync*> to pop the <xref:Microsoft.Maui.Controls.ContentPage> off of the navigation stack.
 
 `Views/NavigationExample.xaml.cs`:
 
 ```csharp
-namespace MauiBlazor.Views;
+namespace MauiApp1.Views;
 
 public partial class NavigationExample : ContentPage
 {
@@ -223,9 +219,9 @@ public partial class NavigationExample : ContentPage
 
 In a Razor component:
 
-* Add the namespace for the app's content pages. In the following example, the namespace is `MauiBlazor.Views`.
-* Add an HTML `button` element with an [`@onclick` event handler](xref:blazor/components/event-handling) to open the content page. The event handler method is named `OpenPage`.
-* In the event handler, call <xref:Microsoft.Maui.Controls.INavigation.PushAsync%2A> to push the <xref:Microsoft.Maui.Controls.ContentPage>, `NavigationExample`, onto the navigation stack.
+* Add the namespace for the app's content pages. In the following example, the namespace is `MauiApp1.Views`.
+* Add an HTML `button` element with an [`@onclick` event handler](../components/event-handling.md) to open the content page. The event handler method is named `OpenPage`.
+* In the event handler, call <xref:Microsoft.Maui.Controls.INavigation.PushAsync*> to push the <xref:Microsoft.Maui.Controls.ContentPage>, `NavigationExample`, onto the navigation stack.
 
 The following example is based on the `Index` component in the .NET MAUI Blazor project template.
 
@@ -233,7 +229,7 @@ The following example is based on the `Index` component in the .NET MAUI Blazor 
 
 ```razor
 @page "/"
-@using MauiBlazor.Views
+@using MauiApp1.Views
 
 <h1>Hello, world!</h1>
 
@@ -253,14 +249,14 @@ Welcome to your new app.
 
 To change the preceding example to modal navigation:
 
-* In the `CloseButton_Clicked` method (`Views/NavigationExample.xaml.cs`), change <xref:Microsoft.Maui.Controls.INavigation.PopAsync%2A> to <xref:Microsoft.Maui.Controls.INavigation.PopModalAsync%2A>:
+* In the `CloseButton_Clicked` method (`Views/NavigationExample.xaml.cs`), change <xref:Microsoft.Maui.Controls.INavigation.PopAsync*> to <xref:Microsoft.Maui.Controls.INavigation.PopModalAsync*>:
 
   ```diff
   - await Navigation.PopAsync();
   + await Navigation.PopModalAsync();
   ```
 
-* In the `OpenPage` method (`Pages/Index.razor`), change <xref:Microsoft.Maui.Controls.INavigation.PushAsync%2A> to <xref:Microsoft.Maui.Controls.INavigation.PushModalAsync%2A>:
+* In the `OpenPage` method (`Pages/Index.razor`), change <xref:Microsoft.Maui.Controls.INavigation.PushAsync*> to <xref:Microsoft.Maui.Controls.INavigation.PushModalAsync*>:
 
   ```diff
   - await App.Current.MainPage.Navigation.PushAsync(new NavigationExample());
@@ -274,7 +270,6 @@ For more information, see the following resources:
 
 :::zone-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 :::zone pivot="maui"
 
@@ -288,5 +283,3 @@ For more information, see the following articles in the .NET MAUI documentation:
 * [Apple universal links](/dotnet/maui/macios/universal-links)
 
 :::zone-end
-
-:::moniker-end

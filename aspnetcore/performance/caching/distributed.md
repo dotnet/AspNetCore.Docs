@@ -1,22 +1,17 @@
 ---
 title: Distributed caching in ASP.NET Core
-author: tdykstra
+ai-usage: ai-assisted
 description: Learn how to use an ASP.NET Core distributed cache to improve app performance and scalability, especially in a cloud or server farm environment.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: tdykstra
-ms.date: 05/05/2026
-uid: performance/caching/distributed
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/19/2026
 ms.sfi.ropc: t
-
-# customer intent: As an ASP.NET developer, I want to use an ASP.NET Core distributed cache, so I can improve app performance and scalability.
 ---
 # Distributed caching in ASP.NET Core
 
 By [Mohsin Nasir](https://github.com/mohsinnasir) and [smandia](https://github.com/smandia)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 A distributed cache is a cache shared by multiple app servers. The cache is typically maintained as an external service for the app servers that access it. A distributed cache can improve the performance and scalability of an ASP.NET Core app, especially when a cloud service or a server farm hosts the app.
 
@@ -30,7 +25,7 @@ When cached data is distributed, the data:
 
 Distributed cache configuration is implementation specific. This article describes how to configure SQL Server, Redis, or Postgres distributed caches. Non-Microsoft implementations are also available, such as [NCache](http://www.alachisoft.com/ncache/aspnet-core-idistributedcache-ncache.html) ([NCache on GitHub](https://github.com/Alachisoft/NCache)), Azure Cosmos DB, and Postgres. Regardless of which implementation is selected, the app interacts with the cache by using the <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> interface.
 
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/performance/caching/distributed/samples/) ([how to download](xref:fundamentals/index#how-to-download-a-sample))
+[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/performance/caching/distributed/samples/) ([how to download](../../fundamentals/index.md#how-to-download-a-sample))
 
 [!INCLUDE [managed-identities](~/includes/managed-identities-test-non-production.md)]
 
@@ -53,6 +48,34 @@ The <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> interface 
 * <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache.Refresh*>, <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache.RefreshAsync*>: Refreshes an item in the cache based on its key, resetting its sliding expiration timeout (if any).
 * <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache.Remove*>, <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache.RemoveAsync*>: Removes a cache item based on its string key.
 
+### Store objects other than byte arrays
+
+<xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> stores values as `byte[]` arrays. To cache other types, serialize them first. The following extension methods use <xref:System.Text.Json?displayProperty=fullName> to store any serializable type as UTF-8 JSON:
+
+```csharp
+using System.Text.Json;
+using Microsoft.Extensions.Caching.Distributed;
+
+public static class DistributedCacheExtensions
+{
+    public static Task SetAsync<T>(this IDistributedCache cache, string key, T value,
+        DistributedCacheEntryOptions options, CancellationToken token = default) =>
+        cache.SetAsync(key, JsonSerializer.SerializeToUtf8Bytes(value), options, token);
+
+    public static async Task<T?> GetAsync<T>(this IDistributedCache cache, string key,
+        CancellationToken token = default)
+    {
+        var bytes = await cache.GetAsync(key, token);
+        return bytes is null ? default : JsonSerializer.Deserialize<T>(bytes);
+    }
+}
+```
+
+`GetAsync<T>` returns the type's default value, such as `null`, when the key isn't in the cache.
+
+> [!TIP]
+> The [`HybridCache` library](hybrid.md) serializes values for you and adds an in-process primary cache and stampede protection on top of the distributed cache.
+
 ## Establish distributed caching services
 
 Register an implementation of <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> in the _Program.cs_ file. The following framework-provided implementations are described in this article:
@@ -68,19 +91,19 @@ Register an implementation of <xref:Microsoft.Extensions.Caching.Distributed.IDi
 
 The distributed Redis cache delivers the best performance and is recommended for production apps. [Redis](https://redis.io/) is an open source in-memory data store, which is often used as a distributed cache. You can configure an [Azure Cache for Redis](/azure/azure-cache-for-redis/cache-overview) for an Azure-hosted ASP.NET Core app, and use an Azure Cache for Redis for local development. For more information, see [Review cache recommendations](#review-cache-recommendations).
 
-An app configures the cache implementation with a <xref:Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache> instance by calling the <xref:Microsoft.Extensions.DependencyInjection.StackExchangeRedisCacheServiceCollectionExtensions.AddStackExchangeRedisCache%2A> method. For [output caching](xref:performance/caching/output#cache-storage), use the <xref:Microsoft.Extensions.DependencyInjection.StackExchangeRedisOutputCacheServiceCollectionExtensions.AddStackExchangeRedisOutputCache%2A> method.
+An app configures the cache implementation with a <xref:Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache> instance by calling the <xref:Microsoft.Extensions.DependencyInjection.StackExchangeRedisCacheServiceCollectionExtensions.AddStackExchangeRedisCache*> method. For [output caching](output.md#explore-cache-storage-options), use the <xref:Microsoft.Extensions.DependencyInjection.StackExchangeRedisOutputCacheServiceCollectionExtensions.AddStackExchangeRedisOutputCache*> method.
 
 1. Create an instance of Azure Cache for Redis.
 
-1. Copy the primary connection string (StackExchange.Redis) to [Configuration](xref:fundamentals/configuration/index).
+1. Copy the primary connection string (StackExchange.Redis) to [Configuration](../../fundamentals/configuration/index.md).
 
-   - **For local development**: Save the connection string with [Secret Manager](xref:security/app-secrets#secret-manager).
+   - **For local development**: Save the connection string with [Secret Manager](../../security/app-secrets.md#secret-manager).
 
    - **For Azure**: Save the connection string in a secure store such as [Azure Key Vault](/azure/key-vault/general/overview).
 
 The following code enables the Azure Cache for Redis:
 
-[!code-csharp[](~/performance/caching/distributed/samples/6.x/DistCacheSample/Program.cs?name=snippet_AddStackExchangeRedisCache)]
+[!code-csharp[](~/performance/caching/distributed/samples/10.x/DistCacheSample/Program.cs?name=snippet_AddStackExchangeRedisCache)]
 
 The preceding code assumes the primary connection string (StackExchange.Redis) is saved in configuration with the key name `MyRedisConStr`.
 
@@ -96,7 +119,7 @@ The distributed memory cache is a useful implementation for development and test
 
 The sample app makes use of the distributed memory cache when the app runs in the `Development` environment in the _Program.cs_ file.
 
-[!code-csharp[](~/performance/caching/distributed/samples/6.x/DistCacheSample/Program.cs?name=snippet_AddDistributedMemoryCache)]
+[!code-csharp[](~/performance/caching/distributed/samples/10.x/DistCacheSample/Program.cs?name=snippet_AddDistributedMemoryCache)]
 
 ### Distributed SQL Server cache
 
@@ -118,21 +141,39 @@ The table created by the `sql-cache` tool has the following schema:
 
 :::image type="content" source="~/performance/caching/distributed/_static/SqlServerCacheTable.png" alt-text="Screenshot that shows the schema of a SQL Server cache table created with the 'sql-cache create' command.":::
 
+Alternatively, you can create the table and index directly using T-SQL—for example, via SQL Server Management Studio or database migration scripts:
+
+```sql
+CREATE TABLE [dbo].[TestCache](
+    [Id] nvarchar(449) COLLATE SQL_Latin1_General_CP1_CS_AS NOT NULL,
+    [Value] varbinary(max) NOT NULL,
+    [ExpiresAtTime] datetimeoffset NOT NULL,
+    [SlidingExpirationInSeconds] bigint NULL,
+    [AbsoluteExpiration] datetimeoffset NULL,
+    PRIMARY KEY (Id)
+);
+
+CREATE NONCLUSTERED INDEX Index_ExpiresAtTime ON [dbo].[TestCache](ExpiresAtTime);
+```
+
+> [!NOTE]
+> `Id` is configured with a maximum length of 449 characters to ensure the primary key remains within SQL Server's 900-byte index limit and uses the `SQL_Latin1_General_CP1_CS_AS` collation to maintain case-sensitive cache keys. The `Index_ExpiresAtTime` nonclustered index enables efficient deletion of expired cache entries.
+
 > [!NOTE]
 > An app should manipulate cache values by using an instance of <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache>, not an instance of <xref:Microsoft.Extensions.Caching.SqlServer.SqlServerCache>.
 
 The sample app implements the <xref:Microsoft.Extensions.Caching.SqlServer.SqlServerCache> class in a nondevelopment (`Development`) environment in the _Program.cs_ file:
 
-[!code-csharp[](~/performance/caching/distributed/samples/6.x/DistCacheSample/Program.cs?name=snippet_AddDistributedSqlServerCache)]
+[!code-csharp[](~/performance/caching/distributed/samples/10.x/DistCacheSample/Program.cs?name=snippet_AddDistributedSqlServerCache)]
 
 > [!NOTE]
-> Properties like <xref:Microsoft.Extensions.Caching.SqlServer.SqlServerCacheOptions.ConnectionString*> (and optionally, <xref:Microsoft.Extensions.Caching.SqlServer.SqlServerCacheOptions.SchemaName*> and <xref:Microsoft.Extensions.Caching.SqlServer.SqlServerCacheOptions.TableName*>) are typically stored outside of source control. For example, the [Secret Manager](xref:security/app-secrets) or the _appsettings.json_ or _appsettings.{Environment}.json_ file might store the properties. The connection string can contain credentials that should be kept out of source control systems.
+> Properties like <xref:Microsoft.Extensions.Caching.SqlServer.SqlServerCacheOptions.ConnectionString> (and optionally, <xref:Microsoft.Extensions.Caching.SqlServer.SqlServerCacheOptions.SchemaName> and <xref:Microsoft.Extensions.Caching.SqlServer.SqlServerCacheOptions.TableName>) are typically stored outside of source control. For example, the [Secret Manager](../../security/app-secrets.md) or the _appsettings.json_ or _appsettings.{Environment}.json_ file might store the properties. The connection string can contain credentials that should be kept out of source control systems.
 
 For more information, see [SQL Database on Azure](/azure/sql-database/).
 
 ### Distributed Postgres cache
 
-[Azure Database for PostgreSQL](/azure/postgresql) can be used as a distributed cache backing store via the `IDistributedCache` interface. Azure Database for PostgreSQL is a fully managed, AI-ready Database-as-a-Service (DBaaS) offering built on the open-source PostgreSQL engine. The design supports mission-critical workloads with predictable performance, robust security, high availability, and seamless scalability. 
+[Azure Database for PostgreSQL](/azure/postgresql) can be used as a distributed cache backing store via the `IDistributedCache` interface. Azure Database for PostgreSQL is a fully managed, AI-ready Database-as-a-Service (DBaaS) offering built on the open-source PostgreSQL engine. The design supports mission-critical workloads with predictable performance, robust security, high availability, and seamless scalability.
 
 After installing the [Microsoft.Extensions.Caching.Postgres](https://www.nuget.org/packages/Microsoft.Extensions.Caching.Postgres) NuGet package, configure your distributed cache as follows:
 
@@ -150,14 +191,14 @@ After installing the [Microsoft.Extensions.Caching.Postgres](https://www.nuget.o
       options.TableName = builder.Configuration.GetValue<string>("PostgresCache:TableName", "cache");
       options.CreateIfNotExists = builder.Configuration.GetValue<bool>("PostgresCache:CreateIfNotExists", true);
       options.UseWAL = builder.Configuration.GetValue<bool>("PostgresCache:UseWAL", false);
-    
+
       // Optional: Configure expiration settings.
 
       var expirationInterval = builder.Configuration.GetValue<string>("PostgresCache:ExpiredItemsDeletionInterval");
       if (!string.IsNullOrEmpty(expirationInterval) && TimeSpan.TryParse(expirationInterval, out var interval)) {
           options.ExpiredItemsDeletionInterval = interval;
       }
-    
+
       var slidingExpiration = builder.Configuration.GetValue<string>("PostgresCache:DefaultSlidingExpiration");
       if (!string.IsNullOrEmpty(slidingExpiration) && TimeSpan.TryParse(slidingExpiration, out var sliding)) {
           options.DefaultSlidingExpiration = sliding;
@@ -171,7 +212,7 @@ After installing the [Microsoft.Extensions.Caching.Postgres](https://www.nuget.o
 
    ```csharp
    public class MyService {
-       private readonly IDistributedCache _cache; 
+       private readonly IDistributedCache _cache;
 
        public MyService(IDistributedCache cache) {
            _cache = cache;
@@ -179,22 +220,22 @@ After installing the [Microsoft.Extensions.Caching.Postgres](https://www.nuget.o
 
        public async Task<string> GetDataAsync(string key) {
            var cachedData = await _cache.GetStringAsync(key);
-        
+
            if (cachedData == null) {
 
                // Fetch the data from source.
                var data = await FetchDataFromSource();
-            
+
                // Cache the data with options.
                var options = new DistributedCacheEntryOptions {
                   AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(30),
                   SlidingExpiration = TimeSpan.FromMinutes(5)
                };
-            
+
                await _cache.SetStringAsync(key, data, options);
                return data;
            }
-        
+
            return cachedData;
        }
    }
@@ -214,7 +255,7 @@ To configure NCache:
 
 1. Add the following code to the _Program.cs_ file:
 
-[!code-csharp[](~/performance/caching/distributed/samples/6.x/DistCacheSample/Program.cs?name=snippet_AddNCache_Cache)]
+[!code-csharp[](~/performance/caching/distributed/samples/10.x/DistCacheSample/Program.cs?name=snippet_AddNCache_Cache)]
 
 ### Distributed Azure Cosmos DB cache
 
@@ -254,11 +295,11 @@ services.AddCosmosCache((CosmosCacheOptions cacheOptions) =>
 
 ## Use the distributed cache
 
-To use the <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> interface, request an instance of <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> in the app. The instance is provided by [dependency injection (DI)](xref:fundamentals/dependency-injection).
+To use the <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> interface, request an instance of <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> in the app. The instance is provided by [dependency injection (DI)](../../fundamentals/dependency-injection.md).
 
-When the sample app starts, the <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> instance is injected into the _Program.cs_ file. The current time is cached by using the <xref:Microsoft.Extensions.Hosting.IHostApplicationLifetime> interface. (For more information, see [.NET Generic Host: IHostApplicationLifetime](xref:fundamentals/host/generic-host#ihostapplicationlifetime).)
+When the sample app starts, the <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> instance is injected into the _Program.cs_ file. The current time is cached by using the <xref:Microsoft.Extensions.Hosting.IHostApplicationLifetime> interface. (For more information, see [.NET Generic Host: IHostApplicationLifetime](../../fundamentals/host/generic-host.md#ihostapplicationlifetime).)
 
-[!code-csharp[](~/performance/caching/distributed/samples/6.x/DistCacheSample/Program.cs?name=snippet_Configure)]
+[!code-csharp[](~/performance/caching/distributed/samples/10.x/DistCacheSample/Program.cs?name=snippet_Configure)]
 
 The sample app injects the <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> instance into the `IndexModel` object for use by the Index page.
 
@@ -266,7 +307,7 @@ Each time the Index page loads, the cache is checked for the cached time by usin
 
 Immediately update the cached time to the current time by selecting the **Reset Cached Time** option. This action triggers the `OnPostResetCachedTime` handler method.
 
-[!code-csharp[](~/performance/caching/distributed/samples/6.x/DistCacheSample/Pages/Index.cshtml.cs?name=snippet_IndexModel&highlight=7,14-20,25-29)]
+[!code-csharp[](~/performance/caching/distributed/samples/10.x/DistCacheSample/Pages/Index.cshtml.cs?name=snippet_IndexModel&highlight=7,14-20,25-29)]
 
 > [!NOTE]
 > You don't need to use a Singleton or Scoped lifetime for <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> instances with a built-in implementation.
@@ -295,12 +336,7 @@ If SQL Server is the distributed cache backing store, and the cache and app data
 * [Azure Database for PostgreSQL](/azure/postgresql/)
 * [ASP.NET Core IDistributedCache Provider for NCache in Web Farms](http://www.alachisoft.com/ncache/aspnet-core-idistributedcache-ncache.html) ([NCache on GitHub](https://github.com/Alachisoft/NCache))
 * [Repository README file for Microsoft.Extensions.Caching.Cosmos](https://github.com/Azure/Microsoft.Extensions.Caching.Cosmos/blob/master/README.md)
-* <xref:fundamentals/change-tokens>
-* <xref:mvc/views/tag-helpers/builtin-th/cache-tag-helper>
-* <xref:mvc/views/tag-helpers/builtin-th/distributed-cache-tag-helper>
-* <xref:host-and-deploy/web-farm>
-
-:::moniker-end
-
-[!INCLUDE[](~/performance/caching/distributed/includes/distributed6-7.md)]
-[!INCLUDE[](~/performance/caching/distributed/includes/distributed5.md)]
+* [Detect changes with change tokens in ASP.NET Core](../../fundamentals/change-tokens.md)
+* [Cache Tag Helper in ASP.NET Core MVC](../../mvc/views/tag-helpers/built-in/cache-tag-helper.md)
+* [Distributed Cache Tag Helper in ASP.NET Core](../../mvc/views/tag-helpers/built-in/distributed-cache-tag-helper.md)
+* [Host ASP.NET Core in a web farm](../../host-and-deploy/web-farm.md)

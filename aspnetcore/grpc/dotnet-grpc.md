@@ -1,17 +1,14 @@
 ---
 title: Manage Protobuf references with dotnet-grpc
-author: jamesnk
 description: Learn about adding, updating, removing, and listing Protobuf references with the dotnet-grpc global tool.
-monikerRange: '>= aspnetcore-3.0'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/17/2019
-uid: grpc/dotnet-grpc
 ---
 # Manage Protobuf references with dotnet-grpc
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-`dotnet-grpc` is a .NET Global Tool for managing [Protobuf (`.proto`)](xref:grpc/basics#proto-file) references within a .NET gRPC project. The tool can be used to add, refresh, remove, and list Protobuf references.
+`dotnet-grpc` is a .NET Global Tool for managing [Protobuf (`.proto`)](basics.md#review-the-proto-file) references within a .NET gRPC project. The tool can be used to add, refresh, remove, and list Protobuf references.
 
 ## Installation
 
@@ -164,8 +161,8 @@ dotnet-grpc list [options]
 |-|-|-|
 | -p | --project | The path to the project file to operate on. If a file is not specified, the command searches the current directory for one.
 
-## Additional resources
+## Related content
 
-* <xref:grpc/index>
-* <xref:grpc/basics>
-* <xref:grpc/aspnetcore>
+* [Overview for gRPC on .NET](index.md)
+* [gRPC Services with C#](basics.md)
+* [gRPC services with ASP.NET Core](aspnetcore.md)

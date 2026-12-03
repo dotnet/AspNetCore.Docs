@@ -1,15 +1,12 @@
 ---
 title: ASP.NET Core code generator tool (`aspnet-codegenerator`)
-author: tdykstra
 description: The ASP.NET Core code generator tool scaffolds ASP.NET Core projects.
-monikerRange: '>= aspnetcore-2.1'
-ms.author: tdykstra
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/09/2024
-uid: fundamentals/tools/dotnet-aspnet-codegenerator
 ---
 # ASP.NET Core code generator tool (`aspnet-codegenerator`)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 The `dotnet aspnet-codegenerator` command runs the ASP.NET Core scaffolding engine. Running the `dotnet aspnet-codegenerator` command is required to scaffold from the command line or when using Visual Studio Code. The command isn't required to use scaffolding with Visual Studio, which includes the scaffolding engine by default.
 
@@ -59,33 +56,19 @@ The `dotnet aspnet-codegenerator` global command runs the ASP.NET Core code gene
 
 The code generator to run. The available generators are shown in the following table.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Generator         | Operation
 ----------------- | ---
-`area`            | [Scaffolds an area](xref:mvc/controllers/areas).
-`blazor`          | [Scaffolds Blazor create, read, update, delete, and list pages](xref:blazor/components/quickgrid#quickgrid-scaffolder).
+`area`            | [Scaffolds an area](../../mvc/controllers/areas.md).
+`blazor`          | [Scaffolds Blazor create, read, update, delete, and list pages](../../blazor/components/quickgrid.md#quickgrid-scaffolder).
 `blazor-identity` | Generates Blazor Identity files.
-`controller`      | [Scaffolds a controller](xref:tutorials/first-mvc-app/adding-model).
-`identity`        | [Scaffolds Identity](xref:security/authentication/scaffold-identity).
+`controller`      | [Scaffolds a controller](../../tutorials/first-mvc-app/adding-model.md).
+`identity`        | [Scaffolds Identity](../../security/authentication/scaffold-identity.md).
 `minimalapi`      | Generates an endpoints file (with CRUD API endpoints) given a model and optional database context.
-`razorpage`       | [Scaffolds Razor Pages](xref:tutorials/razor-pages/model).
-`view`            | [Scaffolds a view](xref:mvc/views/overview).
+`razorpage`       | [Scaffolds Razor Pages](../../tutorials/razor-pages/model.md).
+`view`            | [Scaffolds a view](../../mvc/views/overview.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Generator         | Operation
------------------ | ---
-`area`            | [Scaffolds an area](xref:mvc/controllers/areas).
-`controller`      | [Scaffolds a controller](xref:tutorials/first-mvc-app/adding-model).
-`identity`        | [Scaffolds Identity](xref:security/authentication/scaffold-identity).
-`minimalapi`      | Generates an endpoints file (with CRUD API endpoints) given a model and optional database context.
-`razorpage`       | [Scaffolds Razor Pages](xref:tutorials/razor-pages/model).
-`view`            | [Scaffolds a view](xref:mvc/views/overview).
-
-:::moniker-end
 
 ## Options
 
@@ -121,7 +104,6 @@ The target [framework](/dotnet/standard/frameworks) to use.
 
 The following sections detail the options available for the supported generators:
 
-:::moniker range=">= aspnetcore-8.0"
 
 * [Area (`area`)](#area-options)
 * [Controller (`controller`)](#controller-options)
@@ -132,18 +114,7 @@ The following sections detail the options available for the supported generators
 * [Razor page (`razorpage`)](#razor-page-options)
 * [View (`view`)](#view-options)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* [Area (`area`)](#area-options)
-* [Controller (`controller`)](#controller-options)
-* [Identity (`identity`)](#identity-options)
-* [Minimal API (`minimalapi`)](#minimal-api-options)
-* [Razor page (`razorpage`)](#razor-page-options)
-* [View (`view`)](#view-options)
-
-:::moniker-end
 
 ### Area options
 
@@ -166,7 +137,6 @@ Use the `-h|--help` option for help:
 dotnet aspnet-codegenerator area -h
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 ### Blazor options
 
@@ -207,9 +177,9 @@ Use the `-h|--help` option for help:
 dotnet aspnet-codegenerator blazor -h
 ```
 
-For an example that uses the `blazor` generator, see <xref:blazor/tutorials/movie-database-app/index>.
+For an example that uses the `blazor` generator, see [Build a Blazor movie database app (Overview)](../../blazor/tutorials/movie-database-app/index.md).
 
-For more information, see <xref:blazor/components/quickgrid#quickgrid-scaffolder>.
+For more information, see [ASP.NET Core Blazor \`QuickGrid\` component](../../blazor/components/quickgrid.md#quickgrid-scaffolder).
 
 ### Blazor Identity options
 
@@ -233,7 +203,6 @@ Use the `-h|--help` option for help:
 dotnet aspnet-codegenerator blazor-identity -h
 ```
 
-:::moniker-end
 
 ### Controller options
 
@@ -258,11 +227,11 @@ Use the `-h|--help` option for help:
 dotnet aspnet-codegenerator controller -h
 ```
 
-For an example that uses the `controller` generator, see <xref:tutorials/first-mvc-app/adding-model>.
+For an example that uses the `controller` generator, see [Part 4, add a model to an ASP.NET Core MVC app](../../tutorials/first-mvc-app/adding-model.md).
 
 ### Identity options
 
-For more information, see <xref:security/authentication/scaffold-identity>.
+For more information, see [Scaffold Identity in ASP.NET Core projects](../../security/authentication/scaffold-identity.md).
 
 ### Minimal API options
 
@@ -339,7 +308,7 @@ Use the `-h|--help` option for help:
 dotnet aspnet-codegenerator razorpage -h
 ```
 
-For an example that uses the `razorpage` generator, see <xref:tutorials/razor-pages/model>.
+For an example that uses the `razorpage` generator, see [Part 2, add a model](../../tutorials/razor-pages/model.md).
 
 ### View options
 

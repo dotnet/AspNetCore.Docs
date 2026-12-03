@@ -1,15 +1,12 @@
 ---
 title: Transient fault handling with gRPC retries
-author: jamesnk
 description: Learn how to make resilient, fault tolerant gRPC calls with retries in .NET.
-monikerRange: '>= aspnetcore-3.0'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 03/18/2021
-uid: grpc/retries
 ---
 # Transient fault handling with gRPC retries
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 
@@ -91,13 +88,13 @@ Calls are retried when:
 
 * The failing status code matches a value in `RetryableStatusCodes`.
 * The previous number of attempts is less than `MaxAttempts`.
-* The call hasn't been commited.
+* The call hasn't been committed.
 * The deadline hasn't been exceeded.
 
 A gRPC call becomes committed in two scenarios:
 
 * The client receives response headers. Response headers are sent by the server when `ServerCallContext.WriteResponseHeadersAsync` is called, or when the first message is written to the server response stream.
-* The client's outgoing message (or messages if streaming) has exceeded the client's maximum buffer size. `MaxRetryBufferSize` and `MaxRetryBufferPerCallSize` are [configured on the channel](xref:grpc/configuration#configure-client-options).
+* The client's outgoing message (or messages if streaming) has exceeded the client's maximum buffer size. `MaxRetryBufferSize` and `MaxRetryBufferPerCallSize` are [configured on the channel](configuration.md#configure-client-options).
 
 Committed calls won't retry, regardless of the status code or the previous number of attempts.
 
@@ -186,7 +183,7 @@ The following table describes options for configuring gRPC hedging policies.
 | `HedgingDelay` | The first call is sent immediately, subsequent hedging calls are delayed by this value. When the delay is set to zero or `null`, all hedged calls are sent immediately. `HedgingDelay` is optional and defaults to zero. A value must be zero or greater. |
 | `NonFatalStatusCodes` | A collection of status codes which indicate other hedge calls may still succeed. If a non-fatal status code is returned by the server, hedged calls will continue. Otherwise, outstanding requests will be canceled and the error returned to the app. For more information about status codes, see [Status codes and their use in gRPC](https://grpc.github.io/grpc/core/md_doc_statuscodes.html). |
 
-## Additional resources
+## Related content
 
-* <xref:grpc/client>
+* [Call gRPC services with the .NET client](client.md)
 * [Retry general guidance - Best practices for cloud applications](/azure/architecture/best-practices/transient-faults)

@@ -1,14 +1,10 @@
 ---
 title: Enforce HTTPS in ASP.NET Core
-author: tdykstra
+ai-usage: ai-assisted
 description: Learn how to require HTTPS/TLS in an ASP.NET Core web app, and find troubleshooting steps for untrusted certificate issues.
-ms.author: tdykstra
 monikerRange: '>= aspnetcore-3.0'
 ms.custom: linux-related-content
-ms.date: 07/29/2026
-uid: security/enforcing-ssl
-
-# customer intent: As an ASP.NET Core web app developer, I want to force incoming requests to use HTTPS/TLS, so I can avoid insecure interaction with my apps.
+ms.date: 10/27/2026
 ---
 # Enforce HTTPS in ASP.NET Core
 
@@ -32,7 +28,7 @@ Projects that use Web APIs should either:
 * Not listen on HTTP.
 * Close the connection with status code 400 (Bad Request) and not serve the request.
 
-To disable HTTP redirection in an API, set the `ASPNETCORE_URLS` environment variable or use the `--urls` command line flag. For more information, see <xref:fundamentals/environments> and [8 ways to set the URLs for an ASP.NET Core app](https://andrewlock.net/8-ways-to-set-the-urls-for-an-aspnetcore-app/) by Andrew Lock.
+To disable HTTP redirection in an API, set the `ASPNETCORE_URLS` environment variable or use the `--urls` command line flag. For more information, see [ASP.NET Core runtime environments](../fundamentals/environments.md) and [8 ways to set the URLs for an ASP.NET Core app](https://andrewlock.net/8-ways-to-set-the-urls-for-an-aspnetcore-app/) by Andrew Lock.
 
 > [!WARNING]
 > Do **not** use <xref:Microsoft.AspNetCore.Mvc.RequireHttpsAttribute> on Web APIs that receive sensitive information.
@@ -48,7 +44,7 @@ The secure approach for [HTTP Strict Transport Security (HSTS) protocol](#hsts) 
 
 ### HTTP redirect to HTTPS (ERR_INVALID_REDIRECT on CORS preflight request)
 
-When a request to an endpoint using HTTP is redirected to HTTPS with the <xref:Microsoft.AspNetCore.Builder.HttpsPolicyBuilderExtensions.UseHttpsRedirection%2A> method, the redirection fails with the `ERR_INVALID_REDIRECT` error on the CORS preflight request.
+When a request to an endpoint using HTTP is redirected to HTTPS with the <xref:Microsoft.AspNetCore.Builder.HttpsPolicyBuilderExtensions.UseHttpsRedirection*> method, the redirection fails with the `ERR_INVALID_REDIRECT` error on the CORS preflight request.
 
 API projects can reject HTTP requests rather than use the `UseHttpsRedirection` method to redirect requests to HTTPS.
 
@@ -56,7 +52,7 @@ API projects can reject HTTP requests rather than use the `UseHttpsRedirection` 
 
 For production ASP.NET Core web apps, the following approach is recommended:
 
-* To redirect HTTP requests to HTTPS, use HTTPS redirection middleware (<xref:Microsoft.AspNetCore.Builder.HttpsPolicyBuilderExtensions.UseHttpsRedirection%2A>).
+* To redirect HTTP requests to HTTPS, use HTTPS redirection middleware (<xref:Microsoft.AspNetCore.Builder.HttpsPolicyBuilderExtensions.UseHttpsRedirection*>).
 
 * To send HSTS headers to clients, use HSTS middleware via the [UseHsts](#hsts) method.
 
@@ -65,9 +61,9 @@ For production ASP.NET Core web apps, the following approach is recommended:
 
 ### HTTPS redirection middleware (`UseHttpsRedirection`)
 
-The following code calls the <xref:Microsoft.AspNetCore.Builder.HttpsPolicyBuilderExtensions.UseHttpsRedirection%2A> method in the _Program.cs_ file:
+The following code calls the <xref:Microsoft.AspNetCore.Builder.HttpsPolicyBuilderExtensions.UseHttpsRedirection*> method in the _Program.cs_ file:
 
-[!code-csharp[](enforcing-ssl/sample-snapshot/6.x/Program.cs?highlight=13)]
+[!code-csharp[](enforcing-ssl/samples/snapshot/6.x/Program.cs?highlight=13)]
 
 The preceding highlighted code:
 
@@ -89,50 +85,50 @@ A port must be available for the middleware to redirect an insecure request to H
 Specify the HTTPS port by using any of the following approaches:
 
 * Set [HttpsRedirectionOptions.HttpsPort](#options).
-* Set the `https_port` [host setting](xref:fundamentals/host/generic-host#https-port):
+* Set the `https_port` [host setting](../fundamentals/host/generic-host.md#https-port):
    * In host configuration.
    * By setting the `ASPNETCORE_HTTPS_PORT` environment variable.
    * By adding a top-level entry in the _appsettings.json_ file:
 
-      [!code-json[](enforcing-ssl/sample-snapshot/6.x/appsettings.json?highlight=2)]
+      [!code-json[](enforcing-ssl/samples/snapshot/6.x/appsettings.json?highlight=2)]
 
-* Indicate a port with the secure scheme by using the [ASPNETCORE_URLS environment variable](xref:fundamentals/host/generic-host#server-urls). The environment variable configures the server. The middleware indirectly discovers the HTTPS port via <xref:Microsoft.AspNetCore.Hosting.Server.Features.IServerAddressesFeature>. This approach doesn't work in reverse proxy deployments.
+* Indicate a port with the secure scheme by using the [ASPNETCORE_URLS environment variable](../fundamentals/host/generic-host.md#server-urls). The environment variable configures the server. The middleware indirectly discovers the HTTPS port via <xref:Microsoft.AspNetCore.Hosting.Server.Features.IServerAddressesFeature>. This approach doesn't work in reverse proxy deployments.
 * The ASP.NET Core web templates set an HTTPS URL in the _Properties/launchsettings.json_ file for both Kestrel and IIS Express. The _launchsettings.json_ file is used on the local machine only.
-* Configure an HTTPS URL endpoint for a public-facing edge deployment of [Kestrel](xref:fundamentals/servers/kestrel) server or [HTTP.sys](xref:fundamentals/servers/httpsys) server. Only **one HTTPS port** is used by the app. The middleware discovers the port via <xref:Microsoft.AspNetCore.Hosting.Server.Features.IServerAddressesFeature>.
+* Configure an HTTPS URL endpoint for a public-facing edge deployment of [Kestrel](../fundamentals/servers/kestrel.md) server or [HTTP.sys](../fundamentals/servers/httpsys.md) server. Only **one HTTPS port** is used by the app. The middleware discovers the port via <xref:Microsoft.AspNetCore.Hosting.Server.Features.IServerAddressesFeature>.
 
 > [!NOTE]
 > When an app runs in a reverse proxy configuration, <xref:Microsoft.AspNetCore.Hosting.Server.Features.IServerAddressesFeature> isn't available. Set the port by using one of the other approaches described in this section.
 
 ### Edge deployments
 
-When [Kestrel](xref:fundamentals/servers/kestrel) or [HTTP.sys](xref:fundamentals/servers/httpsys) is used as a public-facing edge server, Kestrel or HTTP.sys must be configured to listen on both:
+When [Kestrel](../fundamentals/servers/kestrel.md) or [HTTP.sys](../fundamentals/servers/httpsys.md) is used as a public-facing edge server, Kestrel or HTTP.sys must be configured to listen on both:
 
 * The secure port where the client is redirected (typically, 443 in production and 5001 in development).
 * The insecure port (typically, 80 in production and 5000 in development).
 
 The insecure port must be accessible by the client for the app to receive an insecure request and redirect the client to the secure port.
 
-For more information, see [Kestrel endpoint configuration](xref:fundamentals/servers/kestrel/endpoints) or <xref:fundamentals/servers/httpsys>.
+For more information, see [Kestrel endpoint configuration](../fundamentals/servers/kestrel/endpoints.md) or [HTTP.sys web server implementation in ASP.NET Core](../fundamentals/servers/httpsys.md).
 
 ### Deployment scenarios
 
 Any firewall between the client and server must also have communication ports open for traffic.
 
-If requests are forwarded in a reverse proxy configuration, use [forwarded headers middleware](xref:host-and-deploy/proxy-load-balancer) before calling HTTPS redirection middleware. Forwarded headers middleware updates the `Request.Scheme` by using the `X-Forwarded-Proto` header. The middleware permits redirect URIs and other security policies to work correctly. When forwarded headers middleware isn't used, the back-end app might not receive the correct scheme and get caught in a redirect loop. A common end user error message is there are too many redirects.
+If requests are forwarded in a reverse proxy configuration, use [forwarded headers middleware](../host-and-deploy/proxy-load-balancer.md) before calling HTTPS redirection middleware. Forwarded headers middleware updates the `Request.Scheme` by using the `X-Forwarded-Proto` header. The middleware permits redirect URIs and other security policies to work correctly. When forwarded headers middleware isn't used, the back-end app might not receive the correct scheme and get caught in a redirect loop. A common end user error message is there are too many redirects.
 
 When deploying to Azure App Service, follow the guidance in [Enable HTTPS for a custom domain in Azure App Service](/azure/app-service/configure-ssl-bindings).
 
 ### Options
 
-The following highlighted code calls the <xref:Microsoft.AspNetCore.Builder.HttpsRedirectionServicesExtensions.AddHttpsRedirection%2A> method to configure middleware options:
+The following highlighted code calls the <xref:Microsoft.AspNetCore.Builder.HttpsRedirectionServicesExtensions.AddHttpsRedirection*> method to configure middleware options:
 
-[!code-csharp[](enforcing-ssl/sample-snapshot/6.x/Program2.cs?highlight=16-20)]
+[!code-csharp[](enforcing-ssl/samples/snapshot/6.x/Program2.cs?highlight=16-20)]
 
 Calling `AddHttpsRedirection` is only necessary to change the values of `HttpsPort` or `RedirectStatusCode`.
 
 The preceding highlighted code:
 
-* Sets the <xref:Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionOptions.RedirectStatusCode%2A?displayProperty=nameWithType> property to the <xref:Microsoft.AspNetCore.Http.StatusCodes.Status307TemporaryRedirect> code, which is the default value. Use the fields of the <xref:Microsoft.AspNetCore.Http.StatusCodes> class for assignments to `RedirectStatusCode`.
+* Sets the <xref:Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionOptions.RedirectStatusCode?displayProperty=nameWithType> property to the <xref:Microsoft.AspNetCore.Http.StatusCodes.Status307TemporaryRedirect> code, which is the default value. Use the fields of the <xref:Microsoft.AspNetCore.Http.StatusCodes> class for assignments to `RedirectStatusCode`.
 * Sets the HTTPS port to 5001.
 
 #### Configure permanent redirects in production
@@ -141,11 +137,11 @@ The middleware defaults to sending a <xref:Microsoft.AspNetCore.Http.StatusCodes
 
 The following code shows configuration of services in the _Program.cs_ file:
 
-[!code-csharp[](enforcing-ssl/sample-snapshot/6.x/Program3.cs?highlight=7-14)]
+[!code-csharp[](enforcing-ssl/samples/snapshot/6.x/Program3.cs?highlight=7-14)]
 
 ## HTTPS redirection middleware alternative approach
 
-An alternative to using HTTPS redirection middleware (with the `UseHttpsRedirection` method) is to use URL rewriting middleware (via the `AddRedirectToHttps` method). `AddRedirectToHttps` can also set the status code and port when the redirect is executed. For more information, see [URL rewriting middleware](xref:fundamentals/url-rewriting).
+An alternative to using HTTPS redirection middleware (with the `UseHttpsRedirection` method) is to use URL rewriting middleware (via the `AddRedirectToHttps` method). `AddRedirectToHttps` can also set the status code and port when the redirect is executed. For more information, see [URL rewriting middleware](../fundamentals/url-rewriting.md).
 
 When the app redirects to HTTPS without the requirement for other redirect rules, the recommendation is to use HTTPS redirection middleware (`UseHttpsRedirection`) as described in this article.
 
@@ -162,17 +158,17 @@ Because the client enforces [HSTS](https://developer.mozilla.org/docs/Web/HTTP/R
 * HSTS requires at least one successful HTTPS request to establish the HSTS policy.
 * The application must check every HTTP request and redirect or reject the HTTP request.
 
-ASP.NET Core implements HSTS with the <xref:Microsoft.AspNetCore.Builder.HstsBuilderExtensions.UseHsts%2A> extension method. The following code calls `UseHsts` when the app isn't in [development mode](xref:fundamentals/environments):
+ASP.NET Core implements HSTS with the <xref:Microsoft.AspNetCore.Builder.HstsBuilderExtensions.UseHsts*> extension method. The following code calls `UseHsts` when the app isn't in [development mode](../fundamentals/environments.md):
 
-[!code-csharp[](enforcing-ssl/sample-snapshot/6.x/Program.cs?highlight=10)]
+[!code-csharp[](enforcing-ssl/samples/snapshot/6.x/Program.cs?highlight=10)]
 
 `UseHsts` isn't recommended in development because the HSTS settings are highly cacheable by browsers. By default, `UseHsts` excludes the local loopback address.
 
-For production environments that are implementing HTTPS for the first time, set the initial <xref:Microsoft.AspNetCore.HttpsPolicy.HstsOptions.MaxAge%2A?displayProperty=nameWithType> property value to a small amount by using one of the <xref:System.TimeSpan> methods. Set the value from hours to no more than a single day, in case you need to revert the HTTPS infrastructure to HTTP. After you're confident in the sustainability of the HTTPS configuration, increase the HSTS `max-age` value (commonly, one year).
+For production environments that are implementing HTTPS for the first time, set the initial <xref:Microsoft.AspNetCore.HttpsPolicy.HstsOptions.MaxAge?displayProperty=nameWithType> property value to a small amount by using one of the <xref:System.TimeSpan> methods. Set the value from hours to no more than a single day, in case you need to revert the HTTPS infrastructure to HTTP. After you're confident in the sustainability of the HTTPS configuration, increase the HSTS `max-age` value (commonly, one year).
 
 The following highlighted code:
 
-[!code-csharp[](enforcing-ssl/sample-snapshot/6.x/Program2.cs?highlight=7-14)]
+[!code-csharp[](enforcing-ssl/samples/snapshot/6.x/Program2.cs?highlight=7-14)]
 
 * Sets the preload parameter of the `Strict-Transport-Security` header. Preload isn't part of the [RFC 6797 HSTS specification](https://datatracker.ietf.org/doc/html/rfc6797). Web browsers support preload of HSTS sites on fresh install. For more information, see [https://hstspreload.org/](https://hstspreload.org/).
 * Enables the `includeSubDomain` directive, which applies the HSTS policy to host subdomains. For more information, see [RFC 6797 HSTS specification (Section 6.1.2)](https://datatracker.ietf.org/doc/html/rfc6797#section-6.1.2).
@@ -278,6 +274,18 @@ As on other platforms, development certificates are stored and trusted separatel
 
 If you run `dotnet dev-certs` as a different user (for example, by using `sudo`), then _that_ specific user (for example `root`) trusts the development certificate.
 
+:::moniker-end
+
+:::moniker range=">= aspnetcore-10.0"
+
+### Trust the certificate from Windows Subsystem for Linux
+
+Run the trust command inside WSL. When WSL interop is enabled, it also attempts to add the public certificate to the Windows Current User Root certificate store. Check the command output for trust failures and any required Linux configuration.
+
+:::moniker-end
+
+:::moniker range=">= aspnetcore-9.0"
+
 ### Trust HTTPS certificate on Linux with linux-dev-certs
 
 [linux-dev-certs](https://github.com/tmds/linux-dev-certs) is an open-source, community-supported, .NET global tool that provides a convenient way to create and trust a developer certificate on Linux. Microsoft doesn't maintain or support the tool.
@@ -291,101 +299,177 @@ dotnet linux-dev-certs install
 
 For more information or to report issues, see the [linux-dev-certs GitHub repository](https://github.com/tmds/linux-dev-certs).
 
-#### SUSE Linux Enterprise Server (SLES Linux)
+### Trust the certificate on SUSE Linux Enterprise Server (SLES) and openSUSE
 
-If your configuration includes SUSE Linux Enterprise Server, see [GitHub dotnet/aspnetcore.docs issue #28292](https://github.com/dotnet/AspNetCore.Docs/issues/28292) - _Trust HTTPS certificate on SLES_.
-
-<!-- Instructions for development purposes only --
+`dotnet dev-certs https --trust` isn't officially supported on SLES. Use the following steps to export the development certificate and trust it in Chromium-based browsers, Firefox, and command-line tools. The steps were verified on SLES 15 SP7 and openSUSE Leap 15.6.
 
 > [!WARNING]
-> The following instructions are intended for development purposes only.
-> Do not use the certificates generated in these instructions for a production environment.
+> The following instructions are intended for development purposes only. Don't use the development certificate in a production environment.
 
-These instructions use Mozilla's *legacy* tool [certutil](https://firefox-source-docs.mozilla.org/security/nss/legacy/tools/nss_tools_certutil/index.html). Instructions may be updated as modern utilities and practices are discovered.
+> [!NOTE]
+> Adding the certificate to the system trust store (`/etc/pki/trust/anchors/` followed by `update-ca-certificates`) doesn't work for the development certificate. The certificate isn't a certificate authority (`CA:FALSE`), so `p11-kit` lists it as an anchor but doesn't include it in the generated bundles, and OpenSSL continues to reject it. Trust it per application as shown below instead.
 
-> [!CAUTION]
-> Improper use of TLS certificates could lead to spoofing.
+#### Install dependencies
 
-> [!TIP]
-> Instructions for valid production certificates can be found in the RHEL Documentation.
-> [RHEL8 TLS Certificates](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/securing_networks/index#creating-and-managing-tls-keys-and-certificates_securing-networks)
-> [RHEL9 TLS Certificates](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html-single/securing_networks/index#creating-and-managing-tls-keys-and-certificates_securing-networks)
-> [RHEL9 Certificate System](https://access.redhat.com/documentation/en-us/red_hat_certificate_system/9)
-
-### Install Dependencies
+The `certutil` tool used to manage browser certificate stores is provided by the `mozilla-nss-tools` package:
 
 ```sh
-dnf install nss-tools
+sudo zypper install mozilla-nss-tools openssl
 ```
 
-### Export The ASP.NET Core Development Certificate
+#### Export the development certificate
 
-> [!IMPORTANT]
-> Replace `${ProjectDirectory}` with your projects directory.
-> Replace `${CertificateName}` with a name you'll be able to identify in the future.
+Replace `${CertificateDirectory}` with a directory outside your source repositories, for example `$HOME/.aspnet/https`:
 
 ```sh
-cd ${ProjectDirectory}
-dotnet dev-certs https -ep ${ProjectDirectory}/${CertificateName}.crt --format PEM
+mkdir -p ${CertificateDirectory}
+dotnet dev-certs https -ep ${CertificateDirectory}/aspnetcore.crt --format PEM --no-password
 ```
 
-> [!CAUTION]
-> If using git, add your certificate to your `${ProjectDirectory}/.gitignore` or `${ProjectDirectory}/.git/info/exclude`.
-> View the [git documentation](https://git-scm.com/docs/gitignore) for information about these files.
-
-> [!TIP]
-> You can move your exported certificate outside of your Git repository and replace the occurrences of `${ProjectDirectory}`, in the following instructions, with the new location.
-
-### Import The ASP.NET Core Development Certificate
-
-> [!IMPORTANT]
-> Replace `${UserProfile}` with the profile you intend to use.
-> Do not replace `$HOME`, it is the environment variable to your user directory.
-
-#### Chromium-based Browsers
+#### Trust the certificate in Chromium-based browsers (Microsoft Edge, Chrome, Chromium)
 
 ```sh
-certutil -d sql:$HOME/.pki/nssdb -A -t "P,," -n ${CertificateName} -i ${ProjectDirectory}/${CertificateName}.crt
+certutil -d sql:$HOME/.pki/nssdb -A -t "P,," -n aspnetcore -i ${CertificateDirectory}/aspnetcore.crt
 ```
 
-#### Mozilla Firefox
+If `$HOME/.pki/nssdb` doesn't exist yet, create it first with `certutil -d sql:$HOME/.pki/nssdb -N --empty-password`. Restart the browser after importing.
+
+#### Trust the certificate in Firefox
+
+Replace `${UserProfile}` with the name of your Firefox profile directory (see `about:profiles` in Firefox):
 
 ```sh
-certutil -d sql:$HOME/.mozilla/firefox/${UserProfile}/ -A -t "C,," -n ${CertificateName} -i ${ProjectDirectory}/${CertificateName}.crt
+certutil -d sql:$HOME/.mozilla/firefox/${UserProfile}/ -A -t "C,," -n aspnetcore -i ${CertificateDirectory}/aspnetcore.crt
 ```
 
-#### Create An Alias To Test With Curl
+#### Trust the certificate in curl and other OpenSSL clients
 
-> [!IMPORTANT]
->
-> Don't delete the exported certificate if you plan to test with curl.
-> You'll need to create an alias referencing it in your `$SHELL`'s profile
+Pass the exported certificate explicitly:
 
 ```sh
-alias curl="curl --cacert ${ProjectDirectory}/${CertificateName}.crt"
+curl --cacert ${CertificateDirectory}/aspnetcore.crt https://localhost:5001
 ```
 
-### Cleaning up the Development Certificates
+Alternatively, point `SSL_CERT_DIR` at a directory that contains the certificate as described in [OpenSSL trust](#openssl-trust).
+
+#### Remove the development certificate
 
 ```sh
-certutil -d sql:$HOME/.pki/nssdb -D -n ${CertificateName}
-certutil -d sql:$HOME/.mozilla/firefox/${UserProfile}/ -D -n ${CertificateName}
-rm ${ProjectDirectory}/${CertificateName}.crt
+certutil -d sql:$HOME/.pki/nssdb -D -n aspnetcore
+certutil -d sql:$HOME/.mozilla/firefox/${UserProfile}/ -D -n aspnetcore
+rm ${CertificateDirectory}/aspnetcore.crt
 dotnet dev-certs https --clean
 ```
 
->[!NOTE]
-> Remove the curl alias you created earlier
+### Trust the certificate on Red Hat Enterprise Linux (RHEL)
 
--->
+`dotnet dev-certs https --trust` isn't officially supported on RHEL. The following steps mirror the [SLES instructions](#trust-the-certificate-on-suse-linux-enterprise-server-sles-and-opensuse), adapted for RHEL package names.
+
+> [!WARNING]
+> The following instructions are intended for development purposes only. Don't use the development certificate in a production environment.
+
+> [!NOTE]
+> As on SLES, adding the certificate to the system trust store (`/etc/pki/ca-trust/source/anchors/` followed by `update-ca-trust`) doesn't work for the development certificate. The certificate isn't a certificate authority (`CA:FALSE`), so trust it per application as shown below instead.
+
+#### Install dependencies
+
+The `certutil` tool used to manage browser certificate stores is provided by the `nss-tools` package:
+
+```sh
+sudo dnf install nss-tools openssl
+```
+
+#### Export the development certificate
+
+Replace `${CertificateDirectory}` with a directory outside your source repositories, for example `$HOME/.aspnet/https`:
+
+```sh
+mkdir -p ${CertificateDirectory}
+dotnet dev-certs https -ep ${CertificateDirectory}/aspnetcore.crt --format PEM --no-password
+```
+
+#### Trust the certificate in Chromium-based browsers (Microsoft Edge, Chrome, Chromium)
+
+```sh
+certutil -d sql:$HOME/.pki/nssdb -A -t "P,," -n aspnetcore -i ${CertificateDirectory}/aspnetcore.crt
+```
+
+If `$HOME/.pki/nssdb` doesn't exist yet, create it first with `certutil -d sql:$HOME/.pki/nssdb -N --empty-password`. Restart the browser after importing.
+
+#### Trust the certificate in Firefox
+
+Replace `${UserProfile}` with the name of your Firefox profile directory (see `about:profiles` in Firefox):
+
+```sh
+certutil -d sql:$HOME/.mozilla/firefox/${UserProfile}/ -A -t "C,," -n aspnetcore -i ${CertificateDirectory}/aspnetcore.crt
+```
+
+#### Trust the certificate in curl and other OpenSSL clients
+
+Pass the exported certificate explicitly:
+
+```sh
+curl --cacert ${CertificateDirectory}/aspnetcore.crt https://localhost:5001
+```
+
+Alternatively, create an OpenSSL hashed certificate directory and point `SSL_CERT_DIR` at it:
+
+```sh
+mkdir -p ${CertificateDirectory}/certs
+cp ${CertificateDirectory}/aspnetcore.crt ${CertificateDirectory}/certs/
+openssl rehash ${CertificateDirectory}/certs
+export SSL_CERT_DIR=${CertificateDirectory}/certs
+```
+
+#### Remove the development certificate
+
+```sh
+certutil -d sql:$HOME/.pki/nssdb -D -n aspnetcore
+certutil -d sql:$HOME/.mozilla/firefox/${UserProfile}/ -D -n aspnetcore
+rm ${CertificateDirectory}/aspnetcore.crt
+dotnet dev-certs https --clean
+```
 
 ## Troubleshoot certificate problems (certificate not trusted)
 
 Sometimes when an ASP.NET Core HTTPS development certificate is [installed and trusted](#trust), the browser warns that the certificate is untrusted. The following sections provide help for troubleshooting this issue.
 
-The ASP.NET Core HTTPS development certificate is used by [Kestrel](xref:fundamentals/servers/kestrel).
+The ASP.NET Core HTTPS development certificate is used by [Kestrel](../fundamentals/servers/kestrel.md).
 
 To repair the IIS Express certificate, see [Stack Overflow issue #20036984 / answer #20048613](https://stackoverflow.com/questions/20036984/how-do-i-restore-a-missing-iis-express-ssl-certificate/20048613#20048613) - _How do I restore a missing IIS Express SSL Certificate?_
+
+### Expired development certificate (`NET::ERR_CERT_DATE_INVALID`)
+
+ASP.NET Core development certificates are valid for a limited period (typically 12 months). When a development certificate expires, browsers and client tools report errors such as `NET::ERR_CERT_DATE_INVALID` or `SEC_ERROR_EXPIRED_CERTIFICATE`.
+
+To renew an expired development certificate:
+
+1. Remove the expired certificates and create a new trusted development certificate:
+
+   ```dotnetcli
+   dotnet dev-certs https --clean
+   dotnet dev-certs https --trust
+   ```
+
+1. If your development environment exports or mounts the certificate file to disk, such as in Docker containers, JavaScript Project System (JSPS) SPA projects, or Kestrel `Certificates:Default:Path` configurations:
+
+   * **Re-export the certificate**: Export the new certificate to the expected file location. In the following example, the `<path to certificate>` placeholder is the path to the certificate `.pfx` file (for example, `/etc/ssl/certs/myapp-dev.pfx`), and the `<password>` placeholder is the password:
+
+     ```dotnetcli
+     dotnet dev-certs https -ep <path to certificate> -p <password>
+     ```
+
+   * **Docker development**: Delete the expired certificate file in `%APPDATA%\ASP.NET\Https` (Windows) or `~/.aspnet/https` (Linux/macOS), regenerate the certificate using `dotnet dev-certs https -ep ...`, and restart the Docker container to mount the updated certificate.
+
+   * **SPA development**: Delete the expired certificate files in `%APPDATA%\ASP.NET\https` or `~/.aspnet/https`, such as `<project-name>.pem` and `<project-name>.key`. SPA development servers regenerate or re-export these files automatically upon startup, or export them using:
+
+     ```dotnetcli
+     dotnet dev-certs https --export-path <path to certificate> --format Pem --no-password
+     ```
+
+1. Stop and restart the running application, including any `dotnet run` or Kestrel process. Kestrel loads the development certificate at startup; restarting the application ensures it loads the renewed certificate.
+
+1. Completely close all browser windows and restart your IDE, such as Visual Studio or Visual Studio Code, to clear cached SSL/TLS sessions.
 
 ### All platforms - certificate not trusted
 
@@ -504,10 +588,10 @@ In some cases, group policy can prevent self-signed certificates from being trus
 
 ## Related content
 
-* <xref:host-and-deploy/proxy-load-balancer>
-* [Host ASP.NET Core on Linux with Nginx: HTTPS configuration](xref:host-and-deploy/linux-nginx#https-configuration)
+* [Configure ASP.NET Core to work with proxy servers and load balancers](../host-and-deploy/proxy-load-balancer.md)
+* [Host ASP.NET Core on Linux with Nginx: HTTPS configuration](../host-and-deploy/linux-nginx.md#https-configuration)
 * [Set up SSL on IIS 7 or later](/iis/manage/configuring-security/how-to-set-up-ssl-on-iis)
-* <xref:fundamentals/servers/kestrel/endpoints>
+* [Configure endpoints for Kestrel web server](../fundamentals/servers/kestrel/endpoints.md)
 * [OWASP HSTS browser support](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html#browser-support)
 
 :::moniker-end

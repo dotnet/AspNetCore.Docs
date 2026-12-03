@@ -1,10 +1,8 @@
 ---
 title: Script Tag Helper in ASP.NET Core
-author: tdykstra
-ms.author: tdykstra
 description: Discover the ASP.NET Core Script Tag Helper attributes and the role each attribute plays in extending behavior of the HTML Script tag.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 9/12/2024
-uid: mvc/views/tag-helpers/builtin-th/script-tag-helper
 ---
 # Script Tag Helper in ASP.NET Core
 
@@ -75,9 +73,9 @@ A comma-separated list of globbed file patterns of JavaScript scripts to load. T
 
 Boolean value that determines if an integrity hash will be compared with the asp-fallback-src value.
 
-## Additional resources
+## Related content
 
-* <xref:mvc/views/tag-helpers/intro>
-* <xref:mvc/controllers/areas>
-* <xref:razor-pages/index>
-* <xref:mvc/compatibility-version>
+* [Tag Helpers in ASP.NET Core](../intro.md)
+* [Areas in ASP.NET Core](../../../controllers/areas.md)
+* [Razor Pages architecture and concepts in ASP.NET Core](../../../../razor-pages/index.md)
+* [Compatibility version for ASP.NET Core MVC](../../../compatibility-version.md)

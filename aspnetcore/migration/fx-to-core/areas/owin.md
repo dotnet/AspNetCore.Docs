@@ -2,13 +2,10 @@
 title: OWIN integration in ASP.NET Core
 description: How to use OWIN middleware in ASP.NET Core applications during migration from ASP.NET Framework
 ai-usage: ai-assisted
-author: twsouthwick
-ms.author: wpickett
 ms.reviewer: tasou
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/10/2025
 ms.topic: concept-article
-uid: migration/fx-to-core/areas/owin
 ---
 
 # OWIN integration
@@ -162,7 +159,7 @@ builder.Services
     });
 ```
 
-For more information about authentication schemes and how they work in ASP.NET Core, see <xref:security/authentication/index> and <xref:security/authentication/cookie>.
+For more information about authentication schemes and how they work in ASP.NET Core, see [Overview of ASP.NET Core Authentication](../../../security/authentication/index.md) and [Use cookie authentication without ASP.NET Core Identity](../../../security/authentication/cookie.md).
 
 ### Access OWIN authentication
 
@@ -177,7 +174,7 @@ authManager.SignOut();
 
 ### <xref:System.Security.Claims.ClaimsPrincipal.Current?displayProperty=nameWithType>
 
-If code is expecting to use <xref:System.Security.Claims.ClaimsPrincipal.Current?displayProperty=nameWithType>, then see <xref:migration/fx-to-core/areas/claimsprincipal-current> for options to enable setting that property.
+If code is expecting to use <xref:System.Security.Claims.ClaimsPrincipal.Current?displayProperty=nameWithType>, then see [Migrate from static ClaimsPrincipal access](claimsprincipal-current.md) for options to enable setting that property.
 
 ## Migrating ASP.NET Framework Identity
 
@@ -363,8 +360,8 @@ When incorporating OWIN middleware into your ASP.NET Core application:
 1. **Gradual conversion**: Plan to migrate OWIN middleware to native ASP.NET Core middleware over time
 1. **Monitor compatibility**: Ensure OWIN middleware behavior matches expectations during migration
 
-## Additional resources
+## Related content
 
-* <xref:migration/fx-to-core/areas/authentication>
-* <xref:fundamentals/middleware/index>
-* <xref:security/authentication/index>
+* [ASP.NET Framework to Core Authentication Migration](authentication.md)
+* [ASP.NET Core middleware](../../../fundamentals/middleware/index.md)
+* [Overview of ASP.NET Core Authentication](../../../security/authentication/index.md)

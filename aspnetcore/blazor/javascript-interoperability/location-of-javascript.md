@@ -1,19 +1,15 @@
 ---
 title: JavaScript location in ASP.NET Core Blazor apps
-author: guardrex
 description: Learn where to place and how to load JavaScript in Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/js-interop/javascript-location
 ---
 # JavaScript location in ASP.NET Core Blazor apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Load JavaScript (JS) code using any of the following approaches:
 
-:::moniker range=">= aspnetcore-6.0"
 
 * [Load a script in `<head>` markup](#load-a-script-in-head-markup) (*Not generally recommended*)
 * [Load a script in `<body>` markup](#load-a-script-in-body-markup)
@@ -21,52 +17,28 @@ Load JavaScript (JS) code using any of the following approaches:
 * [Load a script from an external JavaScript file (`.js`)](#load-a-script-from-an-external-javascript-file-js)
 * [Inject a script before or after Blazor starts](#inject-a-script-before-or-after-blazor-starts)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-* [Load a script in `<head>` markup](#load-a-script-in-head-markup) (*Not generally recommended*)
-* [Load a script in `<body>` markup](#load-a-script-in-body-markup)
-* [Load a script from an external JavaScript file (`.js`)](#load-a-script-from-an-external-javascript-file-js)
-* [Inject a script after Blazor starts](#inject-a-script-after-blazor-starts)
-
-:::moniker-end
 
 Inline JavaScript isn't recommended for Blazor apps. We recommend using [JS collocation](#load-a-script-from-an-external-javascript-file-js-collocated-with-a-component) combined with [JS modules](#javascript-isolation-in-javascript-modules).
 
 ## Location of `<script>` tags
 
-:::moniker range=">= aspnetcore-8.0"
 
-Only place a `<script>` tag in a component file (`.razor`) if the component is guaranteed to adopt [static server-side rendering (static SSR)](xref:blazor/fundamentals/index#client-and-server-rendering-concepts) without [enhanced navigation](xref:blazor/fundamentals/navigation#enhanced-navigation-and-form-handling). Placing a `<script>` tag in a component file doesn't produce a compile-time warning or error, but script loading behavior might not match your expectations in components that adopt an interactive render mode or static SSR with enhanced navigation.
+Only place a `<script>` tag in a component file (`.razor`) if the component is guaranteed to adopt [static server-side rendering (static SSR)](../fundamentals/index.md#client-and-server-rendering-concepts) without [enhanced navigation](../fundamentals/navigation.md#enhanced-navigation-and-form-handling). Placing a `<script>` tag in a component file doesn't produce a compile-time warning or error, but script loading behavior might not match your expectations in components that adopt an interactive render mode or static SSR with enhanced navigation.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-Don't place a `<script>` tag in a component file (`.razor`) because the `<script>` tag can't be updated dynamically. Placing a `<script>` tag in a component file produces a compile-time error.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0"
 
 > [!NOTE]
 > Documentation examples usually place scripts in a `<script>` tag or load global scripts from external files. These approaches pollute the client with global functions. For production apps, we recommend placing JS into separate [JS modules](https://developer.mozilla.org/docs/Web/JavaScript/Guide/Modules) that can be imported when needed. For more information, see the [JavaScript isolation in JavaScript modules](#javascript-isolation-in-javascript-modules) section.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-> [!NOTE]
-> Documentation examples place scripts into a `<script>` tag or load global scripts from external files. These approaches pollute the client with global functions. Placing JS into separate [JS modules](https://developer.mozilla.org/docs/Web/JavaScript/Guide/Modules) that can be imported when needed is **not** supported in Blazor earlier than .NET 5. If the app requires the use of JS modules for JS isolation, we recommend using .NET 5 or later to build the app. For more information, use the **Version** dropdown list to select a .NET 5 or later version of this article and see the *JavaScript isolation in JavaScript modules* section.
-
-:::moniker-end
 
 ## Load a script in `<head>` markup
 
 *The approach in this section isn't generally recommended.*
 
-Place the JavaScript (JS) tags (`<script>...</script>`) in the [`<head>` element markup](xref:blazor/project-structure#location-of-head-and-body-content):
+Place the JavaScript (JS) tags (`<script>...</script>`) in the [`<head>` element markup](../project-structure.md#location-of-head-and-body-content):
 
 ```html
 <head>
@@ -85,21 +57,14 @@ Loading JS from the `<head>` isn't the best approach for the following reasons:
 * JS interop may fail if the script depends on Blazor. We recommend loading scripts using one of the other approaches, not via the `<head>` markup.
 * The page may become interactive slower due to the time it takes to parse the JS in the script.
 
-:::moniker range=">= aspnetcore-8.0"
 
-In component markup, scripts can be loaded via a [`HeadContent` component](xref:blazor/components/control-head-content) with the usual caveat that the approach slows down page load on the client, which we recommend avoiding. When a script is loaded with a `HeadContent` component in a Blazor Server app, Blazor WebAssembly app, or a Blazor Web App using either an interactive render mode (interactive SSR, CSR) or static SSR with enhanced navigation, navigating away from the component's page removes the `<script>` tag from the rendered `<head>` content but doesn't unload the script's JavaScript code, including event handlers that the script registers, exposed variables, and methods that the script provides. Only Blazor Web Apps using static SSR without enhanced navigation unload JavaScript code when the user navigates away from the page. Generally, you're better off adding `<script>` tags to the physical `<head>` content, unless you explicitly desire to keep such script references in the components that use them and don't mind that the code isn't unloaded on navigation events.
+In component markup, scripts can be loaded via a [`HeadContent` component](../components/control-head-content.md) with the usual caveat that the approach slows down page load on the client, which we recommend avoiding. When a script is loaded with a `HeadContent` component in a Blazor Server app, Blazor WebAssembly app, or a Blazor Web App using either an interactive render mode (interactive SSR, CSR) or static SSR with enhanced navigation, navigating away from the component's page removes the `<script>` tag from the rendered `<head>` content but doesn't unload the script's JavaScript code, including event handlers that the script registers, exposed variables, and methods that the script provides. Only Blazor Web Apps using static SSR without enhanced navigation unload JavaScript code when the user navigates away from the page. Generally, you're better off adding `<script>` tags to the physical `<head>` content, unless you explicitly desire to keep such script references in the components that use them and don't mind that the code isn't unloaded on navigation events.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-In component markup, scripts can be loaded via a [`HeadContent` component](xref:blazor/components/control-head-content) with the usual caveat that the approach slows down page load on the client, which we recommend avoiding. When a script is loaded with a `HeadContent` component, navigating away from the component's page removes the `<script>` tag from the rendered `<head>` content but doesn't unload the script's JavaScript code, including event handlers that the script registers, exposed variables, and methods that the script provides. Generally, you're better off adding `<script>` tags to the physical `<head>` content, unless you explicitly desire to keep such script references in the components that use them and don't mind that the code isn't unloaded on navigation events.
-
-:::moniker-end
 
 ## Load a script in `<body>` markup
 
-Place the JavaScript tags (`<script>...</script>`) inside the [closing `</body>` element](xref:blazor/project-structure#location-of-head-and-body-content) after the Blazor script reference:
+Place the JavaScript tags (`<script>...</script>`) inside the [closing `</body>` element](../project-structure.md#location-of-head-and-body-content) after the Blazor script reference:
 
 ```html
 <body>
@@ -114,21 +79,19 @@ Place the JavaScript tags (`<script>...</script>`) inside the [closing `</body>`
 </body>
 ```
 
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Load a script from an external JavaScript file (`.js`) collocated with a component
 
 [!INCLUDE[](~/blazor/includes/js-interop/js-collocation.md)]
 
-For more information on RCLs, see <xref:blazor/components/class-libraries>.
+For more information on RCLs, see [Consume ASP.NET Core Razor components from a Razor class library (RCL)](../components/class-libraries.md).
 
-:::moniker-end
 
 ### Load a script from an external JavaScript file (`.js`)
 
-Place the JavaScript (JS) tags (`<script>...</script>`) with a script source (`src`) path inside the [closing `</body>` element](xref:blazor/project-structure#location-of-head-and-body-content) after the Blazor script reference:
+Place the JavaScript (JS) tags (`<script>...</script>`) with a script source (`src`) path inside the [closing `</body>` element](../project-structure.md#location-of-head-and-body-content) after the Blazor script reference:
 
 ```html
 <body>
@@ -141,7 +104,7 @@ Place the JavaScript (JS) tags (`<script>...</script>`) with a script source (`s
 
 For the placeholders in the preceding example:
 
-* The `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name. For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+* The `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name. For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 * The `{SCRIPT PATH AND FILE NAME (.js)}` placeholder is the path and script file name under `wwwroot`.
 
 In the following example of the preceding `<script>` tag, the `scripts.js` file is in the `wwwroot/js` folder of the app:
@@ -156,7 +119,7 @@ You can also serve scripts directly from the `wwwroot` folder if you prefer not 
 <script src="scripts.js"></script>
 ```
 
-When the external JS file is supplied by a [Razor class library](xref:blazor/components/class-libraries), specify the JS file using its stable static web asset path: `_content/{PACKAGE ID}/{SCRIPT PATH AND FILE NAME (.js)}`:
+When the external JS file is supplied by a [Razor class library](../components/class-libraries.md), specify the JS file using its stable static web asset path: `_content/{PACKAGE ID}/{SCRIPT PATH AND FILE NAME (.js)}`:
 
 * The `{PACKAGE ID}` placeholder is the library's [package ID](/nuget/create-packages/creating-a-package-msbuild#set-properties). The package ID defaults to the project's assembly name if `<PackageId>` isn't specified in the project file.
 * The `{SCRIPT PATH AND FILE NAME (.js)}` placeholder is the path and file name under `wwwroot`.
@@ -179,23 +142,14 @@ In the following example of the preceding `<script>` tag:
 <script src="_content/ComponentLibrary/scripts.js"></script>
 ```
 
-For more information, see <xref:blazor/components/class-libraries>.
+For more information, see [Consume ASP.NET Core Razor components from a Razor class library (RCL)](../components/class-libraries.md).
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Inject a script before or after Blazor starts
 
-To ensure scripts load before or after Blazor starts, use a JavaScript initializer. For more information and examples, see <xref:blazor/fundamentals/startup#javascript-initializers>.
+To ensure scripts load before or after Blazor starts, use a JavaScript initializer. For more information and examples, see [ASP.NET Core Blazor startup](../fundamentals/startup.md#javascript-initializers).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-## Inject a script after Blazor starts
-
-To inject a script after Blazor starts, chain to the `Promise` that results from a manual start of Blazor. For more information and an example, see <xref:blazor/fundamentals/startup#inject-a-script-after-blazor-starts>.
-
-:::moniker-end
 
 ## JavaScript isolation in JavaScript modules
 
@@ -210,5 +164,5 @@ In server-side scenarios, always trap <xref:Microsoft.JSInterop.JSDisconnectedEx
 
 For more information, see the following resources:
 
-* [JavaScript isolation in JavaScript modules](xref:blazor/js-interop/call-javascript-from-dotnet#javascript-isolation-in-javascript-modules)
-* [JavaScript interop calls without a circuit](xref:blazor/js-interop/index#javascript-interop-calls-without-a-circuit)
+* [JavaScript isolation in JavaScript modules](call-javascript-from-dotnet.md#javascript-isolation-in-javascript-modules)
+* [JavaScript interop calls without a circuit](index.md#javascript-interop-calls-without-a-circuit)

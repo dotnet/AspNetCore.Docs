@@ -1,21 +1,15 @@
 ---
 title: Create a web API with ASP.NET Core and MongoDB
-author: wadepickett
-<!-- author: prkhandelwal -->
+ai-usage: ai-assisted
 description: This tutorial demonstrates how to create an ASP.NET Core web API using a MongoDB NoSQL database.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-ropc-nochange
 ms.date: 05/06/2026
-uid: tutorials/first-mongo-app
 ---
 # Create a web API with ASP.NET Core and MongoDB
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
-
 By [Tim Deschryver](https://timdeschryver.dev)
 
-:::moniker range=">= aspnetcore-10.0"
 
 This tutorial creates a web API that runs Create, Read, Update, and Delete (CRUD) operations on a [MongoDB](https://www.mongodb.com/what-is-mongodb) NoSQL database.
 
@@ -108,7 +102,7 @@ Use the previously installed MongoDB Shell in the following steps to create a da
         ]
     }
    ```
-  
+
    > [!NOTE]
    > The `ObjectId`s shown in the preceding result won't match those shown in the command shell.
 
@@ -181,7 +175,7 @@ Use the previously installed MongoDB Shell in the following steps to create a da
 1. Add a *Models* directory to the project root.
 1. Add a `Book` class to the *Models* directory with the following code:
 
-   :::code language="csharp" source="first-mongo-app/samples_snapshot/10.x/Book.cs":::
+   :::code language="csharp" source="first-mongo-app/samples/snapshot/10.x/Book.cs":::
 
    In the preceding class, the `Id` property is:
 
@@ -258,10 +252,10 @@ In the `Program.cs` file, replace the weatherforecast example with the following
 
 The preceding code:
 
-* Uses <xref:Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapGroup%2A> to help organize all the books related endpoints, and provides a common route prefix of `/books` for all the endpoints within the group.
+* Uses <xref:Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapGroup*> to help organize all the books related endpoints, and provides a common route prefix of `/books` for all the endpoints within the group.
 * Contains endpoints to support GET, POST, PUT, and DELETE HTTP requests.
 * Uses the `BooksService` class to run CRUD operations.
-* Calls <xref:Microsoft.AspNetCore.Http.Results.Created%2A> in the `Create` action method to return an [HTTP 201](https://www.rfc-editor.org/rfc/rfc9110#status.201) response. Status code 201 is the standard response for an HTTP POST method that creates a new resource on the server. `Created` also adds a `Location` header to the response. The `Location` header specifies the URI of the newly created book.
+* Calls <xref:Microsoft.AspNetCore.Http.Results.Created*> in the `Create` action method to return an [HTTP 201](https://www.rfc-editor.org/rfc/rfc9110#status.201) response. Status code 201 is the standard response for an HTTP POST method that creates a new resource on the server. `Created` also adds a `Location` header to the response. The `Location` header specifies the URI of the newly created book.
 
 ## Configure JSON serialization options
 
@@ -294,7 +288,7 @@ To satisfy the preceding requirements, make the following changes:
 
 # [Visual Studio](#tab/visual-studio)
 
-This tutorial uses [Endpoints Explorer and .http files](xref:test/http-files#use-endpoints-explorer) to test the API.
+This tutorial uses [Endpoints Explorer and .http files](../test/http-files.md#use-endpoints-explorer) to test the API.
 
 1. Build and run the app.
 
@@ -305,9 +299,9 @@ This tutorial uses [Endpoints Explorer and .http files](xref:test/http-files#use
 
    ```
    @BookStoreApi_HostAddress = https://localhost:{PORT}
-    
+
    GET {{BookStoreApi_HostAddress}}/books
-    
+
    ###
    ```
 
@@ -386,7 +380,7 @@ This tutorial uses [Endpoints Explorer and .http files](xref:test/http-files#use
    {
      //Book
    }
-   
+
    ###
    ```
 
@@ -402,7 +396,7 @@ This tutorial uses [Endpoints Explorer and .http files](xref:test/http-files#use
       "Category": "Computers",
       "Author": "Andy Hunt"
     }
-   
+
    ###
    ```
 
@@ -416,7 +410,7 @@ This tutorial uses [Endpoints Explorer and .http files](xref:test/http-files#use
 
    ```
    DELETE {{BookStoreApi_HostAddress}}/books/{{id}}
-    
+
    ###
    ```
 
@@ -430,7 +424,7 @@ This tutorial uses [Endpoints Explorer and .http files](xref:test/http-files#use
 
 # [Visual Studio Code](#tab/visual-studio-code)
 
-This tutorial uses the [OpenAPI specification (openapi.json) and Swagger UI](xref:tutorials/web-api-help-pages-using-swagger) to test the API.
+This tutorial uses the [OpenAPI specification (openapi.json) and Swagger UI](../fundamentals/openapi/using-openapi-documents.md#use-swagger-ui-for-local-ad-hoc-testing) to test the API.
 
 1. Install Swagger UI by running the following command:
 
@@ -517,29 +511,17 @@ The OpenAPI specification is a document in JSON format that describes the struct
 1. The response should have a status code of 201 (Created) and include the newly created book with its assigned ID in the response body.
 
 1. Lastly, to delete a book record, expand the **DELETE /books/{id}** endpoint, click **Try it out**, and enter one of the book IDs from the previous response in the **id** field. Click **Execute** to send the request.
- 
-1. The response should have a status code of 204 (No Content), indicating that the book was successfully deleted. 
+
+1. The response should have a status code of 204 (No Content), indicating that the book was successfully deleted.
 ---
 
 ## Add authentication support to a web API
 
 [!INCLUDE[](~/includes/duende-identity-server-10.md)]
 
-## Additional resources
+## Related content
 
-* [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/tutorials/first-mongo-app/samples/10.x/BookStoreApi) ([how to download](xref:fundamentals/index#how-to-download-a-sample))
-* <xref:web-api/index>
-* <xref:web-api/action-return-types>
+* [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/tutorials/first-mongo-app/samples/10.x/BookStoreApi) ([how to download](../fundamentals/index.md#how-to-download-a-sample))
+* [Create web APIs with ASP.NET Core](../web-api/index.md)
+* [Controller action return types in ASP.NET Core web API](../web-api/action-return-types.md)
 * [Create a minimal web API with ASP.NET Core](/training/modules/interact-api/)
-
-:::moniker-end
-
-[!INCLUDE[](~/tutorials/first-mongo-app/includes/first-mongo-app-9.md)]
-
-[!INCLUDE[](~/tutorials/first-mongo-app/includes/first-mongo-app8.md)]
-
-[!INCLUDE[](~/tutorials/first-mongo-app/includes/first-mongo-app7.md)]
-
-[!INCLUDE[](~/tutorials/first-mongo-app/includes/first-mongo-app6.md)]
-
-[!INCLUDE[](~/tutorials/first-mongo-app/includes/first-mongo-app3-5.md)]

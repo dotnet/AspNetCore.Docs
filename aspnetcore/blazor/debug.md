@@ -1,19 +1,15 @@
 ---
 title: Debug ASP.NET Core Blazor apps
-author: guardrex
 description: Learn how to debug Blazor apps, including debugging Blazor WebAssembly with browser developer tools or an integrated development environment (IDE).
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/debug
 ---
 # Debug ASP.NET Core apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes how to debug Blazor apps, including debugging Blazor WebAssembly apps with browser developer tools or an integrated development environment (IDE).
 
-:::moniker range=">= aspnetcore-8.0"
 
 Blazor Web Apps can be debugged in Visual Studio or Visual Studio Code.
 
@@ -30,59 +26,15 @@ Available scenarios for Blazor WebAssembly debugging include:
 * Resume code execution with a keyboard shortcut in IDEs.
 * In the *Locals* window, observe the values of local variables.
 * See the call stack, including call chains between JavaScript and .NET.
-* Use a [symbol server](xref:test/debug-aspnetcore-source) for debugging, configured by Visual Studio preferences.
+* Use a [symbol server](../test/debug-aspnetcore-source.md) for debugging, configured by Visual Studio preferences.
 
 Unsupported scenarios include:
 
 * Debug in non-local scenarios (for example, [Windows Subsystem for Linux (WSL)](/windows/wsl/) or [Visual Studio Codespaces](https://visualstudio.microsoft.com/services/github-codespaces/)).
 * Debug in Firefox from Visual Studio or Visual Studio Code.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Blazor Server apps can be debugged in Visual Studio or Visual Studio Code.
-
-Blazor WebAssembly apps can be debugged:
-
-* In Visual Studio or Visual Studio Code.
-* Using browser developer tools in Chromium-based browsers, including Microsoft Edge and Google Chrome.
-
-Unsupported scenarios for Blazor WebAssembly apps include:
-
-* Set and remove breakpoints.
-* Run the app with debugging support in IDEs.
-* Single-step through the code.
-* Resume code execution with a keyboard shortcut in IDEs.
-* In the *Locals* window, observe the values of local variables.
-* See the call stack, including call chains between JavaScript and .NET.
-* Debug in non-local scenarios (for example, [Windows Subsystem for Linux (WSL)](/windows/wsl/) or [Visual Studio Codespaces](https://visualstudio.microsoft.com/services/github-codespaces/)).
-* Use a [symbol server](xref:test/debug-aspnetcore-source) for debugging.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Blazor Server apps can be debugged in Visual Studio or Visual Studio Code.
-
-Blazor WebAssembly apps can be debugged:
-
-* In Visual Studio or Visual Studio Code.
-* Using browser developer tools in Chromium-based browsers, including Microsoft Edge and Google Chrome.
-
-Unsupported scenarios for Blazor WebAssembly apps include:
-
-* Set and remove breakpoints.
-* Run the app with debugging support in IDEs.
-* Single-step through the code.
-* Resume code execution with a keyboard shortcut in IDEs.
-* In the *Locals* window, observe the values of local variables.
-* See the call stack, including call chains between JavaScript and .NET.
-* Hit breakpoints during app startup before the debug proxy is running. This includes breakpoints in the `Program` file and breakpoints in the [`OnInitialized{Async}` lifecycle methods](xref:blazor/components/lifecycle#component-initialization-oninitializedasync) of components that are loaded by the first page requested from the app.
-* Debug in non-local scenarios (for example, [Windows Subsystem for Linux (WSL)](/windows/wsl/) or [Visual Studio Codespaces](https://visualstudio.microsoft.com/services/github-codespaces/)).
-* Use a [symbol server](xref:test/debug-aspnetcore-source) for debugging.
-
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -114,7 +66,6 @@ This section explains the prerequisites for debugging.
 
 ### Browser prerequisites
 
-:::moniker range=">= aspnetcore-8.0"
 
 The latest version of the following browsers:
 
@@ -122,16 +73,7 @@ The latest version of the following browsers:
 * Microsoft Edge
 * Firefox (browser developer tools only)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Debugging requires the latest version of the following browsers:
-
-* Google Chrome (default)
-* Microsoft Edge
-
-:::moniker-end
 
 Ensure that firewalls or proxies don't block communication with the debug proxy (`NodeJS` process). For more information, see the [Firewall configuration](#firewall-configuration) section.
 
@@ -181,17 +123,10 @@ The placeholder values for the WebSocket protocol (`wsProtocol`), host (`url.hos
 
 ## Packages
 
-:::moniker range=">= aspnetcore-8.0"
 
 Blazor Web Apps: [`Microsoft.AspNetCore.Components.WebAssembly.Server`](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.WebAssembly.Server): References an internal package ([`Microsoft.NETCore.BrowserDebugHost.Transport`](https://github.com/dotnet/runtime/blob/main/src/mono/nuget/Microsoft.NETCore.BrowserDebugHost.Transport/Microsoft.NETCore.BrowserDebugHost.Transport.pkgproj)) for assemblies that share the browser debug host.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Blazor Server: [`Microsoft.AspNetCore.Components.WebAssembly.Server`](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.WebAssembly.Server): References an internal package ([`Microsoft.NETCore.BrowserDebugHost.Transport`](https://github.com/dotnet/runtime/blob/main/src/mono/nuget/Microsoft.NETCore.BrowserDebugHost.Transport/Microsoft.NETCore.BrowserDebugHost.Transport.pkgproj)) for assemblies that share the browser debug host.
-
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -201,22 +136,13 @@ Standalone Blazor WebAssembly: [`Microsoft.AspNetCore.Components.Gateway`](https
 
 :::moniker range="< aspnetcore-11.0"
 
-Standalone Blazor WebAssembly: [`Microsoft.AspNetCore.Components.WebAssembly.DevServer`](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.WebAssembly.DevServer): Development server for use when building Blazor WebAssembly apps. Calls <xref:Microsoft.AspNetCore.Builder.WebAssemblyNetDebugProxyAppBuilderExtensions.UseWebAssemblyDebugging%2A> internally to add middleware for debugging Blazor WebAssembly apps inside Chromium developer tools.
+Standalone Blazor WebAssembly: [`Microsoft.AspNetCore.Components.WebAssembly.DevServer`](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.WebAssembly.DevServer): Development server for use when building Blazor WebAssembly apps. Calls <xref:Microsoft.AspNetCore.Builder.WebAssemblyNetDebugProxyAppBuilderExtensions.UseWebAssemblyDebugging*> internally to add middleware for debugging Blazor WebAssembly apps inside Chromium developer tools.
 
 :::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Hosted Blazor WebAssembly:
-
-* **:::no-loc text="Client":::** project: [`Microsoft.AspNetCore.Components.WebAssembly.DevServer`](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.WebAssembly.DevServer): Development server for use when building Blazor apps. Calls <xref:Microsoft.AspNetCore.Builder.WebAssemblyNetDebugProxyAppBuilderExtensions.UseWebAssemblyDebugging%2A> internally to add middleware for debugging Blazor WebAssembly apps inside Chromium developer tools.
-* **:::no-loc text="Server":::** project: [`Microsoft.AspNetCore.Components.WebAssembly.Server`](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.WebAssembly.Server): References an internal package ([`Microsoft.NETCore.BrowserDebugHost.Transport`](https://github.com/dotnet/runtime/blob/main/src/mono/nuget/Microsoft.NETCore.BrowserDebugHost.Transport/Microsoft.NETCore.BrowserDebugHost.Transport.pkgproj)) for assemblies that share the browser debug host.
-
-:::moniker-end
 
 [!INCLUDE[](~/includes/package-reference.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Debug a Blazor Web App in an IDE
 
@@ -239,7 +165,7 @@ Breakpoints can also be hit in the server project in statically-rendered and int
 1. In the browser, navigate to the `Weather` page at `/weather`. Wait a few seconds for the debug proxy to load and run. Application execution stops at the breakpoint.
 1. Press <kbd>F5</kbd> to continue execution.
 
-Breakpoints are **not** hit during app startup before the debug proxy is running. This includes breakpoints in the `Program` file and breakpoints in the [`OnInitialized{Async}` lifecycle methods](xref:blazor/components/lifecycle#component-initialization-oninitializedasync) of components that are loaded by the first page requested from the app.
+Breakpoints are **not** hit during app startup before the debug proxy is running. This includes breakpoints in the `Program` file and breakpoints in the [`OnInitialized{Async}` lifecycle methods](components/lifecycle.md#component-initialization-oninitializedasync) of components that are loaded by the first page requested from the app.
 
 # [Visual Studio Code](#tab/visual-studio-code)
 
@@ -259,41 +185,11 @@ Breakpoints can also be hit in the server project.
 1. In the browser, navigate to the `Weather` page at `/weather`. Wait a few seconds for the debug proxy to load and run. Application execution stops at the breakpoint.
 1. Select the **Continue** button in the UI or press <kbd>F5</kbd> (**Continue**) to continue execution.
 
-Breakpoints are **not** hit during app startup before the debug proxy is running. This includes breakpoints in the `Program` file and breakpoints in the [`OnInitialized{Async}` lifecycle methods](xref:blazor/components/lifecycle#component-initialization-oninitializedasync) of components that are loaded by the first page requested from the app.
+Breakpoints are **not** hit during app startup before the debug proxy is running. This includes breakpoints in the `Program` file and breakpoints in the [`OnInitialized{Async}` lifecycle methods](components/lifecycle.md#component-initialization-oninitializedasync) of components that are loaded by the first page requested from the app.
 
 ---
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-## Debug a Blazor Server app in an IDE
-
-# [Visual Studio](#tab/visual-studio)
-
-1. Open the app.
-1. Set a breakpoint on the `currentCount++;` line in the `Counter` component (`Pages/Counter.razor`).
-1. Press <kbd>F5</kbd> to run the app in the debugger.
-1. In the browser, navigate to `Counter` page at `/counter`. Wait a few seconds for the debug proxy to load and run. Select the **Click me** button to hit the breakpoint.
-1. In Visual Studio, inspect the value of the `currentCount` field in the **Locals** window.
-1. Press <kbd>F5</kbd> to continue execution.
-
-Breakpoints are **not** hit during app startup before the debug proxy is running. This includes breakpoints in the `Program` file and breakpoints in the [`OnInitialized{Async}` lifecycle methods](xref:blazor/components/lifecycle#component-initialization-oninitializedasync) of components that are loaded by the first page requested from the app.
-
-# [Visual Studio Code](#tab/visual-studio-code)
-
-1. Open the app's folder in Visual Studio Code.
-1. Set a breakpoint on the `currentCount++;` line in the `Counter` component (`Pages/Counter.razor`).
-1. Open the **Run and Debug** pane and select the **Run and Debug** button. Alternatively, press <kbd>F5</kbd> (**Start Debugging**). Select the `C#` debugger in the command palette at the top of the UI. Select the default profile (for example, `C#:BlazorSample [Default Configuration]`).
-1. Press <kbd>F5</kbd> to run the app in the debugger.
-1. In the browser, navigate to `Counter` page at `/counter`. Wait a few seconds for the debug proxy to load and run. Select the **Click me** button to hit the breakpoint.
-1. Press <kbd>F5</kbd> to continue execution.
-
-Breakpoints are **not** hit during app startup before the debug proxy is running. This includes breakpoints in the `Program` file and breakpoints in the [`OnInitialized{Async}` lifecycle methods](xref:blazor/components/lifecycle#component-initialization-oninitializedasync) of components that are loaded by the first page requested from the app.
-
----
-
-:::moniker-end
 
 ## Debug a Blazor WebAssembly app in an IDE
 
@@ -306,7 +202,7 @@ Breakpoints are **not** hit during app startup before the debug proxy is running
 1. In Visual Studio, inspect the value of the `currentCount` field in the **Locals** window.
 1. Press <kbd>F5</kbd> to continue execution.
 
-Breakpoints are **not** hit during app startup before the debug proxy is running. This includes breakpoints in the `Program` file and breakpoints in the [`OnInitialized{Async}` lifecycle methods](xref:blazor/components/lifecycle#component-initialization-oninitializedasync) of components that are loaded by the first page requested from the app.
+Breakpoints are **not** hit during app startup before the debug proxy is running. This includes breakpoints in the `Program` file and breakpoints in the [`OnInitialized{Async}` lifecycle methods](components/lifecycle.md#component-initialization-oninitializedasync) of components that are loaded by the first page requested from the app.
 
 # [Visual Studio Code](#tab/visual-studio-code)
 
@@ -318,58 +214,10 @@ Breakpoints are **not** hit during app startup before the debug proxy is running
 1. In the browser, navigate to `Counter` page at `/counter`. Wait a few seconds for the debug proxy to load and run. Select the **Click me** button to hit the breakpoint.
 1. Press <kbd>F5</kbd> to continue execution.
 
-Breakpoints are **not** hit during app startup before the debug proxy is running. This includes breakpoints in the `Program` file and breakpoints in the [`OnInitialized{Async}` lifecycle methods](xref:blazor/components/lifecycle#component-initialization-oninitializedasync) of components that are loaded by the first page requested from the app.
+Breakpoints are **not** hit during app startup before the debug proxy is running. This includes breakpoints in the `Program` file and breakpoints in the [`OnInitialized{Async}` lifecycle methods](components/lifecycle.md#component-initialization-oninitializedasync) of components that are loaded by the first page requested from the app.
 
 ---
 
-:::moniker range="< aspnetcore-8.0"
-
-## Debug a hosted Blazor WebAssembly app in an IDE
-
-# [Visual Studio](#tab/visual-studio)
-
-1. With the **:::no-loc text="Server":::** project selected in **Solution Explorer**, press <kbd>F5</kbd> to run the app in the debugger.
-
-   When debugging with a Chromium-based browser, such as Google Chrome or Microsoft Edge, a new browser window might open with a separate profile for the debugging session instead of opening a tab in an existing browser window with the user's profile. If debugging with the user's profile is a requirement, adopt **one** of the following approaches:
-   
-   * Close all open browser instances before pressing <kbd>F5</kbd> to start debugging.
-   * Configure Visual Studio to launch the browser with the user's profile. For more information on this approach, see [Blazor WASM Debugging in VS launches Edge with a separate user data directory (dotnet/aspnetcore #20915)](https://github.com/dotnet/aspnetcore/issues/20915#issuecomment-614933322).
-
-1. In the **:::no-loc text="Client":::** project, set a breakpoint on the `currentCount++;` line in the `Counter` component (`Pages/Counter.razor`).
-1. In the browser, navigate to `Counter` page at `/counter`. Wait a few seconds for the debug proxy to load and run. Select the **Click me** button to hit the breakpoint.
-1. In Visual Studio, inspect the value of the `currentCount` field in the **Locals** window.
-1. Press <kbd>F5</kbd> to continue execution.
-
-You can also debug server code in the **:::no-loc text="Server":::** project:
-
-1. Set a breakpoint in the `Pages/FetchData.razor` page in <xref:Microsoft.AspNetCore.Components.ComponentBase.OnInitializedAsync%2A>.
-1. Set a breakpoint in the `WeatherForecastController` in the `Get` action method.
-1. Browse to the `Fetch Data` page to hit the first breakpoint in the `FetchData` component just before it issues an HTTP request to the server.
-1. Press <kbd>F5</kbd> to continue execution and then hit the breakpoint on the server in the `WeatherForecastController`.
-1. Press <kbd>F5</kbd> again to let execution continue and see the weather forecast table rendered in the browser.
-
-Breakpoints are **not** hit during app startup before the debug proxy is running. This includes breakpoints in the `Program` file and breakpoints in the [`OnInitialized{Async}` lifecycle methods](xref:blazor/components/lifecycle#component-initialization-oninitializedasync) of components that are loaded by the first page requested from the app.
-
-# [Visual Studio Code](#tab/visual-studio-code)
-
-> [!NOTE]
-> Only browser debugging is supported.
->
-> You can't automatically rebuild the backend **:::no-loc text="Server":::** project of a hosted Blazor WebAssembly [solution](xref:blazor/tooling#visual-studio-solution-file-sln) during debugging, for example by running the app with [`dotnet watch`](xref:tutorials/dotnet-watch).
-
-Publishing an app disables debugger support. To debug a published, hosted Blazor WebAssembly app, configure debugger support (`DebuggerSupport`) and copy output symbols to the `publish` directory (`CopyOutputSymbolsToPublishDirectory`) in the **:::no-loc text="Client":::** project's project file:
-
-```xml
-<DebuggerSupport>true</DebuggerSupport>
-<CopyOutputSymbolsToPublishDirectory>true</CopyOutputSymbolsToPublishDirectory>
-```
-
-> [!WARNING]
-> Published, hosted Blazor WebAssembly apps should only enable debugging and copying output symbols when deploying published assets ***locally***. Don't deploy a published app into a production environment with the `DebuggerSupport` and `CopyOutputSymbolsToPublishDirectory` properties set to `true`.
-
----
-
-:::moniker-end
 
 ## Attach to an existing Visual Studio Code debugging session
 
@@ -398,17 +246,6 @@ The launch configuration options in the following table are supported for the `b
 | `url`     | The URL to open in the browser when debugging. |
 | `webRoot` | Specifies the absolute path of the web server. Should be set if an app is served from a sub-route. |
 
-:::moniker range="< aspnetcore-8.0"
-
-The additional options in the following table only apply to **hosted Blazor WebAssembly apps**.
-
-| Option    | Description |
-| --------- | ----------- |
-| `env`     | The environment variables to provide to the launched process. Only applicable if `hosted` is set to `true`. |
-| `hosted`  | Must be set to `true` if launching and debugging a hosted Blazor WebAssembly app. |
-| `program` | A reference to the executable to run the server of the hosted app. Must be set if `hosted` is `true`. |
-
-:::moniker-end
 
 ## Debug Blazor WebAssembly with Google Chrome or Microsoft Edge
 
@@ -441,7 +278,6 @@ The additional options in the following table only apply to **hosted Blazor WebA
 
 For Chromium-based browser debugging, Blazor provides a debugging proxy that implements the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/) and augments the protocol with .NET-specific information. When debugging keyboard shortcut is pressed, Blazor points the Chrome DevTools at the proxy. The proxy connects to the browser window you're seeking to debug (hence the need to enable remote debugging).
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Debug a Blazor WebAssembly app with Firefox
 
@@ -468,7 +304,6 @@ To debug a Blazor WebAssembly app in Firefox during development:
 1. Navigate to the `Counter` component page (`/counter`) in the app's browser tab and select the counter button to hit the breakpoint.
 1. Press <kbd>F5</kbd> to continue execution in the debugging tab.
 
-:::moniker-end
 
 ## Break on unhandled exceptions
 
@@ -509,7 +344,7 @@ If you're running into errors, the following tips may help:
 * Remove breakpoints:
   * Google Chrome: In the **Debugger** tab, open the developer tools in your browser. In the console, execute `localStorage.clear()` to remove any breakpoints.
   * Microsoft Edge: In the **Application** tab, open **Local storage**. Right-click the site and select **Clear**.
-* Confirm that you've installed and trusted the ASP.NET Core HTTPS development certificate. For more information, see <xref:security/enforcing-ssl#troubleshoot-certificate-problems-such-as-certificate-not-trusted>.
+* Confirm that you've installed and trusted the ASP.NET Core HTTPS development certificate. For more information, see [Enforce HTTPS in ASP.NET Core](../security/enforcing-ssl.md#troubleshoot-certificate-problems-certificate-not-trusted).
 * Visual Studio requires the **Enable JavaScript debugging for ASP.NET (Chrome and Edge)** option in **Tools** > **Options** > **Debugging** > **General**. This is the default setting for Visual Studio. If debugging isn't working, confirm that the option is selected.
 * If your environment uses an HTTP proxy, make sure that `localhost` is included in the proxy bypass settings. This can be done by setting the `NO_PROXY` environment variable in either:
   * The `launchSettings.json` file for the project.
@@ -518,9 +353,9 @@ If you're running into errors, the following tips may help:
 
 ### Breakpoints in `OnInitialized{Async}` not hit
 
-The Blazor framework's debugging proxy doesn't launch instantly on app startup, so breakpoints in the [`OnInitialized{Async}` lifecycle methods](xref:blazor/components/lifecycle#component-initialization-oninitializedasync) might not be hit. We recommend adding a delay at the start of the method body to give the debug proxy some time to launch before the breakpoint is hit. You can include the delay based on an [`if` compiler directive](/dotnet/csharp/language-reference/preprocessor-directives/preprocessor-if) to ensure that the delay isn't present for a release build of the app.
+The Blazor framework's debugging proxy doesn't launch instantly on app startup, so breakpoints in the [`OnInitialized{Async}` lifecycle methods](components/lifecycle.md#component-initialization-oninitializedasync) might not be hit. We recommend adding a delay at the start of the method body to give the debug proxy some time to launch before the breakpoint is hit. You can include the delay based on an [`if` compiler directive](/dotnet/csharp/language-reference/preprocessor-directives/preprocessor-if) to ensure that the delay isn't present for a release build of the app.
 
-<xref:Microsoft.AspNetCore.Components.ComponentBase.OnInitialized%2A>:
+<xref:Microsoft.AspNetCore.Components.ComponentBase.OnInitialized*>:
 
 ```csharp
 protected override void OnInitialized()
@@ -533,7 +368,7 @@ protected override void OnInitialized()
 }
 ```
 
-<xref:Microsoft.AspNetCore.Components.ComponentBase.OnInitializedAsync%2A>:
+<xref:Microsoft.AspNetCore.Components.ComponentBase.OnInitializedAsync*>:
 
 ```csharp
 protected override async Task OnInitializedAsync()
@@ -556,11 +391,10 @@ VsRegEdit.exe set "<VSInstallFolder>" HKCU JSDebugger\Options\Debugging "BlazorT
 
 The `{TIMEOUT}` placeholder in the preceding command is in milliseconds. For example, one minute is assigned as `60000`.
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Control Hot Reload
 
-The `WasmEnableHotReload` MSBuild property enables [Hot Reload](xref:test/hot-reload) and is set to `true` by default when building in the `Debug` configuration. Hot Reload isn't enabled (set to `false`) when building in any other configuration.
+The `WasmEnableHotReload` MSBuild property enables [Hot Reload](../test/hot-reload.md) and is set to `true` by default when building in the `Debug` configuration. Hot Reload isn't enabled (set to `false`) when building in any other configuration.
 
 To use a custom configuration name when debugging, for example, `DebugWebAssembly`, set the property to `true` to enable Hot Reload:
 
@@ -577,5 +411,3 @@ To disable Hot Reload for the `Debug` configuration, set the value to `false`:
   <WasmEnableHotReload>false</WasmEnableHotReload>
 </PropertyGroup>
 ```
-
-:::moniker-end

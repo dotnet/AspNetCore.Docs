@@ -1,16 +1,13 @@
 ---
 title: When to use a reverse proxy with the ASP.NET Core Kestrel web server
-author: tdykstra
 description: Learn about when to use a reverse proxy in front of Kestrel, the cross-platform web server for ASP.NET Core.
-monikerRange: '>= aspnetcore-5.0'
-ms.author: tdykstra
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 02/06/2025
-uid: fundamentals/servers/kestrel/when-to-use-a-reverse-proxy
 ---
 
 # When to use Kestrel with a reverse proxy
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Kestrel can be used by itself or with a *reverse proxy server*. A reverse proxy server receives HTTP requests from the network and forwards them to Kestrel. Examples of a reverse proxy server include:
 
@@ -41,9 +38,8 @@ A reverse proxy:
 * Simplifies load balancing and secure communication (HTTPS) configuration. Only the reverse proxy server requires the X.509 certificate for the public domain. That server can communicate with the app's servers on the internal network using plain HTTP or HTTPS with locally managed certificates. Internal HTTPS increases security but adds significant overhead.
 
 > [!WARNING]
-> Hosting in a reverse proxy configuration requires [host filtering](xref:fundamentals/servers/kestrel/host-filtering).
+> Hosting in a reverse proxy configuration requires [host filtering](host-filtering.md).
 
-## Additional resources
+## Related content
 
-<xref:host-and-deploy/proxy-load-balancer>
-
+[Configure ASP.NET Core to work with proxy servers and load balancers](../../../host-and-deploy/proxy-load-balancer.md)

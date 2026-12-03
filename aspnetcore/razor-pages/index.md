@@ -1,29 +1,24 @@
 ---
 title: Razor Pages architecture and concepts in ASP.NET Core
-author: tdykstra
+ai-usage: ai-assisted
 description: Learn the architecture, concepts, and patterns of Razor Pages in ASP.NET Core for building page-focused web applications.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: tdykstra
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/27/2025
-uid: razor-pages/index
 ---
 
 # Razor Pages architecture and concepts in ASP.NET Core
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT), [Dave Brock](https://twitter.com/daveabrock), and [Kirk Larkin](https://twitter.com/serpent5)
 
-
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Razor Pages can make coding page-focused scenarios easier and more productive than using controllers and views.
 
-If you're looking for a tutorial that uses the Model-View-Controller approach, see [Get started with ASP.NET Core MVC](xref:tutorials/first-mvc-app/start-mvc).
+If you're looking for a tutorial that uses the Model-View-Controller approach, see [Get started with ASP.NET Core MVC](../tutorials/first-mvc-app/start-mvc.md).
 
-This article covers the architecture, concepts, and patterns that make Razor Pages effective for building page-focused web applications. It explains how Razor Pages work, their key components, and best practices for implementation. If you prefer hands-on learning with step-by-step instructions, see [Tutorial: Create a Razor Pages web app with ASP.NET Core](xref:tutorials/razor-pages/index). For an overview of ASP.NET Core, see the [Introduction to ASP.NET Core](xref:index).
+This article covers the architecture, concepts, and patterns that make Razor Pages effective for building page-focused web applications. It explains how Razor Pages work, their key components, and best practices for implementation. If you prefer hands-on learning with step-by-step instructions, see [Tutorial: Create a Razor Pages web app with ASP.NET Core](../tutorials/razor-pages/index.md). For an overview of ASP.NET Core, see the [Introduction to ASP.NET Core](../overview.md).
 
 ## Prerequisites
-
-:::moniker range=">= aspnetcore-6.0"
 
 # [Visual Studio](#tab/visual-studio)
 
@@ -41,7 +36,7 @@ This article covers the architecture, concepts, and patterns that make Razor Pag
 
 # [Visual Studio](#tab/visual-studio)
 
-See [Get started with Razor Pages](xref:tutorials/razor-pages/razor-pages-start) for detailed instructions on how to create a Razor Pages project.
+See [Get started with Razor Pages](../tutorials/razor-pages/razor-pages-start.md) for detailed instructions on how to create a Razor Pages project.
 
 # [Visual Studio Code](#tab/visual-studio-code)
 
@@ -53,27 +48,27 @@ Run `dotnet new webapp` from the command line.
 
 Razor Pages is enabled in `Program.cs`:
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesIntro/Program.cs?highlight=3,20)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesIntro/Program.cs?highlight=3,20)]
 
 In the preceding code:
 
-* <xref:Microsoft.Extensions.DependencyInjection.MvcServiceCollectionExtensions.AddRazorPages%2A> adds services for Razor Pages to the app.
-* <xref:Microsoft.AspNetCore.Builder.RazorPagesEndpointRouteBuilderExtensions.MapRazorPages%2A> adds endpoints for Razor Pages to the <xref:Microsoft.AspNetCore.Routing.IEndpointRouteBuilder>. 
+* <xref:Microsoft.Extensions.DependencyInjection.MvcServiceCollectionExtensions.AddRazorPages*> adds services for Razor Pages to the app.
+* <xref:Microsoft.AspNetCore.Builder.RazorPagesEndpointRouteBuilderExtensions.MapRazorPages*> adds endpoints for Razor Pages to the <xref:Microsoft.AspNetCore.Routing.IEndpointRouteBuilder>. 
 
 Consider a basic page:
 <a name="OnGet"></a>
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesIntro/Pages/Index.cshtml?highlight=1)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesIntro/Pages/Index.cshtml?highlight=1)]
 
-The preceding code looks a lot like a [Razor view file](xref:tutorials/first-mvc-app/adding-view) used in an ASP.NET Core app with controllers and views. What makes it different is the [`@page`](xref:mvc/views/razor#page) directive. `@page` makes the file into an MVC action, which means that it handles requests directly, without going through a controller. `@page` must be the first Razor directive on a page. `@page` affects the behavior of other [Razor](xref:mvc/views/razor) constructs. Razor Pages file names have a `.cshtml` suffix.
+The preceding code looks a lot like a [Razor view file](../tutorials/first-mvc-app/adding-view.md) used in an ASP.NET Core app with controllers and views. What makes it different is the [`@page`](../mvc/views/razor.md#page) directive. `@page` makes the file into an MVC action, which means that it handles requests directly, without going through a controller. `@page` must be the first Razor directive on a page. `@page` affects the behavior of other [Razor](../mvc/views/razor.md) constructs. Razor Pages file names have a `.cshtml` suffix.
 
 A similar page, using a `PageModel` class, is shown in the following two files. The `Pages/Index2.cshtml` file:
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesIntro/Pages/Index2.cshtml)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesIntro/Pages/Index2.cshtml)]
 
 The `Pages/Index2.cshtml.cs` page model:
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesIntro/Pages/Index2.cshtml.cs)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesIntro/Pages/Index2.cshtml.cs)]
 
 By convention, the `PageModel` class file has the same name as the Razor Page file with `.cs` appended. For example, the previous Razor Page is `Pages/Index2.cshtml`. The file containing the `PageModel` class is named `Pages/Index2.cshtml.cs`.
 
@@ -93,36 +88,36 @@ Notes:
 
 ## Write a basic form
 
-Razor Pages is designed to make common patterns used with web browsers easy to implement when building an app. [Model binding](xref:mvc/models/model-binding), [Tag Helpers](xref:mvc/views/tag-helpers/intro), and HTML helpers work with the properties defined in a Razor Page class. Consider a page that implements a basic "contact us" form for the `Contact` model:
+Razor Pages is designed to make common patterns used with web browsers easy to implement when building an app. [Model binding](../mvc/models/model-binding.md), [Tag Helpers](../mvc/views/tag-helpers/intro.md), and HTML helpers work with the properties defined in a Razor Page class. Consider a page that implements a basic "contact us" form for the `Contact` model:
 
-For the samples in this document, the `DbContext` is initialized in the [Program.cs](https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/razor-pages/index/6.0sample/RazorPagesContacts/Program.cs#L11-L12) file.
+For the samples in this document, the `DbContext` is initialized in the [Program.cs](https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/razor-pages/index/samples/6.0/RazorPagesContacts/Program.cs#L11-L12) file.
 
 The in memory database requires the `Microsoft.EntityFrameworkCore.InMemory` NuGet package.
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Program.cs?name=snippet1&highlight=7-8)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Program.cs?name=snippet1&highlight=7-8)]
 
 The data model:
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Models/Customer.cs)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Models/Customer.cs)]
 
 The db context:
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Data/CustomerDbContext.cs?name=snippet)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Data/CustomerDbContext.cs?name=snippet)]
 
 The `Pages/Customers/Create.cshtml` view file:
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create.cshtml)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create.cshtml)]
 
 The `Pages/Customers/Create.cshtml.cs` page model:
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create.cshtml.cs?name=snippet_PageModel)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create.cshtml.cs?name=snippet_PageModel)]
 
 By convention, the `PageModel` class is called `<PageName>Model` and is in the same namespace as the page.
 
 The `PageModel` class allows separation of the logic of a page from its presentation. It defines page handlers for requests sent to the page and the data used to render the page. This separation allows:
 
-* Managing of page dependencies through [dependency injection](xref:fundamentals/dependency-injection).
-* [Unit testing](xref:test/razor-pages-tests)
+* Managing of page dependencies through [dependency injection](../fundamentals/dependency-injection.md).
+* [Unit testing](../test/razor-pages-tests.md)
 
 The page has an `OnPostAsync` *handler method*, which runs on `POST` requests (when a user posts the form). Handler methods for any HTTP verb can be added. The most common handlers are:
 
@@ -134,11 +129,11 @@ The `Async` naming suffix is optional but is often used by convention for asynch
 If you're familiar with ASP.NET apps using controllers and views:
 
 * The `OnPostAsync` code in the preceding example looks similar to typical controller code.
-* Most of the MVC primitives like [model binding](xref:mvc/models/model-binding), [validation](xref:mvc/models/validation), and action results work the same with Controllers and Razor Pages. 
+* Most of the MVC primitives like [model binding](../mvc/models/model-binding.md), [validation](../mvc/models/validation.md), and action results work the same with Controllers and Razor Pages. 
 
 The previous `OnPostAsync` method:
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create.cshtml.cs?name=snippet_OnPostAsync)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create.cshtml.cs?name=snippet_OnPostAsync)]
 
 The basic flow of `OnPostAsync`:
 
@@ -149,17 +144,17 @@ Check for validation errors.
 
 The `Pages/Customers/Create.cshtml` view file:
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create.cshtml)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create.cshtml)]
 
 The rendered HTML from `Pages/Customers/Create.cshtml`:
 
-[!code-html[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create4.html)]
+[!code-html[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create4.html)]
 
 In the previous code, posting the form:
 
 * With valid data:
 
-  * The `OnPostAsync` handler method calls the <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageModel.RedirectToPage%2A> helper method. `RedirectToPage` returns an instance of <xref:Microsoft.AspNetCore.Mvc.RedirectToPageResult>. `RedirectToPage`:
+  * The `OnPostAsync` handler method calls the <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageModel.RedirectToPage*> helper method. `RedirectToPage` returns an instance of <xref:Microsoft.AspNetCore.Mvc.RedirectToPageResult>. `RedirectToPage`:
 
     * Is an action result.
     * Is similar to `RedirectToAction` or `RedirectToRoute` (used in controllers and views).
@@ -167,10 +162,10 @@ In the previous code, posting the form:
 
 * With validation errors that are passed to the server:
 
-  * The `OnPostAsync` handler method calls the <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageBase.Page%2A> helper method. `Page` returns an instance of <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageResult>. Returning `Page` is similar to how actions in controllers return `View`. `PageResult` is the default return type for a handler method. A handler method that returns `void` renders the page.
+  * The `OnPostAsync` handler method calls the <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageBase.Page*> helper method. `Page` returns an instance of <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageResult>. Returning `Page` is similar to how actions in controllers return `View`. `PageResult` is the default return type for a handler method. A handler method that returns `void` renders the page.
   * In the preceding example, posting the form with no value results in [ModelState.IsValid](xref:Microsoft.AspNetCore.Mvc.ModelBinding.ModelStateDictionary.IsValid) returning false. In this sample, no validation errors are displayed on the client. Validation error handling is covered later in this document.
 
-  [!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create.cshtml.cs?name=snippet_OnPostAsync&highlight=6-9)]
+  [!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create.cshtml.cs?name=snippet_OnPostAsync&highlight=6-9)]
 
 * With validation errors detected by client side validation:
 
@@ -179,9 +174,9 @@ In the previous code, posting the form:
 
 The `Customer` property uses [`[BindProperty]`](xref:Microsoft.AspNetCore.Mvc.BindPropertyAttribute) attribute to opt in to model binding:
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create.cshtml.cs?name=snippet_OnPostAsync&highlight=1-2)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create.cshtml.cs?name=snippet_OnPostAsync&highlight=1-2)]
 
-`[BindProperty]` should **not** be used on models containing properties that should not be changed by the client. For more information, see [Overposting](xref:data/ef-rp/crud#overposting).
+`[BindProperty]` should **not** be used on models containing properties that should not be changed by the client. For more information, see [Overposting](../data/ef-rp/crud.md#prevent-overposting).
 
 Razor Pages, by default, bind properties only with non-`GET` verbs. Binding to properties removes the need to writing code to convert HTTP data to the model type. Binding reduces code by using the same property to render form fields (`<input asp-for="Customer.Name">`) and accept the input.
 
@@ -189,30 +184,30 @@ Razor Pages, by default, bind properties only with non-`GET` verbs. Binding to p
 
 Reviewing the `Pages/Customers/Create.cshtml` view file:
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create.cshtml?highlight=3,9)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create.cshtml?highlight=3,9)]
 
-* In the preceding code, the [input tag helper](xref:mvc/views/working-with-forms#the-input-tag-helper) `<input asp-for="Customer.Name" />` binds the HTML `<input>` element to the `Customer.Name` model expression.
-* [`@addTagHelper`](xref:mvc/views/tag-helpers/intro#addtaghelper-makes-tag-helpers-available) makes Tag Helpers available.
+* In the preceding code, the [input tag helper](../mvc/views/working-with-forms.md#the-input-tag-helper) `<input asp-for="Customer.Name" />` binds the HTML `<input>` element to the `Customer.Name` model expression.
+* [`@addTagHelper`](../mvc/views/tag-helpers/intro.md#addtaghelper-makes-tag-helpers-available) makes Tag Helpers available.
 
 ### The home page
 
 `Index.cshtml` is the home page:
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Index.cshtml)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Index.cshtml)]
 
 The associated `PageModel` class (`Index.cshtml.cs`):
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Index.cshtml.cs?name=snippet)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Index.cshtml.cs?name=snippet)]
 
 The `Index.cshtml` file contains the following markup:
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Index.cshtml?name=snippet_Edit)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Index.cshtml?name=snippet_Edit)]
 
-The `<a /a>` [Anchor Tag Helper](xref:mvc/views/tag-helpers/builtin-th/anchor-tag-helper) used the `asp-route-{value}` attribute to generate a link to the Edit page. The link contains route data with the contact ID. For example, `https://localhost:5001/Edit/1`. [Tag Helpers](xref:mvc/views/tag-helpers/intro) enable server-side code to participate in creating and rendering HTML elements in Razor files.
+The `<a /a>` [Anchor Tag Helper](../mvc/views/tag-helpers/built-in/anchor-tag-helper.md) used the `asp-route-{value}` attribute to generate a link to the Edit page. The link contains route data with the contact ID. For example, `https://localhost:5001/Edit/1`. [Tag Helpers](../mvc/views/tag-helpers/intro.md) enable server-side code to participate in creating and rendering HTML elements in Razor files.
 
 The `Index.cshtml` file contains markup to create a delete button for each customer contact:
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Index.cshtml?name=snippet_Delete)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Index.cshtml?name=snippet_Delete)]
 
 The rendered HTML:
 
@@ -229,18 +224,18 @@ When the button is selected, a form `POST` request is sent to the server. By con
 
 Because the `handler` is `delete` in this example, the `OnPostDeleteAsync` handler method is used to process the `POST` request. If the `asp-page-handler` is set to a different value, such as `remove`, a handler method with the name `OnPostRemoveAsync` is selected.
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Index.cshtml.cs?name=snippet2)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Index.cshtml.cs?name=snippet2)]
 
 The `OnPostDeleteAsync` method:
 
 * Gets the `id` from the query string.
 * Queries the database for the customer contact with `FindAsync`.
 * If the customer contact is found, it's removed and the database is updated.
-* Calls <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageModel.RedirectToPage%2A> to redirect to the root Index page (`/Index`).
+* Calls <xref:Microsoft.AspNetCore.Mvc.RazorPages.PageModel.RedirectToPage*> to redirect to the root Index page (`/Index`).
 
 ### The Edit.cshtml file
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Edit.cshtml?highlight=1)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Edit.cshtml?highlight=1)]
 
 The first line contains the `@page "{id:int}"` directive. The routing constraint `"{id:int}"` tells the page to accept requests to the page that contain `int` route data. If a request to the page doesn't contain route data that can be converted to an `int`, the runtime returns an HTTP 404 (not found) error. To make the ID optional, append `?` to the route constraint:
 
@@ -250,7 +245,7 @@ The first line contains the `@page "{id:int}"` directive. The routing constraint
 
 The `Edit.cshtml.cs` file:
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Edit.cshtml.cs?name=snippet)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Edit.cshtml.cs?name=snippet)]
 
 ## Validation
 
@@ -263,23 +258,23 @@ The <xref:System.ComponentModel.DataAnnotations> namespace provides a set of bui
 
 Consider the `Customer` model:
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Models/Customer.cs)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Models/Customer.cs)]
 
 Using the following `Create.cshtml` view file:
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create3.cshtml?highlight=3,8-9,15-99)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create3.cshtml?highlight=3,8-9,15-99)]
 
 The preceding code:
 
 * Includes jQuery and jQuery validation scripts.
-* Uses the `<div />` and `<span />` [Tag Helpers](xref:mvc/views/tag-helpers/intro) to enable:
+* Uses the `<div />` and `<span />` [Tag Helpers](../mvc/views/tag-helpers/intro.md) to enable:
 
   * Client-side validation.
   * Validation error rendering.
 
 * Generates the following HTML:
 
-  [!code-html[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create5.html)]
+  [!code-html[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create5.html)]
 
 Posting the Create form without a name value displays the error message "The Name field is required." on the form. If JavaScript is enabled on the client, the browser displays the error without posting to the server.
 
@@ -290,7 +285,7 @@ The `[StringLength(10)]` attribute generates `data-val-length-max="10"` on the r
 
 Consider the following `Movie` model:
 
-[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/sample/RazorPagesMovie30/Models/MovieDateRatingDA.cs?name=snippet1)]
+[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/samples/RazorPagesMovie30/Models/MovieDateRatingDA.cs?name=snippet1)]
 
 The validation attributes specify behavior to enforce on the model properties they're applied to:
 
@@ -316,8 +311,8 @@ The Create page for the `Movie` model shows displays errors with invalid values:
 
 For more information, see:
 
-* [Add validation to the Movie app](xref:tutorials/razor-pages/validation)
-* [Model validation in ASP.NET Core](xref:mvc/models/validation).
+* [Add validation to the Movie app](../tutorials/razor-pages/validation.md)
+* [Model validation in ASP.NET Core](../mvc/models/validation.md).
 
 ## CSS isolation
 
@@ -329,7 +324,7 @@ For more information, see:
 
 Ordinarily, an `OnHead` handler is created and called for `HEAD` requests:
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Privacy.cshtml.cs?name=snippet)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Privacy.cshtml.cs?name=snippet)]
 
 Razor Pages falls back to calling the `OnGet` handler if no `OnHead` handler is defined.
 
@@ -337,7 +332,7 @@ Razor Pages falls back to calling the `OnGet` handler if no `OnHead` handler is 
 
 ## XSRF/CSRF and Razor Pages
 
-Razor Pages are protected by [Antiforgery validation](xref:security/anti-request-forgery). The [FormTagHelper](xref:mvc/views/working-with-forms#the-form-tag-helper) injects antiforgery tokens into HTML form elements.
+Razor Pages are protected by [Antiforgery validation](../security/anti-request-forgery.md). The [FormTagHelper](../mvc/views/working-with-forms.md#the-form-tag-helper) injects antiforgery tokens into HTML form elements.
 
 <a name="layout"></a>
 
@@ -347,21 +342,21 @@ Pages work with all the capabilities of the Razor view engine. Layouts, partials
 
 Let's declutter this page by taking advantage of some of those capabilities.
 
-Add a [layout page](xref:mvc/views/layout) to `Pages/Shared/_Layout.cshtml`:
+Add a [layout page](../mvc/views/layout.md) to `Pages/Shared/_Layout.cshtml`:
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Shared/_Layout2.cshtml?highlight=12)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Shared/_Layout2.cshtml?highlight=12)]
 
-The [Layout](xref:mvc/views/layout):
+The [Layout](../mvc/views/layout.md):
 
 * Controls the layout of each page (unless the page opts out of layout).
 * Imports HTML structures such as JavaScript and stylesheets.
 * The contents of the Razor page are rendered where `@RenderBody()` is called.
 
-For more information, see [layout page](xref:mvc/views/layout).
+For more information, see [layout page](../mvc/views/layout.md).
 
-The [Layout](xref:mvc/views/layout#specifying-a-layout) property is set in `Pages/_ViewStart.cshtml`:
+The [Layout](../mvc/views/layout.md#specifying-a-layout) property is set in `Pages/_ViewStart.cshtml`:
 
-[!code-cshtml[](~/razor-pages/index/sample/RazorPagesContacts2/Pages/_ViewStart.cshtml)]
+[!code-cshtml[](~/razor-pages/index/samples/RazorPagesContacts2/Pages/_ViewStart.cshtml)]
 
 The layout is in the *Pages/Shared* folder. Pages look for other views (layouts, templates, partials) hierarchically, starting in the same folder as the current page. A layout in the *Pages/Shared* folder can be used from any Razor page under the *Pages* folder.
 
@@ -373,15 +368,15 @@ View search from a Razor Page includes the *Pages* folder. The layouts, template
 
 Add a `Pages/_ViewImports.cshtml` file:
 
-[!code-cshtml[](~/razor-pages/index/sample/RazorPagesContacts2/Pages/_ViewImports.cshtml)]
+[!code-cshtml[](~/razor-pages/index/samples/RazorPagesContacts2/Pages/_ViewImports.cshtml)]
 
-`@namespace` is explained later in the tutorial. The `@addTagHelper` directive brings in the [built-in Tag Helpers](xref:mvc/views/tag-helpers/builtin-th/Index) to all the pages in the *Pages* folder.
+`@namespace` is explained later in the tutorial. The `@addTagHelper` directive brings in the [built-in Tag Helpers](../mvc/views/tag-helpers/built-in/index.md) to all the pages in the *Pages* folder.
 
 <a name="namespace"></a>
 
 The `@namespace` directive set on a page:
 
-[!code-cshtml[](~/razor-pages/index/sample/RazorPagesIntro/Pages/Customers/Namespace2.cshtml?highlight=2)]
+[!code-cshtml[](~/razor-pages/index/samples/RazorPagesIntro/Pages/Customers/Namespace2.cshtml?highlight=2)]
 
 The `@namespace` directive sets the namespace for the page. The `@model` directive doesn't need to include the namespace.
 
@@ -389,11 +384,11 @@ When the `@namespace` directive is contained in `_ViewImports.cshtml`, the speci
 
 For example, the `PageModel` class `Pages/Customers/Edit.cshtml.cs` explicitly sets the namespace:
 
-[!code-csharp[](~/razor-pages/index/sample/RazorPagesContacts2/Pages/Customers/Edit.cshtml.cs?name=snippet_namespace)]
+[!code-csharp[](~/razor-pages/index/samples/RazorPagesContacts2/Pages/Customers/Edit.cshtml.cs?name=snippet_namespace)]
 
 The `Pages/_ViewImports.cshtml` file sets the following namespace:
 
-[!code-cshtml[](~/razor-pages/index/sample/RazorPagesContacts2/Pages/_ViewImports.cshtml?highlight=1)]
+[!code-cshtml[](~/razor-pages/index/samples/RazorPagesContacts2/Pages/_ViewImports.cshtml?highlight=1)]
 
 The generated namespace for the `Pages/Customers/Edit.cshtml` Razor Page is the same as the `PageModel` class.
 
@@ -401,17 +396,17 @@ The generated namespace for the `Pages/Customers/Edit.cshtml` Razor Page is the 
 
 Consider the `Pages/Customers/Create.cshtml` view file:
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create3.cshtml?highlight=2-3)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create3.cshtml?highlight=2-3)]
 
 The updated `Pages/Customers/Create.cshtml` view file with `_ViewImports.cshtml` and the preceding layout file:
 
-[!code-cshtml[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create4.cshtml?highlight=2)]
+[!code-cshtml[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create4.cshtml?highlight=2)]
 
 In the preceding code, the `_ViewImports.cshtml` imported the namespace and Tag Helpers. The layout file imported the JavaScript files.
 
 The [Razor Pages starter project](#rpvs17) contains the `Pages/_ValidationScriptsPartial.cshtml`, which hooks up client-side validation.
 
-For more information on partial views, see <xref:mvc/views/partial>.
+For more information on partial views, see [Partial views in ASP.NET Core](../mvc/views/partial.md).
 
 <a name="url_gen"></a>
 
@@ -419,7 +414,7 @@ For more information on partial views, see <xref:mvc/views/partial>.
 
 The `Create` page, shown previously, uses `RedirectToPage`:
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Create.cshtml.cs?name=snippet_PageModel&highlight=28)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Create.cshtml.cs?name=snippet_PageModel&highlight=28)]
 
 The app has the following file/folder structure:
 
@@ -445,7 +440,7 @@ The absolute page name `/Index` is used to generate URLs to the `Pages/Index.csh
 * `<a asp-page="/Index">Home Index Page</a>`
 * `RedirectToPage("/Index")`
 
-The page name is the path to the page from the root */Pages* folder including a leading `/` (for example, `/Index`). The preceding URL generation samples offer enhanced options and functional capabilities over hard-coding a URL. URL generation uses [routing](xref:mvc/controllers/routing) and can generate and encode parameters according to how the route is defined in the destination path.
+The page name is the path to the page from the root */Pages* folder including a leading `/` (for example, `/Index`). The preceding URL generation samples offer enhanced options and functional capabilities over hard-coding a URL. URL generation uses [routing](../mvc/controllers/routing.md) and can generate and encode parameters according to how the route is defined in the destination path.
 
 URL generation for pages supports relative names. The following table shows which Index page is selected using different `RedirectToPage` parameters in `Pages/Customers/Create.cshtml`.
 
@@ -456,7 +451,7 @@ URL generation for pages supports relative names. The following table shows whic
 | RedirectToPage("../Index") | *Pages/Index* |
 | RedirectToPage("Index")  | *Pages/Customers/Index* |
 
-<!-- Test via ~/razor-pages/index/6.0sample/RazorPagesContacts/Pages/Customers/Details.cshtml.cs -->
+<!-- Test via ~/razor-pages/index/samples/6.0/RazorPagesContacts/Pages/Customers/Details.cshtml.cs -->
 
 `RedirectToPage("Index")`, `RedirectToPage("./Index")`, and `RedirectToPage("../Index")` are *relative names*. The `RedirectToPage` parameter is *combined* with the path of the current page to compute the name of the destination page.
 
@@ -465,13 +460,13 @@ Relative name linking is useful when building sites with a complex structure. Wh
 * Renaming a folder doesn't break the relative links.
 * Links are not broken because they don't include the folder name.
 
-To redirect to a page in a different [Area](xref:mvc/controllers/areas), specify the area:
+To redirect to a page in a different [Area](../mvc/controllers/areas.md), specify the area:
 
 ```csharp
 RedirectToPage("/Index", new { area = "Services" });
 ```
 
-For more information, see <xref:mvc/controllers/areas> and <xref:razor-pages/razor-pages-conventions>.
+For more information, see [Areas in ASP.NET Core](../mvc/controllers/areas.md) and [Razor Pages route and app conventions in ASP.NET Core](razor-pages-conventions.md).
 
 ## ViewData attribute
 
@@ -509,11 +504,11 @@ In the layout, the title is read from the ViewData dictionary:
 
 ## TempData
 
-ASP.NET Core exposes the <xref:Microsoft.AspNetCore.Mvc.Controller.TempData>. This property stores data until it's read. The <xref:Microsoft.AspNetCore.Mvc.ViewFeatures.TempDataDictionary.Keep%2A> and <xref:Microsoft.AspNetCore.Mvc.ViewFeatures.TempDataDictionary.Peek%2A> methods can be used to examine the data without deletion. `TempData` is useful for redirection, when data is needed for more than a single request.
+ASP.NET Core exposes the <xref:Microsoft.AspNetCore.Mvc.Controller.TempData>. This property stores data until it's read. The <xref:Microsoft.AspNetCore.Mvc.ViewFeatures.TempDataDictionary.Keep*> and <xref:Microsoft.AspNetCore.Mvc.ViewFeatures.TempDataDictionary.Peek*> methods can be used to examine the data without deletion. `TempData` is useful for redirection, when data is needed for more than a single request.
 
 The following code sets the value of `Message` using `TempData`:
 
-[!code-csharp[](~/razor-pages/index/sample/RazorPagesContacts2/Pages/Customers/CreateDot.cshtml.cs?highlight=10-11,25&name=snippet_Temp)]
+[!code-csharp[](~/razor-pages/index/samples/RazorPagesContacts2/Pages/Customers/CreateDot.cshtml.cs?highlight=10-11,25&name=snippet_Temp)]
 
 The following markup in the `Pages/Customers/Index.cshtml` file displays the value of `Message` using `TempData`.
 
@@ -528,7 +523,7 @@ The `Pages/Customers/Index.cshtml.cs` page model applies the `[TempData]` attrib
 public string Message { get; set; }
 ```
 
-For more information, see [TempData](xref:fundamentals/app-state#tempdata).
+For more information, see [TempData](../fundamentals/app-state.md#tempdata).
 
 <a name="mhpp"></a>
 
@@ -536,17 +531,17 @@ For more information, see [TempData](xref:fundamentals/app-state#tempdata).
 
 The following page generates markup for two handlers using the `asp-page-handler` Tag Helper:
 
-[!code-cshtml[](~/razor-pages/index/sample/RazorPagesContacts2/Pages/Customers/CreateFATH.cshtml?highlight=12-13)]
+[!code-cshtml[](~/razor-pages/index/samples/RazorPagesContacts2/Pages/Customers/CreateFATH.cshtml?highlight=12-13)]
 
 The form in the preceding example has two submit buttons, each using the `FormActionTagHelper` to submit to a different URL. The `asp-page-handler` attribute is a companion to `asp-page`. `asp-page-handler` generates URLs that submit to each of the handler methods defined by a page. `asp-page` isn't specified because the sample is linking to the current page.
 
 The page model:
 
-[!code-csharp[](~/razor-pages/index/sample/RazorPagesContacts2/Pages/Customers/CreateFATH.cshtml.cs?highlight=20,32)]
+[!code-csharp[](~/razor-pages/index/samples/RazorPagesContacts2/Pages/Customers/CreateFATH.cshtml.cs?highlight=20,32)]
 
 The preceding code uses *named handler methods*. Named handler methods are created by taking the text in the name after `On<HTTP Verb>` and before `Async` (if present). In the preceding example, the page methods are OnPost**JoinList**Async and OnPost**JoinListUC**Async. With *OnPost* and *Async* removed, the handler names are `JoinList` and `JoinListUC`.
 
-[!code-cshtml[](~/razor-pages/index/sample/RazorPagesContacts2/Pages/Customers/CreateFATH.cshtml?name=snippet_Handlers)]
+[!code-cshtml[](~/razor-pages/index/samples/RazorPagesContacts2/Pages/Customers/CreateFATH.cshtml?name=snippet_Handlers)]
 
 Using the preceding code, the URL path that submits to `OnPostJoinListAsync` is `https://localhost:5001/Customers/CreateFATH?handler=JoinList`. The URL path that submits to `OnPostJoinListUCAsync` is `https://localhost:5001/Customers/CreateFATH?handler=JoinListUC`.
 
@@ -562,7 +557,7 @@ A root-relative path designated by a tilde (`~`) at the beginning of the path is
 
 If you don't like the query string `?handler=JoinList` in the URL, change the route to put the handler name in the path portion of the URL. The route can be customized by adding a route template enclosed in double quotes after the `@page` directive.
 
-[!code-cshtml[](~/razor-pages/index/sample/RazorPagesContacts2/Pages/Customers/CreateRoute.cshtml?highlight=1)]
+[!code-cshtml[](~/razor-pages/index/samples/RazorPagesContacts2/Pages/Customers/CreateRoute.cshtml?highlight=1)]
 
 Using the preceding code, the URL path that submits to `OnPostJoinListAsync` is `https://localhost:5001/Customers/CreateFATH/JoinList`. The URL path that submits to `OnPostJoinListUCAsync` is `https://localhost:5001/Customers/CreateFATH/JoinListUC`.
 
@@ -576,39 +571,35 @@ The `?` following `handler` means the route parameter is optional.
 
 The configuration and settings in following sections is not required by most apps.
 
-To configure advanced options, use the <xref:Microsoft.Extensions.DependencyInjection.MvcServiceCollectionExtensions.AddRazorPages%2A> overload that configures <xref:Microsoft.AspNetCore.Mvc.RazorPages.RazorPagesOptions>:
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Program.cs?name=snippet_ac&highlight=5-9)]
+To configure advanced options, use the <xref:Microsoft.Extensions.DependencyInjection.MvcServiceCollectionExtensions.AddRazorPages*> overload that configures <xref:Microsoft.AspNetCore.Mvc.RazorPages.RazorPagesOptions>:
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Program.cs?name=snippet_ac&highlight=5-9)]
 
-Use the <xref:Microsoft.AspNetCore.Mvc.RazorPages.RazorPagesOptions> to set the root directory for pages, or add application model conventions for pages. For more information on conventions, see [Razor Pages authorization conventions](xref:razor-pages/security/authorization/conventions).
+Use the <xref:Microsoft.AspNetCore.Mvc.RazorPages.RazorPagesOptions> to set the root directory for pages, or add application model conventions for pages. For more information on conventions, see [Razor Pages authorization conventions](security/authorization/conventions.md).
 
-To precompile views, see [Razor view compilation](xref:mvc/views/view-compilation).
+To precompile views, see [Razor view compilation](../mvc/views/view-compilation.md).
 
 ### Specify that Razor Pages are at the content root
 
-By default, Razor Pages are rooted in the */Pages* directory. Add <xref:Microsoft.Extensions.DependencyInjection.MvcRazorPagesMvcBuilderExtensions.WithRazorPagesAtContentRoot%2A> to specify that your Razor Pages are at the [content root](xref:fundamentals/index#content-root) (<xref:Microsoft.AspNetCore.Hosting.IHostingEnvironment.ContentRootPath>) of the app:
+By default, Razor Pages are rooted in the */Pages* directory. Add <xref:Microsoft.Extensions.DependencyInjection.MvcRazorPagesMvcBuilderExtensions.WithRazorPagesAtContentRoot*> to specify that your Razor Pages are at the [content root](../fundamentals/index.md#content-root) (<xref:Microsoft.AspNetCore.Hosting.IHostingEnvironment.ContentRootPath>) of the app:
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Program.cs?name=snippet_cr&highlight=5-9)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Program.cs?name=snippet_cr&highlight=5-9)]
 
 ### Specify that Razor Pages are at a custom root directory
 
-Add <xref:Microsoft.Extensions.DependencyInjection.MvcRazorPagesMvcCoreBuilderExtensions.WithRazorPagesRoot%2A> to specify that Razor Pages are at a custom root directory in the app (provide a relative path):
+Add <xref:Microsoft.Extensions.DependencyInjection.MvcRazorPagesMvcCoreBuilderExtensions.WithRazorPagesRoot*> to specify that Razor Pages are at a custom root directory in the app (provide a relative path):
 
-[!code-csharp[](~/razor-pages/index/6.0sample/RazorPagesContacts/Program.cs?name=snippet_crd&highlight=5-9)]
+[!code-csharp[](~/razor-pages/index/samples/6.0/RazorPagesContacts/Program.cs?name=snippet_crd&highlight=5-9)]
 
-## Additional resources
+## Related content
 
-* See [Get started with Razor Pages](xref:tutorials/razor-pages/razor-pages-start), which builds on this introduction.
-* [`[Authorize]` attribute in Razor Pages apps](xref:razor-pages/security/authorization/simple#authorize-attribute-in-razor-pages-apps)
-* [Download or view sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/razor-pages/index/6.0sample)
-* <xref:index>
-* <xref:mvc/views/razor>
-* <xref:mvc/controllers/areas>
-* <xref:tutorials/razor-pages/razor-pages-start>
-* <xref:razor-pages/security/authorization/conventions>
-* <xref:razor-pages/razor-pages-conventions>
-* <xref:test/razor-pages-tests>
-* <xref:mvc/views/partial>
-
-:::moniker-end
-
-[!INCLUDE[](~/razor-pages/index/includes/index35.md)]
+* See [Get started with Razor Pages](../tutorials/razor-pages/razor-pages-start.md), which builds on this introduction.
+* [`[Authorize]` attribute in Razor Pages apps](security/authorization/simple.md#authorize-attribute-in-razor-pages-apps)
+* [Download or view sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/razor-pages/index/samples/6.0)
+* [Overview of ASP.NET Core](../overview.md)
+* [Razor syntax reference for ASP.NET Core](../mvc/views/razor.md)
+* [Areas in ASP.NET Core](../mvc/controllers/areas.md)
+* [Tutorial: Get started with Razor Pages in ASP.NET Core](../tutorials/razor-pages/razor-pages-start.md)
+* [Razor Pages authorization conventions in ASP.NET Core](security/authorization/conventions.md)
+* [Razor Pages route and app conventions in ASP.NET Core](razor-pages-conventions.md)
+* [Razor Pages unit tests in ASP.NET Core](../test/razor-pages-tests.md)
+* [Partial views in ASP.NET Core](../mvc/views/partial.md)

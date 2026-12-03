@@ -1,30 +1,24 @@
 ---
 title: ASP.NET Core Blazor performance best practices
-author: guardrex
 description: Guidance on ASP.NET Core Blazor metrics and tracing, improving app performance, and avoiding common performance problems.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/performance/index
 ---
 # ASP.NET Core Blazor performance best practices
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Blazor is optimized for high performance in most realistic application UI scenarios. However, the best performance depends on developers adopting the correct patterns and features.
 
 > [!NOTE]
-> The code examples in this node of articles adopt [nullable reference types (NRTs) and .NET compiler null-state static analysis](xref:migration/50-to-60#nullable-reference-types-nrts-and-net-compiler-null-state-static-analysis), which are supported in ASP.NET Core in .NET 6 or later.
+> The code examples in this node of articles adopt [nullable reference types (NRTs) and .NET compiler null-state static analysis](/dotnet/csharp/nullable-references), which are supported in ASP.NET Core in .NET 6 or later.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Ahead-of-time (AOT) compilation
 
-Ahead-of-time (AOT) compilation compiles a Blazor app's .NET code directly into native WebAssembly for direct execution by the browser. AOT-compiled apps result in larger apps that take longer to download, but AOT-compiled apps usually provide better runtime performance, especially for apps that execute CPU-intensive tasks. For more information, see <xref:blazor/tooling/webassembly#ahead-of-time-aot-compilation>.
+Ahead-of-time (AOT) compilation compiles a Blazor app's .NET code directly into native WebAssembly for direct execution by the browser. AOT-compiled apps result in larger apps that take longer to download, but AOT-compiled apps usually provide better runtime performance, especially for apps that execute CPU-intensive tasks. For more information, see [ASP.NET Core Blazor WebAssembly build tools and ahead-of-time (AOT) compilation](../webassembly-build-tools-and-aot.md#ahead-of-time-aot-compilation).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Metrics and tracing
 
@@ -51,7 +45,7 @@ builder.Services.ConfigureOpenTelemetryTracerProvider(tracerProvider =>
 
 ### Performance meters
 
-For more information on the following performance meters, see <xref:log-mon/metrics/built-in>.
+For more information on the following performance meters, see [ASP.NET Core built-in Blazor (Razor components) metrics](../../metrics/blazor.md) and [ASP.NET Core built-in metrics](../../metrics/built-in.md).
 
 `Microsoft.AspNetCore.Components` meter:
 
@@ -74,13 +68,13 @@ In server-side Blazor apps, additional circuit-specific metrics include:
 
 ### Blazor tracing
 
-For more information on the following tracing activities, see <xref:log-mon/metrics/built-in>.
+For more information on the following tracing activities, see [ASP.NET Core built-in Blazor (Razor components) metrics](../../metrics/blazor.md) and [ASP.NET Core built-in metrics](../../metrics/built-in.md).
 
-The new activity tracing capabilities use the `Microsoft.AspNetCore.Components` activity source and provide three main types of tracing activities: circuit lifecycle, navigation, and event handling.
+The new activity tracing capabilities use the `Microsoft.AspNetCore.Components` and `Microsoft.AspNetCore.Components.Server.Circuits` activity sources and provide three main types of tracing activities: circuit lifecycle, navigation, and event handling.
 
 Circuit lifecycle tracing:
 
-`Microsoft.AspNetCore.Components.StartCircuit`: Traces circuit initialization with the format `Circuit {circuitId}`.
+`Microsoft.AspNetCore.Components.Server.Circuits.StartCircuit`: Traces circuit initialization with the format `Circuit {circuitId}`.
 
 Tags:
 
@@ -132,5 +126,3 @@ Usages:
 
 * Click to which component caused exception and on which page?
 * In which linked circuit and with what HTTP context it happened?
-
-:::moniker-end

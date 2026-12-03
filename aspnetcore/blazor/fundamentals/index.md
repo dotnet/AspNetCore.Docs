@@ -1,19 +1,16 @@
 ---
 title: ASP.NET Core Blazor fundamentals
-author: guardrex
+ai-usage: ai-assisted
 description: Learn foundational concepts of the Blazor application framework.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
-ms.date: 11/11/2025
-uid: blazor/fundamentals/index
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 09/04/2026
 ---
 # ASP.NET Core Blazor fundamentals
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 *Fundamentals* articles provide guidance on foundational Blazor concepts. Some of the concepts are connected to a basic understanding of *Razor components*, which are described further in the next section of this article and covered in detail in the *Components* articles.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Static and interactive rendering concepts
 
@@ -24,11 +21,10 @@ Razor components are either *statically* rendered or *interactively* rendered.
 *Interactive*/*interactivity* or *interactive rendering* means that the component has the capacity to process .NET events and binding via C# code. The .NET events and binding are either processed on the server by the ASP.NET Core runtime or in the browser on the client by the WebAssembly-based Blazor runtime.
 
 > [!IMPORTANT]
-> When using a Blazor Web App, most of the Blazor documentation example components ***require*** interactivity to function and demonstrate the concepts covered by the articles. When you test an example component provided by an article in a Blazor Web App, make sure that either the app adopts global interactivity or the component adopts an interactive render mode. More information on this subject is provided by <xref:blazor/components/render-modes> in the *Components* section, which appears later in the Blazor documentation set.
+> When using a Blazor Web App, most of the Blazor documentation example components ***require*** interactivity to function and demonstrate the concepts covered by the articles. When you test an example component provided by an article in a Blazor Web App, make sure that either the app adopts global interactivity or the component adopts an interactive render mode. More information on this subject is provided by [ASP.NET Core Blazor render modes](../components/render-modes.md) in the *Components* section, which appears later in the Blazor documentation set.
 
-More information on these concepts and how to control static and interactive rendering is found in the <xref:blazor/components/render-modes> article later in the Blazor documentation.
+More information on these concepts and how to control static and interactive rendering is found in the [ASP.NET Core Blazor render modes](../components/render-modes.md) article later in the Blazor documentation.
 
-:::moniker-end
 
 ## Client and server rendering concepts
 
@@ -49,7 +45,7 @@ The term *rendering* means to produce the HTML markup that browsers display.
 
 Blazor apps are based on *Razor components*, often referred to as just *components*. A *component* is an element of UI, such as a page, dialog, or data entry form. Components are .NET C# classes built into [.NET assemblies](/dotnet/standard/assembly/).
 
-*Razor* refers to how components are usually written in the form of a [Razor](xref:mvc/views/razor) markup page for client-side UI logic and composition. Razor is a syntax for combining HTML markup with C# code designed for developer productivity. Razor files use the `.razor` file extension.
+*Razor* refers to how components are usually written in the form of a [Razor](../../mvc/views/razor.md) markup page for client-side UI logic and composition. Razor is a syntax for combining HTML markup with C# code designed for developer productivity. Razor files use the `.razor` file extension.
 
 Although some Blazor developers and online resources use the term "Blazor components," the documentation avoids that term and universally uses "Razor components" or "components."
 
@@ -61,60 +57,31 @@ Blazor documentation adopts several conventions for showing and discussing compo
 * Project code, file paths and names, project template names, and other specialized terms are in United States English and usually code-fenced.
 * Components are usually referred to by their C# class name (Pascal case) followed by the word "component." For example, a typical file upload component is referred to as the "`FileUpload` component."
 * Usually, a component's C# class name is the same as its file name.
-* Routable components usually set their relative URLs to the component's class name in kebab-case. For example, a `FileUpload` component includes routing configuration to reach the rendered component at the relative URL `/file-upload`. Routing and navigation is covered in <xref:blazor/fundamentals/routing>.
+* Routable components usually set their relative URLs to the component's class name in kebab-case. For example, a `FileUpload` component includes routing configuration to reach the rendered component at the relative URL `/file-upload`. Routing and navigation is covered in [ASP.NET Core Blazor routing](routing.md).
 * When multiple versions of a component are used, they're numbered sequentially. For example, the `FileUpload3` component is reached at `/file-upload-3`.
-* [Razor directives](xref:mvc/views/razor#directives) at the top of a component definition (`.razor file`) are placed in the following order: `@page`, `@rendermode` (.NET 8 or later), `@using` statements, other directives in alphabetical order.
+* [Razor directives](../../mvc/views/razor.md#directives) at the top of a component definition (`.razor file`) are placed in the following order: `@page`, `@rendermode` (.NET 8 or later), `@using` statements, other directives in alphabetical order.
 * Although not required for `private` members, access modifiers are used in article examples and sample apps. For example, `private` is stated for declaring a field named `maxAllowedFiles` as `private int maxAllowedFiles = 3;`.
-* [Component parameter](xref:blazor/components/index#component-parameters) values lead with a [Razor reserved `@` symbol](xref:mvc/views/razor#razor-syntax), but it isn't required. Literals (for example, boolean values), keywords (for example, `this`), and `null` as component parameter values aren't prefixed with `@`, but this is also merely a documentation convention. Your own code can prefix literals with `@` if you wish.
+* [Component parameter](../components/index.md#component-parameters) values lead with a [Razor reserved `@` symbol](../../mvc/views/razor.md#razor-syntax), but it isn't required. Literals (for example, boolean values), keywords (for example, `this`), and `null` as component parameter values aren't prefixed with `@`, but this is also merely a documentation convention. Your own code can prefix literals with `@` if you wish.
 * C# classes use the [`this` keyword](/dotnet/csharp/language-reference/keywords/this) and avoid prefixing fields with an underscore (`_`) that are assigned to in constructors, which differs from the [ASP.NET Core framework engineering guidelines](https://github.com/dotnet/aspnetcore/wiki/Engineering-guidelines).
 * In examples that use [primary constructors (C# 12 or later)](/dotnet/csharp/whats-new/tutorials/primary-constructors), primary constructor parameters are typically used directly by class members.
 In article examples, code lines are split to reduce horizontal scrolling. These breaks don't affect execution but can be removed when pasting into your project.
 
-Additional information on Razor component syntax is provided in the *Razor syntax* section of <xref:blazor/components/index#razor-syntax>.
+Additional information on Razor component syntax is provided in the *Razor syntax* section of [ASP.NET Core Razor components](../components/index.md#razor-syntax).
 
 The following is an example counter component and part of an app created from a Blazor project template. Detailed components coverage is found in the *Components* articles later in the documentation. The following example demonstrates component concepts seen in the *Fundamentals* articles before reaching the *Components* articles later in the documentation.
 
 `Counter.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 The component assumes that an interactive render mode is inherited from a parent component or applied globally to the app.
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Counter.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-The component assumes that an interactive render mode is inherited from a parent component or applied globally to the app.
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Counter.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/Counter.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/Counter.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/Counter.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/Counter.razor":::
-
-:::moniker-end
 
 The preceding `Counter` component:
 
@@ -123,11 +90,10 @@ The preceding `Counter` component:
 * Renders the current count with `@currentCount`. `currentCount` is an integer variable defined in the C# code of the `@code` block.
 * Displays a button to trigger the `IncrementCount` method, which is also found in the `@code` block and increases the value of the `currentCount` variable.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Render modes
 
-Articles in the *Fundamentals* node make reference to the concept of *render modes*. This subject is covered in detail in the <xref:blazor/components/render-modes> article in the *Components* node, which appears after the *Fundamentals* node of articles.
+Articles in the *Fundamentals* node make reference to the concept of *render modes*. This subject is covered in detail in the [ASP.NET Core Blazor render modes](../components/render-modes.md) article in the *Components* node, which appears after the *Fundamentals* node of articles.
 
 For the early references in this node of articles to render mode concepts, merely note the following at this time:
 
@@ -146,18 +112,8 @@ Interactive Auto | Interactive SSR using Blazor Server initially and then CSR on
 
 &dagger;Client-side rendering (CSR) is assumed to be interactive. "*Interactive* client-side rendering" and "*interactive* CSR" aren't used by the industry or in the Blazor documentation.
 
-The preceding information on render modes is all that you need to know to understand the *Fundamentals* node articles. If you're new to Blazor and reading Blazor articles in order down the table of contents, you can delay consuming in-depth information on render modes until you reach the <xref:blazor/components/render-modes> article in the *Components* node.
+The preceding information on render modes is all that you need to know to understand the *Fundamentals* node articles. If you're new to Blazor and reading Blazor articles in order down the table of contents, you can delay consuming in-depth information on render modes until you reach the [ASP.NET Core Blazor render modes](../components/render-modes.md) article in the *Components* node.
 
-:::moniker-end
-
-## Document Object Model (DOM)
-
-References to the *Document Object Model* use the abbreviation *DOM*.
-
-For more information, see the following resources:
-
-* [Introduction to the DOM (MDN documentation)](https://developer.mozilla.org/docs/Web/API/Document_Object_Model/Introduction)
-* [Level 1 Document Object Model Specification (W3C)](https://www.w3.org/TR/WD-DOM/)
 
 ## Subset of .NET APIs for Blazor WebAssembly apps
 
@@ -167,7 +123,7 @@ A curated list of specific .NET APIs that are supported on the browser for Blazo
 
 For more information, see the following resources:
 
-* [Class libraries: Client-side browser compatibility analyzer](xref:blazor/components/class-libraries#client-side-browser-compatibility-analyzer)
+* [Class libraries: Client-side browser compatibility analyzer](../components/class-libraries.md#client-side-browser-compatibility-analyzer)
 * [Annotating APIs as unsupported on specific platforms (`dotnet/designs` GitHub repository](https://github.com/dotnet/designs/blob/main/accepted/2020/platform-exclusion/platform-exclusion.md#build-configuration-for-platforms)
 
 ## Sample apps
@@ -180,51 +136,23 @@ Locate a sample app by first selecting the version folder that matches the versi
 
 Sample apps only contain a subset of article examples for Blazor feature demonstrations. When a code example shown by an article isn't in one or more of the sample apps, you can usually place the example code into a local test app for a demonstration.
 
-:::moniker range=">= aspnetcore-9.0"
 
 Samples apps in the repository:
 
 * Blazor Web App
 * Blazor WebAssembly
-* Blazor Web App Movies tutorial sample (<xref:blazor/tutorials/movie-database-app/index>)
-* Blazor Web App with SignalR (<xref:blazor/tutorials/signalr-blazor>)
-* Two Blazor Web Apps and a Blazor WebAssembly app for calling web (server) APIs (<xref:blazor/call-web-api>)
-* Blazor Web App with OIDC (<xref:blazor/security/blazor-web-app-oidc>)
-* Blazor Web App with Entra (<xref:blazor/security/blazor-web-app-entra>)
-* Blazor WebAssembly scopes-enabled logging (<xref:blazor/fundamentals/logging#client-side-log-scopes>)
-* Blazor WebAssembly with ASP.NET Core Identity (<xref:blazor/security/webassembly/standalone-with-identity/index>)
-* .NET MAUI Blazor Hybrid app with a Blazor Web App and a shared UI provided by a Razor class library (RCL) (<xref:blazor/hybrid/tutorials/maui-blazor-web-app>)
+* Blazor Web App Movies tutorial sample ([Build a Blazor movie database app (Overview)](../tutorials/movie-database-app/index.md))
+* Blazor Web App with SignalR ([Use ASP.NET Core SignalR with Blazor](../tutorials/signalr-blazor.md))
+* Two Blazor Web Apps and a Blazor WebAssembly app for calling web (server) APIs ([Call a web API from an ASP.NET Core Blazor app](../call-web-api.md))
+* Blazor Web App with OIDC ([Secure an ASP.NET Core Blazor Web App with OpenID Connect (OIDC)](../security/blazor-web-app-with-oidc.md))
+* Blazor Web App with Entra ([Secure an ASP.NET Core Blazor Web App with Microsoft Entra ID](../security/blazor-web-app-with-entra.md))
+* Blazor WebAssembly scopes-enabled logging ([ASP.NET Core Blazor logging](logging.md#client-side-log-scopes))
+* Blazor WebAssembly with ASP.NET Core Identity ([Secure ASP.NET Core Blazor WebAssembly with ASP.NET Core Identity](../security/webassembly/standalone-with-identity/index.md))
+* .NET MAUI Blazor Hybrid app with a Blazor Web App and a shared UI provided by a Razor class library (RCL) ([Build a .NET MAUI Blazor Hybrid app with a Blazor Web App](../hybrid/tutorials/maui-blazor-web-app.md))
 * Additional samples (see the [Blazor samples GitHub repository README file](https://github.com/dotnet/blazor-samples))
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-Samples apps in the repository:
-
-* Blazor Web App
-* Blazor WebAssembly
-* Blazor Web App Movies tutorial sample (<xref:blazor/tutorials/movie-database-app/index>)
-* Blazor Web App with SignalR (<xref:blazor/tutorials/signalr-blazor>)
-* Two Blazor Web Apps and a Blazor WebAssembly app for calling web (server) APIs (<xref:blazor/call-web-api>)
-* Blazor Web App with OIDC (BFF and non-BFF patterns) (<xref:blazor/security/blazor-web-app-oidc>)
-* Blazor WebAssembly scopes-enabled logging (<xref:blazor/fundamentals/logging#client-side-log-scopes>)
-* Blazor WebAssembly with ASP.NET Core Identity (<xref:blazor/security/webassembly/standalone-with-identity/index>)
-* .NET MAUI Blazor Hybrid app with a Blazor Web App and a shared UI provided by a Razor class library (RCL) (<xref:blazor/hybrid/tutorials/maui-blazor-web-app>)
-* Additional samples (see the [Blazor samples GitHub repository README file](https://github.com/dotnet/blazor-samples))
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-The sample repository contains two types of samples:
-
-* Snippet sample apps provide the code examples that appear in articles. These apps compile but aren't necessarily runnable apps. These apps are useful for merely obtaining example code that appears in articles.
-* Samples apps to accompany Blazor articles compile and run for the following scenarios:
-  * Blazor Server and Blazor WebAssembly with SignalR
-  * Blazor WebAssembly scopes-enabled logging
-
-:::moniker-end
 
 For more information, a list of the samples in the repository, and download instructions, see the [Blazor samples GitHub repository README file](https://github.com/dotnet/blazor-samples).
 
@@ -233,37 +161,6 @@ The ASP.NET Core repository's Basic Test App is also a helpful set of samples fo
 [`BasicTestApp` in ASP.NET Core reference source (`dotnet/aspnetcore`)](https://github.com/dotnet/aspnetcore/tree/main/src/Components/test/testassets/BasicTestApp)
 
 [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
-
-## Byte multiples
-
-.NET byte sizes use metric prefixes for non-decimal multiples of bytes based on powers of 1024.
-
-| Name (abbreviation) | Size                    | Example                    |
-| ------------------- | ----------------------- | -------------------------- |
-| Kilobyte (KB)       | 1,024 bytes             | 1 KB = 1,024 bytes         |
-| Megabyte (MB)       | 1,024<sup>2</sup> bytes | 1 MB = 1,048,576 bytes     |
-| Gigabyte (GB)       | 1,024<sup>3</sup> bytes | 1 GB = 1,073,741,824 bytes |
-
-## Support requests
-
-Only documentation-related issues are appropriate for the `dotnet/AspNetCore.Docs` repository. ***For product support, don't open a documentation issue.*** Seek assistance through one or more of the following support channels:
-
-* [Stack Overflow (tagged: `blazor`)](https://stackoverflow.com/questions/tagged/blazor)
-* [General ASP.NET Core Slack Team](https://join.slack.com/t/aspnetcore/shared_invite/zt-1mv5487zb-EOZxJ1iqb0A0ajowEbxByQ)
-* [Blazor Gitter](https://gitter.im/aspnet/Blazor)
-
-For a potential bug in the framework or product feedback, open an issue for the ASP.NET Core product unit at [`dotnet/aspnetcore` issues](https://github.com/dotnet/aspnetcore/issues). Bug reports usually ***require*** the following:
-
-* **Clear explanation of the problem**: Follow the instructions in the GitHub issue template provided by the product unit when opening the issue.
-* **Minimal repro project**: Place a project on GitHub for the product unit engineers to download and run. Cross-link the project into the issue's opening comment.
-
-For a potential problem with a Blazor article, open a documentation issue. To open a documentation issue, use the **Open a documentation issue** feedback link at the bottom of the article. Metadata added to your issue provides tracking data and automatically pings the author of the article. If the subject was discussed with the product unit prior to opening the documentation issue, place a cross-link to the engineering issue in the documentation issue's opening comment.
-
-For problems or feedback on Visual Studio, use the [**Report a Problem**](/visualstudio/ide/how-to-report-a-problem-with-visual-studio) or [**Suggest a Feature**](/visualstudio/ide/suggest-a-feature) gestures from within Visual Studio, which open internal issues for Visual Studio. For more information, see [Visual Studio Feedback](https://developercommunity.visualstudio.com/home).
-
-For problems with Visual Studio Code, ask for support on community support forums. For bug reports and product feedback, open an issue on the [`microsoft/vscode` GitHub repo](https://github.com/microsoft/vscode/issues).
-
-GitHub issues for Blazor documentation are automatically marked for triage on the [`Blazor.Docs` project (`dotnet/AspNetCore.Docs` GitHub repository)](https://github.com/dotnet/AspNetCore.Docs/projects/35). Please wait a short while for a response, especially over weekends and holidays. Usually, documentation authors respond within 24 hours on weekdays.
 
 ## Community links to Blazor resources
 

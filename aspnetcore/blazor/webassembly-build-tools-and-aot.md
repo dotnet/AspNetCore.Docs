@@ -1,16 +1,13 @@
 ---
 title: ASP.NET Core Blazor WebAssembly build tools and ahead-of-time (AOT) compilation
 ai-usage: ai-assisted
-author: guardrex
 description: Learn about the WebAssembly build tools and how to compile a Blazor WebAssembly app ahead of deployment with ahead-of-time (AOT) compilation.
-monikerRange: '>= aspnetcore-6.0'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/tooling/webassembly
 ---
 # ASP.NET Core Blazor WebAssembly build tools and ahead-of-time (AOT) compilation
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes the build tools for standalone Blazor WebAssembly apps and how to compile an app ahead of deployment with ahead-of-time (AOT) compilation.
 
@@ -53,19 +50,12 @@ Python isn't bundled for Linux users, resulting in "unable to find python in $PA
 
 Blazor WebAssembly supports ahead-of-time (AOT) compilation, where you can compile your .NET code directly into WebAssembly. AOT compilation results in runtime performance improvements at the expense of a larger app size.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Without enabling AOT compilation, Blazor WebAssembly apps run on the browser using a .NET [Intermediate Language (IL)](/dotnet/standard/glossary#il) interpreter implemented in WebAssembly with partial [just-in-time (JIT)](/dotnet/standard/glossary#jit) runtime support, informally referred to as the *Jiterpreter*. Because the .NET IL code is interpreted, apps typically run slower than they would on a server-side .NET JIT runtime without any IL interpretation. AOT compilation addresses this performance issue by compiling an app's .NET code directly into WebAssembly for native WebAssembly execution by the browser. The AOT performance improvement can yield dramatic improvements for apps that execute CPU-intensive tasks. The drawback to using AOT compilation is that AOT-compiled apps are generally larger than their IL-interpreted counterparts, so they usually take longer to download to the client when first requested.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-Without enabling AOT compilation, Blazor WebAssembly apps run on the browser using a .NET [Intermediate Language (IL)](/dotnet/standard/glossary#il) interpreter implemented in WebAssembly. Because the .NET code is interpreted, apps typically run slower than they would on a server-side .NET [just-in-time (JIT)](/dotnet/standard/glossary#jit) runtime. AOT compilation addresses this performance issue by compiling an app's .NET code directly into WebAssembly for native WebAssembly execution by the browser. The AOT performance improvement can yield dramatic improvements for apps that execute CPU-intensive tasks. The drawback to using AOT compilation is that AOT-compiled apps are generally larger than their IL-interpreted counterparts, so they usually take longer to download to the client when first requested.
-
-:::moniker-end
-
-For guidance on installing the .NET WebAssembly build tools, see <xref:blazor/tooling/webassembly>.
+For guidance on installing the .NET WebAssembly build tools, see [ASP.NET Core Blazor WebAssembly build tools and ahead-of-time (AOT) compilation](webassembly-build-tools-and-aot.md).
 
 To enable WebAssembly AOT compilation, add the `<RunAOTCompilation>` property set to `true` to the Blazor WebAssembly app's project file:
 
@@ -97,7 +87,7 @@ The size of an AOT-compiled Blazor WebAssembly app is generally larger than the 
 
 ## Performance
 
-For performance guidance, see <xref:blazor/performance/webassembly-runtime-performance>:
+For performance guidance, see [ASP.NET Core Blazor WebAssembly runtime performance](performance/webassembly-runtime-performance.md):
 
 * Heap size for some mobile device browsers
 * Runtime relinking
@@ -106,7 +96,6 @@ For performance guidance, see <xref:blazor/performance/webassembly-runtime-perfo
 
 ## Exception handling
 
-:::moniker range=">= aspnetcore-8.0"
 
 Exception handling is enabled by default. To disable exception handling, add the `<WasmEnableExceptionHandling>` property with a value of `false` in the app's project file (`.csproj`):
 
@@ -116,27 +105,15 @@ Exception handling is enabled by default. To disable exception handling, add the
 </PropertyGroup>
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-To enable WebAssembly exception handling, add the `<WasmEnableExceptionHandling>` property with a value of `true` in the app's project file (`.csproj`):
-
-```xml
-<PropertyGroup>
-  <WasmEnableExceptionHandling>true</WasmEnableExceptionHandling>
-</PropertyGroup>
-```
-
-:::moniker-end
 
 For more information, see the following resources:
 
 * [Configuring and hosting .NET WebAssembly applications: EH - Exception handling](https://github.com/dotnet/runtime/blob/main/src/mono/wasm/features.md#eh---exception-handling)
 * [Exception handling](https://github.com/WebAssembly/exception-handling/blob/master/proposals/exception-handling/Exceptions.md)
 
-## Additional resources
+## Related content
 
-* <xref:blazor/performance/webassembly-runtime-performance>
-* <xref:blazor/webassembly-native-dependencies>
-* [Webcil packaging format for .NET assemblies](xref:blazor/host-and-deploy/webassembly/index#webcil-packaging-format-for-net-assemblies)
+* [ASP.NET Core Blazor WebAssembly runtime performance](performance/webassembly-runtime-performance.md)
+* [ASP.NET Core Blazor WebAssembly native dependencies](webassembly-native-dependencies.md)
+* [Webcil packaging format for .NET assemblies](host-and-deploy/webassembly/index.md#webcil-packaging-format-for-net-assemblies)

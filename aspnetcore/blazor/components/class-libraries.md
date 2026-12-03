@@ -1,20 +1,17 @@
 ---
 title: Consume ASP.NET Core Razor components from a Razor class library (RCL)
 ai-usage: ai-assisted
-author: guardrex
 description: Discover how components can be included in Blazor apps from an external Razor class library (RCL).
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/02/2026
-uid: blazor/components/class-libraries
 ---
 # Consume ASP.NET Core Razor components from a Razor class library (RCL)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-Components can be shared in a [Razor class library (RCL)](xref:razor-pages/ui-class) across projects. Include components and static assets in an app from:
+Components can be shared in a [Razor class library (RCL)](../../razor-pages/ui-class.md) across projects. Include components and static assets in an app from:
 
-* Another project in the [solution](xref:blazor/tooling#visual-studio-solution-file-sln).
+* Another project in the [solution](../tooling.md#visual-studio-solution-file-sln).
 * A referenced .NET library.
 * A NuGet package.
 
@@ -59,22 +56,20 @@ The following characteristics distinguish an RCL from an ASP.NET Core class libr
 
 * An RCL uses the `Microsoft.NET.Sdk.Razor` SDK, while an ordinary class library project uses the `Microsoft.NET.Sdk` SDK. The `Microsoft.NET.Sdk.Razor` SDK builds the library with custom MSBuild tooling specifically designed to compile, build, and package Razor files (`.cshtml`) and Razor component files (`.razor`).
 
-:::moniker range=">= aspnetcore-5.0"
 
 * An RCL's project file (`.csproj`) includes the `SupportedPlatform` property for the `browser` platform. For more information, see the [Client-side browser compatibility analyzer](#client-side-browser-compatibility-analyzer) section.
 
-:::moniker-end
 
-* An RCL references the [`Microsoft.AspNetCore.Components.Web` NuGet package](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.Web) and usually relies on an Imports file (`_Imports.razor`) with an `@using` statement for the <xref:Microsoft.AspNetCore.Components.Web?displayProperty=fullName> namespace. The package provides web-specific infrastructure, HTML element abstractions, and event handling bindings required to run Blazor apps inside a web browser.
+* An RCL references the [`Microsoft.AspNetCore.Components.Web` NuGet package](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.Web) and usually relies on an imports file (`_Imports.razor`) with an `@using` statement for the <xref:Microsoft.AspNetCore.Components.Web?displayProperty=fullName> namespace. The package provides web-specific infrastructure, HTML element abstractions, and event handling bindings required to run Blazor apps inside a web browser.
 
 ## Consume a Razor component from an RCL
 
 To consume components from an RCL in another project, use either of the following approaches:
 
 * Use the full component type name, which includes the RCL's namespace.
-* Individual components can be added by name without the RCL's namespace if Razor's [`@using`](xref:mvc/views/razor#using) directive declares the RCL's namespace. Use the following approaches:
+* Individual components can be added by name without the RCL's namespace if Razor's [`@using`](../../mvc/views/razor.md#using) directive declares the RCL's namespace. Use the following approaches:
   * Add the `@using` directive to individual components.
-  * Include the `@using` directive in the top-level `_Imports.razor` file to make the library's components available to an entire project. Add the directive to an `_Imports.razor` file at any level to apply the namespace to a single component or set of components within a folder. When an `_Imports.razor` file is used, individual components don't require an `@using` directive for the RCL's namespace.
+  * Include the `@using` directive in the top-level imports file (`_Imports.razor`) to make the library's components available to an entire project. Add the directive to an imports file at any level to apply the namespace to a single component or set of components within a folder. When an imports file is used, individual components don't require an `@using` directive for the RCL's namespace.
 
 In the following examples, `ComponentLibrary` is an RCL containing the `Component1` component. The `Component1` component is an example component automatically added to an RCL created from the RCL project template that isn't created to support pages and views.
 
@@ -98,7 +93,7 @@ In the app that consumes the RCL, reference the `Component1` component using its
 <ComponentLibrary.Component1 />
 ```
 
-Alternatively, add a [`@using`](xref:mvc/views/razor#using) directive and use the component without its namespace. The following `@using` directive can also appear in any `_Imports.razor` file in or above the current folder.
+Alternatively, add a [`@using`](../../mvc/views/razor.md#using) directive and use the component without its namespace. The following `@using` directive can also appear in any imports file (`_Imports.razor`) in or above the current folder.
 
 `ConsumeComponent2.razor`:
 
@@ -111,9 +106,8 @@ Alternatively, add a [`@using`](xref:mvc/views/razor#using) directive and use th
 <Component1 />
 ```
 
-:::moniker range=">= aspnetcore-6.0"
 
-For library components that use [CSS isolation](xref:blazor/components/css-isolation), the component styles are automatically made available to the consuming app. There's no need to manually link or import the library's individual component stylesheets or its bundled CSS file in the app that consumes the library. The app uses CSS imports to reference the RCL's bundled styles. The bundled styles aren't published as a static web asset of the app that consumes the library. For a class library named `ClassLib` and a Blazor app with a `BlazorSample.styles.css` stylesheet, the RCL's stylesheet is imported at the top of the app's stylesheet automatically at build time:
+For library components that use [CSS isolation](css-isolation.md), the component styles are automatically made available to the consuming app. There's no need to manually link or import the library's individual component stylesheets or its bundled CSS file in the app that consumes the library. The app uses CSS imports to reference the RCL's bundled styles. The bundled styles aren't published as a static web asset of the app that consumes the library. For a class library named `ClassLib` and a Blazor app with a `BlazorSample.styles.css` stylesheet, the RCL's stylesheet is imported at the top of the app's stylesheet automatically at build time:
   
 ```css
 @import '_content/ClassLib/ClassLib.bundle.scp.css';
@@ -141,7 +135,7 @@ The background image is also included from the RCL project template and resides 
 To provide additional library component styles from stylesheets in the library's `wwwroot` folder, add stylesheet `<link>` tags to the RCL's consumer, as the next example demonstrates.
 
 > [!IMPORTANT]
-> Generally, library components use [CSS isolation](xref:blazor/components/css-isolation) to bundle and provide component styles. Component styles that rely upon CSS isolation are automatically made available to the app that uses the RCL. There's no need to manually link or import the library's individual component stylesheets or its bundled CSS file in the app that consumes the library. The following example is for providing global stylesheets *outside of CSS isolation*, which usually isn't a requirement for typical apps that consume RCLs.
+> Generally, library components use [CSS isolation](css-isolation.md) to bundle and provide component styles. Component styles that rely upon CSS isolation are automatically made available to the app that uses the RCL. There's no need to manually link or import the library's individual component stylesheets or its bundled CSS file in the app that consumes the library. The following example is for providing global stylesheets *outside of CSS isolation*, which usually isn't a requirement for typical apps that consume RCLs.
 
 The following background image is used in the next example. If you implement the example shown in this section, right-click the image to save it locally.
 
@@ -187,11 +181,9 @@ Add a page to the app that uses the `ExtraStyles` component from the RCL.
 <ExtraStyles />
 ```
 
-Link to the library's stylesheet in the app's `<head>` markup ([location of `<head>` content](xref:blazor/project-structure#location-of-head-and-body-content)):
+Link to the library's stylesheet in the app's `<head>` markup ([location of `<head>` content](../project-structure.md#location-of-head-and-body-content)):
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 Blazor Web Apps:
 
@@ -205,83 +197,21 @@ Standalone Blazor WebAssembly apps:
 <link href="_content/ComponentLibrary/additionalStyles.css" rel="stylesheet">
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-9.0"
 
-```html
-<link href="_content/ComponentLibrary/additionalStyles.css" rel="stylesheet">
-```
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-For library components that use [CSS isolation](xref:blazor/components/css-isolation), the component styles are automatically made available to the consuming app. There's no need to manually link or import the library's individual component stylesheets or its bundled CSS file in the app that consumes the library. The app uses CSS imports to reference the RCL's bundled styles. The bundled styles aren't published as a static web asset of the app that consumes the library. For a class library named `ClassLib` and a Blazor app with a `BlazorSample.styles.css` stylesheet, the RCL's stylesheet is imported at the top of the app's stylesheet automatically at build time:
-  
-```css
-@import '_content/ClassLib/ClassLib.bundle.scp.css';
-```
-
-For the preceding examples, `Component1`'s stylesheet (`Component1.razor.css`) is bundled automatically.
-
-`Component1.razor.css` in the `ComponentLibrary` RCL:
-
-```css
-.my-component {
-    border: 2px dashed red;
-    padding: 1em;
-    margin: 1em 0;
-    background-image: url('background.png');
-}
-```
-
-The background image is also included from the RCL project template and resides in the `wwwroot` folder of the RCL.
-
-`wwwroot/background.png` in the `ComponentLibrary` RCL:
-
-![Diagonally-striped background image from the RCL project template](~/blazor/components/class-libraries/_static/background.png)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-The following background image and stylesheet are used by the RCL's `Component1` example component. There's no need to add these static assets to a new RCL created from the RCL project template, as they're added automatically by the project template.
-
-`wwwroot/background.png` in the `ComponentLibrary` RCL:
-
-![Diagonally-striped background image added to the library by the RCL project template](~/blazor/components/class-libraries/_static/background.png)
-
-`wwwroot/styles.css` in the `ComponentLibrary` RCL:
-
-```css
-.my-component {
-    border: 2px dashed red;
-    padding: 1em;
-    margin: 1em 0;
-    background-image: url('background.png');
-}
-```
-
-To provide `Component1`'s `my-component` CSS class, link to the library's stylesheet in the app's `<head>` markup ([location of `<head>` content](xref:blazor/project-structure#location-of-head-and-body-content)):
-
-```html
-<link href="_content/ComponentLibrary/styles.css" rel="stylesheet" />
-```
-
-:::moniker-end
 
 ## Make routable components available from the RCL
 
 To make routable components in the RCL available for direct requests, the RCL's assembly must be disclosed to the app's router.
 
-Open the app's `App` component (`App.razor`). Assign an <xref:System.Reflection.Assembly> collection to the <xref:Microsoft.AspNetCore.Components.Routing.Router.AdditionalAssemblies%2A> parameter of the <xref:Microsoft.AspNetCore.Components.Routing.Router> component to include the RCL's assembly. In the following example, the `ComponentLibrary.Component1` component is used to discover the RCL's assembly.
+Open the app's `App` component (`App.razor`). Assign an <xref:System.Reflection.Assembly> collection to the <xref:Microsoft.AspNetCore.Components.Routing.Router.AdditionalAssemblies> parameter of the <xref:Microsoft.AspNetCore.Components.Routing.Router> component to include the RCL's assembly. In the following example, the `ComponentLibrary.Component1` component is used to discover the RCL's assembly.
 
 ```razor
 AdditionalAssemblies="new[] { typeof(ComponentLibrary.Component1).Assembly }"
 ```
 
-For more information, see <xref:blazor/fundamentals/routing#route-to-components-from-multiple-assemblies>.
+For more information, see [ASP.NET Core Blazor routing](../fundamentals/routing.md#route-to-components-from-multiple-assemblies).
 
 ## Create an RCL with static assets in the `wwwroot` folder
 
@@ -340,25 +270,15 @@ Rendered `Jeep` component:
 
 ![Jeep component](~/blazor/components/class-libraries/_static/jeep-component.png)
 
-For more information, see <xref:razor-pages/ui-class#create-an-rcl-with-static-assets>.
+For more information, see [Reusable Razor UI in class libraries with ASP.NET Core](../../razor-pages/ui-class.md#create-an-rcl-with-static-assets).
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Create an RCL with JavaScript files collocated with components
 
 [!INCLUDE[](~/blazor/includes/js-interop/js-collocation.md)]
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-## Supply components and static assets to multiple hosted Blazor apps
-
-For more information, see <xref:blazor/host-and-deploy/webassembly/multiple-hosted-webassembly>.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0"
 
 ## Client-side browser compatibility analyzer
 
@@ -388,9 +308,7 @@ private static string GetLoggingDirectory()
 
 For more information, see [Annotating APIs as unsupported on specific platforms (`dotnet/designs` GitHub repository](https://github.com/dotnet/designs/blob/main/accepted/2020/platform-exclusion/platform-exclusion.md#build-configuration-for-platforms).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0"
 
 ## JavaScript isolation in JavaScript modules
 
@@ -399,17 +317,14 @@ Blazor enables JavaScript isolation in standard [JavaScript modules](https://dev
 * Imported JavaScript no longer pollutes the global namespace.
 * Consumers of the library and components aren't required to manually import the related JavaScript.
 
-For more information, see <xref:blazor/js-interop/call-javascript-from-dotnet#javascript-isolation-in-javascript-modules>.
+For more information, see [Call JavaScript functions from .NET methods in ASP.NET Core Blazor](../javascript-interoperability/call-javascript-from-dotnet.md#javascript-isolation-in-javascript-modules).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Avoid trimming JavaScript-invokable .NET methods
 
-[Runtime relinking](xref:blazor/tooling/webassembly#runtime-relinking) trims class instance JavaScript-invokable .NET methods unless they're explicitly preserved. For more information, see <xref:blazor/js-interop/call-dotnet-from-javascript#avoid-trimming-javascript-invokable-net-methods>.
+[Runtime relinking](../performance/webassembly-runtime-performance.md#runtime-relinking) trims class instance JavaScript-invokable .NET methods unless they're explicitly preserved. For more information, see [Call .NET methods from JavaScript functions in ASP.NET Core Blazor](../javascript-interoperability/call-dotnet-from-javascript.md#avoid-trimming-javascript-invokable-net-methods).
 
-:::moniker-end
 
 ## Build, pack, and ship to NuGet
 
@@ -425,21 +340,10 @@ Upload the package to NuGet using the [`dotnet nuget push`](/dotnet/core/tools/d
 
 *Jeep* and *Jeep YJ* are registered trademarks of [FCA US LLC (Stellantis NV)](https://www.stellantis.com).
 
-## Additional resources
+## Related content
 
-:::moniker range=">= aspnetcore-5.0"
 
-* <xref:razor-pages/ui-class>
-* <xref:fundamentals/target-aspnetcore>
-* [Add an XML Intermediate Language (IL) Trimmer configuration file to a library](xref:blazor/host-and-deploy/configure-trimmer)
-* [CSS isolation support with Razor class libraries](xref:blazor/components/css-isolation#razor-class-library-rcl-support)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-* <xref:razor-pages/ui-class>
-* <xref:fundamentals/target-aspnetcore>
-* [Add an XML Intermediate Language (IL) Linker configuration file to a library](xref:blazor/host-and-deploy/configure-linker#add-an-xml-linker-configuration-file-to-a-library)
-
-:::moniker-end
+* [Reusable Razor UI in class libraries with ASP.NET Core](../../razor-pages/ui-class.md)
+* [Use ASP.NET Core APIs in a class library](../../fundamentals/target-aspnetcore.md)
+* [Add an XML Intermediate Language (IL) Trimmer configuration file to a library](../host-and-deploy/configure-trimmer.md)
+* [CSS isolation support with Razor class libraries](css-isolation.md#razor-class-library-rcl-support)

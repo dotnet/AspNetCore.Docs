@@ -1,12 +1,9 @@
 ---
 title: System.Web adapters
 description: System.Web adapters
-author: tdykstra
-ms.author: tdykstra
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/17/2025
 ms.topic: concept-article
-uid: migration/fx-to-core/systemweb-adapters
 ---
 
 # System.Web adapters

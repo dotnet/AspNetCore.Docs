@@ -1,12 +1,10 @@
 ---
 title: Account confirmation and password recovery
-author: wadepickett
+ai-usage: ai-assisted
 description: Learn how to build an ASP.NET Core app with email confirmation and password reset.
-ms.author: wpickett
 ms.custom: sfi-image-nochange
 monikerRange: '>= aspnetcore-3.1'
 ms.date: 05/11/2026
-uid: security/authentication/accconfirm
 
 # customer intent: As an ASP.NET developer, I want to confirm user accounts and recover passwords, so I can verify user email addresses and allow password resets in my ASP.NET Core app.
 ---
@@ -16,16 +14,16 @@ By [Rick Anderson](https://twitter.com/RickAndMSFT), [Ponant](https://github.com
 
 This tutorial shows how to build an ASP.NET Core app with email confirmation and password reset. This tutorial is **not** a beginning article. You should be familiar with:
 
-* [Razor Pages in ASP.NET Core](xref:tutorials/razor-pages/razor-pages-start)
-* [Authentication](xref:security/authentication/identity)
-* [Entity Framework Core](xref:data/ef-mvc/intro)
+* [Razor Pages in ASP.NET Core](../../tutorials/razor-pages/razor-pages-start.md)
+* [Authentication](identity.md)
+* [Entity Framework Core](/previous-versions/aspnet/core/data/ef-mvc/intro)
 
 :::moniker range=">= aspnetcore-8.0"
 
 For Blazor guidance, which adds to or supersedes the guidance in this article, see the following resources:
 
-* <xref:blazor/security/account-confirmation-and-password-recovery>
-* <xref:blazor/security/webassembly/standalone-with-identity/account-confirmation-and-password-recovery>
+* [Account confirmation and password recovery in ASP.NET Core Blazor](../../blazor/security/account-confirmation-and-password-recovery.md)
+* [Account confirmation and password recovery in ASP.NET Core Blazor WebAssembly with ASP.NET Core Identity](../../blazor/security/webassembly/standalone-with-identity/account-confirmation-and-password-recovery.md)
 
 :::moniker-end
 
@@ -62,7 +60,7 @@ After registration completes, you're redirected to the `/Identity/Account/Regist
 
 1. Select the **Personal data** tab, and then select **Delete**.
 
-The `Click here to confirm your account` link displays because the [IEmailSender](https://github.com/dotnet/aspnetcore/blob/1dcf7acfacf0fe154adcc23270cb0da11ff44ace/src/Identity/UI/src/Areas/Identity/Services/EmailSender.cs) interface isn't yet implemented and registered with the [dependency injection container](xref:fundamentals/dependency-injection). For more information, see the [RegisterConfirmation source](https://github.com/dotnet/aspnetcore/blob/main/src/Identity/UI/src/Areas/Identity/Pages/V4/Account/RegisterConfirmation.cshtml.cs#L71-L74).
+The `Click here to confirm your account` link displays because the [IEmailSender](https://github.com/dotnet/aspnetcore/blob/1dcf7acfacf0fe154adcc23270cb0da11ff44ace/src/Identity/UI/src/Areas/Identity/Services/EmailSender.cs) interface isn't yet implemented and registered with the [dependency injection container](../../fundamentals/dependency-injection.md). For more information, see the [RegisterConfirmation source](https://github.com/dotnet/aspnetcore/blob/main/src/Identity/UI/src/Areas/Identity/Pages/V4/Account/RegisterConfirmation.cshtml.cs#L71-L74).
 
 [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
 
@@ -76,11 +74,11 @@ The SendGrid account might require [adding a Sender](https://sendgrid.com/docs/u
 
 Create a class to fetch the secure email key. For this sample, create the _Services/AuthMessageSenderOptions.cs_ file:
 
-[!code-csharp[](accconfirm/sample/WebPWrecover60/Services/AuthMessageSenderOptions.cs)]
+[!code-csharp[](accconfirm/samples/WebPWrecover60/Services/AuthMessageSenderOptions.cs)]
 
 #### Configure SendGrid user secrets
 
-Set the `SendGridKey` value with the [secret-manager tool](xref:security/app-secrets). For example:
+Set the `SendGridKey` value with the [secret-manager tool](../app-secrets.md). For example:
 
 ```dotnetcli
 dotnet user-secrets set SendGridKey <key>
@@ -98,7 +96,7 @@ The contents of the _secrets.json_ file aren't encrypted. The following markup s
 }
 ```
 
-For more information, see the [Options pattern](xref:fundamentals/configuration/options) and <xref:fundamentals/configuration/index>.
+For more information, see the [Options pattern](../../fundamentals/configuration/options.md) and [Configuration in ASP.NET Core](../../fundamentals/configuration/index.md).
 
 ### Install SendGrid
 
@@ -130,7 +128,7 @@ To register for a free SendGrid account, [start sending with a free SendGrid Ema
 
 To implement the `IEmailSender` interface, create the _Services/EmailSender.cs_ file with code similar to the following example:
 
-[!code-csharp[](accconfirm/sample/WebPWrecover60/Services/EmailSender.cs)]
+[!code-csharp[](accconfirm/samples/WebPWrecover60/Services/EmailSender.cs)]
 
 ### Configure the app to support email
 
@@ -139,7 +137,7 @@ Add the following code to the _Program.cs_ file, which performs the following ta
 * Adds the `EmailSender` instance as a transient service.
 * Registers the `AuthMessageSenderOptions` configuration instance.
 
-[!code-csharp[](accconfirm/sample/WebPWrecover60/Program.cs?name=snippet1&highlight=2,5,18-19)]
+[!code-csharp[](accconfirm/samples/WebPWrecover60/Program.cs?name=snippet1&highlight=2,5,18-22)]
 
 [!INCLUDE[Disable default account verification for scaffolded RegisterConfirmation](~/includes/disableVer6.md)]
 
@@ -181,13 +179,13 @@ This section describes the code that supports the email confirmation process and
 
 The default inactivity timeout is 14 days. The following code sets the inactivity timeout to five days:
 
-[!code-csharp[](accconfirm/sample/WebPWrecover60/Program.cs?name=snippet_timeout&highlight=21-24)]
+[!code-csharp[](accconfirm/samples/WebPWrecover60/Program.cs?name=snippet_timeout&highlight=21-24)]
 
 ### Change all data protection token lifespans
 
 The following code changes the timeout period for all data protection tokens to three hours:
 
-[!code-csharp[](accconfirm/sample/WebPWrecover60/Program.cs?name=snippet_dpt&highlight=21-22)]
+[!code-csharp[](accconfirm/samples/WebPWrecover60/Program.cs?name=snippet_dpt&highlight=21-22)]
 
 The built-in Identity user tokens (see the [AspNetCore/src/Identity/Extensions.Core/src/TokenOptions.cs](https://github.com/dotnet/AspNetCore/blob/v2.2.2/src/Identity/Extensions.Core/src/TokenOptions.cs) source) have a [one day timeout](https://github.com/dotnet/AspNetCore/blob/v2.2.2/src/Identity/Core/src/DataProtectionTokenProviderOptions.cs).
 
@@ -197,13 +195,13 @@ The default token lifespan of [the Identity user tokens](https://github.com/dotn
 
 The following code shows how to change the email token lifespan.
 
-Add a custom <xref:Microsoft.AspNetCore.Identity.DataProtectorTokenProvider%601> class and <xref:Microsoft.AspNetCore.Identity.DataProtectionTokenProviderOptions> class:
+Add a custom <xref:Microsoft.AspNetCore.Identity.DataProtectorTokenProvider`1> class and <xref:Microsoft.AspNetCore.Identity.DataProtectionTokenProviderOptions> class:
 
-[!code-csharp[](accconfirm/sample/WebPWrecover60/TokenProviders/CustomTokenProvider.cs?name=snippet1)]
+[!code-csharp[](accconfirm/samples/WebPWrecover60/TokenProviders/CustomTokenProvider.cs?name=snippet1)]
 
 Add the custom provider to the service container:
 
-[!code-csharp[](accconfirm/sample/WebPWrecover60/Program.cs?name=snippet_etl&highlight=18-24)]
+[!code-csharp[](accconfirm/samples/WebPWrecover60/Program.cs?name=snippet_etl&highlight=18-24)]
 
 ### Debug email
 
@@ -226,7 +224,7 @@ If the email process isn't working as expected, try these troubleshooting steps:
 
 ## Combine social and local login accounts
 
-To complete this section, you must first enable an external authentication provider. For more information, see <xref:security/authentication/social/index>.
+To complete this section, you must first enable an external authentication provider. For more information, see [Using external login providers with Identity in ASP.NET Core](social/index.md).
 
 In this sequence, the email address `RickAndMSFT@gmail.com` is first created as a local login. However, you can create the account as a social login first, and then add a local login.
 
@@ -294,11 +292,11 @@ The SendGrid account may require [adding a Sender](https://sendgrid.com/docs/ui/
 
 Create a class to fetch the secure email key. For this sample, create `Services/AuthMessageSenderOptions.cs`:
 
-[!code-csharp[](accconfirm/sample/WebPWrecover60/Services/AuthMessageSenderOptions.cs)]
+[!code-csharp[](accconfirm/samples/WebPWrecover60/Services/AuthMessageSenderOptions.cs)]
 
 #### Configure SendGrid user secrets
 
-Set the `SendGridKey` with the [secret-manager tool](xref:security/app-secrets). For example:
+Set the `SendGridKey` with the [secret-manager tool](../app-secrets.md). For example:
 
 ```dotnetcli
 dotnet user-secrets set SendGridKey <SG.key>
@@ -316,7 +314,7 @@ The contents of the `secrets.json` file aren't encrypted. The following markup s
 }
 ```
 
-For more information, see the [Options pattern](xref:fundamentals/configuration/options) and [configuration](xref:fundamentals/configuration/index).
+For more information, see the [Options pattern](../../fundamentals/configuration/options.md) and [configuration](../../fundamentals/configuration/index.md).
 
 ### Install SendGrid
 
@@ -348,7 +346,7 @@ See [Get Started with SendGrid for Free](https://sendgrid.com/free/) to register
 
 To Implement `IEmailSender`, create `Services/EmailSender.cs` with code similar to the following:
 
-[!code-csharp[](accconfirm/sample/WebPWrecover60/Services/EmailSender.cs)]
+[!code-csharp[](accconfirm/samples/WebPWrecover60/Services/EmailSender.cs)]
 
 ### Configure startup to support email
 
@@ -357,11 +355,11 @@ Add the following code to the `ConfigureServices` method in the `Startup.cs` fil
 * Add `EmailSender` as a transient service.
 * Register the `AuthMessageSenderOptions` configuration instance.
 
-[!code-csharp[](accconfirm/sample/WebPWrecover60/Program.cs?name=snippet1&highlight=2,5,19-20)]
+[!code-csharp[](accconfirm/samples/WebPWrecover30/StartupEmail.cs?name=snippet1&highlight=18-19)]
 
 ## Scaffold RegisterConfirmation
 
-Follow the instructions for [Scaffold Identity](xref:security/authentication/scaffold-identity) and scaffold `Account\RegisterConfirmation`.
+Follow the instructions for [Scaffold Identity](scaffold-identity.md) and scaffold `Account\RegisterConfirmation`.
 
 <!-- .NET 5 fixes this, see
 https://github.com/dotnet/aspnetcore/blob/main/src/Identity/UI/src/Areas/Identity/Pages/V4/Account/RegisterConfirmation.cshtml.cs#L74-L77
@@ -396,13 +394,13 @@ In .NET 5 or later, select the **Resend email confirmation** link on the **Login
 
 The default inactivity timeout is 14 days. The following code sets the inactivity timeout to 5 days:
 
-[!code-csharp[](accconfirm/sample/WebPWrecover30/StartupAppCookie.cs?name=snippet1)]
+[!code-csharp[](accconfirm/samples/WebPWrecover30/StartupAppCookie.cs?name=snippet1)]
 
 ### Change all data protection token lifespans
 
 The following code changes all data protection tokens timeout period to 3 hours:
 
-[!code-csharp[](accconfirm/sample/WebPWrecover30/StartupAllTokens.cs?name=snippet1&highlight=11-12)]
+[!code-csharp[](accconfirm/samples/WebPWrecover30/StartupAllTokens.cs?name=snippet1&highlight=11-12)]
 
 The built in Identity user tokens (see [AspNetCore/src/Identity/Extensions.Core/src/TokenOptions.cs](https://github.com/dotnet/AspNetCore/blob/v2.2.2/src/Identity/Extensions.Core/src/TokenOptions.cs) )have a [one day timeout](https://github.com/dotnet/AspNetCore/blob/v2.2.2/src/Identity/Core/src/DataProtectionTokenProviderOptions.cs).
 
@@ -410,13 +408,13 @@ The built in Identity user tokens (see [AspNetCore/src/Identity/Extensions.Core/
 
 The default token lifespan of [the Identity user tokens](https://github.com/dotnet/AspNetCore/blob/v2.2.2/src/Identity/Extensions.Core/src/TokenOptions.cs) is [one day](https://github.com/dotnet/AspNetCore/blob/v2.2.2/src/Identity/Core/src/DataProtectionTokenProviderOptions.cs). This section shows how to change the email token lifespan.
 
-Add a custom <xref:Microsoft.AspNetCore.Identity.DataProtectorTokenProvider%601> and <xref:Microsoft.AspNetCore.Identity.DataProtectionTokenProviderOptions>:
+Add a custom <xref:Microsoft.AspNetCore.Identity.DataProtectorTokenProvider`1> and <xref:Microsoft.AspNetCore.Identity.DataProtectionTokenProviderOptions>:
 
-[!code-csharp[](accconfirm/sample/WebPWrecover30/TokenProviders/CustomTokenProvider.cs?name=snippet1)]
+[!code-csharp[](accconfirm/samples/WebPWrecover30/TokenProviders/CustomTokenProvider.cs?name=snippet1)]
 
 Add the custom provider to the service container:
 
-[!code-csharp[](accconfirm/sample/WebPWrecover30/StartupEmail.cs?name=snippet1&highlight=10-16)]
+[!code-csharp[](accconfirm/samples/WebPWrecover30/StartupEmail.cs?name=snippet1&highlight=10-16)]
 
 <a name="debug"></a>
 
@@ -435,7 +433,7 @@ If you can't get email working:
 
 ## Combine social and local login accounts
 
-To complete this section, you must first enable an external authentication provider. See [Facebook, Google, and external provider authentication](xref:security/authentication/social/index).
+To complete this section, you must first enable an external authentication provider. See [Facebook, Google, and external provider authentication](social/index.md).
 
 You can combine local and social accounts by clicking on your email link. In the following sequence, "RickAndMSFT@gmail.com" is first created as a local login; however, you can create the account as a social login first, then add a local login.
 
@@ -462,6 +460,6 @@ Enabling account confirmation on a site with users locks out all the existing us
 
 ## Related content
 
-* [Razor Pages in ASP.NET Core](xref:tutorials/razor-pages/razor-pages-start)
-* [Authentication](xref:security/authentication/identity)
-* [Entity Framework Core](xref:data/ef-mvc/intro)
+* [Razor Pages in ASP.NET Core](../../tutorials/razor-pages/razor-pages-start.md)
+* [Authentication](identity.md)
+* [Entity Framework Core](/previous-versions/aspnet/core/data/ef-mvc/intro)

@@ -1,7 +1,6 @@
 ---
 title: "Breaking change: IIS: UrlRewrite middleware query strings are preserved"
 description: "Learn about the breaking change in ASP.NET Core 5.0 titled IIS: UrlRewrite middleware query strings are preserved"
-ms.author: wpickett
 ms.date: 10/01/2020
 ms.custom: https://github.com/aspnet/Announcements/issues/420
 ---
@@ -42,7 +41,7 @@ If the behavior of removing the query string is preferred, set the `action` elem
 
 ## Affected APIs
 
-<xref:Microsoft.AspNetCore.Rewrite.IISUrlRewriteOptionsExtensions.AddIISUrlRewrite%2A?displayProperty=nameWithType>
+<xref:Microsoft.AspNetCore.Rewrite.IISUrlRewriteOptionsExtensions.AddIISUrlRewrite*?displayProperty=nameWithType>
 
 <!--
 

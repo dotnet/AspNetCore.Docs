@@ -1,25 +1,17 @@
 ---
 title: ASP.NET Core Blazor static files
-author: guardrex
+ai-usage: ai-assisted
 description: Learn how to configure and manage static files for Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
-ms.date: 11/11/2025
-uid: blazor/fundamentals/static-files
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 08/24/2026
 ---
 # ASP.NET Core Blazor static files
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes Blazor app configuration for serving static files.
 
-:::moniker range=">= aspnetcore-9.0"
-
-For general information on serving static files with Map Static Assets routing endpoint conventions, see <xref:fundamentals/static-files> before reading this article.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-10.0"
+For general information on serving static files with Map Static Assets routing endpoint conventions, see [Serve static files in ASP.NET Core apps](../../fundamentals/static-files.md) before reading this article.
 
 ## Preloaded Blazor framework static assets
 
@@ -41,50 +33,46 @@ In standalone Blazor WebAssembly apps, framework assets are scheduled for high p
   <link rel="preload" id="webassembly" />
   ```
 
-:::moniker-end
-
 :::moniker range=">= aspnetcore-11.0"
 
 > [!NOTE]
-> Blazor Web App enhanced navigation doesn't attempt to preload resources in .NET 11 or later. For more information, see [Blazor enhanced navigation no longer preloads resources](/aspnet/core/breaking-changes/11/blazor-enhanced-nav-preloading-disabled).
+> Blazor Web App enhanced navigation doesn't attempt to preload resources in .NET 11 or later. For more information, see [Blazor enhanced navigation no longer preloads resources](../../breaking-changes/11/blazor-enhanced-nav-preloading-disabled.md).
 
 :::moniker-end
 
 ## Static asset delivery in server-side Blazor apps
 
-:::moniker range=">= aspnetcore-9.0"
-
 Serving static assets is managed by either routing endpoint conventions or a middleware described in the following table.
 
 Feature | API | .NET Version | Description
 --- | --- | :---: | ---
-Map Static Assets routing endpoint conventions | <xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets%2A> | .NET 9 or later | Optimizes the delivery of static assets to clients.
-Static file middleware | <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles%2A> | All .NET versions | Serves static assets to clients without the optimizations of Map Static Assets but useful for some tasks that Map Static Assets isn't capable of managing.
+Map Static Assets routing endpoint conventions | <xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*> | .NET 9 or later | Optimizes the delivery of static assets to clients.
+Static file middleware | <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> | All .NET versions | Serves static assets to clients without the optimizations of Map Static Assets but useful for some tasks that Map Static Assets isn't capable of managing.
 
-Map Static Assets can replace <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles%2A> in most situations. However, Map Static Assets is optimized for serving the assets from known locations in the app at build and publish time. If the app serves assets from other locations, such as disk or embedded resources, <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles%2A> should be used.
+Map Static Assets can replace <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> in most situations. However, Map Static Assets is optimized for serving the assets from known locations in the app at build and publish time. If the app serves assets from other locations, such as disk or embedded resources, <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> should be used.
 
-Map Static Assets (<xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets%2A>) also replaces calling <xref:Microsoft.AspNetCore.Builder.ComponentsWebAssemblyApplicationBuilderExtensions.UseBlazorFrameworkFiles%2A> in apps that serve Blazor WebAssembly framework files, and explicitly calling <xref:Microsoft.AspNetCore.Builder.ComponentsWebAssemblyApplicationBuilderExtensions.UseBlazorFrameworkFiles%2A> in a Blazor Web App isn't necessary because the API is automatically called when invoking <xref:Microsoft.Extensions.DependencyInjection.WebAssemblyRazorComponentsBuilderExtensions.AddInteractiveWebAssemblyComponents%2A>.
+Map Static Assets (<xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*>) also replaces calling <xref:Microsoft.AspNetCore.Builder.ComponentsWebAssemblyApplicationBuilderExtensions.UseBlazorFrameworkFiles*> in apps that serve Blazor WebAssembly framework files, and explicitly calling <xref:Microsoft.AspNetCore.Builder.ComponentsWebAssemblyApplicationBuilderExtensions.UseBlazorFrameworkFiles*> in a Blazor Web App isn't necessary because the API is automatically called when invoking <xref:Microsoft.Extensions.DependencyInjection.WebAssemblyRazorComponentsBuilderExtensions.AddInteractiveWebAssemblyComponents*>.
 
-When [Interactive WebAssembly or Interactive Auto render modes](xref:blazor/fundamentals/index#render-modes) are enabled:
+When [Interactive WebAssembly or Interactive Auto render modes](index.md#render-modes) are enabled:
 
 * Blazor creates an endpoint to expose the resource collection as a JS module.
 * The URL is emitted to the body of the request as persisted component state when a WebAssembly component is rendered into the page.
 * During WebAssembly boot, Blazor retrieves the URL, imports the module, and calls a function to retrieve the asset collection and reconstruct it in memory. The URL is specific to the content and cached forever, so this overhead cost is only paid once per user until the app is updated.
-* The resource collection is also exposed at a human-readable URL (`_framework/resource-collection.js`), so JS has access to the resource collection for [enhanced navigation](xref:blazor/fundamentals/navigation#enhanced-navigation-and-form-handling) or to implement features of other frameworks and third-party components.
+* The resource collection is also exposed at a human-readable URL (`_framework/resource-collection.js`), so JS has access to the resource collection for [enhanced navigation](navigation.md#enhanced-navigation-and-form-handling) or to implement features of other frameworks and third-party components.
 
-Static file middleware (<xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles%2A>) is useful in the following situations that Map Static Assets (<xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets%2A>) can't handle:
+Static file middleware (<xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>) is useful in the following situations that Map Static Assets (<xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*>) can't handle:
 
 * Serving files from disk that aren't part of the build or publish process, for example, files added to the application folder during or after deployment.
 * Applying a path prefix to Blazor WebAssembly static asset files, which is covered in the [Prefix for Blazor WebAssembly assets](#prefix-for-blazor-webassembly-assets) section.
-* Configuring file mappings of extensions to specific content types and setting static file options, which is covered in the [File mappings and static file options](#file-mappings-and-static-file-options) section.
-      
-For more information, see <xref:fundamentals/static-files>.
+* Configuring file mappings of extensions to specific content types and setting static file options, which is covered in the [Map file extensions to MIME types](../../fundamentals/static-files.md#map-file-extensions-to-mime-types) section.
+
+For more information, see [Serve static files in ASP.NET Core apps](../../fundamentals/static-files.md).
 
 ## Deliver assets with Map Static Assets routing endpoint conventions
 
 *This section applies to server-side Blazor apps.*
 
-Assets are delivered via the <xref:Microsoft.AspNetCore.Components.ComponentBase.Assets?displayProperty=nameWithType> property, which resolves the fingerprinted URL for a given asset. In the following example, Bootstrap, the Blazor project template app stylesheet (`app.css`), and the [CSS isolation stylesheet](xref:blazor/components/css-isolation) (based on an app's namespace of `BlazorSample`) are linked in a root component, typically the `App` component (`Components/App.razor`):
+Assets are delivered via the <xref:Microsoft.AspNetCore.Components.ComponentBase.Assets?displayProperty=nameWithType> property, which resolves the fingerprinted URL for a given asset. In the following example, Bootstrap, the Blazor project template app stylesheet (`app.css`), and the [CSS isolation stylesheet](../components/css-isolation.md) (based on an app's namespace of `BlazorSample`) are linked in a root component, typically the `App` component (`Components/App.razor`):
 
 ```razor
 <link rel="stylesheet" href="@Assets["bootstrap/bootstrap.min.css"]" />
@@ -94,7 +82,7 @@ Assets are delivered via the <xref:Microsoft.AspNetCore.Components.ComponentBase
 
 ## `ImportMap` component
 
-*This section applies to Blazor Web Apps that call <xref:Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions.MapRazorComponents%2A>.*
+*This section applies to Blazor Web Apps that call <xref:Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions.MapRazorComponents*>.*
 
 The `ImportMap` component (<xref:Microsoft.AspNetCore.Components.ImportMap>) represents an import map element (`<script type="importmap"></script>`) that defines the import map for module scripts. The Import Map component is placed in `<head>` content of the root component, typically the `App` component (`Components/App.razor`).
 
@@ -186,7 +174,7 @@ The preceding code results in the following import map:
 }
 ```
 
-Combine import map definitions (<xref:Microsoft.AspNetCore.Components.ImportMapDefinition>) with <xref:Microsoft.AspNetCore.Components.ImportMapDefinition.Combine%2A?displayProperty=nameWithType>.
+Combine import map definitions (<xref:Microsoft.AspNetCore.Components.ImportMapDefinition>) with <xref:Microsoft.AspNetCore.Components.ImportMapDefinition.Combine*?displayProperty=nameWithType>.
 
 Import map created from a <xref:Microsoft.AspNetCore.Components.ResourceAssetCollection> that maps static assets to their corresponding unique URLs:
 
@@ -218,23 +206,14 @@ The preceding code results in the following import map:
 
 ## Import map Content Security Policy (CSP) violations
 
-*This section applies to Blazor Web Apps that call <xref:Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions.MapRazorComponents%2A>.*
+*This section applies to Blazor Web Apps that call <xref:Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions.MapRazorComponents*>.*
 
 The `ImportMap` component is rendered as an inline `<script>` tag, which violates a strict [Content Security Policy (CSP)](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) that sets the `default-src` or `script-src` directive.
 
-For examples of how to address the policy violation with Subresource Integrity (SRI) or a cryptographic nonce, see [Resolving CSP violations with Subresource Integrity (SRI) or a nonce](xref:blazor/security/content-security-policy#resolving-csp-violations-with-subresource-integrity-sri-or-a-cryptographic-nonce).
+For examples of how to address the policy violation with Subresource Integrity (SRI) or a cryptographic nonce, see [Resolving CSP violations with Subresource Integrity (SRI) or a nonce](../security/content-security-policy.md#resolving-csp-violations-with-subresource-integrity-sri-or-a-cryptographic-nonce).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
 
-Configure static file middleware to serve static assets to clients by calling <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles%2A> in the app's request processing pipeline. For more information, see <xref:fundamentals/static-files>.
-
-In releases prior to .NET 8, Blazor framework static files, such as the Blazor script, are served via static file middleware. In .NET 8 or later, Blazor framework static files are mapped using endpoint routing, and static file middleware is no longer used.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-10.0"
 
 ## Fingerprint client-side static assets in standalone Blazor WebAssembly apps
 
@@ -280,7 +259,7 @@ Specify the fingerprint expression with the `<StaticWebAssetFingerprintPattern>`
 
 ```xml
 <ItemGroup>
-  <StaticWebAssetFingerprintPattern Include="JSModule" Pattern="*.js" 
+  <StaticWebAssetFingerprintPattern Include="JSModule" Pattern="*.js"
     Expression="#[.{fingerprint}]!" />
 </ItemGroup>
 ```
@@ -289,40 +268,30 @@ Any JS file (`*.js`) in `index.html` with the fingerprint marker is fingerprinte
 
 ## Fingerprint client-side static assets in Blazor Web Apps
 
-For client-side rendering (CSR) in Blazor Web Apps (Interactive Auto or Interactive WebAssembly render modes), static asset server-side [fingerprinting](https://wikipedia.org/wiki/Fingerprint_(computing)) is enabled by adopting [Map Static Assets routing endpoint conventions (`MapStaticAssets`)](xref:fundamentals/static-files), [`ImportMap` component](xref:blazor/fundamentals/static-files#importmap-component), and the <xref:Microsoft.AspNetCore.Components.ComponentBase.Assets?displayProperty=nameWithType> property (`@Assets["..."]`). For more information, see <xref:fundamentals/static-files>.
+For client-side rendering (CSR) in Blazor Web Apps (Interactive Auto or Interactive WebAssembly render modes), static asset server-side [fingerprinting](https://wikipedia.org/wiki/Fingerprint_(computing)) is enabled by adopting [Map Static Assets routing endpoint conventions (`MapStaticAssets`)](../../fundamentals/static-files.md), [`ImportMap` component](static-files.md#importmap-component), and the <xref:Microsoft.AspNetCore.Components.ComponentBase.Assets?displayProperty=nameWithType> property (`@Assets["..."]`). For more information, see [Serve static files in ASP.NET Core apps](../../fundamentals/static-files.md).
 
 To fingerprint additional JavaScript modules for CSR, use the `<StaticWebAssetFingerprintPattern>` item in the app's project file (`.csproj`). In the following example, a fingerprint is added for all developer-supplied `.mjs` files in the app:
 
 ```xml
 <ItemGroup>
-  <StaticWebAssetFingerprintPattern Include="JSModule" Pattern="*.mjs" 
+  <StaticWebAssetFingerprintPattern Include="JSModule" Pattern="*.mjs"
     Expression="#[.{fingerprint}]!" />
 </ItemGroup>
 ```
 
 When resolving imports for JavaScript interop, the import map is used by the browser resolve fingerprinted files.
 
-:::moniker-end
 
 ## Summary of static file `<link>` `href` formats
 
-*This section applies to all .NET releases and Blazor apps.*
+*This section applies to Blazor apps.*
 
-The following tables summarize static file `<link>` `href` formats by .NET release.
+The following table summarizes static file `<link>` `href` formats.
 
-:::moniker range=">= aspnetcore-6.0"
 
-For the location of `<head>` content where static file links are placed, see <xref:blazor/project-structure#location-of-head-and-body-content>. Static asset links can also be supplied using [`<HeadContent>` components](xref:blazor/components/control-head-content) in individual Razor components.
+For the location of `<head>` content where static file links are placed, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-head-and-body-content). Static asset links can also be supplied using [`<HeadContent>` components](../components/control-head-content.md) in individual Razor components.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-For the location of `<head>` content where static file links are placed, see <xref:blazor/project-structure#location-of-head-and-body-content>.
-
-:::moniker-end
-
-### .NET 9 or later
 
 App type | `href` value | Examples
 --- | --- | ---
@@ -330,26 +299,7 @@ Blazor Web App | `@Assets["{PATH}"]` | `<link rel="stylesheet" href="@Assets["ap
 Blazor Server&dagger; | `@Assets["{PATH}"]` | `<link href="@Assets["css/site.css"]" rel="stylesheet" />`<br>`<link href="@Assets["_content/ComponentLib/styles.css"]" rel="stylesheet" />`
 Standalone Blazor WebAssembly | `{PATH}` | `<link rel="stylesheet" href="css/app.css" />`<br>`<link href="_content/ComponentLib/styles.css" rel="stylesheet" />`
 
-### .NET 8.x
-
-App type | `href` value | Examples
---- | --- | ---
-Blazor Web App | `{PATH}` | `<link rel="stylesheet" href="app.css" />`<br>`<link href="_content/ComponentLib/styles.css" rel="stylesheet" />`
-Blazor Server&dagger; | `{PATH}` | `<link href="css/site.css" rel="stylesheet" />`<br>`<link href="_content/ComponentLib/styles.css" rel="stylesheet" />`
-Standalone Blazor WebAssembly | `{PATH}` | `<link rel="stylesheet" href="css/app.css" />`<br>`<link href="_content/ComponentLib/styles.css" rel="stylesheet" />`
-
-### .NET 7.x or earlier
-
-App type | `href` value | Examples
---- | --- | ---
-Blazor Server&dagger; | `{PATH}` | `<link href="css/site.css" rel="stylesheet" />`<br>`<link href="_content/ComponentLib/styles.css" rel="stylesheet" />`
-Hosted Blazor WebAssembly&Dagger; | `{PATH}` | `<link href="css/app.css" rel="stylesheet" />`<br>`<link href="_content/ComponentLib/styles.css" rel="stylesheet" />`
-Blazor WebAssembly | `{PATH}` | `<link href="css/app.css" rel="stylesheet" />`<br>`<link href="_content/ComponentLib/styles.css" rel="stylesheet" />`
-
-&dagger;Blazor Server is supported in .NET 8 or later but is no longer a project template after .NET 7.  
-&Dagger;We recommend updating Hosted Blazor WebAssembly apps to Blazor Web Apps when adopting .NET 8 or later.
-
-:::moniker range=">= aspnetcore-8.0"
+&dagger;Blazor Server is supported but is no longer a project template.
 
 ## Static Web Asset Project Mode
 
@@ -359,10 +309,6 @@ The required `<StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>` se
 
 Changing the value (`Default`) of `<StaticWebAssetProjectMode>` or removing the property from the `.Client` project isn't supported.
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
-
 ## Prefix for Blazor WebAssembly assets
 
 *This section applies to Blazor Web Apps.*
@@ -371,7 +317,7 @@ Use the <xref:Microsoft.AspNetCore.Components.WebAssembly.Server.WebAssemblyComp
 
 ```csharp
 endpoints.MapRazorComponents<App>()
-    .AddInteractiveWebAssemblyRenderMode(options => 
+    .AddInteractiveWebAssemblyRenderMode(options =>
         options.PathPrefix = "{PATH PREFIX}");
 ```
 
@@ -381,15 +327,11 @@ In the following example, the path prefix is set to `/path-prefix`:
 
 ```csharp
 endpoints.MapRazorComponents<App>()
-    .AddInteractiveWebAssemblyRenderMode(options => 
+    .AddInteractiveWebAssemblyRenderMode(options =>
         options.PathPrefix = "/path-prefix");
 ```
 
-:::moniker-end
-
 ## Static web asset base path
-
-:::moniker range=">= aspnetcore-8.0"
 
 *This section applies to standalone Blazor WebAssembly apps.*
 
@@ -421,102 +363,6 @@ In published output, the path to the standalone Blazor WebAssembly app is `/Blaz
 
 In the preceding example, the `{TFM}` placeholder is the [Target Framework Moniker (TFM)](/dotnet/standard/frameworks).
 
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-*This section applies to standalone Blazor WebAssembly apps and hosted Blazor WebAssembly solutions.*
-
-Publishing the app places the app's static assets, including Blazor framework files (`_framework` folder assets), at the root path (`/`) in published output. The `<StaticWebAssetBasePath>` property specified in the project file (`.csproj`) sets the base path to a non-root path:
-
-```xml
-<PropertyGroup>
-  <StaticWebAssetBasePath>{PATH}</StaticWebAssetBasePath>
-</PropertyGroup>
-```
-
-In the preceding example, the `{PATH}` placeholder is the path.
-
-Without setting the `<StaticWebAssetBasePath>` property, the client app of a hosted solution or a standalone app is published at the following paths:
-
-* In the **:::no-loc text="Server":::** project of a hosted Blazor WebAssembly solution: `/BlazorHostedSample/Server/bin/Release/{TFM}/publish/wwwroot/`
-* In a standalone Blazor WebAssembly app: `/BlazorStandaloneSample/bin/Release/{TFM}/publish/wwwroot/`
-
-If the `<StaticWebAssetBasePath>` property in the **:::no-loc text="Client":::** project of a hosted Blazor WebAssembly app or in a standalone Blazor WebAssembly app sets the published static asset path to `app1`, the root path to the app in published output is `/app1`.
-
-In the **:::no-loc text="Client":::** app's project file (`.csproj`) or the standalone Blazor WebAssembly app's project file (`.csproj`):
-
-```xml
-<PropertyGroup>
-  <StaticWebAssetBasePath>app1</StaticWebAssetBasePath>
-</PropertyGroup>
-```
-
-In published output:
-
-* Path to the client app in the **:::no-loc text="Server":::** project of a hosted Blazor WebAssembly solution: `/BlazorHostedSample/Server/bin/Release/{TFM}/publish/wwwroot/app1/`
-* Path to a standalone Blazor WebAssembly app: `/BlazorStandaloneSample/bin/Release/{TFM}/publish/wwwroot/app1/`
-
-The `<StaticWebAssetBasePath>` property is most commonly used to control the paths to published static assets of multiple Blazor WebAssembly apps in a single hosted deployment. For more information, see <xref:blazor/host-and-deploy/webassembly/multiple-hosted-webassembly>. The property is also effective in standalone Blazor WebAssembly apps.
-
-In the preceding examples, the `{TFM}` placeholder is the [Target Framework Moniker (TFM)](/dotnet/standard/frameworks).
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-## File mappings and static file options
-
-*This section applies to server-side static files.*
-
-To create additional file mappings with a <xref:Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider> or configure other <xref:Microsoft.AspNetCore.Builder.StaticFileOptions>, use **one** of the following approaches. In the following examples, the `{EXTENSION}` placeholder is the file extension, and the `{CONTENT TYPE}` placeholder is the content type.
-
-* Configure options through [dependency injection (DI)](xref:blazor/fundamentals/dependency-injection) in the `Program` file using <xref:Microsoft.AspNetCore.Builder.StaticFileOptions>:
-
-  ```csharp
-  using Microsoft.AspNetCore.StaticFiles;
-
-  ...
-
-  var provider = new FileExtensionContentTypeProvider();
-  provider.Mappings["{EXTENSION}"] = "{CONTENT TYPE}";
-
-  builder.Services.Configure<StaticFileOptions>(options =>
-  {
-      options.ContentTypeProvider = provider;
-  });
-  ```
-
-  This approach configures the same file provider used to serve the Blazor script. Make sure that your custom configuration doesn't interfere with serving the Blazor script. For example, don't remove the mapping for JavaScript files by configuring the provider with `provider.Mappings.Remove(".js")`.
-
-* Use two calls to <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles%2A> in the `Program` file:
-  * Configure the custom file provider in the first call with <xref:Microsoft.AspNetCore.Builder.StaticFileOptions>.
-  * The second middleware serves the Blazor script, which uses the default static files configuration provided by the Blazor framework.
-
-  ```csharp
-  using Microsoft.AspNetCore.StaticFiles;
-
-  ...
-
-  var provider = new FileExtensionContentTypeProvider();
-  provider.Mappings["{EXTENSION}"] = "{CONTENT TYPE}";
-
-  app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider = provider });
-  app.UseStaticFiles();
-  ```
-
-* You can avoid interfering with serving `_framework/blazor.server.js` by using <xref:Microsoft.AspNetCore.Builder.MapWhenExtensions.MapWhen%2A> to execute a custom static file middleware:
-
-  ```csharp
-  app.MapWhen(ctx => !ctx.Request.Path
-      .StartsWithSegments("/_framework/blazor.server.js"),
-          subApp => subApp.UseStaticFiles(new StaticFileOptions() { ... }));
-  ```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
-
 ## Serve files from multiple locations
 
 *The guidance in this section only applies to Blazor Web Apps.*
@@ -524,7 +370,7 @@ To create additional file mappings with a <xref:Microsoft.AspNetCore.StaticFiles
 To serve files from multiple locations with a <xref:Microsoft.Extensions.FileProviders.CompositeFileProvider>:
 
 * Add the namespace for <xref:Microsoft.Extensions.FileProviders?displayProperty=fullName> to the top of the `Program` file of the server project.
-* In the server project's `Program` file ***before*** the call to <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles%2A>:
+* In the server project's `Program` file ***before*** the call to <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>:
   * Create a <xref:Microsoft.Extensions.FileProviders.PhysicalFileProvider> with the path to the static assets.
   * Create a <xref:Microsoft.Extensions.FileProviders.CompositeFileProvider> from the <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment.WebRootFileProvider> and the <xref:Microsoft.Extensions.FileProviders.PhysicalFileProvider>. Assign the composite file provider back to the app's <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment.WebRootFileProvider>.
 
@@ -538,7 +384,7 @@ Add the following `using` statement to the top of the server project's `Program`
 using Microsoft.Extensions.FileProviders;
 ```
 
-In the server project's `Program` file ***before*** the call to <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles%2A>, add the following code:
+In the server project's `Program` file ***before*** any calls to <xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*> and <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*>, add the following code:
 
 ```csharp
 var secondaryProvider = new PhysicalFileProvider(
@@ -560,21 +406,7 @@ In the preceding example:
 
 Run the app.
 
-:::moniker-end
+## Related content
 
-## Additional resources
-
-:::moniker range=">= aspnetcore-8.0"
-
-* <xref:blazor/host-and-deploy/app-base-path>
-* [Avoid file capture in a route parameter](xref:blazor/fundamentals/routing#avoid-file-capture-in-a-route-parameter)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-* <xref:blazor/host-and-deploy/app-base-path>
-* [Avoid file capture in a route parameter](xref:blazor/fundamentals/routing#avoid-file-capture-in-a-route-parameter)
-* <xref:blazor/host-and-deploy/webassembly/multiple-hosted-webassembly>
-
-:::moniker-end
+* [ASP.NET Core Blazor app base path](../host-and-deploy/app-base-path.md)
+* [Avoid file capture in a route parameter](routing.md#avoid-file-capture-in-a-route-parameter)

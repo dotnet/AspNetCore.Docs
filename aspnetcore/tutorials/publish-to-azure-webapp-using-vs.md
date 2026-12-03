@@ -1,26 +1,28 @@
 ---
 title: Publish an ASP.NET Core app to Azure with Visual Studio
-author: wadepickett
+ai-usage: ai-assisted
 description: Learn how to publish an ASP.NET Core app to Azure App Service using Visual Studio.
-monikerRange: '>= aspnetcore-7.0'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: devx-track-csharp, sfi-image-nochange
-ms.date: 02/03/2023
-uid: tutorials/publish-to-azure-webapp-using-vs
+ms.date: 12/01/2026
 ---
 # Publish an ASP.NET Core app to Azure with Visual Studio
 
 [!INCLUDE [Azure App Service Preview Notice](../includes/azure-apps-preview-notice.md)]
 
-To troubleshoot an App Service deployment issue, see <xref:test/troubleshoot-azure-iis>.
+This tutorial shows how to create a .NET 10 Razor Pages app with individual accounts and publish it with its database to Azure App Service using Visual Studio.
+
+To troubleshoot an App Service deployment issue, see [Troubleshoot ASP.NET Core on Azure App Service and IIS](../test/troubleshoot-azure-iis.md).
 
 ## Set up
 
 Open a [free Azure account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) if you don't have one.
 
+Install [Visual Studio 2026 or later](https://visualstudio.microsoft.com/downloads/) with the **ASP.NET and web development** and **Azure development** workloads, and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
 ## Create a web app
 
-Start Visual Studio 2022 and select **Create a new project**.
+Start Visual Studio and select **Create a new project**.
 
 ![Create a new project from the start window](publish-to-azure-webapp-using-vs/_static/start-window-create-new-project.png)
 
@@ -32,16 +34,18 @@ In the **Configure your new project** dialog, name your project, and then select
 
 In the **Additional information** dialog:
 
-* In the **Framework** input, select **.NET 7.0 (Standard Term Support)**.
+* In the **Framework** input, select **.NET 10.0 (Long Term Support)**.
 * In the **Authentication type** input, select **Individual Accounts**, and then select **Create**.
 
-![Additional information](publish-to-azure-webapp-using-vs/_static/additional-info.png)
+The following screenshot shows an earlier version of the dialog. Select **.NET 10.0**, even if the screenshot shows a different version.
+
+![Additional information in an earlier version of Visual Studio](publish-to-azure-webapp-using-vs/_static/additional-info.png)
 
 Visual Studio creates the solution.
 
 ## Run the app
 
-* Press F5 to run the project.
+Press <kbd>F5</kbd> to run the project.
 
 ![Web application open in Microsoft Edge on localhost](publish-to-azure-webapp-using-vs/_static/show.png)
 
@@ -49,10 +53,11 @@ Visual Studio creates the solution.
 
 * Select **Register** and register a new user. You can use a fictitious email address. When you submit, the page displays the following error:
 
-    *"A database operation failed while processing the request. Applying existing migrations may resolve this issue"*
+  *"A database operation failed while processing the request. Applying existing migrations may resolve this issue"*
+
 * Select **Apply Migrations** and, once the page updates, refresh the page.
 
-![A database operation failed while processing the request](publish-to-azure-webapp-using-vs/_static/mig.png)
+  ![A database operation failed while processing the request](publish-to-azure-webapp-using-vs/_static/mig.png)
 
 * A **Register confirmation** page is displayed. Select **Click here to confirm your account**.
 * A **Confirm email** page is displayed.
@@ -167,15 +172,15 @@ The app is opened in a browser. Register a new user and log in as the new user t
 
 * Edit the `Pages/Index.cshtml` Razor page and change its contents, then save the changes. For example, you can modify the paragraph to say "Hello ASP.NET Core!":
 
-    [!code-html[Index](publish-to-azure-webapp-using-vs/sample/index.cshtml?highlight=10&range=1-12)]
+  [!code-html[Index](publish-to-azure-webapp-using-vs/samples/index.cshtml?highlight=10&range=1-12)]
 
 * Select **Publish** from the **Publish Profile summary** page again.
 
-![Publish profile summary page](publish-to-azure-webapp-using-vs/_static/pp_publish.png)
+  ![Publish profile summary page](publish-to-azure-webapp-using-vs/_static/pp_publish.png)
 
 * After the app is published, refresh the page and verify that the changes you made are available on Azure.
 
-![Verify task is complete](publish-to-azure-webapp-using-vs/_static/final.png)
+  ![Verify task is complete](publish-to-azure-webapp-using-vs/_static/final.png)
 
 ### Clean up
 
@@ -183,18 +188,18 @@ When you have finished testing the app, go to the [Azure portal](https://portal.
 
 * Select **Resource groups**, then select the resource group you created.
 
-![Azure portal: Resource Groups in sidebar menu](publish-to-azure-webapp-using-vs/_static/portalrg.png)
+  ![Azure portal: Resource Groups in sidebar menu](publish-to-azure-webapp-using-vs/_static/portalrg.png)
 
 * In the **Resource group** page, select **Delete resource group**.
 
-![Azure portal: Resource Groups page](publish-to-azure-webapp-using-vs/_static/rdg.png)
+  ![Azure portal: Resource Groups page](publish-to-azure-webapp-using-vs/_static/rdg.png)
 
 * Enter the name of the resource group and select **Delete**. Your app and all other resources created in this tutorial are now deleted from Azure.
 
-## Additional resources
+## Related content
 
 * [Azure App Service](/azure/app-service/app-service-web-overview)
 * [Azure resource groups](/azure/azure-resource-manager/resource-group-overview#resource-groups)
 * [Azure SQL Database](/azure/sql-database/)
-* <xref:host-and-deploy/visual-studio-publish-profiles>
-* <xref:test/troubleshoot-azure-iis>
+* [Visual Studio publish profiles (.pubxml) for ASP.NET Core app deployment](../host-and-deploy/visual-studio-publish-profiles.md)
+* [Troubleshoot ASP.NET Core on Azure App Service and IIS](../test/troubleshoot-azure-iis.md)

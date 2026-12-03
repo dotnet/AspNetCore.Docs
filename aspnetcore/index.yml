@@ -9,8 +9,6 @@ metadata:
   description: Learn to use ASP.NET Core to create web apps and services that are fast, secure, cross-platform, and cloud-based. Browse tutorials, sample code, fundamentals, API reference and more.
   ms.service: aspnet-core
   ms.topic: hub-page
-  author: wadepickett
-  ms.author: wpickett
   ai-usage: ai-assisted
   ms.date: 07/28/2025
 
@@ -59,9 +57,9 @@ conceptualContent:
         - url: /training/modules/build-web-api-net-core/
           itemType: learn
           text: "Create a web API with ASP.NET Core Controllers"
-        - url: tutorials/web-api-help-pages-using-swagger.md
+        - url: fundamentals/openapi/overview.md
           itemType: tutorial
-          text: "Generate web API help pages with Swagger / OpenAPI"
+          text: "Generate OpenAPI documents"
     # Card
     - title: "Interactive client-side Blazor apps"
       summary: Develop with reusable UI components that can take advantage of WebAssembly for near-native performance
@@ -126,9 +124,6 @@ conceptualContent:
         - url: data/ef-rp/intro.md
           itemType: tutorial
           text: "Entity Framework Core with Razor Pages"
-        - url: data/ef-mvc/intro.md
-          itemType: tutorial
-          text: "Entity Framework Core with ASP.NET Core MVC"
         - url: tutorials/first-mvc-app/start-mvc.md
           itemType: tutorial
           text: "Get started with ASP.NET Core MVC (SQL Server Express and SQLite)"

@@ -1,10 +1,7 @@
 ---
 title: What's new in ASP.NET Core in .NET 9
-author: wadepickett
 description: Learn about the new features in ASP.NET Core in .NET 9.
-ms.author: wpickett
-ms.date: 11/19/2024
-uid: aspnetcore-9
+ms.date: 10/27/2026
 ---
 # What's new in ASP.NET Core in .NET 9
 
@@ -12,9 +9,9 @@ This article highlights the most significant changes in ASP.NET Core in .NET 9 w
 
 ## Static asset delivery optimization
 
-[`MapStaticAssets` routing endpoint conventions](xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets%2A) is a new feature that optimizes the delivery of static assets in ASP.NET Core apps.
+[`MapStaticAssets` routing endpoint conventions](xref:Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions.MapStaticAssets*) is a new feature that optimizes the delivery of static assets in ASP.NET Core apps.
 
-For information on static asset delivery for Blazor apps, see <xref:blazor/fundamentals/static-files?view=aspnetcore-9.0>.
+For information on static asset delivery for Blazor apps, see [ASP.NET Core Blazor static files](../blazor/fundamentals/static-files.md?view=aspnetcore-9.0&preserve-view=true).
 
 [!INCLUDE[](~/release-notes/aspnetcore-9/includes/web_asset_delivery.md)]
 
@@ -89,6 +86,8 @@ The following sections describe miscellaneous new features.
 [!INCLUDE[](~/release-notes/aspnetcore-9/includes/trust_dev_cert_linux.md)]
 
 [!INCLUDE[](~/release-notes/aspnetcore-9/includes/updated-versions.md)]
+
+[!INCLUDE[](~/release-notes/aspnetcore-9/includes/websockets-keep-alive-timeout.md)]
 
 ## Breaking changes
 

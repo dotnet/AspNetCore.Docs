@@ -1,17 +1,13 @@
 ---
 title: Get started with ASP.NET Core MVC
-author: wadepickett
 description: Learn how to get started with ASP.NET Core MVC.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/22/2026
-uid: tutorials/first-mvc-app/start-mvc
 ---
 # Get started with ASP.NET Core MVC
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 [!INCLUDE [consider RP](~/includes/razor.md)]
 
@@ -25,7 +21,7 @@ At the end of the series, you'll have an app that manages, validates, and displa
 > * Work with a database.
 > * Add search and validation.
 
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/tutorials/first-mvc-app/start-mvc/sample) ([how to download](xref:fundamentals/index#how-to-download-a-sample)).
+[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/tutorials/first-mvc-app/start-mvc/samples) ([how to download](../../fundamentals/index.md#how-to-download-a-sample)).
 
 ## Prerequisites
 
@@ -129,7 +125,7 @@ The following image shows the app:
 
   Visual Studio Code:
 
-  * Starts [Kestrel](xref:fundamentals/servers/kestrel)
+  * Starts [Kestrel](../../fundamentals/servers/kestrel.md)
   * Launches a browser.
   * Navigates to `https://localhost:<port#>`.
 
@@ -155,17 +151,3 @@ In the next tutorial in this series, you learn about MVC and start writing some 
 
 > [!div class="step-by-step"]
 > [Next: Add a controller](~/tutorials/first-mvc-app/adding-controller.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/tutorials/first-mvc-app/start-mvc/includes/start-mvc9.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/start-mvc/includes/start-mvc8.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/start-mvc/includes/start-mvc7.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/start-mvc/includes/start-mvc6.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/start-mvc/includes/start-mvc5.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/start-mvc/includes/start-mvc3.md)]

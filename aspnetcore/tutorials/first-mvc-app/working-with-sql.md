@@ -1,26 +1,22 @@
 ---
 title: Part 5, work with a database in an ASP.NET Core MVC app
 ai-usage: ai-assisted
-author: wadepickett
 description: Part 5 of tutorial series on ASP.NET Core MVC.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-ropc-nochange
-ms.date: 04/03/2026
-uid: tutorials/first-mvc-app/working-with-sql
+ms.date: 10/22/2026
 ---
 
 # Part 5, work with a database in an ASP.NET Core MVC app
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Introduction
 
 This part of the tutorial series focuses on working with a SQL database in your ASP.NET Core MVC application.
 
-You’ll learn how to:
+You'll learn how to:
 
 - Register and configure the Entity Framework Core database context for your ASP.NET Core MVC app.
 - Work with database connection strings for local development.
@@ -29,27 +25,27 @@ You’ll learn how to:
 
 ## Prerequisite
 
-This tutorial uses a database you set up in the previous step: <xref:tutorials/first-mvc-app/adding-model>.
+This tutorial uses a database you set up in the previous step: [Part 4, add a model to an ASP.NET Core MVC app](adding-model.md).
 
 ## Working with the database context
 
-The `MvcMovieContext` object handles the task of connecting to the database and mapping `Movie` objects to database records. The database context is registered with the [Dependency Injection](xref:fundamentals/dependency-injection) container in the `Program.cs` file:
+The `MvcMovieContext` object handles the task of connecting to the database and mapping `Movie` objects to database records. The database context is registered with the [Dependency Injection](../../fundamentals/dependency-injection.md) container in the `Program.cs` file:
 
 # [Visual Studio](#tab/visual-studio)
 
-[!code-csharp[](~/tutorials/first-mvc-app/start-mvc/sample/MvcMovie10/Program.cs?name=snippet_FirstSQLServer&highlight=2-3)]
+[!code-csharp[](~/tutorials/first-mvc-app/start-mvc/samples/MvcMovie10/Program.cs?name=snippet_FirstSQLServer&highlight=2-3)]
 
-The ASP.NET Core [Configuration](xref:fundamentals/configuration/index) system reads the `ConnectionString` key. For local development, it gets the connection string from the `appsettings.json` file:
+The ASP.NET Core [Configuration](../../fundamentals/configuration/index.md) system reads the `ConnectionString` key. For local development, it gets the connection string from the `appsettings.json` file:
 
-[!code-json[](~/tutorials/first-mvc-app/start-mvc/sample/MvcMovie10/appsettings.json?highlight=2&range=9-11)]
+[!code-json[](~/tutorials/first-mvc-app/start-mvc/samples/MvcMovie10/appsettings.json?highlight=2&range=9-11)]
 
 # [Visual Studio Code](#tab/visual-studio-code)
 
-[!code-csharp[](~/tutorials/first-mvc-app/start-mvc/sample/MvcMovie10/Program.cs?name=snippet_FirstSQLite&highlight=3-4)]
+[!code-csharp[](~/tutorials/first-mvc-app/start-mvc/samples/MvcMovie10/Program.cs?name=snippet_FirstSQLite&highlight=3-4)]
 
-The ASP.NET Core [Configuration](xref:fundamentals/configuration/index) system reads the `ConnectionString`. For local development, it gets the connection string from the `appsettings.json` file:
+The ASP.NET Core [Configuration](../../fundamentals/configuration/index.md) system reads the `ConnectionString`. For local development, it gets the connection string from the `appsettings.json` file:
 
-[!code-json[](~/tutorials/first-mvc-app/start-mvc/sample/MvcMovie10/appsettings_SQLite.json?highlight=2&range=9-11)]
+[!code-json[](~/tutorials/first-mvc-app/start-mvc/samples/MvcMovie10/appsettings_SQLite.json?highlight=2&range=9-11)]
 
 ---
 
@@ -87,7 +83,7 @@ Right-click on the `Movie` table **> View Data**
 
 # [Visual Studio Code](#tab/visual-studio-code)
 
-[!INCLUDE[](~/includes/rp/sqlite.md)]
+[!INCLUDE[](~/includes/RP/sqlite.md)]
 [!INCLUDE[](~/includes/RP-mvc-shared/sqlite-warn.md)]
 
 ---
@@ -97,7 +93,7 @@ Right-click on the `Movie` table **> View Data**
 
 Create a new class named `SeedData` in the *Models* folder. Replace the generated code with the following:
 
-[!code-csharp[](~/tutorials/first-mvc-app/start-mvc/sample/mvcmovie10/Models/SeedData.cs?name=snippet_FirstVersion)]
+[!code-csharp[](~/tutorials/first-mvc-app/start-mvc/samples/MvcMovie10/Models/SeedData.cs?name=snippet_FirstVersion)]
 
 If there are any movies in the database, the seed initializer returns and no movies are added.
 
@@ -116,7 +112,7 @@ if (context.Movie.Any())
 
 Replace the contents of `Program.cs` with the following code. The new code is highlighted.
 
-[!code-csharp[](~/tutorials/first-mvc-app/start-mvc/sample/MvcMovie10/Program.cs?name=snippet_SQLServerSeedData&highlight=4,14-20)]
+[!code-csharp[](~/tutorials/first-mvc-app/start-mvc/samples/MvcMovie10/Program.cs?name=snippet_SQLServerSeedData&highlight=4,14-20)]
 
 Test the app. Force the app to initialize, calling the code in the `Program.cs` file, so the seed method runs. To force initialization, close the command prompt window that Visual Studio opened, and restart by pressing Ctrl+F5.
 
@@ -124,7 +120,7 @@ Test the app. Force the app to initialize, calling the code in the `Program.cs` 
 
 Update `Program.cs` with the following highlighted code:
 
-[!code-csharp[](~/tutorials/first-mvc-app/start-mvc/sample/MvcMovie10/Program.cs?name=snippet_SQLiteSeedData&highlight=4,15-20)]
+[!code-csharp[](~/tutorials/first-mvc-app/start-mvc/samples/MvcMovie10/Program.cs?name=snippet_SQLiteSeedData&highlight=4,15-20)]
 
 Test the app. Stop it and restart it so the `SeedData.Initialize` method runs and seeds the database.
 
@@ -143,15 +139,3 @@ And a refresh of the `Movie` table shows the same data.
 > [!div class="step-by-step"]
 > [Previous: Adding a model](~/tutorials/first-mvc-app/adding-model.md)
 > [Next: Adding controller methods and views](~/tutorials/first-mvc-app/controller-methods-views.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/tutorials/first-mvc-app/working-with-sql/includes/working-with-sql9.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/working-with-sql/includes/working-with-sql8.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/working-with-sql/includes/working-with-sql7.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/working-with-sql/includes/working-with-sql6.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/working-with-sql/includes/working-with-sql3-5.md)]

@@ -1,15 +1,12 @@
 ---
 title: Publish ASP.NET Core Blazor Hybrid apps
-author: guardrex
 description: Learn about publishing ASP.NET Core Blazor Hybrid apps.
-monikerRange: '>= aspnetcore-6.0'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/hybrid/publish/index
 ---
 # Publish ASP.NET Core Blazor Hybrid apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to publish Blazor Hybrid apps.
 
@@ -27,4 +24,4 @@ Blazor Hybrid supports .NET MAUI, WPF, and Windows Forms. The publishing steps f
 
 ## Blazor-specific considerations
 
-Blazor Hybrid apps require a :::no-loc text="Web View"::: on the host platform. For more information, see [Keep the :::no-loc text="Web View"::: current in deployed Blazor Hybrid apps](xref:blazor/hybrid/security/security-considerations#keep-the-web-view-current-in-deployed-apps).
+Blazor Hybrid apps require a :::no-loc text="Web View"::: on the host platform. For more information, see [Keep the :::no-loc text="Web View"::: current in deployed Blazor Hybrid apps](../security/security-considerations.md#keep-the-web-view-current-in-deployed-apps).

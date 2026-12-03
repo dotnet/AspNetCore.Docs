@@ -1,9 +1,7 @@
 ---
-uid: fundamentals/servers/yarp/distributed-tracing
 title: YARP Distributed tracing
 description: YARP Distributed tracing
-author: tdykstra
-ms.author: tdykstra
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/15/2026
 ms.topic: concept-article
 content_well_notification: AI-contribution

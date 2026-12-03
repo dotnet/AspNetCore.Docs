@@ -1,16 +1,13 @@
 ---
 title: Use browser developer tools with ASP.NET Core Blazor Hybrid
-author: guardrex
 description: Learn how to use browser developer tools with ASP.NET Core Blazor Hybrid apps.
-monikerRange: '>= aspnetcore-6.0'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/hybrid/developer-tools
 zone_pivot_groups: blazor-hybrid-operating-systems
 ---
 # Use browser developer tools with ASP.NET Core Blazor Hybrid
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 <!-- This topic drops loc for "Mac Catalyst" -->
 
@@ -22,14 +19,14 @@ Ensure the Blazor Hybrid project is configured to support browser developer tool
 
 If the project isn't already configured for browser developer tools, add support by:
 
-1. Locating where the call to <xref:Microsoft.Extensions.DependencyInjection.BlazorWebViewServiceCollectionExtensions.AddMauiBlazorWebView%2A> is made, likely within the app's `MauiProgram.cs` file.
+1. Locating where the call to <xref:Microsoft.Extensions.DependencyInjection.BlazorWebViewServiceCollectionExtensions.AddMauiBlazorWebView*> is made, likely within the app's `MauiProgram.cs` file.
 1. At the top of the `MauiProgram.cs` file, confirm the presence of a `using` statement for <xref:Microsoft.Extensions.Logging?displayProperty=fullName>. If the `using` statement isn't present, add it to the top of the file:
 
    ```csharp
    using Microsoft.Extensions.Logging;
    ```
 
-1. After the call to <xref:Microsoft.Extensions.DependencyInjection.BlazorWebViewServiceCollectionExtensions.AddMauiBlazorWebView%2A>, add the following code:
+1. After the call to <xref:Microsoft.Extensions.DependencyInjection.BlazorWebViewServiceCollectionExtensions.AddMauiBlazorWebView*>, add the following code:
 
    ```csharp
    #if DEBUG
@@ -89,34 +86,6 @@ To use Safari developer tools with an iOS app:
 
 <!-- On macOS, XML files use 4-space indents. Also, the PU uses 4-space indents in the .NET MAUI template file. -->
 
-:::moniker range="< aspnetcore-8.0"
-
-Add the `com.apple.security.get-task-allow` key, of type `Boolean`, to the [entitlements file](/dotnet/maui/ios/entitlements) of the app for its debug build.
-
-To add an entitlements file with the `com.apple.security.get-task-allow` key, add the following XML file named `Entitlements.Debug.plist` to the `Platforms/MacCatalyst` folder of the project.
-
-`Platforms/MacCatalyst/Entitlements.Debug.plist`:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>com.apple.security.get-task-allow</key>
-    <true/>
-</dict>
-</plist>
-```
-
-To consume the entitlements file for debug builds on :::no-loc text="Mac Catalyst":::, add the following `<PropertyGroup>` node to the app's project file as a child of the `<Project>` node:
-
-```xml
-<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst' and '$(Configuration)' == 'Debug'">
-    <CodeSignEntitlements>Platforms/MacCatalyst/Entitlements.Debug.plist</CodeSignEntitlements>
-</PropertyGroup>
-```
-
-:::moniker-end
 
 To use Safari developer tools with a macOS app:
 
@@ -131,7 +100,7 @@ To use Safari developer tools with a macOS app:
 
 :::zone-end
 
-## Additional resources
+## Related content
 
 * [Chrome DevTools](https://developer.chrome.com/docs/devtools/)
 * [Microsoft Edge Developer Tools overview](/microsoft-edge/devtools-guide-chromium/)

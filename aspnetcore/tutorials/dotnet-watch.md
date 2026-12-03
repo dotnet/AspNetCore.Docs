@@ -1,10 +1,9 @@
 ---
 title: Develop ASP.NET Core apps using a file watcher
-author: tdykstra
+ai-usage: ai-assisted
 description: This tutorial demonstrates how to install and use the .NET CLI's file watcher (dotnet watch) tool in an ASP.NET Core app.
-ms.author: tdykstra
-ms.date: 05/31/2018
-uid: tutorials/dotnet-watch
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 09/23/2026
 ---
 # Develop ASP.NET Core apps using a file watcher
 
@@ -14,7 +13,7 @@ By [Rick Anderson](https://twitter.com/RickAndMSFT) and [Victor Hurdugaci](https
 
 This tutorial uses an existing web API with two endpoints: one that returns a sum and one that returns a product. The product method has a bug, which is fixed in this tutorial.
 
-Download the [sample app](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/tutorials/dotnet-watch/sample). It consists of two projects: *WebApp* (an ASP.NET Core web API) and *WebAppTests* (unit tests for the web API).
+Download the [sample app](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/tutorials/dotnet-watch/samples). It consists of two projects: *WebApp* (an ASP.NET Core web API) and *WebAppTests* (unit tests for the web API).
 
 In a command shell, navigate to the *WebApp* folder. Run the following command:
 
@@ -30,7 +29,7 @@ The console output shows messages similar to the following (indicating that the 
 ```console
 $ dotnet run
 Hosting environment: Development
-Content root path: C:/Docs/aspnetcore/tutorials/dotnet-watch/sample/WebApp
+Content root path: C:/Docs/aspnetcore/tutorials/dotnet-watch/samples/WebApp
 Now listening on: http://localhost:5000
 Application started. Press Ctrl+C to shut down.
 ```
@@ -39,27 +38,6 @@ In a web browser, navigate to `http://localhost:<port number>/api/math/sum?a=4&b
 
 Navigate to the product API (`http://localhost:<port number>/api/math/product?a=4&b=5`). It returns `9`, not `20` as you'd expect. That problem is fixed later in the tutorial.
 
-:::moniker range="<= aspnetcore-2.0"
-
-## Add `dotnet watch` to a project
-
-The `dotnet watch` file watcher tool is included with version 2.1.300 of the .NET SDK. The following steps are required when using an earlier version of the .NET SDK.
-
-1. Add a `Microsoft.DotNet.Watcher.Tools` package reference to the `.csproj` file:
-
-    ```xml
-    <ItemGroup>
-        <DotNetCliToolReference Include="Microsoft.DotNet.Watcher.Tools" Version="2.0.0" />
-    </ItemGroup>
-    ```
-
-1. Install the `Microsoft.DotNet.Watcher.Tools` package by running the following command:
-
-    ```dotnetcli
-    dotnet restore
-    ```
-
-:::moniker-end
 
 ## Run .NET CLI commands using `dotnet watch`
 
@@ -74,7 +52,6 @@ Any [.NET CLI command](/dotnet/core/tools#cli-commands) can be run with `dotnet 
 
 Run `dotnet watch run` in the *WebApp* folder. The console output indicates `watch` has started.
 
-:::moniker range=">= aspnetcore-5.0"
 Running `dotnet watch run` on a web app launches a browser that navigates to the app's URL once ready. `dotnet watch` does this by reading the app's console output and waiting for the ready message displayed by <xref:Microsoft.AspNetCore.WebHost>.
 
 `dotnet watch` refreshes the browser when it detects changes to watched files. To do this, the watch command injects a middleware to the app that modifies HTML responses created by the app. The middleware adds a JavaScript script block to the page that allows `dotnet watch` to instruct the browser to refresh. Currently, changes to all watched files, including static content such as `.html` and `.css` files cause the app to be rebuilt.
@@ -86,7 +63,6 @@ Running `dotnet watch run` on a web app launches a browser that navigates to the
 
 For more information on configuration, see [dotnet-watch configuration](#dotnet-watch-configuration) in this document.
 
-:::moniker-end
 
 > [!NOTE]
 > You can use `dotnet watch --project <PROJECT>` to specify a project to watch. For example, running `dotnet watch --project WebApp run` from the root of the sample app will also run and watch the *WebApp* project.
@@ -227,3 +203,29 @@ Visual Studio 17.2 or later includes the .NET SDK 6.0.300 or later. With the .NE
 
 * Configure the `DOTNET_WATCH_SUPPRESS_EMOJIS=1` environment variable to suppress emitting these values.
 * Switch to a different terminal, such as https://github.com/microsoft/terminal, that  supports rendering non-ASCII characters.
+
+
+## File watcher limits in Linux
+
+When running `dotnet watch` on Linux or in Docker containers, you may encounter an error indicating that the configured user limit on the number of inotify instances has been reached:
+
+`The configured user limit (128) on the number of inotify instances has been reached, or the per-process limit on the number of open file descriptors has been reached.`
+
+If the inotify instance limit is exhausted, increase `fs.inotify.max_user_instances`. If the process has reached its open-file-descriptor limit, increase that limit instead. The separate `fs.inotify.max_user_watches` setting applies when the inotify watch limit is exhausted.
+
+To temporarily increase these limits, run the following commands:
+
+```console
+sudo sysctl fs.inotify.max_user_instances=524288
+sudo sysctl fs.inotify.max_user_watches=524288
+```
+
+To make this change permanent, add the following lines to the `/etc/sysctl.conf` file:
+
+```ini
+fs.inotify.max_user_instances=524288
+fs.inotify.max_user_watches=524288
+```
+
+> [!NOTE]
+> For Docker containers, these limits are inherited from the host operating system. You must configure the `sysctl` settings on the host machine, rather than inside the container.

@@ -1,16 +1,12 @@
 ---
 title: Customize OpenAPI documents
 ai-usage: ai-assisted
-author: wadepickett
 description: Learn how to customize OpenAPI documents in an ASP.NET Core app
-ms.author: wpickett
-monikerRange: '>= aspnetcore-9.0'
-ms.date: 08/19/2026
-uid: fundamentals/openapi/customize-openapi
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/23/2026
 ---
 # Customize OpenAPI documents
 
-:::moniker range=">= aspnetcore-10.0"
 
 <a name="transformers"></a>
 
@@ -28,7 +24,7 @@ Transformers fall into three categories:
 * Operation transformers apply to each individual operation. Each individual operation is a combination of path and HTTP method. These can be used to modify parameters or responses on endpoints.
 * Schema transformers apply to each schema in the document. These can be used to modify the schema of request or response bodies, or any nested schemas.
 
-Transformers can be registered onto the document by calling the <xref:Microsoft.AspNetCore.OpenApi.OpenApiOptions.AddDocumentTransformer%2A> method on the <xref:Microsoft.AspNetCore.OpenApi.OpenApiOptions> object. The following snippet shows different ways to register transformers onto the document:
+Transformers can be registered onto the document by calling the <xref:Microsoft.AspNetCore.OpenApi.OpenApiOptions.AddDocumentTransformer*> method on the <xref:Microsoft.AspNetCore.OpenApi.OpenApiOptions> object. The following snippet shows different ways to register transformers onto the document:
 
 * Register a document transformer using a delegate.
 * Register a document transformer using an instance of <xref:Microsoft.AspNetCore.OpenApi.IOpenApiDocumentTransformer>.
@@ -102,9 +98,18 @@ For example, the following operation transformer adds `500` as a response status
 
 [!code-csharp[](~/fundamentals/openapi/samples/10.x/WebMinOpenApi/Program.cs?name=snippet_operationtransformer1)]
  
-Operation transformers can also be added to specific endpoint with the <xref:Microsoft.AspNetCore.Builder.OpenApiEndpointConventionBuilderExtensions.AddOpenApiOperationTransformer%2A> API, instead of all endpoints in a document. This can be useful to change specific OpenAPI data for a specific endpoint, like adding a security scheme, response description or other OpenAPI operation properties. The following example demonstrates adding an operation transformer to a deprecated endpoint specifically, which marks the endpoint as deprecated in the OpenAPI document.
+Operation transformers can also be added to specific endpoint with the <xref:Microsoft.AspNetCore.Builder.OpenApiEndpointConventionBuilderExtensions.AddOpenApiOperationTransformer*> API, instead of all endpoints in a document. This can be useful to change specific OpenAPI data for a specific endpoint, like adding a security scheme, response description or other OpenAPI operation properties. The following example demonstrates adding an operation transformer to a deprecated endpoint specifically, which marks the endpoint as deprecated in the OpenAPI document.
 
 [!code-csharp[](~/fundamentals/openapi/samples/10.x/WebMinOpenApi/Program.cs?name=snippet_operationtransformer2)]
+
+
+:::moniker range=">= aspnetcore-11.0"
+
+> [!NOTE]
+> A transformer isn't needed just to mark an API deprecated. Applying <xref:System.ObsoleteAttribute> to an endpoint, a response type, or a property sets `deprecated: true` on the corresponding operation, component schema, or schema property. Applying `[Obsolete]` to an endpoint handler does not propagate to its response schema unless the response type itself is also marked obsolete. Use an operation transformer when the OpenAPI value must differ from what `[Obsolete]` produces. For more information, see [Mark APIs as deprecated](include-metadata.md#mark-apis-as-deprecated).
+
+:::moniker-end
+
 
 ### Conditionally applying security requirements
 
@@ -151,6 +156,31 @@ internal sealed class AuthOperationTransformer : IOpenApiOperationTransformer
 ```
 
 Use this approach instead of document transformers when conditional logic based on endpoint metadata is required. This transformer adds security *requirements* per operation and assumes the security *scheme* is already registered at the document level. For an example of registering the Bearer security scheme, see the `BearerSecuritySchemeTransformer` in the [Use document transformers](#use-document-transformers) section.
+
+### Modify interface-typed properties
+
+Many OpenAPI.NET objects supplied to transformers are exposed through interfaces that have get-only properties, such as <xref:Microsoft.OpenApi.IOpenApiParameter> or <xref:Microsoft.OpenApi.IOpenApiSchema>. To mutate these properties, pattern match or cast the interface to its concrete implementation type, such as <xref:Microsoft.OpenApi.OpenApiParameter>, which exposes property setters:
+
+```csharp
+// using Microsoft.OpenApi;
+// using System.Text.Json.Nodes;
+
+builder.Services.AddOpenApi(options =>
+{
+    options.AddOperationTransformer((operation, context, cancellationToken) =>
+    {
+        foreach (var parameter in operation.Parameters ?? [])
+        {
+            if (parameter.Name == "sort" && parameter is OpenApiParameter concreteParam)
+            {
+                concreteParam.Example = JsonValue.Create("asc");
+            }
+        }
+
+        return Task.CompletedTask;
+    });
+});
+```
 
 ## Use schema transformers
 
@@ -201,11 +231,27 @@ The details of this processing are complicated and might change in future versio
 Typically the name of the schema in `components.schemas` is the name of the class/record/struct type,
 but in some circumstances a different name must be used.
 
+
+:::moniker range=">= aspnetcore-11.0"
+
+Schemas for standalone arrays remain inline by default. When an array type is used as a type argument in an enclosing generic type, a component key in an OpenAPI document must match `^[a-zA-Z0-9._-]+$`, so the C# array syntax can't be used directly. The reference ID segment for an array argument is composed as `ArrayOf` followed by the reference ID of the element type, applied recursively:
+
+C# type | Reference ID segment
+--- | ---
+`string[]` | `ArrayOfstring`
+`Todo[]` | `ArrayOfTodo`
+`string[][]` | `ArrayOfArrayOfstring`
+
+For example, generic result types apply this composition to produce schema reference IDs such as `OkOfArrayOfTodo` for `Ok<Todo[]>`.
+
+:::moniker-end
+
+
 ASP.NET Core lets you customize which schemas are replaced with a `$ref` to a schema in `components.schemas`
 using the <xref:Microsoft.AspNetCore.OpenApi.OpenApiOptions.CreateSchemaReferenceId> property of <xref:Microsoft.AspNetCore.OpenApi.OpenApiOptions>.
 This property is a delegate that takes a <xref:System.Text.Json.Serialization.Metadata.JsonTypeInfo> object and returns the name of the schema
 in `components.schemas` that should be used for that type.
-The framework provides a default implementation of this delegate, <xref:Microsoft.AspNetCore.OpenApi.OpenApiOptions.CreateDefaultSchemaReferenceId%2A>
+The framework provides a default implementation of this delegate, <xref:Microsoft.AspNetCore.OpenApi.OpenApiOptions.CreateDefaultSchemaReferenceId*>
 that uses the name of the type, but you can replace it with your own implementation.
 
 As a simple example of this customization, you might choose to always inline enum schemas.
@@ -225,11 +271,9 @@ builder.Services.AddOpenApi(options =>
 > [!NOTE]
 > Starting with .NET 10, relative JSON schema references (`$ref`) within the root schema document are resolved correctly during OpenAPI document generation.
 
-## Additional resources
+## Related content
 
-* <xref:fundamentals/openapi/using-openapi-documents>
+* [Microsoft.OpenApi upgraded to 3.x (ASP.NET Core 11.0 breaking change announcement)](../../breaking-changes/11/microsoft-openapi-3x.md)
+* [OpenAPI 3.x upgrade migration guidance](../../migration/100-to-110.md#microsoftopenapi-upgraded-to-3x)
+* [Use the generated OpenAPI documents](using-openapi-documents.md)
 * [OpenAPI specification](https://spec.openapis.org/oas/v3.0.3)
-
-:::moniker-end
-
-[!INCLUDE[](~/fundamentals/openapi/includes/customize-openapi9.md)]

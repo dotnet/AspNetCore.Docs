@@ -1,25 +1,22 @@
 ---
 title: ASP.NET Core Razor component generic type support
-author: guardrex
 description: Learn about generic type support in ASP.NET Core Razor components.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/components/generic-type-support
 ---
 # ASP.NET Core Razor component generic type support
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes generic type support in Razor components.
 
 If you're new to generic types, see [Generic classes and methods (C# Guide)](/dotnet/csharp/fundamentals/types/generics) for general guidance on the use of generics before reading this article.
 
-The example code in this article is only available for the latest .NET release in the [Blazor sample apps](xref:blazor/fundamentals/index#sample-apps).
+The example code in this article is only available for the latest .NET release in the [Blazor sample apps](../fundamentals/index.md#sample-apps).
 
 ## Generic type parameter support
 
-The [`@typeparam`](xref:mvc/views/razor#typeparam) directive declares a [generic type parameter](/dotnet/csharp/programming-guide/generics/generic-type-parameters) for the generated component class:
+The [`@typeparam`](../../mvc/views/razor.md#typeparam) directive declares a [generic type parameter](/dotnet/csharp/programming-guide/generics/generic-type-parameters) for the generated component class:
 
 ```razor
 @typeparam TItem
@@ -31,23 +28,16 @@ C# syntax with [`where`](/dotnet/csharp/language-reference/keywords/where-generi
 @typeparam TEntity where TEntity : IEntity
 ```
 
-A <xref:Microsoft.AspNetCore.Components.RenderFragment> generic type is supported, but components aren't supported as the generic type. To render components by type, consider using a <xref:Microsoft.AspNetCore.Components.DynamicComponent>. For more information, see <xref:blazor/components/dynamiccomponent>.
+A <xref:Microsoft.AspNetCore.Components.RenderFragment> generic type is supported, but components aren't supported as the generic type. To render components by type, consider using a <xref:Microsoft.AspNetCore.Components.DynamicComponent>. For more information, see [Dynamically-rendered ASP.NET Core Razor components](dynamiccomponent.md).
 
 In the following example, the `ListItems1` component is generically typed as `TExample`, which represents the type of the `ExampleList` collection.
 
 `ListItems1.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ListItems1.razor":::
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/ListItems1.razor":::
-
-:::moniker-end
 
 The following component renders two `ListItems1` components:
 
@@ -56,21 +46,13 @@ The following component renders two `ListItems1` components:
 
 `Generics1.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Generics1.razor":::
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Generics1.razor":::
+For more information, see [Razor syntax reference for ASP.NET Core](../../mvc/views/razor.md#typeparam). For an example of generic typing with templated components, see [ASP.NET Core Blazor templated components](templated-components.md).
 
-:::moniker-end
-
-For more information, see <xref:mvc/views/razor#typeparam>. For an example of generic typing with templated components, see <xref:blazor/components/templated-components>.
-
-:::moniker range=">= aspnetcore-6.0"
 
 ## Cascaded generic type support
 
@@ -79,7 +61,7 @@ An ancestor component can cascade a type parameter by name to descendants using 
 By adding `@attribute [CascadingTypeParameter(...)]` to a component, the specified generic type argument is automatically used by descendants that:
 
 * Are nested as child content for the component in the same `.razor` document.
-* Also declare a [`@typeparam`](xref:mvc/views/razor#typeparam) with the exact same name.
+* Also declare a [`@typeparam`](../../mvc/views/razor.md#typeparam) with the exact same name.
 * Don't have another value explicitly supplied or implicitly inferred for the type parameter. If another value is supplied or inferred, it takes precedence over the cascaded generic type.
 
 When receiving a cascaded type parameter, components obtain the parameter value from the closest ancestor that has a [`[CascadingTypeParameter]` attribute](xref:Microsoft.AspNetCore.Components.CascadingTypeParameterAttribute) with a matching name. Cascaded generic type parameters are overridden within a particular subtree.
@@ -95,21 +77,12 @@ The following subsections provide examples of the preceding approaches using the
 
 `ListDisplay1.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ListDisplay1.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/ListDisplay1.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 ### Explicit generic types based on ancestor components
 
@@ -122,99 +95,54 @@ The following `ListItems2` component receives data and cascades a generic type p
 
 `ListItems2.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ListItems2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/ListItems2.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 The following parent component sets the child content (<xref:Microsoft.AspNetCore.Components.RenderFragment>) of two `ListItems2` components specifying the `ListItems2` types (`TExample`), which are cascaded to child components. `ListDisplay1` components are rendered with the list item data shown in the example. String data is used with the first `ListItems2` component, and integer data is used with the second `ListItems2` component.
 
 `Generics2.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Generics2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Generics2.razor":::
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
-
-Specifying the type explicitly also allows the use of [cascading values and parameters](xref:blazor/components/cascading-values-and-parameters) to provide data to child components, as the following demonstration shows.
+Specifying the type explicitly also allows the use of [cascading values and parameters](cascading-values-and-parameters.md) to provide data to child components, as the following demonstration shows.
 
 `ListDisplay2.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ListDisplay2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/ListDisplay2.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 `ListItems3.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ListItems3.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/ListItems3.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 When cascading the data in the following example, the type must be provided to the component.
 
 `Generics3.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Generics3.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Generics3.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 When multiple generic types are cascaded, values for all generic types in the set must be passed. In the following example, `TItem`, `TValue`, and `TEdit` are `GridColumn` generic types, but the parent component that places `GridColumn` doesn't specify the `TItem` type:
 
@@ -237,56 +165,28 @@ The demonstration in this section cascades a type inferred for `TExample`.
 
 `ListItems4.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ListItems4.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/ListItems4.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 The following component with inferred cascaded types provides different data for display.
 
 `Generics4.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Generics4.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Generics4.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 The following component with inferred cascaded types provides the same data for display. The following example directly assigns the data to the components.
 
 `Generics5.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Generics5.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-9.0"
-
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/Generics5.razor":::
-
-:::moniker-end

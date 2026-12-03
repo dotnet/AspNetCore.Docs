@@ -1,11 +1,9 @@
 ---
 title: Generate tokens with dotnet user-jwts
-author: tdykstra
+ai-usage: ai-assisted
 description: Learn how to generate and manage JSON Web Tokens in development with the dotnet user-jwts command.
 monikerRange: '>= aspnetcore-7.0'
-ms.author: tdykstra
-ms.date: 05/11/2026
-uid: security/authentication/jwt
+ms.date: 10/13/2026
 
 # customer intent: As an ASP.NET developer, I want to use the dotnet user-jwts command, so I can generate and manage JSON Web Tokens in development.
 ---
@@ -85,6 +83,27 @@ Usage: `dotnet user-jwts create [options]`
 | `-o \| --output`  | The format to use for displaying output from the command: `default`, `token`, or `json`. |
 | `-h \| --help`    | Show help information for the command. |
 
+:::moniker range=">= aspnetcore-11.0"
+
+## Use with file-based apps
+
+`dotnet user-jwts` works with file-based apps through the `--file` option. Point `--file` at the app's C# file (`.cs`).
+
+In the following example, the app is a file named `app.cs` without a project file, and the command is executed in a command shell from the app's root directory:
+
+```dotnetcli
+dotnet user-jwts create --file app.cs
+```
+
+The `--file` option applies to every `user-jwts` command (`create`, `clear`, `key`, `list`, `print`, and `remove`), the same way the `--project` option does. When neither `--file` nor `--project` is specified, the tool searches the current directory for an MSBuild project.
+
+Rules:
+
+* The path passed to `--file` must be a C# file with the `.cs` file extension.
+* The `--file` and `--project` options can't be used together.
+
+:::moniker-end
+
 ## Examples
 
 Run the following commands to create an empty web project and add the [Microsoft.AspNetCore.Authentication.JwtBearer](https://www.nuget.org/packages/Microsoft.AspNetCore.Authentication.JwtBearer) NuGet package:
@@ -101,11 +120,11 @@ Replace the contents of the _Program.cs_ file with the following code:
 
 In the preceding code, a GET request to the `/secret` endpoint returns a `401 Unauthorized` error. A production app might get the JWT from a [Security token service](/entra/identity-platform/security-tokens), perhaps in response to signing in with credentials. When you use the API during local development, the `dotnet user-jwts` command line tool can be used to create and manage app-specific local JWTs.
 
-The `user-jwts` tool is similar in concept to the [user-secrets](xref:security/app-secrets) tool. It can be used to manage values for the app that are valid only for the developer on the local machine. In fact, the `user-jwts` tool utilizes the `user-secrets` infrastructure to manage the key that the JWTs are signed with. This approach ensures the key is stored safely in the user profile.
+The `user-jwts` tool is similar in concept to the [user-secrets](../app-secrets.md) tool. It can be used to manage values for the app that are valid only for the developer on the local machine. In fact, the `user-jwts` tool utilizes the `user-secrets` infrastructure to store the symmetric signing secret (there's no public key) under `Authentication:Schemes:Bearer:SigningKeys`. In the Development environment, the default host configuration makes user secrets available to `AddJwtBearer()` for signature validation. This approach ensures the key is stored safely in the user profile.
 
 The `user-jwts` tool hides implementation details, such as where and how the values are stored. The tool can be used without knowing the implementation details.
 
-The values are stored in a JSON file in the local machine's user profile folder:
+The issued-token records (not the signing key) are stored in a JSON file in the local machine's user profile folder:
 
 - **Windows**: _%APPDATA%\Microsoft\UserSecrets\<secrets_GUID>\user-jwts.json_
 

@@ -1,26 +1,24 @@
 ---
 title: Publish an ASP.NET Core app to Azure with Visual Studio Code
-author: wadepickett
+ai-usage: ai-assisted
 description: Learn how to publish an ASP.NET Core app to Azure App Service using Visual Studio Code
-monikerRange: '>= aspnetcore-6.0'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: devx-track-csharp, vscode-azure-extension-update-completed
-ms.date: 08/23/2022
-uid: tutorials/publish-to-azure-webapp-using-vscode
+ms.date: 12/01/2026
 ---
 
 # Publish an ASP.NET Core app to Azure with Visual Studio Code
 
-With this tutorial, you'll learn how to create an ASP.Net Core MVC Application and deploy it within Visual Studio Code. The tutorial assumes familiarity with VS Code. For more information, see [Getting started with VS Code](https://code.visualstudio.com/docs). This tutorial will work on Windows, macOS, or Linux environments. Be sure to use the correct path separating characters (`\` vs `/`) for your environment.
+This tutorial shows how to create a .NET 10 ASP.NET Core MVC app and deploy it to Azure App Service from Visual Studio Code on Windows, macOS, or Linux. The tutorial assumes familiarity with VS Code. For more information, see [Getting started with VS Code](https://code.visualstudio.com/docs). Use the correct path separator (`\` or `/`) for your environment.
 
 [!INCLUDE [Azure App Service Preview Notice](../includes/azure-apps-preview-notice.md)]
 
-To troubleshoot an App Service deployment issue, see <xref:test/troubleshoot-azure-iis>.
+To troubleshoot an App Service deployment issue, see [Troubleshoot ASP.NET Core on Azure App Service and IIS](../test/troubleshoot-azure-iis.md).
 
 ## Prerequisites
 
 * An Azure subscription. Get a [free Azure account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) if you don't have one.
-* [.NET SDK](https://dotnet.microsoft.com/download) (latest stable release).
+* [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 * [Visual Studio Code](https://code.visualstudio.com/Download).
   * [C# Extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp).
   * [Azure App Service Extension](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-azureappservice). Use the extension to sign into Azure before proceeding.
@@ -32,14 +30,14 @@ To troubleshoot an App Service deployment issue, see <xref:test/troubleshoot-azu
 1. Run the following commands:
 
     ```dotnetcli
-    dotnet new mvc -o MyMVCapp
+    dotnet new mvc -f net10.0 -o MyMVCapp
     code -r MyMVCapp
     ```
 
     For the preceding commands:  
 
-    * `dotnet new mvc -o MyMVCapp` 
-      * Creates a new ASP.NET Core MVC project in the *MyMVCapp* folder.
+    * `dotnet new mvc -f net10.0 -o MyMVCapp`
+      * Creates a new ASP.NET Core MVC project targeting .NET 10 in the `MyMVCapp` folder.
     * `code -r MyMVCapp`
       * Loads the `MyMVCapp.csproj` project file in Visual Studio Code.
       * Visual Studio Code updates the integrated terminal to the project directory.
@@ -82,7 +80,7 @@ Before deploying the app to Azure, make sure it is running properly on your loca
 
     The preceding command:
 
-    * Starts [Kestrel](xref:fundamentals/servers/kestrel), ASP.NET Core's built-in web server.
+    * Starts [Kestrel](../fundamentals/servers/kestrel.md), ASP.NET Core's built-in web server.
     * Displays a URL to test the web app such as `http://localhost:<port>`, where `<port>` is the random port number set in `Properties\launchSettings.json` at project creation.
   
     The output shows messages similar to the following, indicating that the app is running and awaiting requests:
@@ -129,7 +127,7 @@ If you don't have an existing Azure Web App resource to publish to, you must cre
 1. Right-click **App Services** and select **Create New Web App...**. 
 1. Follow the prompts:
     1. Enter a unique name for the web app.
-    1. Select the most recent stable .NET runtime (such as `.NET 6 (LTS)`). Do not select the ASP.NET runtime, which is for .NET Framework apps.
+    1. Select the **.NET 10 (LTS)** runtime to match the project's `net10.0` target framework. Don't select the ASP.NET runtime, which is for .NET Framework apps.
     1. Select your pricing tier. Free (F1) is acceptable for this tutorial.  
 
 ### Publish to Azure
@@ -153,7 +151,7 @@ If you don't have an existing Azure Web App resource to publish to, you must cre
 
 * [Create your first Azure DevOps pipeline](/azure/devops/pipelines/create-first-pipeline)
 
-## Additional resources
+## Related content
 
 * [Azure App Service](/azure/app-service/app-service-web-overview)
 * [Azure resource groups](/azure/azure-resource-manager/resource-group-overview#resource-groups)

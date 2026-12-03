@@ -1,22 +1,15 @@
 ---
 title: Get started with ASP.NET Core SignalR
 ai-usage: ai-assisted
-author: wadepickett
 description: In this tutorial, you create a chat app that uses ASP.NET Core SignalR.
-<!-- ms.author: bradyg -->
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 03/20/2026
-uid: tutorials/signalr
 
 # Customer intent: As a developer, I want to get a quick proof-of-concept app running, so I can get a practical introduction to ASP.NET Core SignalR.
 ---
 
 # Tutorial: Get started with ASP.NET Core SignalR
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
-
-:::moniker range=">= aspnetcore-10.0"
 
 This tutorial teaches the basics of building a real-time app using SignalR. You learn how to:
 
@@ -221,18 +214,7 @@ For information on deploying to Azure, see [Quickstart: Deploy an ASP.NET web ap
 
 ## Next steps
 
-* [Use hubs](xref:signalr/hubs)
-* [Strongly typed hubs](xref:signalr/hubs#use-strongly-typed-hubs)
-* [Authentication and authorization in ASP.NET Core SignalR](xref:signalr/authn-and-authz)
-* [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/signalr/javascript-client/samples) ([how to download](xref:fundamentals/index#how-to-download-a-sample))
-
-:::moniker-end
-
-[!INCLUDE[](~/tutorials/signalr/includes/signalr8-9.md)]
-
-[!INCLUDE[](~/tutorials/signalr/includes/signalr7.md)]
-
-[!INCLUDE[](~/tutorials/signalr/includes/signalr6.md)]
-
-[!INCLUDE[](~/tutorials/signalr/includes/signalr3-5.md)]
-
+* [Use hubs](../signalr/hubs.md)
+* [Strongly typed hubs](../signalr/hubs.md#use-strongly-typed-hubs)
+* [Authentication and authorization in ASP.NET Core SignalR](../signalr/authn-and-authz.md)
+* [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/signalr/javascript-client/samples) ([how to download](../fundamentals/index.md#how-to-download-a-sample))

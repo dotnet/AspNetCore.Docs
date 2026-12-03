@@ -1,11 +1,9 @@
 ---
 title: ASP.NET Core SignalR configuration
-author: wadepickett
+ai-usage: ai-assisted
 description: Learn how to configure ASP.NET Core SignalR apps, including allowed transports, logging levels, timeout intervals, and serialization.
-monikerRange: '>= aspnetcore-2.1'
-ms.author: wpickett
-ms.date: 05/20/2026
-uid: signalr/configuration
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 09/02/2026
 
 # customer intent: As an ASP.NET developer, I want to configure ASP.NET Core SignalR, so I can specify my preferences for client and server options.
 ---
@@ -14,9 +12,7 @@ uid: signalr/configuration
 
 This article describes how to configure client and server options for ASP.NET Core SignalR.
 
-For Blazor SignalR guidance, which adds to or supersedes the guidance in this article, see <xref:blazor/fundamentals/signalr>.
-
-:::moniker range=">= aspnetcore-8.0"
+For Blazor SignalR guidance, which adds to or supersedes the guidance in this article, see [ASP.NET Core Blazor SignalR guidance](../blazor/fundamentals/signalr.md).
 
 ## Configure serialization for encoding messages
 
@@ -24,7 +20,7 @@ ASP.NET Core SignalR supports two protocols for encoding messages: [JSON](https:
 
 ### JSON serialization options
 
-JSON serialization can be configured on the server by using the <xref:Microsoft.Extensions.DependencyInjection.JsonProtocolDependencyInjectionExtensions.AddJsonProtocol%2A> extension method. `AddJsonProtocol` can be added after the <xref:Microsoft.Extensions.DependencyInjection.SignalRDependencyInjectionExtensions.AddSignalR%2A> method in `Startup.ConfigureServices`. The `AddJsonProtocol` method takes a delegate that receives an `options` object. The <xref:Microsoft.AspNetCore.SignalR.JsonHubProtocolOptions.PayloadSerializerOptions%2A> property on that object is a `System.Text.Json` <xref:System.Text.Json.JsonSerializerOptions> object that can be used to configure serialization of arguments and return values. For more information, see the [System.Text.Json documentation](xref:System.Text.Json).
+JSON serialization can be configured on the server by using the <xref:Microsoft.Extensions.DependencyInjection.JsonProtocolDependencyInjectionExtensions.AddJsonProtocol*> extension method. `AddJsonProtocol` can be added after the <xref:Microsoft.Extensions.DependencyInjection.SignalRDependencyInjectionExtensions.AddSignalR*> method in `Startup.ConfigureServices`. The `AddJsonProtocol` method takes a delegate that receives an `options` object. The <xref:Microsoft.AspNetCore.SignalR.JsonHubProtocolOptions.PayloadSerializerOptions> property on that object is a [System.Text.Json JsonSerializerOptions](xref:System.Text.Json.JsonSerializerOptions) object that can be used to configure serialization of arguments and return values. For more information, see <xref:System.Text.Json> and [How to write .NET objects as JSON](/dotnet/standard/serialization/system-text-json/how-to).
 
 For example, to configure the serializer to not change the casing of property names, rather than the default [camel case](https://wikipedia.org/wiki/Camel_case) names, use the following code in the _Program.cs_ file:
 
@@ -52,13 +48,9 @@ var connection = new HubConnectionBuilder()
 > [!NOTE]
 > It's not possible to configure JSON serialization in the JavaScript client at this time.
 
-#### Switch to Newtonsoft.Json
-
-If your app requires features in the [Newtonsoft.Json](https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.NewtonsoftJson) package that aren't supported in `System.Text.Json`, see [Switch to Newtonsoft.Json](xref:migration/22-to-30#switch-to-newtonsoftjson).
-
 ### MessagePack serialization options
 
-MessagePack serialization can be configured by providing a delegate to the <xref:Microsoft.Extensions.DependencyInjection.MsgPackProtocolDependencyInjectionExtensions.AddMessagePackProtocol%2A> call. For more information, see [MessagePack in SignalR](xref:signalr/messagepackhubprotocol).
+MessagePack serialization can be configured by providing a delegate to the <xref:Microsoft.Extensions.DependencyInjection.MsgPackProtocolDependencyInjectionExtensions.AddMessagePackProtocol*> call. For more information, see [MessagePack in SignalR](messagepackhubprotocol.md).
 
 > [!NOTE]
 > It's not possible to configure MessagePack serialization in the JavaScript client at this time.
@@ -76,8 +68,9 @@ The following table describes options for configuring SignalR hubs.
 | `EnableDetailedErrors` | `false` | When this option is enabled (`true`), detailed exception messages are returned to clients when an exception is thrown in a hub method. The default is `false` because these exception messages can contain sensitive information. |
 | `StreamBufferCapacity` | 10 | The maximum number of items that can be buffered for client upload streams. When this limit is reached, the processing of invocations is blocked until the server processes stream items. |
 | `MaximumReceiveMessageSize` | 32 KB | The maximum size of a single incoming hub message. Increasing the value might increase the risk of [Denial of service (DoS) attacks](https://developer.mozilla.org/docs/Glossary/Denial_of_Service). |
-| `MaximumParallelInvocationsPerClient` | 1 | The maximum number of hub methods that each client can call in parallel before queueing. Note that this limit doesn't apply to streaming hub invocations. For more information, see <xref:signalr/hubs#limit-per-connection-streaming-invocations>.|
+| `MaximumParallelInvocationsPerClient` | 1 | The maximum number of hub methods that each client can call in parallel before queueing. Note that this limit doesn't apply to streaming hub invocations. For more information, see [Use hubs in ASP.NET Core SignalR](hubs.md#limit-per-connection-streaming-invocations).|
 | `DisableImplicitFromServicesParameters` | `false` | Hub method arguments are resolved from dependency injection, if possible. |
+| `StatefulReconnectBufferSize` | 100,000 bytes | The maximum number of bytes buffered per connection when stateful reconnect is enabled. This option has no effect unless `AllowStatefulReconnects` is enabled on the hub endpoint. For more information, see [Configure stateful reconnect](#configure-stateful-reconnect). |
 
 Options can be configured for all hubs by providing an options delegate to the `AddSignalR` call in the _Program.cs_ file.
 
@@ -89,7 +82,7 @@ Options can be configured for all hubs by providing an options delegate to the `
  });
 ```
 
-Options for a single hub override the global options provided in `AddSignalR` and can be configured by using the <xref:Microsoft.Extensions.DependencyInjection.SignalRDependencyInjectionExtensions.AddHubOptions%2A> method:
+Options for a single hub override the global options provided in `AddSignalR` and can be configured by using the <xref:Microsoft.Extensions.DependencyInjection.SignalRDependencyInjectionExtensions.AddHubOptions*> method:
 
 ```csharp
 builder.Services.AddSignalR().AddHubOptions<ChatHub>(options =>
@@ -98,11 +91,22 @@ builder.Services.AddSignalR().AddHubOptions<ChatHub>(options =>
 });
 ```
 
+### Implications of increasing or disabling `MaximumReceiveMessageSize`
+
+The default `MaximumReceiveMessageSize` is 32 KB (32,768 bytes). If a client sends a message exceeding this limit, an error is logged and the connection is aborted.
+
+When increasing this limit or setting it to `null` (unlimited), consider the following security and performance implications:
+
+* **Memory consumption and DoS vulnerability**: Each incoming message is buffered in memory by the server before and during deserialization. If multiple clients send large payloads concurrently (or a malicious client floods the hub with oversized messages), server memory can quickly become exhausted. This can lead to heavy Garbage Collection (GC) pauses, thread starvation, or `OutOfMemoryException` crashes.
+* **Hub authorization does not eliminate the risk**: While applying `[Authorize]` prevents unauthenticated callers from invoking hub methods, authenticated accounts can still cause denial-of-service issues if message limits are removed or set excessively high.
+* **Large payload recommendation**: Avoid sending large files, binary streams, or oversized JSON documents over hub method invocations. Instead, upload large payloads to dedicated HTTP endpoints (such as Minimal APIs or controller actions with streaming support) or directly to cloud blob storage, and transmit only references, IDs, or lightweight notifications across the SignalR hub.
+* **Scope limits per hub**: When larger messages are necessary for a specific hub, configure `MaximumReceiveMessageSize` on that specific hub using `AddHubOptions<THub>` rather than modifying it globally across all hubs.
+
 ### Configure advanced HTTP options
 
-Use `HttpConnectionDispatcherOptions` to configure advanced settings related to transports and memory buffer management. These options are configured by passing a delegate to the <xref:Microsoft.AspNetCore.Builder.HubEndpointRouteBuilderExtensions.MapHub%2A> method in `Program.cs`.
+Use `HttpConnectionDispatcherOptions` to configure advanced settings related to transports and memory buffer management. These options are configured by passing a delegate to the <xref:Microsoft.AspNetCore.Builder.HubEndpointRouteBuilderExtensions.MapHub*> method in `Program.cs`.
 
-[!code-csharp[](~/signalr/configuration/samples/6.x/Program.cs?highlight=24-30)]
+[!code-csharp[](~/signalr/configuration/samples/Program.cs?highlight=24-30)]
 
 The following table describes options for configuring ASP.NET Core SignalR's advanced HTTP options.
 
@@ -115,7 +119,23 @@ The following table describes options for configuring ASP.NET Core SignalR's adv
 | `LongPolling` | See [Configure Long Polling transport](#configure-long-polling-transport) | Options specific to the Long Polling transport. |
 | `WebSockets` | See [Configure WebSocket transport](#configure-websocket-transport) | Options specific to the WebSockets transport. |
 | `MinimumProtocolVersion` | 0 | The minimum version of the negotiation protocol. This value is used to limit clients to newer versions of the protocol. |
+| `TransportSendTimeout` | 10 seconds | The maximum amount of time the transport waits for a single send to a client to complete. If a send exceeds this timeout, the connection is closed. Increase this value for clients on slow or unreliable networks that would otherwise be disconnected while a large message is being sent. Setting the value to `TimeSpan.Zero` throws an <xref:System.ArgumentOutOfRangeException>. |
 | `CloseOnAuthenticationExpiration` | `false` | Controls authentication expiration tracking, which closes connections when a token expires. |
+| `AllowStatefulReconnects` | `false` | Allows a client that negotiates stateful reconnect to resume a connection with the same connection ID after a temporary network interruption. For more information, see [Configure stateful reconnect](#configure-stateful-reconnect). |
+
+
+:::moniker range=">= aspnetcore-11.0"
+
+The following advanced HTTP options configure SignalR *authentication refresh*, introduced in .NET 11. Authentication refresh lets a connected client update its authentication credentials without reconnecting. For more information, see [SignalR authentication and authorization](authn-and-authz.md#authentication-refresh).
+
+| Option | Default value | Description |
+| ------ | ------------- | ----------- |
+| `EnableAuthenticationRefresh` | `false` | Enables authentication refresh for connections. Enable it together with `CloseOnAuthenticationExpiration` so that connections that aren't refreshed before their token expires are closed. |
+| `MaximumAuthenticationExpiration` | `null` | Caps how far in the future a refreshed token's expiration can be set, relative to the time of the refresh. Setting it also gives tokens that have no expiration a known lifetime, which enables automatic refresh. The value must be greater than zero and doesn't apply to Windows authentication. |
+| `OnAuthenticationRefresh` | `null` | An optional `Func<AuthenticationRefreshContext, Task<bool>>` callback invoked on each refresh attempt. Return `false` to reject the refresh, which causes the `/refresh` request to fail with an HTTP 403 response. This check runs in addition to the built-in requirement that the refreshed principal map to the same SignalR user. |
+
+:::moniker-end
+
 
 #### Configure Long Polling transport
 
@@ -140,10 +160,10 @@ In the .NET client and JavaScript client, the client options are configured on t
 
 ### Configure logging
 
-Logging is configured in the .NET client by using the `ConfigureLogging` method. Logging providers and filters can be registered in the same way as they are on the server. For more information, see the [Logging in ASP.NET Core](xref:fundamentals/logging/index) documentation.
+Logging is configured in the .NET client by using the `ConfigureLogging` method. Logging providers and filters can be registered in the same way as they are on the server. For more information, see the [Logging in ASP.NET Core](../fundamentals/logging/index.md) documentation.
 
 > [!NOTE]
-> To register logging providers, you must install the necessary packages. For more information, see the full list of [Built-in logging providers](xref:fundamentals/logging/index#built-in-logging-providers).
+> To register logging providers, you must install the necessary packages. For more information, see the full list of [Built-in logging providers](../fundamentals/logging/index.md#built-in-logging-providers).
 
 For example, to enable Console logging, install the `Microsoft.Extensions.Logging.Console` NuGet package. Call the `AddConsole` extension method:
 
@@ -190,7 +210,7 @@ The following table lists the available log levels. The value you provide to `co
 > [!NOTE]
 > To disable logging entirely, specify `signalR.LogLevel.None` in the `configureLogging` method.
 
-For more information on logging, see <xref:signalr/diagnostics>.
+For more information on logging, see [Logging and diagnostics in ASP.NET Core SignalR](diagnostics.md).
 
 The SignalR Java client uses the [Simple Logging Facade for Java (SLF4J)](https://www.slf4j.org/) library for logging. It's a high-level logging API that allows users of the library to choose their own specific logging implementation by bringing in a specific logging dependency. The following code snippet shows how to use `java.util.logging` with the SignalR Java client.
 
@@ -385,9 +405,9 @@ You can opt in to stateful reconnect at both the server hub endpoint and the cli
       .withStatefulReconnect({ bufferSize: 1000 });  // Optional, defaults to 100,000
    const connection = builder.build();
    ```
-  
+
    The `bufferSize` setting is optional with a default size of 100,000 bytes.
-  
+
 * On the .NET client, update the code to enable the `WithStatefulReconnect` option:
 
    ```csharp
@@ -419,6 +439,7 @@ You can configure other options in the `WithUrl` (`withUrl` in JavaScript) metho
 | `Proxy` | `null` | An HTTP proxy to use when sending HTTP requests. |
 | `UseDefaultCredentials` | `false` | Set this boolean to send the default credentials for HTTP and WebSockets requests. This option enables the use of Windows authentication. |
 | `WebSocketConfiguration` | `null` | A delegate that can be used to configure more WebSocket options. Receives an instance of <xref:System.Net.WebSockets.ClientWebSocketOptions> that can be used to configure the options. |
+| `WebSocketFactory` | `null` | A delegate that wraps or replaces the <xref:System.Net.WebSockets.WebSocket> used by the WebSockets transport. The delegate receives a `WebSocketConnectionContext`, which exposes the resolved connection `Uri` and the `HttpConnectionOptions`, plus a <xref:System.Threading.CancellationToken>, and it must return a connected `WebSocket`. <br><br>**Note**: <br> - When this delegate is set, it replaces the client's default socket creation, so the delegate is responsible for connecting the socket and for applying any options it needs, such as `WebSocketConfiguration`, `Headers`, and `Cookies`. <br> - Returning `null` from the delegate throws an <xref:System.InvalidOperationException>. |
 | `ApplicationMaxBufferSize` | 1 MB | The maximum number of bytes received from the server that the client buffers before applying backpressure. Increasing this value allows the client to receive larger messages faster without applying backpressure, but can increase memory consumption. |
 | `TransportMaxBufferSize` | 1 MB | The maximum number of bytes sent by the user application that the client buffers before observing backpressure. Increasing this value allows the client to buffer larger messages faster without awaiting backpressure, but can increase memory consumption. |
 
@@ -445,8 +466,9 @@ var connection = new HubConnectionBuilder()
 | `headers` | `null` | A dictionary of headers sent with every HTTP request. <br><br>**Note**: Sending headers in the browser doesn't work for WebSockets or the <xref:Microsoft.AspNetCore.Http.Connections.HttpTransportType#microsoft-aspnetcore-http-connections-httptransporttype-serversenteventsstream> stream. |
 | `logMessageContent` | `null` | Set this option to `true` to log the bytes/chars of messages sent and received by the client. |
 | `skipNegotiation` | `false` | Set this option to `true` to skip the negotiation step. <br><br>**Note**: This option is available only when the WebSockets transport is the only enabled transport. The setting can't be enabled when using the Azure SignalR Service. |
-| `withCredentials` | `true` | Specifies whether credentials are sent with the CORS request. Azure App Service uses cookies for sticky sessions and needs this option enabled to work correctly. For more information on CORS with SignalR, see <xref:signalr/security#cross-origin-resource-sharing>. |
+| `withCredentials` | `true` | Specifies whether credentials are sent with the CORS request. Azure App Service uses cookies for sticky sessions and needs this option enabled to work correctly. For more information on CORS with SignalR, see [Security considerations in ASP.NET Core SignalR](security.md#cross-origin-resource-sharing). |
 | `timeout` | `100,000` | The timeout value in milliseconds to apply to HTTP requests. <br><br>**Note**: This option doesn't apply to Long Polling poll requests, EventSource, or WebSockets. |
+| `httpClient` | `null` | An `HttpClient` used to make HTTP requests. Provide a custom implementation to inspect or customize the requests made during negotiation and by the Long Polling and Server-Sent Events transports. <br><br>**Note**: This setting isn't used for WebSocket connections. |
 
 In the JavaScript Client, these options can be provided in a JavaScript object provided to `withUrl`:
 
@@ -455,7 +477,7 @@ let connection = new signalR.HubConnectionBuilder()
     .withUrl("/chathub", {
         // "Foo: Bar" will not be sent with WebSockets or Server-Sent Events requests
         headers: { "Foo": "Bar" },
-        transport: signalR.HttpTransportType.LongPolling 
+        transport: signalR.HttpTransportType.LongPolling
     })
     .build();
 ```
@@ -467,6 +489,7 @@ let connection = new signalR.HubConnectionBuilder()
 | `withAccessTokenProvider` | `null` | A function that returns a string, which is provided as a Bearer authentication token in HTTP requests. |
 | `shouldSkipNegotiate` | `false` | Set this option to `true` to skip the negotiation step. <br><br>**Note**: This option is available only when the WebSockets transport is the only enabled transport. The setting can't be enabled when using the Azure SignalR Service. |
 | `withHeader` `withHeaders` | Empty | A map of other HTTP headers to send with every HTTP request. |
+| `setHttpClientBuilderCallback` | `null` | A callback that receives the `OkHttpClient.Builder` used to construct the HTTP client. Use it for customization such as certificate validation, proxies, and cookies. By default, the client is built with a cookie jar and a read timeout for Long Polling. |
 
 In the Java client, these options can be configured with the methods on the `HttpHubConnectionBuilder` returned from the `HubConnectionBuilder.create("HUB URL")`:
 
@@ -482,25 +505,9 @@ HubConnection hubConnection = HubConnectionBuilder.create("https://example.com/c
 
 ## Related content
 
-* <xref:tutorials/signalr>
-* <xref:signalr/hubs>
-* <xref:signalr/javascript-client>
-* <xref:signalr/dotnet-client>
-* <xref:signalr/messagepackhubprotocol>
-* <xref:signalr/supported-platforms>
-
-:::moniker-end
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration2.1.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration2.2.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration3.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration3.1.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration5.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration6.md)]
-
-[!INCLUDE[](~/signalr/configuration/includes/configuration7.md)]
+* [Get started with ASP.NET Core SignalR](../tutorials/signalr.md)
+* [Use hubs in ASP.NET Core SignalR](hubs.md)
+* [ASP.NET Core SignalR JavaScript client](javascript-client.md)
+* [ASP.NET Core SignalR .NET client](dotnet-client.md)
+* [Use MessagePack Hub Protocol in SignalR for ASP.NET Core](messagepackhubprotocol.md)
+* [ASP.NET Core SignalR supported platforms](supported-platforms.md)

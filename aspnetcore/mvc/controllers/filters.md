@@ -1,15 +1,13 @@
 ---
 title: Filters in ASP.NET Core
-author: tdykstra
 description: Learn how filters work and how to use them in ASP.NET Core.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: tdykstra
-ms.date: 04/28/2026
-uid: mvc/controllers/filters
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 10/27/2026
 ---
 # Filters in ASP.NET Core
 
-:::moniker range=">= aspnetcore-8.0"
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
+
 
 By [Kirk Larkin](https://github.com/serpent5), [Rick Anderson](https://twitter.com/RickAndMSFT), [Tom Dykstra](https://github.com/tdykstra/), and [Steve Smith](https://ardalis.com/)
 
@@ -22,14 +20,14 @@ Built-in filters handle tasks such as:
 
 Custom filters can be created to handle cross-cutting concerns. Examples of cross-cutting concerns include error handling, caching, configuration, authorization, and logging. Filters avoid duplicating code. For example, an error handling exception filter could consolidate error handling.
 
-This document applies to Razor Pages, API controllers, and controllers with views. Filters don't work directly with [Razor components](xref:blazor/components/index). A filter can only indirectly affect a component when:
+This document applies to Razor Pages, API controllers, and controllers with views. Filters don't work directly with [Razor components](../../blazor/components/index.md). A filter can only indirectly affect a component when:
 
 * The component is embedded in a page or view.
 * The page or controller and view uses the filter.
 
 ## How filters work
 
-Filters run within the *ASP.NET Core action invocation pipeline*, sometimes referred to as the *filter pipeline*. The filter pipeline runs after ASP.NET Core selects the action to execute:
+With endpoint routing, the endpoint middleware executes the MVC or Razor Pages endpoint selected by routing. The *filter pipeline* wraps controller action or Razor Page handler and result execution:
 
 :::image source="~/mvc/controllers/filters/_static/filter-pipeline-1.png" alt-text="The request is processed through other middleware, routing middleware, Action Selection, and the Action Invocation Pipeline. The request processing continues back through Action Selection, routing middleware, and various other middleware before becoming a response sent to the client.":::
 
@@ -50,8 +48,8 @@ Each filter type is executed at a different stage in the filter pipeline:
 * [Resource filters](#resource-filters):
 
   * Run after authorization.
-  * <xref:Microsoft.AspNetCore.Mvc.Filters.IResourceFilter.OnResourceExecuting%2A> runs code before the rest of the filter pipeline. For example, `OnResourceExecuting` runs code before model binding.
-  * <xref:Microsoft.AspNetCore.Mvc.Filters.IResourceFilter.OnResourceExecuted%2A> runs code after the rest of the pipeline has completed.
+  * <xref:Microsoft.AspNetCore.Mvc.Filters.IResourceFilter.OnResourceExecuting*> runs code before the rest of the filter pipeline. For example, `OnResourceExecuting` runs code before model binding.
+  * <xref:Microsoft.AspNetCore.Mvc.Filters.IResourceFilter.OnResourceExecuted*> runs code after the rest of the pipeline has completed.
 
 * [Action filters](#action-filters):
 
@@ -60,7 +58,7 @@ Each filter type is executed at a different stage in the filter pipeline:
   * Can change the result returned from the action.
   * Are **not** supported in Razor Pages.
 
-* [Endpoint filters](/aspnet/core/fundamentals/minimal-apis/min-api-filters):
+* [Endpoint filters](../../fundamentals/minimal-apis/min-api-filters.md):
 
   * Run immediately before and after an action method is called.
   * Can change the arguments passed into an action.
@@ -80,19 +78,19 @@ Each filter type is executed at a different stage in the filter pipeline:
   * Run only when the action method executes successfully.
   * Are useful for logic that must surround view or formatter execution.
 
-Razor Pages also support [Razor Page filters](xref:razor-pages/filter), which run before and after a Razor Page handler.
+Razor Pages also support [Razor Page filters](../../razor-pages/filter.md), which run before and after a Razor Page handler.
 
 ## Implementation
 
 Filters support both synchronous and asynchronous implementations through different interface definitions.
 
-Synchronous filters run before and after their pipeline stage. For example, <xref:Microsoft.AspNetCore.Mvc.Filters.IActionFilter.OnActionExecuting%2A> is called before the action method is called. <xref:Microsoft.AspNetCore.Mvc.Filters.IActionFilter.OnActionExecuted%2A> is called after the action method returns:
+Synchronous filters run before and after their pipeline stage. For example, <xref:Microsoft.AspNetCore.Mvc.Filters.IActionFilter.OnActionExecuting*> is called before the action method is called. <xref:Microsoft.AspNetCore.Mvc.Filters.IActionFilter.OnActionExecuted*> is called after the action method returns:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Filters/SampleActionFilter.cs" id="snippet_Class":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Filters/SampleActionFilter.cs" id="snippet_Class":::
 
-Asynchronous filters define an `On-Stage-ExecutionAsync` method. For example, <xref:Microsoft.AspNetCore.Mvc.Filters.IAsyncActionFilter.OnActionExecutionAsync%2A>:
+Asynchronous filters define an `On-Stage-ExecutionAsync` method. For example, <xref:Microsoft.AspNetCore.Mvc.Filters.IAsyncActionFilter.OnActionExecutionAsync*>:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Filters/SampleAsyncActionFilter.cs" id="snippet_Class":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Filters/SampleAsyncActionFilter.cs" id="snippet_Class":::
 
 In the preceding code, the `SampleAsyncActionFilter` has an <xref:Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate>, `next`, which executes the action method.
 
@@ -112,17 +110,17 @@ ASP.NET Core includes built-in attribute-based filters that can be subclassed an
 
 <a name="response-header-attribute"></a>
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Filters/ResponseHeaderAttribute.cs" id="snippet_Class":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Filters/ResponseHeaderAttribute.cs" id="snippet_Class":::
 
 Attributes allow filters to accept arguments, as shown in the preceding example. Apply the `ResponseHeaderAttribute` to a controller or action method and specify the name and value of the HTTP header:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Controllers/ResponseHeaderController.cs" id="snippet_ClassIndex" highlight="1":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Controllers/ResponseHeaderController.cs" id="snippet_ClassIndex" highlight="1":::
 
 Use a tool such as the [browser developer tools](https://developer.mozilla.org/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools) to examine the headers. Under **Response Headers**, `filter-header: Filter Value` is displayed.
 
 The following code applies `ResponseHeaderAttribute` to both a controller and an action:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Controllers/ResponseHeaderController.cs" id="snippet_Class" highlight="1,9":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Controllers/ResponseHeaderController.cs" id="snippet_Class" highlight="1,9":::
 
 Responses from the `Multiple` action include the following headers:
 
@@ -142,6 +140,42 @@ Filter attributes:
 
 Filters can't be applied to Razor Page handler methods. They can be applied either to the Razor Page model or globally.
 
+## Applying filters
+
+Filters can be applied using one of several approaches, depending on whether the filter requires dependencies and the desired scope:
+
+* **Filter attributes**: Custom filter classes that inherit from filter attribute base classes, such as <xref:Microsoft.AspNetCore.Mvc.Filters.ActionFilterAttribute> or <xref:Microsoft.AspNetCore.Mvc.Filters.ResultFilterAttribute>, can be applied directly to controllers or actions:
+
+  ```csharp
+  [MyActionFilter]
+  public IActionResult Index() => View();
+  ```
+
+* **`[TypeFilter]` attribute**: <xref:Microsoft.AspNetCore.Mvc.TypeFilterAttribute> applies a filter class that requires constructor dependencies without needing to register the filter itself in the dependency injection (DI) container:
+
+  ```csharp
+  [TypeFilter(typeof(MyLoggingFilter))]
+  public IActionResult Index() => View();
+  ```
+
+* **`[ServiceFilter]` attribute**: <xref:Microsoft.AspNetCore.Mvc.ServiceFilterAttribute> applies a filter that is registered as a service in the DI container:
+
+  ```csharp
+  [ServiceFilter(typeof(MyLoggingFilter))]
+  public IActionResult Index() => View();
+  ```
+
+* **Global registration**: Filters can be applied globally to all controllers, actions, and Razor Pages by adding them to <xref:Microsoft.AspNetCore.Mvc.MvcOptions.Filters?displayProperty=nameWithType> in `Program.cs`:
+
+  ```csharp
+  builder.Services.AddControllersWithViews(options =>
+  {
+      options.Filters.Add<MyGlobalActionFilter>();
+  });
+  ```
+
+For more information on managing filter dependencies with `[TypeFilter]` and `[ServiceFilter]`, see the [Dependency injection](#dependency-injection) section.
+
 ## Filter scopes and order of execution
 
 A filter can be added to the pipeline at one of three *scopes*:
@@ -149,7 +183,7 @@ A filter can be added to the pipeline at one of three *scopes*:
 * Using an attribute on a controller or Razor Page.
 * Using an attribute on a controller action. Filter attributes can't be applied to Razor Pages handler methods.
 * Globally for all controllers, actions, and Razor Pages as shown in the following code:
-  :::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Program.cs" id="snippet_GlobalFilter" highlight="6":::
+  :::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Program.cs" id="snippet_GlobalFilter" highlight="6":::
 
 ### Default order of execution
 
@@ -177,7 +211,7 @@ The following example illustrates the order in which filter methods run for sync
 
 ### Controller level filters
 
-Every controller that inherits from <xref:Microsoft.AspNetCore.Mvc.Controller> includes the <xref:Microsoft.AspNetCore.Mvc.Controller.OnActionExecuting%2A>, <xref:Microsoft.AspNetCore.Mvc.Controller.OnActionExecutionAsync%2A>, and <xref:Microsoft.AspNetCore.Mvc.Controller.OnActionExecuted%2A> methods. These methods wrap the filters that run for a given action:
+Every controller that inherits from <xref:Microsoft.AspNetCore.Mvc.Controller> includes the <xref:Microsoft.AspNetCore.Mvc.Controller.OnActionExecuting*>, <xref:Microsoft.AspNetCore.Mvc.Controller.OnActionExecutionAsync*>, and <xref:Microsoft.AspNetCore.Mvc.Controller.OnActionExecuted*> methods. These methods wrap the filters that run for a given action:
 
 * `OnActionExecuting` runs before any of the action's filters.
 * `OnActionExecuted` runs after all of the action's filters.
@@ -188,7 +222,7 @@ The following `ControllerFiltersController` class:
 * Applies the `SampleActionFilterAttribute` (`[SampleActionFilter]`) to the controller.
 * Overrides `OnActionExecuting` and `OnActionExecuted`.
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Controllers/ControllerFiltersController.cs" id="snippet_Class" highlight="1,4,12":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Controllers/ControllerFiltersController.cs" id="snippet_Class" highlight="1,4,12":::
 
 Navigating to `https://localhost:<port>/ControllerFilters` runs the following code:
 
@@ -202,7 +236,9 @@ Navigating to `https://localhost:<port>/ControllerFilters` runs the following co
 
 Controller level filters set the [Order](https://github.com/dotnet/AspNetCore/blob/main/src/Mvc/Mvc.Core/src/Filters/ControllerActionFilter.cs#L15-L17) property to `int.MinValue`. Controller level filters can **not** be set to run after filters applied to methods. Order is explained in the next section.
 
-For Razor Pages, see [Implement Razor Page filters by overriding filter methods](xref:razor-pages/filter#implement-razor-page-filters-by-overriding-filter-methods).
+For Razor Pages, see [Implement Razor Page filters by overriding filter methods](../../razor-pages/filter.md#implement-razor-page-filters-by-overriding-filter-methods).
+
+<a name="overriding-the-default-order"></a>
 
 ### Override the default order
 
@@ -213,11 +249,11 @@ The default sequence of execution can be overridden by implementing <xref:Micros
 
 In the [Controller level filters](#controller-level-filters) example, `GlobalSampleActionFilter` has global scope so it runs before `SampleActionFilterAttribute`, which has controller scope. To make `SampleActionFilterAttribute` run first, set its order to `int.MinValue`:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Snippets/Controllers/ControllerFiltersController.cs" id="snippet_Class" highlight="1":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Snippets/Controllers/ControllerFiltersController.cs" id="snippet_Class" highlight="1":::
 
 To make the global filter `GlobalSampleActionFilter` run first, set its `Order` to `int.MinValue`:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Snippets/Program.cs" id="snippet_AddFilterOrder" highlight="3":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Snippets/Program.cs" id="snippet_AddFilterOrder" highlight="3":::
 
 ## Cancellation and short-circuiting
 
@@ -225,7 +261,7 @@ The filter pipeline can be short-circuited by setting the <xref:Microsoft.AspNet
 
 <a name="short-circuiting-resource-filter"></a>
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Filters/ShortCircuitingResourceFilterAttribute.cs" id="snippet_Class" highlight="5-8":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Filters/ShortCircuitingResourceFilterAttribute.cs" id="snippet_Class" highlight="5-8":::
 
 In the following code, both the `[ShortCircuitingResourceFilter]` and the `[ResponseHeader]` filter target the `Index` action method. The `ShortCircuitingResourceFilterAttribute` filter:
 
@@ -234,16 +270,16 @@ In the following code, both the `[ShortCircuitingResourceFilter]` and the `[Resp
 
 Therefore the `ResponseHeaderAttribute` filter never runs for the `Index` action. This behavior would be the same if both filters were applied at the action method level, provided the `ShortCircuitingResourceFilterAttribute` ran first. The `ShortCircuitingResourceFilterAttribute` runs first because of its filter type:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Controllers/ShortCircuitingController.cs" id="snippet_Class":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Controllers/ShortCircuitingController.cs" id="snippet_Class":::
 
 ## Dependency injection
 
 Filters can be added by type or by instance. If an instance is added, that instance is used for every request. If a type is added, it's type-activated. A type-activated filter means:
 
 * An instance is created for each request.
-* Any constructor dependencies are populated by [dependency injection](xref:fundamentals/dependency-injection) (DI).
+* Any constructor dependencies are populated by [dependency injection](../../fundamentals/dependency-injection.md) (DI).
 
-Filters that are implemented as attributes and added directly to controller classes or action methods can't have constructor dependencies provided by [dependency injection](xref:fundamentals/dependency-injection) (DI). Constructor dependencies can't be provided by DI because attributes must have their constructor parameters supplied where they're applied.
+Filters that are implemented as attributes and added directly to controller classes or action methods can't have constructor dependencies provided by [dependency injection](../../fundamentals/dependency-injection.md) (DI). Constructor dependencies can't be provided by DI because attributes must have their constructor parameters supplied where they're applied.
 
 The following filters support constructor dependencies provided from DI:
 
@@ -253,7 +289,7 @@ The following filters support constructor dependencies provided from DI:
 
 The preceding filters can be applied to a controller or an action.
 
-Loggers are available from DI. However, avoid creating and using filters purely for logging purposes. The [built-in framework logging](xref:fundamentals/logging/index) typically provides what's needed for logging. Logging added to filters:
+Loggers are available from DI. However, avoid creating and using filters purely for logging purposes. The [built-in framework logging](../../fundamentals/logging/index.md) typically provides what's needed for logging. Logging added to filters:
 
 * Should focus on business domain concerns or behavior specific to the filter.
 * Should **not** log actions or other framework events. The built-in filters already log actions and framework events.
@@ -264,15 +300,15 @@ Service filter implementation types are registered in `Program.cs`. A <xref:Micr
 
 The following code shows the `LoggingResponseHeaderFilterService` class, which uses DI:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Filters/LoggingResponseHeaderFilterService.cs" id="snippet_Class" highlight="5-6":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Filters/LoggingResponseHeaderFilterService.cs" id="snippet_Class" highlight="5-6":::
 
 In the following code, `LoggingResponseHeaderFilterService` is added to the DI container:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Program.cs" id="snippet_ResponseHeaderFilterService":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Program.cs" id="snippet_ResponseHeaderFilterService":::
 
 In the following code, the `ServiceFilter` attribute retrieves an instance of the `LoggingResponseHeaderFilterService` filter from DI:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Controllers/FilterDependenciesController.cs" id="snippet_ServiceFilter" highlight="1":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Controllers/FilterDependenciesController.cs" id="snippet_ServiceFilter" highlight="1":::
 
 When using `ServiceFilterAttribute`, setting <xref:Microsoft.AspNetCore.Mvc.ServiceFilterAttribute.IsReusable?displayProperty=nameWithType>:
 
@@ -281,7 +317,7 @@ When using `ServiceFilterAttribute`, setting <xref:Microsoft.AspNetCore.Mvc.Serv
   * The filter won't be re-requested from the DI container at some later point.
 * Shouldn't be used with a filter that depends on services with a lifetime other than singleton.
 
- <xref:Microsoft.AspNetCore.Mvc.ServiceFilterAttribute> implements <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterFactory>. `IFilterFactory` exposes the <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterFactory.CreateInstance%2A> method for creating an <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterMetadata> instance. `CreateInstance` loads the specified type from DI.
+ <xref:Microsoft.AspNetCore.Mvc.ServiceFilterAttribute> implements <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterFactory>. `IFilterFactory` exposes the <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterFactory.CreateInstance*> method for creating an <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterMetadata> instance. `CreateInstance` loads the specified type from DI.
 
 ### TypeFilterAttribute
 
@@ -300,7 +336,7 @@ When using `TypeFilterAttribute`, setting <xref:Microsoft.AspNetCore.Mvc.TypeFil
 
 The following example shows how to pass arguments to a type using `TypeFilterAttribute`:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Controllers/FilterDependenciesController.cs" id="snippet_TypeFilter" highlight="1-2":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Controllers/FilterDependenciesController.cs" id="snippet_TypeFilter" highlight="1-2":::
 
 ## Authorization filters
 
@@ -322,7 +358,7 @@ Do **not** throw exceptions within authorization filters:
 
 Consider issuing a challenge when an exception occurs in an authorization filter.
 
-Learn more about [Authorization](xref:security/authorization/introduction).
+Learn more about [Authorization](../../security/authorization/introduction.md).
 
 ## Resource filters
 
@@ -344,7 +380,7 @@ Resource filter examples:
 
 ## Action filters
 
-Action filters do **not** apply to Razor Pages. Razor Pages supports <xref:Microsoft.AspNetCore.Mvc.Filters.IPageFilter> and <xref:Microsoft.AspNetCore.Mvc.Filters.IAsyncPageFilter>. For more information, see [Filter methods for Razor Pages](xref:razor-pages/filter).
+Action filters do **not** apply to Razor Pages. Razor Pages supports <xref:Microsoft.AspNetCore.Mvc.Filters.IPageFilter> and <xref:Microsoft.AspNetCore.Mvc.Filters.IAsyncPageFilter>. For more information, see [Filter methods for Razor Pages](../../razor-pages/filter.md).
 
 Action filters:
 
@@ -353,13 +389,13 @@ Action filters:
 
 The following code shows a sample action filter:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Filters/SampleActionFilter.cs" id="snippet_Class":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Filters/SampleActionFilter.cs" id="snippet_Class":::
 
 The <xref:Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext> provides the following properties:
 
 * <xref:Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext.ActionArguments>: Enables reading the inputs to an action method.
 * <xref:Microsoft.AspNetCore.Mvc.Controller>: Enables manipulating the controller instance.
-* <xref:Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext.Result%2A>: Setting `Result` short-circuits execution of the action method and subsequent action filters.
+* <xref:Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext.Result>: Setting `Result` short-circuits execution of the action method and subsequent action filters.
 
 Throwing an exception in an action method:
 
@@ -368,8 +404,8 @@ Throwing an exception in an action method:
 
 The <xref:Microsoft.AspNetCore.Mvc.Filters.ActionExecutedContext> provides `Controller` and `Result` plus the following properties:
 
-* <xref:Microsoft.AspNetCore.Mvc.Filters.ActionExecutedContext.Canceled%2A>: True if another filter short-circuited the action execution.
-* <xref:Microsoft.AspNetCore.Mvc.Filters.ActionExecutedContext.Exception%2A>: Non-null if the action or a previously run action filter threw an exception. Setting this property to null:
+* <xref:Microsoft.AspNetCore.Mvc.Filters.ActionExecutedContext.Canceled>: True if another filter short-circuited the action execution.
+* <xref:Microsoft.AspNetCore.Mvc.Filters.ActionExecutedContext.Exception>: Non-null if the action or a previously run action filter threw an exception. Setting this property to null:
   * Effectively handles the exception.
   * `Result` is executed as if it was returned from the action method.
 
@@ -387,10 +423,10 @@ The `OnActionExecuting` action filter can be used to:
 * Validate model state.
 * Return an error if the state is invalid.
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Filters/ValidateModelAttribute.cs" id="snippet_Class":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Filters/ValidateModelAttribute.cs" id="snippet_Class":::
 
 > [!NOTE]
-> Controllers annotated with the `[ApiController]` attribute automatically validate model state and return a 400 response. For more information, see [Automatic HTTP 400 responses](xref:web-api/index#automatic-http-400-responses).
+> Controllers annotated with the `[ApiController]` attribute automatically validate model state and return a 400 response. For more information, see [Automatic HTTP 400 responses](../../web-api/index.md#automatic-http-400-responses).
 
 The `OnActionExecuted` method runs after the action method:
 
@@ -409,20 +445,20 @@ Exception filters:
 
 The following sample exception filter displays details about exceptions that occur when the app is in development:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Filters/SampleExceptionFilter.cs" id="snippet_Class":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Filters/SampleExceptionFilter.cs" id="snippet_Class":::
 
 The following code tests the exception filter:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Controllers/ExceptionController.cs" id="snippet_Class" highlight="1":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Controllers/ExceptionController.cs" id="snippet_Class" highlight="1":::
 
 Exception filters:
 
 * Don't have before and after events.
-* Implement <xref:Microsoft.AspNetCore.Mvc.Filters.IExceptionFilter.OnException%2A> or <xref:Microsoft.AspNetCore.Mvc.Filters.IAsyncExceptionFilter.OnExceptionAsync%2A>.
-* Handle unhandled exceptions that occur in Razor Page or controller creation, [model binding](xref:mvc/models/model-binding), action filters, or action methods.
+* Implement <xref:Microsoft.AspNetCore.Mvc.Filters.IExceptionFilter.OnException*> or <xref:Microsoft.AspNetCore.Mvc.Filters.IAsyncExceptionFilter.OnExceptionAsync*>.
+* Handle unhandled exceptions that occur in Razor Page or controller creation, [model binding](../models/model-binding.md), action filters, or action methods.
 * Do **not** catch exceptions that occur in resource filters, result filters, or MVC result execution.
 
-To handle an exception, set the <xref:Microsoft.AspNetCore.Mvc.Filters.ExceptionContext.ExceptionHandled%2A> property to `true` or assign the <xref:Microsoft.AspNetCore.Mvc.Filters.ExceptionContext.Result%2A> property. This stops propagation of the exception. An exception filter can't turn an exception into a "success". Only an action filter can do that.
+To handle an exception, set the <xref:Microsoft.AspNetCore.Mvc.Filters.ExceptionContext.ExceptionHandled> property to `true` or assign the <xref:Microsoft.AspNetCore.Mvc.Filters.ExceptionContext.Result> property. This stops propagation of the exception. An exception filter can't turn an exception into a "success". Only an action filter can do that.
 
 Exception filters:
 
@@ -444,21 +480,21 @@ Result filters:
 
 The following code shows a sample result filter:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Snippets/Filters/SampleResultFilter.cs" id="snippet_Class":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Snippets/Filters/SampleResultFilter.cs" id="snippet_Class":::
 
-The kind of result being executed depends on the action. An action returning a view includes all razor processing as part of the <xref:Microsoft.AspNetCore.Mvc.ViewResult> being executed. An API method might perform some serialization as part of the execution of the result. Learn more about [action results](xref:mvc/controllers/actions).
+The kind of result being executed depends on the action. An action returning a view includes all razor processing as part of the <xref:Microsoft.AspNetCore.Mvc.ViewResult> being executed. An API method might perform some serialization as part of the execution of the result. Learn more about [action results](actions.md).
 
 Result filters are only executed when an action or action filter produces an action result. Result filters aren't executed when:
 
 * An authorization filter or resource filter short-circuits the pipeline.
 * An exception filter handles an exception by producing an action result.
 
-The <xref:Microsoft.AspNetCore.Mvc.Filters.IResultFilter.OnResultExecuting%2A?displayProperty=fullName> method can short-circuit execution of the action result and subsequent result filters by setting <xref:Microsoft.AspNetCore.Mvc.Filters.ResultExecutingContext.Cancel?displayProperty=fullName> to `true`. Write to the response object when short-circuiting to avoid generating an empty response. Throwing an exception in `IResultFilter.OnResultExecuting`:
+The <xref:Microsoft.AspNetCore.Mvc.Filters.IResultFilter.OnResultExecuting*?displayProperty=fullName> method can short-circuit execution of the action result and subsequent result filters by setting <xref:Microsoft.AspNetCore.Mvc.Filters.ResultExecutingContext.Cancel?displayProperty=fullName> to `true`. Write to the response object when short-circuiting to avoid generating an empty response. Throwing an exception in `IResultFilter.OnResultExecuting`:
 
 * Prevents execution of the action result and subsequent filters.
 * Is treated as a failure instead of a successful result.
 
-When the <xref:Microsoft.AspNetCore.Mvc.Filters.IResultFilter.OnResultExecuted%2A?displayProperty=fullName> method runs, the response has probably already been sent to the client. If the response has already been sent to the client, it can't be changed.
+When the <xref:Microsoft.AspNetCore.Mvc.Filters.IResultFilter.OnResultExecuted*?displayProperty=fullName> method runs, the response has probably already been sent to the client. If the response has already been sent to the client, it can't be changed.
 
 `ResultExecutedContext.Canceled` is set to `true` if another filter short-circuited the action result execution.
 
@@ -466,7 +502,7 @@ When the <xref:Microsoft.AspNetCore.Mvc.Filters.IResultFilter.OnResultExecuted%2
 
 For an <xref:Microsoft.AspNetCore.Mvc.Filters.IAsyncResultFilter>, a call to `await next` on the <xref:Microsoft.AspNetCore.Mvc.Filters.ResultExecutionDelegate> executes any subsequent result filters and the action result. To short-circuit, set <xref:Microsoft.AspNetCore.Mvc.Filters.ResultExecutingContext.Cancel?displayProperty=nameWithType> to `true` and don't call the `ResultExecutionDelegate`:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Snippets/Filters/SampleAsyncResultFilter.cs" id="snippet_Class":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Snippets/Filters/SampleAsyncResultFilter.cs" id="snippet_Class":::
 
 The framework provides an abstract `ResultFilterAttribute` that can be subclassed. The [ResponseHeaderAttribute](#response-header-attribute) class shown previously is an example of a result filter attribute.
 
@@ -479,11 +515,11 @@ The <xref:Microsoft.AspNetCore.Mvc.Filters.IAlwaysRunResultFilter> and <xref:Mic
 
 For example, the following filter always runs and sets an action result (<xref:Microsoft.AspNetCore.Mvc.ObjectResult>) with a *422 Unprocessable Entity* status code when content negotiation fails:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Snippets/Filters/UnprocessableResultFilter.cs" id="snippet_Class":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Snippets/Filters/UnprocessableResultFilter.cs" id="snippet_Class":::
 
 ## IFilterFactory
 
-<xref:Microsoft.AspNetCore.Mvc.Filters.IFilterFactory> implements <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterMetadata>. Therefore, an `IFilterFactory` instance can be used as an `IFilterMetadata` instance anywhere in the filter pipeline. When the runtime prepares to invoke the filter, it attempts to cast it to an `IFilterFactory`. If that cast succeeds, the <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterFactory.CreateInstance%2A> method is called to create the `IFilterMetadata` instance that is invoked. This provides a flexible design, since the precise filter pipeline doesn't need to be set explicitly when the app starts.
+<xref:Microsoft.AspNetCore.Mvc.Filters.IFilterFactory> implements <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterMetadata>. Therefore, an `IFilterFactory` instance can be used as an `IFilterMetadata` instance anywhere in the filter pipeline. When the runtime prepares to invoke the filter, it attempts to cast it to an `IFilterFactory`. If that cast succeeds, the <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterFactory.CreateInstance*> method is called to create the `IFilterMetadata` instance that is invoked. This provides a flexible design, since the precise filter pipeline doesn't need to be set explicitly when the app starts.
 
 `IFilterFactory.IsReusable`:
 
@@ -500,11 +536,11 @@ The ASP.NET Core runtime doesn't guarantee:
 
 `IFilterFactory` can be implemented using custom attribute implementations as another approach to creating filters:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Filters/ResponseHeaderFactoryAttribute.cs" id="snippet_Class" highlight="1,5-6":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Filters/ResponseHeaderFactoryAttribute.cs" id="snippet_Class" highlight="1,5-6":::
 
 The filter is applied in the following code:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Controllers/FilterFactoryController.cs" id="snippet_Index" highlight="1":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Controllers/FilterFactoryController.cs" id="snippet_Index" highlight="1":::
 
 ### IFilterFactory implemented on an attribute
 
@@ -513,27 +549,29 @@ Filters that implement `IFilterFactory` are useful for filters that:
 * Don't require passing parameters.
 * Have constructor dependencies that need to be filled by DI.
 
-<xref:Microsoft.AspNetCore.Mvc.TypeFilterAttribute> implements <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterFactory>. `IFilterFactory` exposes the <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterFactory.CreateInstance%2A> method for creating an <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterMetadata> instance. `CreateInstance` loads the specified type from the services container (DI).
+<xref:Microsoft.AspNetCore.Mvc.TypeFilterAttribute> implements <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterFactory>. `IFilterFactory` exposes the <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterFactory.CreateInstance*> method for creating an <xref:Microsoft.AspNetCore.Mvc.Filters.IFilterMetadata> instance. `CreateInstance` loads the specified type from the services container (DI).
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Filters/SampleActionTypeFilterAttribute.cs" id="snippet_Class" highlight="1,3-4":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Filters/SampleActionTypeFilterAttribute.cs" id="snippet_Class" highlight="1,3-4":::
 
 The following code shows three approaches to applying the filter:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Controllers/FilterFactoryController.cs" id="snippet_TypeFilterAttribute" highlight="1,5,9":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Controllers/FilterFactoryController.cs" id="snippet_TypeFilterAttribute" highlight="1,5,9":::
 
 In the preceding code, the first approach to applying the filter is preferred.
 
+<a name="using-middleware-in-the-filter-pipeline"></a>
+
 ## Use middleware in the filter pipeline
 
-Resource filters work like [middleware](xref:fundamentals/middleware/index) in that they surround the execution of everything that comes later in the pipeline. But filters differ from middleware in that they're part of the runtime, which means that they have access to context and constructs.
+Resource filters work like [middleware](../../fundamentals/middleware/index.md) in that they surround the execution of everything that comes later in the pipeline. But filters differ from middleware in that they're part of the runtime, which means that they have access to context and constructs.
 
 To use middleware as a filter, create a type with a `Configure` method that specifies the middleware to inject into the filter pipeline. The following example uses middleware to set a response header:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/FilterMiddlewarePipeline.cs" id="snippet_Class":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/FilterMiddlewarePipeline.cs" id="snippet_Class":::
 
 Use the <xref:Microsoft.AspNetCore.Mvc.MiddlewareFilterAttribute> to run the middleware:
 
-:::code language="csharp" source="~/mvc/controllers/filters/samples/8.x/FiltersSample/Controllers/FilterMiddlewareController.cs" id="snippet_Class" highlight="1":::
+:::code language="csharp" source="~/mvc/controllers/filters/samples/10.x/FiltersSample/Controllers/FilterMiddlewareController.cs" id="snippet_Class" highlight="1":::
 
 Middleware filters run at the same stage of the filter pipeline as Resource filters, before model binding and after the rest of the pipeline.
 
@@ -541,10 +579,7 @@ Middleware filters run at the same stage of the filter pipeline as Resource filt
 
 When passing an *instance* of a filter into `Add`, instead of its `Type`, the filter is a singleton and is **not** thread-safe.
 
-## Additional resources
+## Related content
 
-* [View or download sample](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/controllers/filters/samples) ([how to download](xref:fundamentals/index#how-to-download-a-sample)).
-* <xref:razor-pages/filter>
-
-:::moniker-end
-[!INCLUDE[](~/mvc/controllers/filters/includes/filters7.md)]
+* [View or download sample](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/controllers/filters/samples) ([how to download](../../fundamentals/index.md#how-to-download-a-sample)).
+* [Filter methods for Razor Pages in ASP.NET Core](../../razor-pages/filter.md)

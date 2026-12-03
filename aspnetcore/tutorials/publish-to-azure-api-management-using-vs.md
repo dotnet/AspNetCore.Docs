@@ -1,23 +1,25 @@
 ---
 title: Publish an ASP.NET Core web API to Azure API Management with Visual Studio
-author: codemillmatt
+ai-usage: ai-assisted
 description: Learn how to publish an ASP.NET Core web API to Azure API Management using Visual Studio.
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: devx-track-csharp
-ms.date: 10/05/2022
-uid: tutorials/publish-to-azure-api-management-using-vs
+ms.date: 12/01/2026
 ---
 # Publish an ASP.NET Core web API to Azure API Management with Visual Studio
 
 By [Matt Soucoup](https://twitter.com/codemillmatt)
 
-In this tutorial you'll learn how to create an ASP.NET Core web API project using Visual Studio, ensure it has OpenAPI support, and then publish the web API to both Azure App Service and Azure API Management.
+Use Azure API Management to provide a gateway for an ASP.NET Core web API hosted in Azure App Service. This tutorial shows how to create a .NET 10 controller-based API with built-in OpenAPI support, publish it with Visual Studio, and import its OpenAPI document into API Management.
 
 ## Set up
 
-To complete the tutorial you'll need an Azure account.
+To complete the tutorial, you'll need:
 
-* Open a [free Azure account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) if you don't have one.
+* [Visual Studio 2026 or later](https://visualstudio.microsoft.com/downloads/) with the **ASP.NET and web development** and **Azure development** workloads.
+* The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+* An Azure account. Open a [free Azure account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) if you don't have one.
+* An [Azure API Management instance](/azure/api-management/get-started-create-service-instance).
 
 ## Create an ASP.NET Core web API
 
@@ -27,54 +29,43 @@ Visual Studio allows you to easily create a new ASP.NET Core web API project fro
 * Enter **Web API** in the search box.
 * Select the **ASP.NET Core Web API** template and select **Next**.
 * In the **Configure your new project dialog**, name the project **WeatherAPI** and select **Next**.
-* In the **Additional information** dialog:
-* Confirm the Framework is **.NET 6.0 (Long-term support)**.
+
+In the **Additional information** dialog:
+
+* Confirm the framework is **.NET 10.0 (Long Term Support)**.
 * Confirm the checkbox for **Use controllers (uncheck to use Minimal APIs)** is checked.
 * Confirm the checkbox for **Enable OpenAPI support** is checked.
 * Select **Create**.
 
 ## Explore the code
 
-Swagger definitions allow Azure API Management to read the app's API definitions. By checking the **Enable OpenAPI support** checkbox during app creation, Visual Studio automatically adds the code to create the Swagger definitions. Open up the `Program.cs` file which shows the following code:
+An OpenAPI document describes the API's endpoints so that Azure API Management can import them. Selecting **Enable OpenAPI support** adds the `Microsoft.AspNetCore.OpenApi` package and the following service registration to `Program.cs`:
 
 ```csharp
-
-...
-
-builder.Services.AddSwaggerGen();
-
-...
-
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI(); // Protected by if (env.IsDevelopment())
-}
-
-...
-
+builder.Services.AddOpenApi();
 ```
 
-### Ensure the Swagger definitions are always generated
-
-Azure API Management needs the Swagger definitions to always be present, regardless of the application's environment. To ensure they are always generated, move `app.UseSwagger();` outside of the `if (app.Environment.IsDevelopment())` block.
-
-The updated code:
+Replace that registration with the following code to generate an OpenAPI 3.0 document, which API Management supports for import:
 
 ```csharp
-
-...
-
-app.UseSwagger();
-
-if (app.Environment.IsDevelopment())
+builder.Services.AddOpenApi(options =>
 {
-    app.UseSwaggerUI();
-}
-
-...
-
+    options.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_0;
+});
 ```
+
+### Make the OpenAPI document available for import
+
+The template calls `app.MapOpenApi()` inside an `if (app.Environment.IsDevelopment())` block. For this tutorial, move the call outside the block so API Management can retrieve the document from the deployed app:
+
+```csharp
+app.MapOpenApi();
+```
+
+Place the call after `var app = builder.Build();` and before `app.Run();`. The document is available at `/openapi/v1.json`. The .NET 10 template doesn't include Swagger UI.
+
+> [!IMPORTANT]
+> This tutorial exposes the OpenAPI document publicly to simplify import. For a production app, [restrict access to the OpenAPI endpoint](../fundamentals/openapi/aspnetcore-openapi.md#limit-openapi-document-access-to-authorized-users), or import a downloaded document and keep the endpoint available only in development.
 
 ### Change the API routing
 
@@ -89,16 +80,16 @@ Change the URL structure needed to access the `Get` action of the `WeatherForeca
     public class WeatherForecastController : ControllerBase
     ```
 
-## Publish the web API to Azure App Service
+## Publish the web API
 
 Complete the following steps to publish the ASP.NET Core web API to Azure API Management:
 
 1. Publish the API app to Azure App Service.
-1. Publish the ASP.NET Core web API app to the Azure API Management service instance.
+1. Import the app's OpenAPI document into Azure API Management.
 
 ### Publish the API app to Azure App Service
 
-Complete the following steps to publish the ASP.NET Core web API to Azure API Management:
+Complete the following steps to publish the ASP.NET Core web API to Azure App Service:
 
 1. In **Solution Explorer**, right-click the project and select **Publish**.    
 1. In the **Publish** dialog, select **Azure** and select the **Next** button.    
@@ -108,42 +99,31 @@ Complete the following steps to publish the ASP.NET Core web API to Azure API Ma
     The **Create App Service** dialog appears. The **App Name**, **Resource Group**, and **App Service Plan** entry fields are populated. You can keep these names or change them.
 
 1. Select the **Create** button.
-1. Once the app service is created, select the **Next** button.
-1. Select **Create a new API Management Service**.
-
-    The **Create API Management Service** dialog appears. You can leave the **API Name**, **Subscription Name**, and **Resource Group** entry fields as they are. Select the **new** button next to the **API Management Service** entry and enter the required fields from that dialog box.
-
-    Select the **OK** button to create the API Management service.
-
-1. Select the **Create** button to proceed with the API Management service creation. This step may take several minutes to complete.
-1. When that completes, select the **Finish** button.
+1. Once the app service is created, select **Finish** to create the publish profile.
 1. The dialog closes and a summary screen appears with information about the publish. Select the **Publish** button.
 
-    The web API publishes to both Azure App Service and Azure API Management. A new browser window will appear and show the API running in Azure App Service. You can close that window.
+    Visual Studio publishes the web API to Azure App Service.
 
-1. Open up the Azure portal in a web browser and navigate to the API Management instance you created.
-1. Select the **APIs** option from the left-hand menu.
-1. Select the API you created in the preceding steps. It's now populated and you can explore around.
+1. Browse to `https://<app name>.azurewebsites.net/openapi/v1.json`, replacing `<app name>` with the app's default domain name prefix, and verify that the OpenAPI document is returned. Use the actual default domain shown in the Azure portal if it differs from this format.
+
+### Import the API into Azure API Management
+
+1. Open the [Azure portal](https://portal.azure.com/) and navigate to your API Management instance.
+1. Under **APIs**, select **APIs**, and then select the **OpenAPI** tile.
+1. Select **Full**. For **OpenAPI specification**, enter the deployed app's OpenAPI document URL from the preceding section.
+1. Enter a **Display name** and a unique **Name** for the API, and set **API URL suffix** to `weather`.
+1. Select **Create**.
+1. On the imported API's **Settings** tab, verify that **Web service URL** is the deployed app's base URL, without `/openapi/v1.json`. Save any changes.
+
+For more information, see [Import and publish an API](/azure/api-management/import-and-publish).
 
 ### Configure the published API name
 
-Notice the name of the API is named *WeatherAPI*; however, we would like to call it *Weather Forecasts*. Complete the following steps to update the name:
+To display the API as *Weather Forecasts* in API Management:
 
-1. Add the following to `Program.cs` immediately after `services.AddSwaggerGen();`
-    
-    ```csharp
-    builder.Services.ConfigureSwaggerGen(setup =>
-    {
-        setup.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
-        {
-            Title = "Weather Forecasts",
-            Version = "v1"
-        });
-    });
-    ```
-   
-1. Republish the ASP.NET Core web API and open the Azure API Management instance in the Azure portal.
-1. Refresh the page in your browser. You'll see the name of the API is now correct.
+1. Select the imported API's **Settings** tab.
+1. Set **Display name** to `Weather Forecasts`.
+1. Select **Save**.
     
 ### Verify the web API is working
 
@@ -163,7 +143,7 @@ When you've finished testing the app, go to the [Azure portal](https://portal.az
 
 1. Enter the name of the resource group and select **Delete**. Your app and all other resources created in this tutorial are now deleted from Azure.
 
-## Additional resources
+## Related content
 
 * [Azure API Management](/azure/api-management/api-management-key-concepts)
 * [Azure App Service](/azure/app-service/app-service-web-overview)

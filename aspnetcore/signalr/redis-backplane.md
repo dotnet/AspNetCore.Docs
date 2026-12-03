@@ -1,18 +1,14 @@
 ---
 title: Redis backplane for ASP.NET Core SignalR scale-out
-author: wadepickett
 description: Learn how to set up a Redis backplane to enable scale-out for an ASP.NET Core SignalR app.
-monikerRange: '>= aspnetcore-2.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/06/2026
-uid: signalr/redis-backplane
 ---
 <!-- ms.sfi.ropc: t -->
 # Set up a Redis backplane for ASP.NET Core SignalR scale-out
 
 By [Ashley Stanton-Nurse](https://github.com/analogrelay), [Brady Gaster](https://twitter.com/bradygaster), and [Tom Dykstra](https://github.com/tdykstra).
 
-:::moniker range=">= aspnetcore-8.0"
 
 This article explains SignalR-specific aspects of setting up a [Redis](https://redis.io/) server to use for scaling out an ASP.NET Core SignalR app.
 
@@ -27,7 +23,7 @@ This article explains SignalR-specific aspects of setting up a [Redis](https://r
 
   For more information, see the following resources:
 
-  * <xref:signalr/scale>
+  * [ASP.NET Core SignalR production hosting and scaling](scale.md)
   * [Redis documentation](https://redis.io/)
   * [Azure Redis Cache documentation](/azure/azure-cache-for-redis/)
 
@@ -128,21 +124,7 @@ In the SignalR app, include all of the possible Redis nodes using either of the 
 
 For more information, see the following resources:
 
-* <xref:signalr/scale>
+* [ASP.NET Core SignalR production hosting and scaling](scale.md)
 * [Redis documentation](https://redis.io/documentation)
 * [StackExchange Redis documentation](https://stackexchange.github.io/StackExchange.Redis/)
 * [Azure Redis Cache documentation](/azure/azure-cache-for-redis/)
-
-:::moniker-end
-
-[!INCLUDE[](~/signalr/redis-backplane/includes/redis-backplane7.md)]
-
-[!INCLUDE[](~/signalr/redis-backplane/includes/redis-backplane6.md)]
-
-[!INCLUDE[](~/signalr/redis-backplane/includes/redis-backplane5.md)]
-
-[!INCLUDE[](~/signalr/redis-backplane/includes/redis-backplane3.md)]
-
-[!INCLUDE[](~/signalr/redis-backplane/includes/redis-backplane2.2.md)]
-
-[!INCLUDE[](~/signalr/redis-backplane/includes/redis-backplane2.1.md)]

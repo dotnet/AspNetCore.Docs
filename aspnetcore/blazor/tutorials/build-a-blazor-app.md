@@ -1,17 +1,14 @@
 ---
 title: Build a Blazor todo list app
-author: guardrex
 description: Build a Blazor app step-by-step.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/tutorials/build-a-blazor-app
 ---
 # Build a Blazor todo list app
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-This tutorial provides a basic working experience for building and modifying a Blazor app. For detailed Blazor guidance, see the [Blazor reference documentation](xref:blazor/index).
+This tutorial provides a basic working experience for building and modifying a Blazor app. For detailed Blazor guidance, see the [Blazor reference documentation](../index.md).
 
 Learn how to:
 
@@ -29,7 +26,6 @@ At the end of this tutorial, you'll have a working todo list app.
 
 ## Create a Blazor app
 
-:::moniker range=">= aspnetcore-8.0"
 
 Create a new Blazor Web App named `TodoList` in a command shell:
 
@@ -39,25 +35,7 @@ dotnet new blazor -o TodoList
 
 The `-o|--output` option creates a folder for the project. If you've created a folder for the project and the command shell is open in that folder, omit the `-o|--output` option and value to create the project.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Use either of the following hosting models to create a new Blazor app named `TodoList` in a command shell:
-
-* For an experience with Blazor Server, create the app with the following command:
-
-  ```dotnetcli
-  dotnet new blazorserver -o TodoList
-  ```
-
-* For an experience with Blazor WebAssembly, create the app with the following command:
-
-  ```dotnetcli
-  dotnet new blazorwasm -o TodoList
-  ```
-
-:::moniker-end
 
 The preceding command creates a folder named `TodoList` with the `-o|--output` option to hold the app. The `TodoList` folder is the *root folder* of the project. Change directories to the `TodoList` folder with the following command:
 
@@ -69,7 +47,6 @@ cd TodoList
 
 Add a new `Todo` Razor component to the app using the following command:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```dotnetcli
 dotnet new razorcomponent -n Todo -o Components/Pages
@@ -77,22 +54,11 @@ dotnet new razorcomponent -n Todo -o Components/Pages
 
 The `-n|--name` option in the preceding command specifies the name of the new Razor component. The new component is created in the project's `Components/Pages` folder with the `-o|--output` option.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```dotnetcli
-dotnet new razorcomponent -n Todo -o Pages
-```
-
-The `-n|--name` option in the preceding command specifies the name of the new Razor component. The new component is created in the project's `Pages` folder with the `-o|--output` option.
-
-:::moniker-end
 
 > [!IMPORTANT]
 > Razor component file names require a capitalized first letter. Open the `Pages` folder and confirm that the `Todo` component file name starts with a capital letter `T`. The file name should be `Todo.razor`.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Open the `Todo` component in any file editor and make the following changes at the top of the file:
 
@@ -100,60 +66,19 @@ Open the `Todo` component in any file editor and make the following changes at t
 * Enable interactivity on the page so that it isn't just statically rendered. The Interactive Server render mode enables the component to handle UI events from the server.
 * Add a page title with the `PageTitle` component, which enables adding an HTML `<title>` element to the page.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Open the `Todo` component in any file editor and make the following changes at the top of the file:
-
-* Add an `@page` Razor directive with a relative URL of `/todo`.
-* Add a page title with the `PageTitle` component, which enables adding an HTML `<title>` element to the page.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Open the `Todo` component in any file editor and add an `@page` Razor directive with a relative URL of `/todo`.
-
-:::moniker-end
 
 `Todo.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="build-a-blazor-app/9.0/Todo0.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="build-a-blazor-app/8.0/Todo0.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="build-a-blazor-app/7.0/Todo0.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="build-a-blazor-app/6.0/Todo0.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="build-a-blazor-app/5.0/Todo0.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="build-a-blazor-app/3.1/Todo0.razor":::
-
-:::moniker-end
 
 Save the `Todo.razor` file.
 
@@ -163,17 +88,10 @@ The `NavMenu` component is used in the app's layout. Layouts are components that
 
 In the navigation element (`<nav>`) content of the `NavMenu` component, add the following `<div>` element for the `Todo` component.
 
-:::moniker range=">= aspnetcore-8.0"
 
 In `Components/Layout/NavMenu.razor`:
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-In `Shared/NavMenu.razor`:
-
-:::moniker-end
 
 ```razor
 <div class="nav-item px-3">
@@ -185,7 +103,7 @@ In `Shared/NavMenu.razor`:
 
 Save the `NavMenu.razor` file.
 
-Build and run the app by executing the [`dotnet watch run`](xref:tutorials/dotnet-watch) command in the command shell from the `TodoList` folder. After the app is running, visit the new Todo page by selecting the **`Todo`** link in the app's navigation bar, which loads the page at `/todo`.
+Build and run the app by executing the [`dotnet watch run`](../../tutorials/dotnet-watch.md) command in the command shell from the `TodoList` folder. After the app is running, visit the new Todo page by selecting the **`Todo`** link in the app's navigation bar, which loads the page at `/todo`.
 
 Leave the app running the command shell. Each time a file is saved, the app is automatically rebuilt, and the page in the browser is automatically reloaded.
 
@@ -193,7 +111,6 @@ Add a `TodoItem.cs` file to the root of the project (the `TodoList` folder) to h
 
 `TodoItem.cs`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 ```csharp
 public class TodoItem
@@ -203,67 +120,11 @@ public class TodoItem
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-```csharp
-public class TodoItem
-{
-    public string? Title { get; set; }
-    public bool IsDone { get; set; }
-}
-```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-```csharp
-public class TodoItem
-{
-    public string? Title { get; set; }
-    public bool IsDone { get; set; }
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-```csharp
-public class TodoItem
-{
-    public string? Title { get; set; }
-    public bool IsDone { get; set; }
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-```csharp
-public class TodoItem
-{
-    public string Title { get; set; }
-    public bool IsDone { get; set; }
-}
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-```csharp
-public class TodoItem
-{
-    public string Title { get; set; }
-    public bool IsDone { get; set; }
-}
-```
-
-:::moniker-end
 
 > [!NOTE]
 > If using Visual Studio to create the `TodoItem.cs` file and `TodoItem` class, use ***either*** of the following approaches:
@@ -276,91 +137,27 @@ Return to the `Todo` component and perform the following tasks:
 * Add a field for the todo items in the `@code` block. The `Todo` component uses this field to maintain the state of the todo list.
 * Add unordered list markup and a `foreach` loop to render each todo item as a list item (`<li>`).
 
-:::moniker range=">= aspnetcore-9.0"
 
 `Components/Pages/Todo.razor`:
 
 :::code language="razor" source="build-a-blazor-app/9.0/Todo2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-`Components/Pages/Todo.razor`:
 
-:::code language="razor" source="build-a-blazor-app/8.0/Todo2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-`Pages/Todo.razor`:
-
-:::code language="razor" source="build-a-blazor-app/7.0/Todo2.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-`Pages/Todo.razor`:
-
-:::code language="razor" source="build-a-blazor-app/6.0/Todo2.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-`Pages/Todo.razor`:
-
-:::code language="razor" source="build-a-blazor-app/5.0/Todo2.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-`Pages/Todo.razor`:
-
-:::code language="razor" source="build-a-blazor-app/3.1/Todo2.razor":::
-
-:::moniker-end
 
 The app requires UI elements for adding todo items to the list. Add a text input (`<input>`) and a button (`<button>`) below the unordered list (`<ul>...</ul>`):
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="build-a-blazor-app/9.0/Todo3.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="build-a-blazor-app/8.0/Todo3.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="build-a-blazor-app/7.0/Todo3.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="build-a-blazor-app/6.0/Todo3.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="build-a-blazor-app/5.0/Todo3.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="build-a-blazor-app/3.1/Todo3.razor":::
-
-:::moniker-end
 
 Save the `TodoItem.cs` file and the updated `Todo.razor` file. In the command shell, the app is automatically rebuilt when the files are saved. The browser reloads the page.
 
@@ -368,59 +165,23 @@ When the **`Add todo`** button is selected, nothing happens because an event han
 
 Add an `AddTodo` method to the `Todo` component and register the method for the button using the `@onclick` attribute. The `AddTodo` C# method is called when the button is selected:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="build-a-blazor-app/9.0/Todo4.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="build-a-blazor-app/8.0/Todo4.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="build-a-blazor-app/7.0/Todo4.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="build-a-blazor-app/6.0/Todo4.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="build-a-blazor-app/5.0/Todo4.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="build-a-blazor-app/3.1/Todo4.razor":::
-
-:::moniker-end
 
 To get the title of the new todo item, add a `newTodo` string field at the top of the `@code` block:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 private string? newTodo;
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-private string newTodo;
-```
-
-:::moniker-end
 
 Modify the text `<input>` element to bind `newTodo` with the `@bind` attribute:
 
@@ -430,41 +191,14 @@ Modify the text `<input>` element to bind `newTodo` with the `@bind` attribute:
 
 Update the `AddTodo` method to add the `TodoItem` with the specified title to the list. Clear the value of the text input by setting `newTodo` to an empty string:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="build-a-blazor-app/9.0/Todo6.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="build-a-blazor-app/8.0/Todo6.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="build-a-blazor-app/7.0/Todo6.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="build-a-blazor-app/6.0/Todo6.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="build-a-blazor-app/5.0/Todo6.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="build-a-blazor-app/3.1/Todo6.razor":::
-
-:::moniker-end
 
 Save the `Todo.razor` file. The app is automatically rebuilt in the command shell, and the page reloads in the browser.
 
@@ -490,41 +224,14 @@ Update the `<h3>` header to show a count of the number of todo items that aren't
 
 The completed `Todo` component:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="build-a-blazor-app/9.0/Todo8.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="build-a-blazor-app/8.0/Todo8.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="build-a-blazor-app/7.0/Todo8.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="build-a-blazor-app/6.0/Todo8.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="build-a-blazor-app/5.0/Todo8.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="build-a-blazor-app/3.1/Todo8.razor":::
-
-:::moniker-end
 
 Save the `Todo.razor` file. The app is automatically rebuilt in the command shell, and the page reloads in the browser.
 
@@ -549,4 +256,4 @@ In this tutorial, you learned how to:
 Learn about tooling for ASP.NET Core Blazor:
 
 > [!div class="nextstepaction"]
-> <xref:blazor/index>
+> [ASP.NET Core Blazor](../index.md)

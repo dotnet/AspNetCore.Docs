@@ -1,15 +1,12 @@
 ---
 title: Localization Extensibility
-author: wadepickett
 description: Learn how to extend the localization APIs in ASP.NET Core apps.
-monikerRange: '>= aspnetcore-2.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/03/2019
-uid: fundamentals/localization-extensibility
 ---
 # Localization Extensibility
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Hisham Bin Ateya](https://github.com/hishamco)
 
@@ -20,7 +17,7 @@ This article:
 
 ## Extensible Points in Localization APIs
 
-ASP.NET Core localization APIs are built to be extensible. Extensibility allows developers to customize the localization according to their needs. For instance, [OrchardCore](https://github.com/orchardCMS/OrchardCore/) has a `POStringLocalizer`. `POStringLocalizer` describes in detail using [Portable Object localization](xref:fundamentals/portable-object-localization) to use `PO` files to store localization resources.
+ASP.NET Core localization APIs are built to be extensible. Extensibility allows developers to customize the localization according to their needs. For instance, [OrchardCore](https://github.com/orchardCMS/OrchardCore/) has a `POStringLocalizer`. `POStringLocalizer` describes in detail using [Portable Object localization](portable-object-localization.md) to use `PO` files to store localization resources.
 
 This article lists the two main extensibility points that localization APIs provide: 
 
@@ -36,13 +33,12 @@ ASP.NET Core localization APIs have four default providers that can determine th
 * <xref:Microsoft.AspNetCore.Localization.AcceptLanguageHeaderRequestCultureProvider>
 * <xref:Microsoft.AspNetCore.Localization.CustomRequestCultureProvider>
 
-The preceding providers are described in detail in the [localization middleware](xref:fundamentals/localization) documentation. If the default providers don't meet your needs, build a custom provider using one of the following approaches:
+The preceding providers are described in detail in the [localization middleware](localization.md) documentation. If the default providers don't meet your needs, build a custom provider using one of the following approaches:
 
 ### Use CustomRequestCultureProvider
 
 <xref:Microsoft.AspNetCore.Localization.CustomRequestCultureProvider> provides a custom <xref:Microsoft.AspNetCore.Localization.RequestCultureProvider> that uses a simple delegate to determine the current localization culture:
 
-:::moniker range=">= aspnetcore-3.0"
 
 ```csharp
 options.AddInitialRequestCultureProvider(new CustomRequestCultureProvider(async context =>
@@ -62,29 +58,7 @@ options.AddInitialRequestCultureProvider(new CustomRequestCultureProvider(async 
 }));
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-3.0"
-
-```csharp
-options.RequestCultureProviders.Insert(0, new CustomRequestCultureProvider(async context =>
-{
-    var currentCulture = "en";
-    var segments = context.Request.Path.Value.Split(new char[] { '/' }, 
-        StringSplitOptions.RemoveEmptyEntries);
-
-    if (segments.Length > 1 && segments[0].Length == 2)
-    {
-        currentCulture = segments[0];
-    }
-
-    var requestCulture = new ProviderCultureResult(currentCulture);
-
-    return Task.FromResult(requestCulture);
-}));
-```
-
-:::moniker-end
 
 ### Use a new implementation of RequestCultureProvider
 

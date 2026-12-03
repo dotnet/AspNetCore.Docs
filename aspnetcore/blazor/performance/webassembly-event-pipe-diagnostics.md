@@ -1,25 +1,17 @@
 ---
 title: ASP.NET Core Blazor WebAssembly Event Pipe diagnostics
-author: guardrex
+ai-usage: ai-assisted
 description: Learn about Event Pipe diagnostics and how to get a Garbage Collector heap dump in ASP.NET Core Blazor WebAssembly apps.
 monikerRange: '>= aspnetcore-10.0'
-ms.author: wpickett
-ms.date: 11/11/2025
-uid: blazor/performance/webassembly-event-pipe
+ms.date: 11/11/2026
 ---
 # ASP.NET Core Blazor WebAssembly Event Pipe diagnostics
-
-<!-- UPDATE 11.0 - Activate ...
-
-[!INCLUDE[](~/includes/not-latest-version.md)]
-
--->
 
 This article describes diagnostic tools and how to use them in Blazor WebAssembly apps.
 
 ## Prerequisite for all scenarios
 
-Install the [.NET WebAssembly build tools](xref:blazor/tooling/webassembly#net-webassembly-build-tools):
+Install the [.NET WebAssembly build tools](../webassembly-build-tools-and-aot.md#net-webassembly-build-tools):
 
 ```dotnetcli
 dotnet workload install wasm-tools
@@ -93,7 +85,7 @@ For more information, see [Use EventPipe to trace your .NET application](/dotnet
 
 The [`Timing-Allow-Origin` HTTP header](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Timing-Allow-Origin) allows for more precise time measurements.
 
-## How to observe metrics emmited by a WebAssembly app
+## How to observe metrics emitted by a WebAssembly app
 
 In the app's project file (`.csproj`), add following properties for the duration of the investigation:
 
@@ -151,7 +143,7 @@ Your code should yield to main browser loop often to allow the trace to be colle
 > [!CAUTION]
 > Enabling profilers and diagnostic tools has negative size and performance impacts, so don't publish an app for production with profilers enabled.
 
-## Additional resources
+## Related content
 
 * [EventPipe](/dotnet/core/diagnostics/eventpipe) is a runtime component used to collect tracing data, similar to [ETW](/windows/win32/etw/event-tracing-portal) and [perf_events](https://wikipedia.org/wiki/Perf_%28Linux%29).
 * [What diagnostic tools are available in .NET Core?](/dotnet/core/diagnostics/)

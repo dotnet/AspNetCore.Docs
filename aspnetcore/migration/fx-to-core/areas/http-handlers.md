@@ -1,15 +1,14 @@
 ---
 title: Migrate HTTP handlers to ASP.NET Core middleware
+ai-usage: ai-assisted
 description: Migrate HTTP handlers to ASP.NET Core middleware
-author: twsouthwick
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/17/2025
 ms.reviewer: tasou
-uid: migration/fx-to-core/areas/http-handlers
 ---
 # Migrate HTTP handlers to ASP.NET Core middleware
 
-This article shows how to migrate existing ASP.NET [HTTP handlers from system.webserver](/iis/configuration/system.webserver/) to ASP.NET Core [middleware](xref:fundamentals/middleware/index).
+This article shows how to migrate existing ASP.NET [HTTP handlers from system.webserver](/iis/configuration/system.webserver/) to ASP.NET Core [middleware](../../../fundamentals/middleware/index.md).
 
 ## Handlers revisited
 
@@ -35,16 +34,9 @@ Before proceeding to ASP.NET Core middleware, let's first recap how HTTP handler
 
 * Middleware are configured using code rather than in *Web.config*
 
-:::moniker range=">= aspnetcore-3.0"
 
-* [Pipeline branching](xref:fundamentals/middleware/index#branch-the-middleware-pipeline) lets you send requests to specific middleware, based on not only the URL but also on request headers, query strings, etc.
+* [Pipeline branching](../../../fundamentals/middleware/index.md#branch-the-middleware-pipeline) lets you send requests to specific middleware, based on not only the URL but also on request headers, query strings, etc.
 
-:::moniker-end
-:::moniker range="< aspnetcore-3.0"
-
-* [Pipeline branching](xref:fundamentals/middleware/index#branch-the-middleware-pipeline) lets you send requests to specific middleware, based on not only the URL but also on request headers, query strings, etc.
-
-:::moniker-end
 
 **Middleware are very similar to handlers:**
 
@@ -56,11 +48,11 @@ Before proceeding to ASP.NET Core middleware, let's first recap how HTTP handler
 
 An HTTP handler looks something like this:
 
-[!code-csharp[](./sample/Asp.Net4/Asp.Net4/HttpHandlers/ReportHandler.cs?highlight=5,7,13,14,15,16)]
+[!code-csharp[](./samples/Asp.Net4/Asp.Net4/HttpHandlers/ReportHandler.cs?highlight=5,7,13,14,15,16)]
 
 In your ASP.NET Core project, you would translate this to a middleware similar to this:
 
-[!code-csharp[](./sample/Asp.Net.Core/Middleware/ReportHandlerMiddleware.cs?highlight=7,9,13,20,21,22,23,40,42,44)]
+[!code-csharp[](./samples/Asp.Net.Core/Middleware/ReportHandlerMiddleware.cs?highlight=7,9,13,20,21,22,23,40,42,44)]
 
 This middleware is very similar to the middleware corresponding to modules. The only real difference is that here there's no call to `_next.Invoke(context)`. That makes sense, because the handler is at the end of the request pipeline, so there will be no next middleware to invoke.
 
@@ -68,13 +60,13 @@ This middleware is very similar to the middleware corresponding to modules. The 
 
 Configuring an HTTP handler is done in *Web.config* and looks something like this:
 
-[!code-xml[](./sample/Asp.Net4/Asp.Net4/Web.config?highlight=6&range=1-3,32,46-48,50,101)]
+[!code-xml[](./samples/Asp.Net4/Asp.Net4/Web.config?highlight=6&range=1-3,32,46-48,50,101)]
 
 You could convert this by adding your new handler middleware to the request pipeline in your `Startup` class, similar to middleware converted from modules. The problem with that approach is that it would send all requests to your new handler middleware. However, you only want requests with a given extension to reach your middleware. That would give you the same functionality you had with your HTTP handler.
 
 One solution is to branch the pipeline for requests with a given extension, using the `MapWhen` extension method. You do this in the same `Configure` method where you add the other middleware:
 
-[!code-csharp[](./sample/Asp.Net.Core/Startup.cs?name=snippet_Configure&highlight=27-34)]
+[!code-csharp[](./samples/Asp.Net.Core/Startup.cs?name=snippet_Configure&highlight=27-34)]
 
 `MapWhen` takes these parameters:
 
@@ -84,7 +76,9 @@ One solution is to branch the pipeline for requests with a given extension, usin
 
 Middleware added to the pipeline before the branch will be invoked on all requests; the branch will have no impact on them.
 
-For additional details, see the [middleware documentation](xref:fundamentals/middleware/index) for additional ways to use middleware to replace your usage of handlers. 
+<xref:Microsoft.AspNetCore.Builder.MapWhenExtensions.MapWhen*> creates a separate branch. When the predicate returns `true`, only the middleware added to the branch runs, and middleware registered on the main pipeline after `MapWhen` doesn't run for that request. To run middleware conditionally and then continue with the rest of the pipeline, use <xref:Microsoft.AspNetCore.Builder.UseWhenExtensions.UseWhen*> instead. `UseWhen` also creates a branch, but the branch rejoins the main pipeline, so middleware registered after `UseWhen` runs whether the predicate returns `true` or `false`, unless the branch short-circuits the request or contains a terminal middleware. For more information, see [Branch the middleware pipeline](../../../fundamentals/middleware/index.md#branch-the-middleware-pipeline).
+
+For additional details, see the [middleware documentation](../../../fundamentals/middleware/index.md) for additional ways to use middleware to replace your usage of handlers. 
 
 ## Migrating to the new HttpContext
 
@@ -96,9 +90,9 @@ public async Task Invoke(HttpContext context)
 
 `HttpContext` has significantly changed in ASP.NET Core. For detailed information on how to translate the most commonly used properties of `System.Web.HttpContext` to the new `Microsoft.AspNetCore.Http.HttpContext`, see [Migrate from ASP.NET Framework HttpContext to ASP.NET Core](http-context.md).
 
-## Additional resources
+## Related content
 
 * [HTTP Handlers and HTTP Modules Overview](/iis/configuration/system.webserver/)
-* [Application Startup](xref:fundamentals/startup)
-* [Middleware](xref:fundamentals/middleware/index)
+* [Application Startup](../../../fundamentals/startup.md)
+* [Middleware](../../../fundamentals/middleware/index.md)
 * [Migrate from ASP.NET Framework HttpContext to ASP.NET Core](http-context.md)

@@ -1,11 +1,9 @@
 ---
 title: Map, customize, transform claims in ASP.NET Core
-author: damienbod
+ai-usage: ai-assisted
 description: Learn how to map claims, perform claims transformations, and customize claims in ASP.NET Core apps.
 monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
-ms.date: 05/15/2026
-uid: security/authentication/claims
+ms.date: 10/26/2026
 
 # customer intent: As an ASP.NET developer, I want to work with claims in my ASP.NET Core app, so I can map claims, do transformations, and make customizations.
 ---
@@ -21,19 +19,19 @@ This article describes how to configure and map claims by using an [OpenID Conne
 
 * Set name and role claims
 * Reset the claims namespaces
-* Customize and extend the claims with the <xref:Microsoft.AspNetCore.Authentication.IClaimsTransformation.TransformAsync%2A> method
+* Customize and extend the claims with the <xref:Microsoft.AspNetCore.Authentication.IClaimsTransformation.TransformAsync*> method
 
 ## Map claims with OpenID Connect authentication
 
 The profile claims can be returned in the `id_token`, which is returned after a successful authentication. The ASP.NET Core client app only requires the profile scope. When you use the `id_token` for claims, no extra claims mapping is required.
 
-[!code-csharp[](~/security/authentication/claims/sample6/WebRPmapClaims/Program.cs?name=snippet1&highlight=8-26)]
+[!code-csharp[](~/security/authentication/claims/samples/6/WebRPmapClaims/Program.cs?name=snippet1&highlight=8-26)]
 
 The preceding code requires the [Microsoft.AspNetCore.Authentication.OpenIdConnect](https://www.nuget.org/packages/Microsoft.AspNetCore.Authentication.OpenIdConnect) NuGet package.
 
 Another way to get the user claims is to use the OpenID Connect User Info API. The ASP.NET Core client app uses the `GetClaimsFromUserInfoEndpoint` property to do the configuration. In this scenario, you must explicitly specify the required claims by using the `MapUniqueJsonKey` method. Otherwise, only the `name`, `given_name`, and `email` standard claims are available in the client app. The claims included in the `id_token` are mapped per default.
 
-[!code-csharp[](~/security/authentication/claims/sample6/WebRPmapClaims/Program.cs?name=snippet2&highlight=26-29)]
+[!code-csharp[](~/security/authentication/claims/samples/6/WebRPmapClaims/Program.cs?name=snippet2&highlight=26-29)]
 
 :::moniker-end
 
@@ -48,6 +46,12 @@ To ensure authentication succeeds only if PAR is used, use the [PushedAuthorizat
 
 :::moniker-end
 
+:::moniker range=">= aspnetcore-11.0"
+
+To preserve `max_age` validation for PAR, set `max_age` in `OnRedirectToIdentityProvider`. While validation is active, changes to `max_age` in `OnPushAuthorization` are rejected unless the handler skips the push. See [OpenID Connect `max_age` validates `auth_time`](../../breaking-changes/11/openid-connect-max-age-validates-auth-time.md).
+
+:::moniker-end
+
 :::moniker range=">= aspnetcore-6.0"
 
 ## Name claim and role claim mapping
@@ -56,7 +60,7 @@ The **name** claim and **role** claim are mapped to default properties in the AS
 
 If the `User.Identity.Name` property has no value, or the roles are missing, check the values in the returned claims and set the `NameClaimType` and the `RoleClaimType` values. The returned claims from the client authentication can be viewed in the HTTP context.
 
-[!code-csharp[](~/security/authentication/claims/sample6/WebRPmapClaims/Program.cs?name=snippet_name&highlight=10-14)]
+[!code-csharp[](~/security/authentication/claims/samples/6/WebRPmapClaims/Program.cs?name=snippet_name&highlight=10-14)]
 
 ## Claims namespaces, default namespaces
 
@@ -66,12 +70,12 @@ ASP.NET Core adds default namespaces to some known claims. The default claims mi
 
 :::moniker range=">= aspnetcore-8.0"
 
-[!code-csharp[](~/security/authentication/claims/sample8/WebRPmapClaims/Program.cs?name=snippet_NS&highlight=5)]
+[!code-csharp[](~/security/authentication/claims/samples/8/WebRPmapClaims/Program.cs?name=snippet_NS&highlight=5)]
 
 :::moniker-end
 :::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-[!code-csharp[](~/security/authentication/claims/sample6/WebRPmapClaims/Program.cs?name=snippet_NS&highlight=5)]
+[!code-csharp[](~/security/authentication/claims/samples/6/WebRPmapClaims/Program.cs?name=snippet_NS&highlight=5)]
 
 :::moniker-end
 
@@ -79,13 +83,13 @@ ASP.NET Core adds default namespaces to some known claims. The default claims mi
 
 If you need to disable the namespaces per scheme and not globally, you can use the `MapInboundClaims = false` option.
 
-[!code-csharp[](~/security/authentication/claims/sample8/WebRPmapClaims/Program.cs?name=snippet_NS8&highlight=20)]
+[!code-csharp[](~/security/authentication/claims/samples/8/WebRPmapClaims/Program.cs?name=snippet_NS8&highlight=20)]
 
 ## Extend or add custom claims using 'IClaimsTransformation'
 
-The <xref:Microsoft.AspNetCore.Authentication.IClaimsTransformation> interface can be used to add extra claims to the <xref:System.Security.Claims.ClaimsPrincipal> class. The interface requires a single method, <xref:Microsoft.AspNetCore.Authentication.IClaimsTransformation.TransformAsync%2A>. This method might be called multiple times. Only add a new claim if it doesn't already exist in the `ClaimsPrincipal`. A `ClaimsIdentity` object is created to add the new claims and it can be added to the `ClaimsPrincipal`.
+The <xref:Microsoft.AspNetCore.Authentication.IClaimsTransformation> interface can be used to add extra claims to the <xref:System.Security.Claims.ClaimsPrincipal> class. The interface requires a single method, <xref:Microsoft.AspNetCore.Authentication.IClaimsTransformation.TransformAsync*>.
 
-[!code-csharp[](~/security/authentication/claims/sample6/WebRPmapClaims/MyClaimsTransformation.cs)]
+[!code-csharp[](~/security/authentication/claims/samples/6/WebRPmapClaims/MyClaimsTransformation.cs)]
 
 The <xref:Microsoft.AspNetCore.Authentication.IClaimsTransformation> interface and the `MyClaimsTransformation` class can be registered as a service:
 
@@ -93,17 +97,22 @@ The <xref:Microsoft.AspNetCore.Authentication.IClaimsTransformation> interface a
 builder.Services.AddTransient<IClaimsTransformation, MyClaimsTransformation>();
 ```
 
+> [!NOTE]
+> * **When it is called:** `TransformAsync` is called by the authentication service only after a successful authentication (<xref:Microsoft.AspNetCore.Authentication.AuthenticateResult.Success*?displayProperty=nameWithType>). If authentication fails or no user is authenticated, `TransformAsync` isn't called.
+> * **Multiple invocations:** `TransformAsync` can be called multiple times for a single request when authentication is evaluated more than once, such as by authentication middleware, authorization checks, calls to <xref:Microsoft.AspNetCore.Authentication.AuthenticationHttpContextExtensions.AuthenticateAsync*?displayProperty=nameWithType>, or calls to <xref:Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync*?displayProperty=nameWithType>. Ensure transformations are idempotent; always verify whether a claim already exists before adding it.
+> * **Single implementation resolved:** The authentication service resolves a single `IClaimsTransformation` from the dependency injection container, using a last-registration-wins approach. Registering multiple implementations doesn't chain them automatically; the authentication service uses only the last registered implementation (earlier registrations remain in the container and are accessible when resolving `IEnumerable<IClaimsTransformation>`).
+
 <!-- see https://github.com/dotnet/AspNetCore.Docs/issues/26032
 ## Extend or add custom claims in ASP.NET Core Identity
 
 Refer to the following document:
 
-[Add claims to Identity using IUserClaimsPrincipalFactory](xref:security/authentication/add-user-data#add-claims-to-identity-using-iuserclaimsprincipalfactoryapplicationuser)
+[Add claims to Identity using IUserClaimsPrincipalFactory](add-user-data.md#add-claims-to-identity-using-iuserclaimsprincipalfactoryapplicationuser)
 -->
 
 ## Map claims from external identity providers
 
-If you want to map claims from external identity providers for your app, see [Persist other claims and tokens from external providers in ASP.NET Core](xref:security/authentication/social/additional-claims).
+If you want to map claims from external identity providers for your app, see [Persist other claims and tokens from external providers in ASP.NET Core](social/additional-claims.md).
 
 :::moniker-end
 
@@ -115,7 +124,7 @@ This article covers the following areas:
 * How to configure and map claims using an [OpenID Connect](https://openid.net/developers/how-connect-works/) client
 * Set the name and role claim
 * Reset the claims namespaces
-* Customize, extend the claims using <xref:Microsoft.AspNetCore.Authentication.IClaimsTransformation.TransformAsync%2A>
+* Customize, extend the claims using <xref:Microsoft.AspNetCore.Authentication.IClaimsTransformation.TransformAsync*>
 
 ## Mapping claims using OpenID Connect authentication
 
@@ -240,15 +249,15 @@ public void ConfigureServices(IServiceCollection services)
 
 ## Extend or add custom claims in ASP.NET Core Identity
 
-Refer to the following document:
+Refer to the following article:
 
-[Add claims to Identity using IUserClaimsPrincipalFactory](xref:security/authentication/add-user-data#add-claims-to-identity-using-iuserclaimsprincipalfactoryapplicationuser)
+[Extend the sign-in process with an MFA claim](mfa.md#extend-the-sign-in-process-with-an-mfa-claim)
 
 ## Map claims from external identity providers
 
 Refer to the following document:
 
-[Persist additional claims and tokens from external providers in ASP.NET Core](xref:security/authentication/social/additional-claims)
+[Persist additional claims and tokens from external providers in ASP.NET Core](social/additional-claims.md)
 
 :::moniker-end
 

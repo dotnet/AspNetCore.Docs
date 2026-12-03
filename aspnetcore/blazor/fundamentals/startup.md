@@ -1,23 +1,20 @@
 ---
 title: ASP.NET Core Blazor startup
-author: guardrex
+ai-usage: ai-assisted
 description: Learn how to configure Blazor startup.
-monikerRange: '>= aspnetcore-3.1'
-ms.author: wpickett
-ms.date: 07/14/2026
-uid: blazor/fundamentals/startup
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/06/2026
 ---
 # ASP.NET Core Blazor startup
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains Blazor app startup configuration.
 
-For general guidance on ASP.NET Core app configuration for server-side development, see <xref:fundamentals/configuration/index>.
+For general guidance on ASP.NET Core app configuration for server-side development, see [Configuration in ASP.NET Core](../../fundamentals/configuration/index.md).
 
 ## Startup process and configuration
 
-:::moniker range=">= aspnetcore-8.0"
 
 The Blazor startup process is automatic and asynchronous via the Blazor script (`blazor.*.js`), where the `*` placeholder is:
 
@@ -25,18 +22,9 @@ The Blazor startup process is automatic and asynchronous via the Blazor script (
 * `server` for a Blazor Server app.
 * `webassembly` for a Blazor WebAssembly app.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-The Blazor startup process is automatic and asynchronous via the Blazor script (`blazor.*.js`), where the `*` placeholder is:
-
-* `server` for a Blazor Server app.
-* `webassembly` for a Blazor WebAssembly app.
-
-:::moniker-end
-
-For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
 To manually start Blazor:
 
@@ -46,7 +34,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 * Add an `autostart="false"` attribute and value to the Blazor `<script>` tag.
 * Place a script that calls `Blazor.start()` after the Blazor `<script>` tag and inside the closing `</body>` tag.
@@ -73,9 +60,8 @@ Blazor Web App:
 </script>
 ```
 
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -100,11 +86,10 @@ Standalone Blazor WebAssembly and Blazor Server:
 </script>
 ```
 
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## JavaScript initializers
 
@@ -114,13 +99,11 @@ JavaScript (JS) initializers execute logic before and after a Blazor app loads. 
 * Initializing libraries before Blazor starts up.
 * Configuring Blazor settings.
 
-JS initializers are detected as part of the build process and imported automatically. Use of JS initializers often removes the need to [manually trigger script functions from the app](xref:blazor/fundamentals/startup#chain-to-the-promise-that-results-from-a-manual-start) when using [Razor class libraries (RCLs)](xref:blazor/components/class-libraries).
+JS initializers are detected as part of the build process and imported automatically. Use of JS initializers often removes the need to [manually trigger script functions from the app](startup.md#chain-to-the-promise-that-results-from-a-manual-start) when using [Razor class libraries (RCLs)](../components/class-libraries.md).
 
 To define a JS initializer, add a JS module to the project named `{NAME}.lib.module.js`, where the `{NAME}` placeholder is the assembly name, library name, or package identifier. Place the file in the project's web root, which is typically the `wwwroot` folder.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 For Blazor Web Apps:
 
@@ -128,7 +111,7 @@ For Blazor Web Apps:
 * `afterWebStarted(blazor)`: Called after all `beforeWebStart` promises resolve. For example, `afterWebStarted` can be used to register Blazor event listeners and custom event types. The Blazor instance is passed to `afterWebStarted` as an argument (`blazor`).
 * `beforeServerStart(options, extensions)`: Called before the first Server runtime is started. Receives SignalR circuit start options (`options`) and any extensions (`extensions`) added during publishing.
 * `afterServerStarted(blazor)`: Called after the first Interactive Server runtime is started.
-* `beforeWebAssemblyStart(options, extensions)`: Called before the Interactive WebAssembly runtime is started. Receives the Blazor options (`options`) and any extensions (`extensions`) added during publishing. For example, options can specify the use of a custom [boot resource loader](xref:blazor/fundamentals/startup#load-client-side-boot-resources).
+* `beforeWebAssemblyStart(options, extensions)`: Called before the Interactive WebAssembly runtime is started. Receives the Blazor options (`options`) and any extensions (`extensions`) added during publishing. For example, options can specify the use of a custom [boot resource loader](startup.md#load-client-side-boot-resources).
 * `afterWebAssemblyStarted(blazor)`: Called after the Interactive WebAssembly runtime is started.
 
 > [!NOTE]
@@ -140,48 +123,20 @@ For Blazor Web Apps:
 > </script>
 > ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
 
-Due to a [framework bug in .NET 8 and 9 (`dotnet/aspnetcore` #54049)](https://github.com/dotnet/aspnetcore/issues/54049), the Blazor script must be manually started when `beforeWebAssemblyStart(options, extensions)` or `afterWebAssemblyStarted(blazor)` are called. If the server app doesn't already start Blazor manually with a WebAssembly (`webAssembly: {...}`) configuration, update the `App` component in the server project with the following.
-
-In `Components/App.razor`, remove the existing Blazor `<script>` tag: 
-
-```diff
-- <script src="_framework/blazor.web.js"></script>
-```
-
-Replace the `<script>` tag with the following markup that starts Blazor manually with a WebAssembly (`webAssembly: {...}`) configuration:
-
-```html
-<script src="_framework/blazor.web.js" autostart="false"></script>
-<script>
-    Blazor.start({
-        webAssembly: {}
-    });
-</script>
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 For Blazor Server, Blazor WebAssembly, and Blazor Hybrid apps:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 * `beforeStart(options, extensions)`: Called before Blazor starts. For example, `beforeStart` is used to customize the loading process, logging level, and other options specific to the hosting model.
-  * Client-side, `beforeStart` receives the Blazor options (`options`) and any extensions (`extensions`) added during publishing. For example, options can specify the use of a custom [boot resource loader](xref:blazor/fundamentals/startup#load-client-side-boot-resources).
+  * Client-side, `beforeStart` receives the Blazor options (`options`) and any extensions (`extensions`) added during publishing. For example, options can specify the use of a custom [boot resource loader](startup.md#load-client-side-boot-resources).
   * Server-side, `beforeStart` receives SignalR circuit start options (`options`).
   * In a [`BlazorWebView`](/mobile-blazor-bindings/walkthroughs/hybrid-hello-world#mainrazor-native-ui-page), no options are passed.
 * `afterStarted(blazor)`: Called after Blazor is ready to receive calls from JS. For example, `afterStarted` is used to initialize libraries by making JS interop calls and registering custom elements. The Blazor instance is passed to `afterStarted` as an argument (`blazor`).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 Additional .NET WebAssembly runtime callbacks:
 
@@ -211,18 +166,14 @@ Additional .NET WebAssembly runtime callbacks:
   ```
 Both callbacks can return a `Promise`, and the promise is awaited before the startup continues.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 For the file name:
 
 * If the JS initializers are consumed as a static asset in the project, use the format `{ASSEMBLY NAME}.lib.module.js`, where the `{ASSEMBLY NAME}` placeholder is the app's assembly name. For example, name the file `BlazorSample.lib.module.js` for a project with an assembly name of `BlazorSample`. Place the file in the app's `wwwroot` folder.
 * If the JS initializers are consumed from an RCL, use the format `{LIBRARY NAME/PACKAGE ID}.lib.module.js`, where the `{LIBRARY NAME/PACKAGE ID}` placeholder is the project's library name or package identifier (`<PackageId>` value in the library's project file). For example, name the file `RazorClassLibrary1.lib.module.js` for an RCL with a package identifier of `RazorClassLibrary1`. Place the file in the library's `wwwroot` folder.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 For Blazor Web Apps:
 
@@ -246,9 +197,7 @@ The preceding `beforeWebStart` example only guarantees that the custom script lo
 
 For Blazor Server, Blazor WebAssembly, and Blazor Hybrid apps:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 The following example demonstrates JS initializers that load custom scripts before and after Blazor has started by appending them to the `<head>` in `beforeStart` and `afterStarted`:
 
@@ -273,29 +222,17 @@ The preceding `beforeStart` example only guarantees that the custom script loads
 
 For examples of JS initializers, see the following resources:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 * [Blazor Web App loading indicator](#global-interactive-webassembly-rendering-without-prerendering) (*Global Interactive WebAssembly rendering without prerendering example*)
-* <xref:blazor/js-interop/ssr>
-* <xref:blazor/components/js-spa-frameworks#render-razor-components-from-javascript> (*`quoteContainer2` example*)
-* <xref:blazor/components/event-handling#custom-event-arguments> (*Custom clipboard paste event example*)
-* <xref:blazor/security/qrcodes-for-authenticator-apps>
+* [ASP.NET Core Blazor JavaScript with static server-side rendering (static SSR)](../javascript-interoperability/static-server-rendering.md)
+* [Use Razor components in JavaScript apps and SPA frameworks](../components/js-spa-frameworks.md#render-razor-components-from-javascript) (*`quoteContainer2` example*)
+* [ASP.NET Core Blazor event handling](../components/event-handling.md#custom-event-arguments) (*Custom clipboard paste event example*)
+* [Enable QR code generation for TOTP authenticator apps in an ASP.NET Core Blazor Web App](../security/qrcodes-for-authenticator-apps.md)
 * [Basic Test App in the ASP.NET Core GitHub repository (`BasicTestApp.lib.module.js`)](https://github.com/dotnet/aspnetcore/blob/main/src/Components/test/testassets/BasicTestApp/wwwroot/BasicTestApp.lib.module.js)
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-* <xref:blazor/components/js-spa-frameworks#render-razor-components-from-javascript> (*`quoteContainer2` example*)
-* <xref:blazor/components/event-handling#custom-event-arguments> (*Custom clipboard paste event example*)
-* <xref:blazor/host-and-deploy/webassembly/deployment-layout>
-* [Basic Test App in the ASP.NET Core GitHub repository (`BasicTestApp.lib.module.js`)](https://github.com/dotnet/aspnetcore/blob/main/src/Components/test/testassets/BasicTestApp/wwwroot/BasicTestApp.lib.module.js)
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
 
@@ -355,6 +292,45 @@ export function beforeStart(options, extensions) {
 
 [Import maps](https://developer.mozilla.org/docs/Web/HTML/Element/script/type/importmap) are supported by ASP.NET Core and Blazor.
 
+
+:::moniker range=">= aspnetcore-11.0"
+
+## Configure Blazor client behavior from the server
+
+Blazor apps can configure browser startup behavior in server-side C# instead of writing `Blazor.start` JavaScript. Use <xref:Microsoft.AspNetCore.Builder.RazorComponentsEndpointConventionBuilderExtensions.WithBrowserOptions*> to set defaults for Razor component endpoints. The settings are sent to the browser when the page contains an interactive component. Settings can cover all render modes or apply only to static server rendering, Interactive Server, or Interactive WebAssembly.
+
+<!-- UPDATE 11.0 - Track on engineering issue for updates -->
+
+> [!NOTE]
+> The `WithBrowserOptions` API, released with .NET 11, has known issues. For more information, see [Blazor browser options are ignored or applied incorrectly (`dotnet/aspnetcore` #70510)](https://github.com/dotnet/aspnetcore/issues/70510).
+
+```csharp
+app.MapRazorComponents<App>()
+    .WithBrowserOptions(options =>
+    {
+        options.InteractiveServer.ReconnectionDialogId = "reconnect-dialog";
+        options.InteractiveServer.ReconnectionMaxRetries = 10;
+        options.InteractiveWebAssembly.EnvironmentName = "Staging";
+        options.InteractiveWebAssembly.EnvironmentVariables["PUBLIC_API_URL"] =
+            "https://api.example.com";
+    });
+```
+
+The <xref:Microsoft.AspNetCore.Components.ConfigureBrowser> component supports request-specific settings when no endpoint-wide defaults are configured with `WithBrowserOptions`. When combined with `WithBrowserOptions`, overrides currently modify shared endpoint defaults and can affect subsequent requests, so don't use this combination for request- or user-specific settings. Render the component in server-rendered content:
+
+```razor
+<ConfigureBrowser Options="RequestBrowserOptions" />
+
+@code {
+    private BrowserOptions RequestBrowserOptions => new()
+    {
+        InteractiveServer = { ReconnectionDialogId = "reconnect-dialog" }
+    };
+}
+```
+
+Only options that can be serialized to the browser are supported. Options that require JavaScript callbacks, such as `loadBootResource` or `configureSignalR`, must be configured with `Blazor.start` or a JavaScript initializer. Values in `EnvironmentVariables` are sent to the browser and are visible to users, so don't use them to store secrets.
+
 :::moniker-end
 
 ## Initialize Blazor when the document is ready
@@ -370,7 +346,7 @@ The following example starts Blazor when the document is ready:
 </script>
 ```
 
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
 ## Chain to the `Promise` that results from a manual start
 
@@ -385,14 +361,12 @@ To perform additional tasks, such as JS interop initialization, use [`then`](htt
 </script>
 ```
 
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
-:::moniker range=">= aspnetcore-6.0"
 
 > [!NOTE]
 > For a library to automatically execute additional tasks after Blazor has started, use a [JavaScript initializer](#javascript-initializers). Use of a JS initializer doesn't require the consumer of the library to chain JS calls to Blazor's manual start.
 
-:::moniker-end
 
 ## Load client-side boot resources
 
@@ -434,7 +408,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```html
 <script src="{BLAZOR SCRIPT}" autostart="false"></script>
@@ -455,9 +428,8 @@ Blazor Web App:
 </script>
 ```
 
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -484,7 +456,7 @@ Standalone Blazor WebAssembly:
 </script>
 ```
 
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
 :::moniker-end
 
@@ -496,7 +468,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```html
 <script src="{BLAZOR SCRIPT}" autostart="false"></script>
@@ -519,9 +490,8 @@ Blazor Web App:
 </script>
 ```
 
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -550,40 +520,33 @@ Standalone Blazor WebAssembly:
 </script>
 ```
 
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
 :::moniker-end
 
 When the `loadBootResource` function returns `null`, Blazor uses the default loading behavior for the resource. For example, the preceding code returns `null` for the `dotnetjs` boot resource (`dotnet.*.js`) because the `dotnetjs` boot resource must either return `null` for default loading behavior or a URI for the source of the `dotnetjs` boot resource.
 
-The `loadBootResource` function can also return a [`Response` promise](https://developer.mozilla.org/docs/Web/API/Response). For an example, see <xref:blazor/host-and-deploy/webassembly/index#compression>.
+The `loadBootResource` function can also return a [`Response` promise](https://developer.mozilla.org/docs/Web/API/Response). For an example, see [Host and deploy ASP.NET Core Blazor WebAssembly](../host-and-deploy/webassembly/index.md#compression).
 
-For more information, see <xref:blazor/host-and-deploy/webassembly/bundle-caching-and-integrity-check-failures>.
+For more information, see [ASP.NET Core Blazor WebAssembly caching and integrity check failures](../host-and-deploy/webassembly/bundle-caching-and-integrity-check-failures.md).
 
 ## Control headers in C# code
 
 Control headers at startup in C# code using the following approaches.
 
-In the following examples, a [Content Security Policy (CSP)](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) is applied to the app via a CSP header. The `{POLICY STRING}` placeholder is the CSP policy string. For more information on CSPs, see <xref:blazor/security/content-security-policy>.
+In the following examples, a [Content Security Policy (CSP)](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) is applied to the app via a CSP header. The `{POLICY STRING}` placeholder is the CSP policy string. For more information on CSPs, see [Enforce a Content Security Policy for ASP.NET Core Blazor](../security/content-security-policy.md).
 
 > [!NOTE]
-> Headers can't be set after the response starts. The approaches in this section only set headers before the response starts, so the approaches described here are safe. For more information, see <xref:blazor/components/httpcontext#dont-set-or-modify-headers-after-the-response-starts>.
+> Headers can't be set after the response starts. The approaches in this section only set headers before the response starts, so the approaches described here are safe. For more information, see [IHttpContextAccessor/HttpContext in ASP.NET Core Blazor apps](../components/httpcontext.md#dont-set-or-modify-headers-after-the-response-starts).
 
 ### Server-side and prerendered client-side scenarios
 
-Use [ASP.NET Core middleware](xref:fundamentals/middleware/index) to control the headers collection.
+Use [ASP.NET Core middleware](../../fundamentals/middleware/index.md) to control the headers collection.
 
-:::moniker range=">= aspnetcore-6.0"
 
 In the `Program` file:
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-In `Startup.Configure` of `Startup.cs`:
-
-:::moniker-end
 
 ```csharp
 app.Use(async (context, next) =>
@@ -593,56 +556,18 @@ app.Use(async (context, next) =>
 });
 ```
 
-The preceding example uses inline middleware, but you can also create a custom middleware class and call the middleware with an extension method in the `Program` file. For more information, see <xref:fundamentals/middleware/write>.
+The preceding example uses inline middleware, but you can also create a custom middleware class and call the middleware with an extension method in the `Program` file. For more information, see [Write custom ASP.NET Core middleware](../../fundamentals/middleware/write.md).
 
-:::moniker range="< aspnetcore-8.0"
 
-### Client-side development without prerendering
 
-Pass <xref:Microsoft.AspNetCore.Builder.StaticFileOptions> to <xref:Microsoft.AspNetCore.Builder.StaticFilesEndpointRouteBuilderExtensions.MapFallbackToFile%2A> that specifies response headers at the <xref:Microsoft.AspNetCore.Builder.StaticFileOptions.OnPrepareResponse> stage.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-In the server-side `Program` file:
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-In `Startup.Configure` of `Startup.cs`:
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-```csharp
-var staticFileOptions = new StaticFileOptions
-{
-    OnPrepareResponse = context =>
-    {
-        context.Context.Response.Headers.Append("Content-Security-Policy", 
-            "{POLICY STRING}");
-    }
-};
-
-...
-
-app.MapFallbackToFile("index.html", staticFileOptions);
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0"
 
 ## Client-side loading indicators
 
 A loading indicator shows that the app is loading normally and that the user should wait until loading is finished.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ### Blazor Web App loading indicator
 
@@ -657,18 +582,16 @@ A future release of .NET might provide a framework-based loading indicator. In t
 
 *This scenario applies to per-component Interactive WebAssembly rendering (`@rendermode InteractiveWebAssembly` applied to individual components).*
 
-Create a `ContentLoading` component in the `Layout` folder of the `.Client` app that calls <xref:System.OperatingSystem.IsBrowser%2A?displayProperty=nameWithType>:
+Create a `ContentLoading` component in the `Layout` folder of the `.Client` app that calls <xref:System.OperatingSystem.IsBrowser*?displayProperty=nameWithType>:
 
 * When `false`, display a loading indicator.
 * When `true`, render the requested component's content.
 
-To load CSS styles for the indicator, add the styles to `<head>` content with the <xref:Microsoft.AspNetCore.Components.Web.HeadContent> component. For more information, see <xref:blazor/components/control-head-content>.
+To load CSS styles for the indicator, add the styles to `<head>` content with the <xref:Microsoft.AspNetCore.Components.Web.HeadContent> component. For more information, see [Control head content in ASP.NET Core Blazor apps](../components/control-head-content.md).
 
 `Layout/ContentLoading.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 ```razor
 @if (!RendererInfo.IsInteractive)
@@ -693,38 +616,10 @@ else
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-```razor
-@if (!OperatingSystem.IsBrowser())
-{
-    <!-- OPTIONAL ...
-    <HeadContent>
-        <style>
-            ...
-        </style>
-    </HeadContent>
-    -->
-    <progress id="loadingIndicator" aria-label="Content loading…"></progress>
-}
-else
-{
-    @ChildContent
-}
 
-@code {
-    [Parameter]
-    public RenderFragment? ChildContent { get; set; }
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
-
-If you didn't already have a `Layout` folder in the `.Client` project, add the namespace for the `Layout` folder to the `_Imports.razor` file. In the following example, the project's namespace is `BlazorSample.Client`:
+If you didn't already have a `Layout` folder in the `.Client` project, add the namespace for the `Layout` folder to the imports file (`_Imports.razor`). In the following example, the project's namespace is `BlazorSample.Client`:
 
 ```razor
 @using BlazorSample.Client.Layout
@@ -767,13 +662,11 @@ Create a `ContentLoading` component in the `Layout` folder of the `.Client` app 
 * When `false`, display a loading indicator.
 * When `true`, render the requested component's content.
 
-To load CSS styles for the indicator, add the styles to `<head>` content with the <xref:Microsoft.AspNetCore.Components.Web.HeadContent> component. For more information, see <xref:blazor/components/control-head-content>.
+To load CSS styles for the indicator, add the styles to `<head>` content with the <xref:Microsoft.AspNetCore.Components.Web.HeadContent> component. For more information, see [Control head content in ASP.NET Core Blazor apps](../components/control-head-content.md).
 
 `Layout/ContentLoading.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 ```razor
 @if (!RendererInfo.IsInteractive)
@@ -798,44 +691,16 @@ else
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-```razor
-@if (!OperatingSystem.IsBrowser())
-{
-    <!-- OPTIONAL ...
-    <HeadContent>
-        <style>
-            ...
-        </style>
-    </HeadContent>
-    -->
-    <progress id="loadingIndicator" aria-label="Content loading…"></progress>
-}
-else
-{
-    @ChildContent
-}
 
-@code {
-    [Parameter]
-    public RenderFragment? ChildContent { get; set; }
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
-
-If you didn't already have a `Layout` folder in the `.Client` project, add the namespace for the `Layout` folder to the `_Imports.razor` file. In the following example, the project's namespace is `BlazorSample.Client`:
+If you didn't already have a `Layout` folder in the `.Client` project, add the namespace for the `Layout` folder to the imports file (`_Imports.razor`). In the following example, the project's namespace is `BlazorSample.Client`:
 
 ```razor
 @using BlazorSample.Client.Layout
 ```
 
-In the `MainLayout` component (`Layout/MainLayout.razor`) of the `.Client` project, wrap the <xref:Microsoft.AspNetCore.Components.LayoutComponentBase.Body%2A> property (`@Body`) with the `ContentLoading` component:
+In the `MainLayout` component (`Layout/MainLayout.razor`) of the `.Client` project, wrap the <xref:Microsoft.AspNetCore.Components.LayoutComponentBase.Body> property (`@Body`) with the `ContentLoading` component:
 
 In `Layout/MainLayout.razor`:
 
@@ -871,40 +736,12 @@ export function afterWebAssemblyStarted(blazor) {
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
 
-Due to a [framework bug in .NET 8 and 9 (`dotnet/aspnetcore` #54049)](https://github.com/dotnet/aspnetcore/issues/54049), the Blazor script must be manually started. If the server app doesn't already start Blazor manually with a WebAssembly (`webAssembly: {...}`) configuration, update the `App` component in the server project with the following.
-
-In `Components/App.razor`, remove the existing Blazor `<script>` tag: 
-
-```diff
-- <script src="_framework/blazor.web.js"></script>
-```
-
-Replace the `<script>` tag with the following markup that starts Blazor manually with a WebAssembly (`webAssembly: {...}`) configuration:
-
-```html
-<script src="_framework/blazor.web.js" autostart="false"></script>
-<script>
-    Blazor.start({
-        webAssembly: {}
-    });
-</script>
-```
-
-If you notice a short delay between the loading indicator removal and the first page render, you can guarantee removal of the indicator after rendering by calling for indicator removal in the [`OnAfterRenderAsync` lifecycle method](xref:blazor/components/lifecycle#after-component-render-onafterrenderasync) of either the `MainLayout` or `Routes` components. For more information and a code example, see [Document an approach for a loading indicator that works with global Interactive WebAssembly without prerendering (`dotnet/AspNetCore.Docs` #35111)](https://github.com/dotnet/AspNetCore.Docs/issues/35111#issuecomment-2778796998).
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 ### Blazor WebAssembly app loading progress
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0"
 
 The project template contains Scalable Vector Graphics (SVG) and text indicators that show the loading progress of the app.
 
@@ -981,9 +818,7 @@ In `wwwroot/index.html`, remove the default SVG round indicator in `<div id="app
 <div class="linear-progress"></div>
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Configure the .NET WebAssembly runtime
 
@@ -999,11 +834,10 @@ The `configureRuntime` function can also be used to [enable integration with a b
 
 For the placeholders in the following examples that set an environment variable:
 
-* The `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name. For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+* The `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name. For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 * The `{NAME}` placeholder is the environment variable's name.
 * The `{VALUE}` placeholder is the environment variable's value.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -1011,7 +845,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```html
 <script src="{BLAZOR SCRIPT}" autostart="false"></script>
@@ -1026,9 +859,8 @@ Blazor Web App:
 </script>
 ```
 
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -1045,11 +877,10 @@ Standalone Blazor WebAssembly:
 </script>
 ```
 
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 > [!NOTE]
 > The .NET runtime instance can be accessed using the .NET WebAssembly Runtime API (`Blazor.runtime`). For example, the app's build configuration can be obtained using `Blazor.runtime.runtimeBuildInfo.buildConfiguration`.
@@ -1058,15 +889,13 @@ Standalone Blazor WebAssembly:
 >
 > [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Disable enhanced navigation and form handling
 
 *This section applies to Blazor Web Apps.*
 
-To disable [enhanced navigation and form handling](xref:blazor/fundamentals/navigation#enhanced-navigation-and-form-handling), set `disableDomPreservation` to `true` for `Blazor.start`:
+To disable [enhanced navigation and form handling](navigation.md#enhanced-navigation-and-form-handling), set `disableDomPreservation` to `true` for `Blazor.start`:
 
 ```html
 <script src="{BLAZOR SCRIPT}" autostart="false"></script>
@@ -1077,13 +906,12 @@ To disable [enhanced navigation and form handling](xref:blazor/fundamentals/navi
 </script>
 ```
 
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see <xref:blazor/project-structure#location-of-the-blazor-script>.
+**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
-:::moniker-end
 
-## Additional resources
+## Related content
 
-* [Environments: Set the app's environment](xref:blazor/fundamentals/environments)
-* [SignalR (includes sections on SignalR startup configuration)](xref:blazor/fundamentals/signalr)
-* [Globalization and localization: Statically set the culture with `Blazor.start()` (*client-side only*)](xref:blazor/globalization-localization#statically-set-the-client-side-culture)
-* [Blazor WebAssembly compression](xref:blazor/host-and-deploy/webassembly/index#compression)
+* [Environments: Set the app's environment](environments.md)
+* [SignalR (includes sections on SignalR startup configuration)](signalr.md)
+* [Globalization and localization: Statically set the culture with `Blazor.start()` (*client-side only*)](../globalization-localization.md#statically-set-the-client-side-culture)
+* [Blazor WebAssembly compression](../host-and-deploy/webassembly/index.md#compression)

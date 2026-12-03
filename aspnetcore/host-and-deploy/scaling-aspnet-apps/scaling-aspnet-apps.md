@@ -1,14 +1,13 @@
 ---
 title: Scaling ASP.NET Core Apps on Azure
-author: alexwolfmsft
 description: Learn how to horizontally scale ASP.NET Core apps on Azure and address common architectural challenges
-ms.author: wpickett
-uid: host-and-deploy/scaling-aspnet-apps/scaling-aspnet-apps
-ms.date: 7/25/2025
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/23/2026
+ai-usage: ai-assisted
 ---
 # Deploying and scaling an ASP.NET Core app on Azure Container Apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Apps deployed to Azure that experience intermittent high demand benefit from scalability to meet demand. Scalable apps can scale out to ensure capacity during workload peaks and then scale down automatically when the peak drops, which can lower costs. Horizontal scaling (scaling out) adds new instances of a resource, such as VMs or database replicas. This article demonstrates how to deploy a horizontally scalable ASP.NET Core app to [Azure container apps](/azure/container-apps/overview) by completing the following tasks:
 
@@ -23,7 +22,7 @@ This article uses Razor Pages, but most of it applies to other ASP.NET Core apps
 
 In some cases, basic ASP.NET Core apps are able to scale without special considerations. However, apps that utilize certain framework features or architectural patterns require extra configurations, including the following:
 
-* **Secure form submissions**: Razor Pages, MVC and Web API apps often rely on form submissions. By default these apps use [cross site forgery tokens](xref:security/anti-request-forgery) and internal data protection services to secure requests. When deployed to the cloud, these apps must be configured to manage data protection service concerns in a secure, centralized location.
+* **Secure form submissions**: Razor Pages, MVC and Web API apps often rely on form submissions. By default these apps use [cross site forgery tokens](../../security/anti-request-forgery.md) and internal data protection services to secure requests. When deployed to the cloud, these apps must be configured to manage data protection service concerns in a secure, centralized location.
 
 * **SignalR circuits**: Blazor Server apps require the use of a centralized [Azure SignalR service](/azure/azure-signalr/signalr-overview) in order to securely scale. These services also utilize the data protection services mentioned previously.
 
@@ -134,6 +133,13 @@ It's not immediately apparent why the search requests are failing. The browser t
     > The errors in the app are caused by the .NET data protection services. When multiple instances of the app are running, there is no guarantee that the HTTP POST request to submit the form is routed to the same container that initially loaded the page from the HTTP GET request. If the requests are handled by different instances, the antiforgery tokens aren't handled correctly and an exception occurs.
 
     In the steps ahead, this issue is resolved by centralizing the data protection keys in an Azure storage service and protecting them with Key Vault.
+
+    > [!TIP]
+    > **Alternative: Azure Container Apps built-in data protection**
+    >
+    > Azure Container Apps provides a built-in feature to manage data protection keys across replicas without requiring separate Azure Blob Storage and Azure Key Vault resources. This feature requires ASP.NET Core 8.0.4 or later. The sample in this tutorial targets .NET 10, so it supports this feature. Apps that target earlier versions must first update their target framework and container base images.
+    >
+    > In Azure Container Apps, navigate to the **Development Stack** section, select **.NET**, and enable **ASP.NET Core Data Protection** (or set `properties.configuration.runtime.dotnet.autoConfigureDataProtection: true` in ARM or Bicep templates). When enabled, Azure Container Apps creates a shared key volume mount and injects the `DOTNET_ReadOnlyDataProtectionKeyDirectory` environment variable pointing to the mounted key directory so replicas share encryption keys automatically.
 
 ## Create the Azure Services
 

@@ -1,15 +1,13 @@
 ---
 title: Deploy ASP.NET Core apps to Azure App Service
-author: wadepickett
+ai-usage: ai-assisted
 description: This article contains links to Azure host and deploy resources.
-monikerRange: '>= aspnetcore-2.1'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/27/2025
-uid: host-and-deploy/azure-apps/index
 ---
 # Deploy ASP.NET Core apps to Azure App Service
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 [Azure App Service](https://azure.microsoft.com/services/app-service/) is a [Microsoft cloud computing platform service](https://azure.microsoft.com/) for hosting web apps, including ASP.NET Core.
 
@@ -29,7 +27,7 @@ Subscribe to the [App Service Announcements](https://github.com/Azure/app-servic
 
 The following articles are available in ASP.NET Core documentation:
 
-<xref:tutorials/publish-to-azure-webapp-using-vs>  
+[Publish an ASP.NET Core app to Azure with Visual Studio](../../tutorials/publish-to-azure-webapp-using-vs.md)  
 Learn how to publish an ASP.NET Core app to Azure App Service using Visual Studio.
 
 [Create your first pipeline](/azure/devops/pipelines/get-started-yaml)  
@@ -38,26 +36,19 @@ Set up a CI build for an ASP.NET Core app, then create a continuous deployment r
 [Azure Web App sandbox](https://github.com/projectkudu/kudu/wiki/Azure-Web-App-sandbox)  
 Discover Azure App Service runtime execution limitations enforced by the Azure Apps platform.
 
-<xref:test/troubleshoot>  
+[Troubleshoot and debug ASP.NET Core projects](../../test/troubleshoot.md)  
 Understand and troubleshoot warnings and errors with ASP.NET Core projects.
 
 ## Application configuration
 
 ### Platform
 
-The platform architecture (x86/x64) of an App Services app is set in the app's settings in the Azure portal for apps that are hosted on an A-series compute (Basic) or higher hosting tier. Confirm that the app's publish settings (for example, in the Visual Studio [publish profile (.pubxml)](xref:host-and-deploy/visual-studio-publish-profiles)) match the setting in the app's service configuration in the Azure portal.
+The platform architecture (x86/x64) of an App Services app is set in the app's settings in the Azure portal for apps that are hosted on an A-series compute (Basic) or higher hosting tier. Confirm that the app's publish settings (for example, in the Visual Studio [publish profile (.pubxml)](../visual-studio-publish-profiles.md)) match the setting in the app's service configuration in the Azure portal.
 
-:::moniker range=">= aspnetcore-2.2"
 
 ASP.NET Core apps can be published [framework-dependent](/dotnet/core/deploying/) because the runtimes for 64-bit (x64) and 32-bit (x86) apps are present on Azure App Service. The [.NET Core SDK](/dotnet/core/sdk) available on App Service is 32-bit, but you can deploy 64-bit apps built locally using the [Kudu](https://github.com/projectkudu/kudu/wiki) console or the publish process in Visual Studio. For more information, see the [Publish and deploy the app](#publish-and-deploy-the-app) section.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-2.2"
-
-For apps with native dependencies, runtimes for 32-bit (x86) apps are present on Azure App Service. The [.NET Core SDK](/dotnet/core/sdk) available on App Service is 32-bit.
-
-:::moniker-end
 
 For more information on .NET Core framework components and distribution methods, such as information on the .NET Core runtime and the .NET Core SDK, see [About .NET Core: Composition](/dotnet/core/about#composition).
 
@@ -65,8 +56,8 @@ For more information on .NET Core framework components and distribution methods,
 
 Include the following NuGet packages to provide automatic logging features for apps deployed to Azure App Service:
 
-* [Microsoft.AspNetCore.AzureAppServices.HostingStartup](https://www.nuget.org/packages/Microsoft.AspNetCore.AzureAppServices.HostingStartup/) uses [IHostingStartup](xref:fundamentals/configuration/platform-specific-configuration) to provide ASP.NET Core logging integration with Azure App Service. The added logging features are provided by the `Microsoft.AspNetCore.AzureAppServicesIntegration` package.
-* [Microsoft.AspNetCore.AzureAppServicesIntegration](https://www.nuget.org/packages/Microsoft.AspNetCore.AzureAppServicesIntegration/) executes <xref:Microsoft.Extensions.Logging.AzureAppServicesLoggerFactoryExtensions.AddAzureWebAppDiagnostics%2A> to add Azure App Service diagnostics logging providers in the `Microsoft.Extensions.Logging.AzureAppServices` package.
+* [Microsoft.AspNetCore.AzureAppServices.HostingStartup](https://www.nuget.org/packages/Microsoft.AspNetCore.AzureAppServices.HostingStartup/) uses [IHostingStartup](../../fundamentals/host/platform-specific-configuration.md) to provide ASP.NET Core logging integration with Azure App Service. The added logging features are provided by the `Microsoft.AspNetCore.AzureAppServicesIntegration` package.
+* [Microsoft.AspNetCore.AzureAppServicesIntegration](https://www.nuget.org/packages/Microsoft.AspNetCore.AzureAppServicesIntegration/) executes <xref:Microsoft.Extensions.Logging.AzureAppServicesLoggerFactoryExtensions.AddAzureWebAppDiagnostics*> to add Azure App Service diagnostics logging providers in the `Microsoft.Extensions.Logging.AzureAppServices` package.
 * [Microsoft.Extensions.Logging.AzureAppServices](https://www.nuget.org/packages/Microsoft.Extensions.Logging.AzureAppServices/) provides logger implementations to support Azure App Service diagnostics logs and log streaming features.
 
 The preceding packages must be explicitly referenced in the app's project file.
@@ -76,25 +67,18 @@ The preceding packages must be explicitly referenced in the app's project file.
 App settings in the Azure portal permit you to set environment variables for the app. For more information, see the following resources:
 
 * [Configure an App Service app (Azure documentation)](/azure/app-service/configure-common)
-* <xref:fundamentals/configuration/index#environment-variables-configuration-provider>
+* [Configuration in ASP.NET Core](../../fundamentals/configuration/index.md#environment-variables-configuration-provider)
 
 ## Proxy server and load balancer scenarios
 
-The [IIS integration middleware](xref:host-and-deploy/iis/index#enable-the-iisintegration-components), which configures forwarded headers middleware when hosting [out-of-process](xref:host-and-deploy/iis/index#out-of-process-hosting-model), and the ASP.NET Core Module are configured to forward the scheme (HTTP/HTTPS) and the remote IP address where the request originated. Additional configuration might be required for apps hosted behind additional proxy servers and load balancers. For more information, see [Configure ASP.NET Core to work with proxy servers and load balancers](xref:host-and-deploy/proxy-load-balancer).
+The [IIS integration middleware](../iis/out-of-process-hosting.md#enable-the-iisintegration-components), which configures forwarded headers middleware when hosting [out-of-process](../iis/out-of-process-hosting.md), and the ASP.NET Core Module are configured to forward the scheme (HTTP/HTTPS) and the remote IP address where the request originated. Additional configuration might be required for apps hosted behind additional proxy servers and load balancers. For more information, see [Configure ASP.NET Core to work with proxy servers and load balancers](../proxy-load-balancer.md).
 
 ## Monitoring and logging
 
-:::moniker range=">= aspnetcore-3.0"
 
 ASP.NET Core apps deployed to App Service automatically receive an App Service extension, **ASP.NET Core Logging Integration**. The extension enables logging integration for ASP.NET Core apps on Azure App Service.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-3.0"
-
-ASP.NET Core apps deployed to App Service automatically receive an App Service extension, **ASP.NET Core Logging Extensions**. The extension enables logging integration for ASP.NET Core apps on Azure App Service.
-
-:::moniker-end
 
 For monitoring, logging, and troubleshooting information, see the following articles:
 
@@ -104,27 +88,27 @@ Learn how to review quotas and metrics for apps and App Service plans.
 [Enable diagnostics logging for apps in Azure App Service](/azure/app-service/web-sites-enable-diagnostic-log)  
 Discover how to enable and access diagnostic logging for HTTP status codes, failed requests, and web server activity.
 
-<xref:fundamentals/error-handling>  
+[Handle errors in ASP.NET Core](../../fundamentals/error-handling.md)  
 Understand common approaches to handling errors in ASP.NET Core apps.
 
-<xref:test/troubleshoot-azure-iis>  
+[Troubleshoot ASP.NET Core on Azure App Service and IIS](../../test/troubleshoot-azure-iis.md)  
 Learn how to diagnose issues with Azure App Service deployments with ASP.NET Core apps.
 
-<xref:host-and-deploy/azure-iis-errors-reference>  
+[Common error troubleshooting for Azure App Service and IIS with ASP.NET Core](../azure-iis-errors-reference.md)  
 See the common deployment configuration errors for apps hosted by Azure App Service/IIS with troubleshooting advice.
 
 ## Data Protection key ring and deployment slots
 
-[ASP.NET Core Data Protection keys](xref:security/data-protection/implementation/key-management#data-protection-implementation-key-management) are persisted to the *%HOME%\ASP.NET\DataProtection-Keys* folder. This folder is backed by network storage and is synchronized across all machines hosting the app. Keys aren't protected at rest. This folder supplies the key ring to all instances of an app in a single deployment slot. Separate deployment slots, such as Staging and Production, don't share a key ring.
+[ASP.NET Core Data Protection keys](../../security/data-protection/implementation/key-management.md#data-protection-implementation-key-management) are persisted to the *%HOME%\ASP.NET\DataProtection-Keys* folder. This folder is backed by network storage and is synchronized across all machines hosting the app. Keys aren't protected at rest. This folder supplies the key ring to all instances of an app in a single deployment slot. Separate deployment slots, such as Staging and Production, each have their own key ring.
 
-When swapping between deployment slots, any system using data protection won't be able to decrypt stored data using the key ring inside the previous slot. ASP.NET cookie middleware uses data protection to protect its cookies. This leads to users being signed out of an app that uses the standard ASP.NET cookie middleware. For a slot-independent key ring solution, use an external key ring provider, such as:
+During a swap, the app promoted from Staging to Production continues to use the former Staging key ring. By default, it therefore can't decrypt data, including authentication cookies, protected by the previous Production deployment. This may sign users out. To use a key ring that isn't tied to slot-specific storage, for example, one shared across slots, use an external key ring provider, such as:
 
 * Azure Blob Storage
 * Azure Key Vault
 * SQL store
 * Redis cache
 
-For more information, see <xref:security/data-protection/implementation/key-storage-providers>.
+For more information, see [Key storage providers in ASP.NET Core](../../security/data-protection/implementation/key-storage-providers.md).
 <a name="deploy-aspnet-core-preview-release-to-azure-app-service"></a>
 
 ## Deploy an ASP.NET Core app that uses a .NET Core preview
@@ -208,7 +192,7 @@ When the operation completes, the latest .NET Core preview is installed. Verify 
    The command returns `True` when the x64 preview runtime is installed.
 
 > [!NOTE]
-> The platform architecture (x86/x64) of an App Services app is set in the app's settings in the Azure portal for apps that are hosted on an A-series compute (Basic) or higher hosting tier. Confirm that the app's publish settings (for example, in the Visual Studio [publish profile (.pubxml)](xref:host-and-deploy/visual-studio-publish-profiles)) match the setting in the app's service configuration in the Azure portal.
+> The platform architecture (x86/x64) of an App Services app is set in the app's settings in the Azure portal for apps that are hosted on an A-series compute (Basic) or higher hosting tier. Confirm that the app's publish settings (for example, in the Visual Studio [publish profile (.pubxml)](../visual-studio-publish-profiles.md)) match the setting in the app's service configuration in the Azure portal.
 >
 > If the app is run in in-process mode and the platform architecture is configured for 64-bit (x64), the ASP.NET Core Module uses the 64-bit preview runtime, if present. Install the **ASP.NET Core {X.Y} (x64) Runtime** extension using the Azure portal.
 >
@@ -220,24 +204,14 @@ When the operation completes, the latest .NET Core preview is installed. Verify 
 >
 > The command returns `True` when the x64 preview runtime is installed.
 
-**Use the preview site extension with an ARM template**
-
-If an ARM template is used to create and deploy apps, the `Microsoft.Web/sites/siteextensions` resource type can be used to add the site extension to a web app. In the following example, the .NET 5 (x64) Runtime site extension (`AspNetCoreRuntime.5.0.x64`) is added to the app:
-
-[!code-json[](index/sample/arm.json)]
-
-For the placeholder `{SITE NAME}`, use the app's name in Azure App Service (for example, `contoso`).
-
 ## Publish and deploy the app
 
-:::moniker range=">= aspnetcore-2.2"
 
 For a 64-bit deployment:
 
 * Use a 64-bit .NET Core SDK to build a 64-bit app.
 * Set the **Platform** to **64 Bit** in the App Service's **Configuration** > **General settings**. The app must use a Basic or higher service plan to enable the choice of platform bitness.
 
-:::moniker-end
 
 ### Deploy the app framework-dependent
 
@@ -323,19 +297,19 @@ Secure protocol bindings allow specifying a certificate to use when responding t
 
 ## Transform web.config
 
-If you need to transform *web.config* on publish (for example, set environment variables based on the configuration, profile, or environment), see <xref:host-and-deploy/iis/transform-webconfig>.
+If you need to transform *web.config* on publish (for example, set environment variables based on the configuration, profile, or environment), see [Transform web.config](../iis/transform-webconfig.md).
 
-## Additional resources
+## Related content
 
 * [App Service overview](/azure/app-service/app-service-web-overview)
 * [Azure App Service diagnostics overview](/azure/app-service/app-service-diagnostics)
-* <xref:host-and-deploy/web-farm>
+* [Host ASP.NET Core in a web farm](../web-farm.md)
 * [Tutorial: Connect to SQL Database from .NET App Service without secrets using a managed identity](/azure/app-service/tutorial-connect-msi-sql-database?tabs=efcore%2Cdotnetcore)
 
 Azure App Service on Windows Server uses [Internet Information Services (IIS)](https://www.iis.net/). [Kestrel and YARP](https://devblogs.microsoft.com/dotnet/bringing-kestrel-and-yarp-to-azure-app-services/) on the front end provides the load balancer. The following topics pertain to the underlying IIS technology:
 <!-- Kestrel can't replace IIS because it's needed for ASP.NET Framework ,FX 3.5 and 4.8 -->
 
-* <xref:host-and-deploy/iis/index>
-* <xref:host-and-deploy/aspnet-core-module>
-* <xref:host-and-deploy/iis/modules>
+* [Host ASP.NET Core on Windows with IIS](../iis/index.md)
+* [ASP.NET Core Module (ANCM) for IIS](../aspnet-core-module.md)
+* [IIS modules with ASP.NET Core](../iis/modules.md)
 * [Windows Server - IT administrator content for current and previous releases](/windows-server/windows-server-versions)

@@ -1,18 +1,14 @@
 ---
 title: Inter-process communication with gRPC
 ai-usage: ai-assisted
-author: jamesnk
 description: Learn how to use gRPC for inter-process communication.
-monikerRange: '>= aspnetcore-5.0'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/07/2026
-uid: grpc/interprocess
 ---
 # Inter-process communication with gRPC
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 Processes running on the same machine can be designed to communicate with each other. Operating systems provide technologies for enabling fast and efficient [inter-process communication (IPC)](https://wikipedia.org/wiki/Inter-process_communication). Popular examples of IPC technologies are Unix domain sockets and Named pipes.
 
@@ -30,7 +26,7 @@ An ASP.NET Core gRPC server is usually created from the gRPC template. The proje
 
 The `Microsoft.NET.SDK.Web` SDK value automatically adds a reference to the ASP.NET Core framework. The reference allows the app to use ASP.NET Core types required to host a server.
 
-It's also possible to add a server to existing non-ASP.NET Core projects, such as Windows Services, WPF apps, or WinForms apps. See [Host gRPC in non-ASP.NET Core projects](xref:grpc/aspnetcore#host-grpc-in-non-aspnet-core-projects) for more information.
+It's also possible to add a server to existing non-ASP.NET Core projects, such as Windows Services, WPF apps, or WinForms apps. See [Host gRPC in non-ASP.NET Core projects](aspnetcore.md#host-grpc-in-non-aspnet-core-projects) for more information.
 
 ## Inter-process communication (IPC) transports
 
@@ -82,7 +78,7 @@ Transport security is one option for securing a server. IPC transports, such as 
 * Named pipes supports securing a pipe with the [Windows access control model](/windows/win32/ipc/named-pipe-security-and-access-rights). Access rights can be configured in .NET when a server is started using the <xref:System.IO.Pipes.PipeSecurity> class.
 * Unix domain sockets support securing a socket with file permissions.
 
-Another option for securing an IPC server is to use authentication and authorization built into ASP.NET Core. For example, the server could be configured to require [certificate authentication](xref:security/authentication/certauth). RPC calls made by client apps without the required certificate fail with an unauthorized response.
+Another option for securing an IPC server is to use authentication and authorization built into ASP.NET Core. For example, the server could be configured to require [certificate authentication](../security/authentication/certauth.md). RPC calls made by client apps without the required certificate fail with an unauthorized response.
 
 ### Validate the server in the IPC client app
 
@@ -100,7 +96,7 @@ internal static bool CheckPipeConnectionOwnership(
 }
 ```
 
-Another option for validating the server is to [secure its endpoints with HTTPS](/aspnet/core/fundamentals/servers/kestrel/endpoints#configure-https) inside ASP.NET Core. The client can configure `SocketsHttpHandler` to validate the server is using the expected certificate when the connection is established.
+Another option for validating the server is to [secure its endpoints with HTTPS](../fundamentals/servers/kestrel/endpoints.md#configure-https) inside ASP.NET Core. The client can configure `SocketsHttpHandler` to validate the server is using the expected certificate when the connection is established.
 
 ```cs
 var socketsHttpHandler = new SocketsHttpHandler()
@@ -138,8 +134,8 @@ await pipeClient.ConnectAsync();
 
 The client and server must be configured to use an inter-process communication (IPC) transport. For more information about configuring Kestrel and <xref:System.Net.Http.SocketsHttpHandler> to use IPC:
 
-* [Inter-process communication with gRPC and Unix domain sockets](xref:grpc/interprocess-uds)
-* [Inter-process communication with gRPC and Named pipes](xref:grpc/interprocess-namedpipes)
+* [Inter-process communication with gRPC and Unix domain sockets](interprocess-uds.md)
+* [Inter-process communication with gRPC and Named pipes](interprocess-namedpipes.md)
 
 > [!NOTE]
 > Built-in support for Named pipes in ASP.NET Core requires .NET 8 or later.
@@ -155,7 +151,3 @@ The client and server must be configured to use an inter-process communication (
 > ```output
 > System.InvalidOperationException: Channel is configured with an HTTP transport doesn't support client-side load balancing or connectivity state tracking. The underlying HTTP transport must be a SocketsHttpHandler with no SocketsHttpHandler.ConnectCallback configured. The HTTP transport must be configured on the channel using GrpcChannelOptions.HttpHandler.
 > ```
-
-:::moniker-end
-
-[!INCLUDE[](~/grpc/interprocess/includes/interprocess5-7.md)]

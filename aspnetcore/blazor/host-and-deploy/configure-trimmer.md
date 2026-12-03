@@ -1,15 +1,12 @@
 ---
 title: Configure the Trimmer for ASP.NET Core Blazor
-author: guardrex
 description: Learn how to control the Intermediate Language (IL) Trimmer when building a Blazor app.
-monikerRange: '>= aspnetcore-5.0'
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
-uid: blazor/host-and-deploy/configure-trimmer
 ---
 # Configure the Trimmer for ASP.NET Core Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to control the Intermediate Language (IL) Trimmer when building a Blazor app.
 
@@ -62,7 +59,7 @@ Trimming may have detrimental effects for a published app leading to runtime err
 
 The IL Trimmer is also unable to react to an app's dynamic behavior at runtime. To ensure the trimmed app works correctly once deployed, test published output frequently while developing.
 
-Consider the following example that performs JSON deserialization into a <xref:System.Tuple%602> collection (`List<Tuple<string, string>>`).
+Consider the following example that performs JSON deserialization into a <xref:System.Tuple`2> collection (`List<Tuple<string, string>>`).
 
 `TrimExample.razor`:
 
@@ -102,7 +99,7 @@ The preceding component executes normally when the app is run locally and produc
 > • 1:T1, 1:T2  
 > • 2:T2, 2:T2
 
-When the app is published, <xref:System.Tuple%602> is trimmed from the app, even in spite of setting the `<PublishTrimmed>` property to `false` in the project file. Accessing the component throws the following exception:
+When the app is published, <xref:System.Tuple`2> is trimmed from the app, even in spite of setting the `<PublishTrimmed>` property to `false` in the project file. Accessing the component throws the following exception:
 
 > :::no-loc text="crit: Microsoft.AspNetCore.Components.WebAssembly.Rendering.WebAssemblyRenderer[100]":::  
 > :::no-loc text="Unhandled exception rendering component: ConstructorContainsNullParameterNames, System.Tuple`2[System.String,System.String]":::  
@@ -141,20 +138,13 @@ The component is modified to use the `StringTuple` type:
 
 Because custom types defined in non-trimmable assemblies aren't trimmed by Blazor when an app is published, the component works as designed after the app is published.
 
-:::moniker range=">= aspnetcore-10.0"
 
 If you prefer to use framework types in spite of our recommendation, use either of the following approaches:
 
 * [Preserve the type as a dynamic dependency](#preserve-the-type-as-a-dynamic-dependency)
 * [Use a Root Descriptor](#use-a-root-descriptor)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
-
-If you prefer to use framework types in spite of our recommendation, [preserve the type as a dynamic dependency](#preserve-the-type-as-a-dynamic-dependency).
-
-:::moniker-end
 
 ### Preserve the type as a dynamic dependency
 
@@ -166,7 +156,7 @@ If not already present, add an `@using` directive for <xref:System.Diagnostics.C
 @using System.Diagnostics.CodeAnalysis
 ```
 
-Add a [`[DynamicDependency]` attribute](xref:System.Diagnostics.CodeAnalysis.DynamicDependencyAttribute) to preserve the <xref:System.Tuple%602>:
+Add a [`[DynamicDependency]` attribute](xref:System.Diagnostics.CodeAnalysis.DynamicDependencyAttribute) to preserve the <xref:System.Tuple`2>:
 
 ```diff
 + [DynamicDependency(DynamicallyAccessedMemberTypes.PublicConstructors, 
@@ -174,7 +164,6 @@ Add a [`[DynamicDependency]` attribute](xref:System.Diagnostics.CodeAnalysis.Dyn
 private List<Tuple<string, string>> items = [];
 ```
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Use a Root Descriptor
 
@@ -202,24 +191,10 @@ Add a `TrimmerRootDescriptor` item to the app's project file&Dagger; referencing
 
 &Dagger;The project file is either the project file of the Blazor WebAssembly app or the project file of the `.Client` project of a Blazor Web App (.NET 8 or later).
 
-:::moniker-end
 
-:::moniker range="= aspnetcore-8.0"
 
-### Workaround in .NET 8
-
-As a workaround in .NET 8, you can add the `_ExtraTrimmerArgs` MSBuild property set to `--keep-metadata parametername` in the app's project file to preserve parameter names during trimming:
-
-```xml
-<PropertyGroup>
-  <_ExtraTrimmerArgs>--keep-metadata parametername</_ExtraTrimmerArgs>
-</PropertyGroup>
-```
-
-:::moniker-end
-
-## Additional resources
+## Related content
 
 * [Trim self-contained deployments and executables](/dotnet/core/deploying/trimming/trim-self-contained)
 * [Prepare .NET libraries for trimming](/dotnet/core/deploying/trimming/prepare-libraries-for-trimming)
-* <xref:blazor/performance/app-download-size#intermediate-language-il-trimming>
+* [ASP.NET Core Blazor app download size performance best practices](../performance/app-download-size.md#intermediate-language-il-trimming)

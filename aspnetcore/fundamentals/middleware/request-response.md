@@ -1,15 +1,12 @@
 ---
 title: Request and Response operations in ASP.NET Core
-author: tdykstra
 description: Learn how to read the request body and write the response body in ASP.NET Core.
-monikerRange: '>= aspnetcore-3.0'
-ms.author: tdykstra
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/24/2025
-uid: fundamentals/middleware/request-response
 ---
 # Request and response operations in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Justin Kotalik](https://github.com/jkotalik)
 
@@ -40,7 +37,7 @@ Suppose the goal is to create a middleware that reads the entire request body as
 > * Is used to demonstrate the problems with not using a pipe to read the request body.
 > * Is not intended to be used in production apps.
 
-[!code-csharp[](request-response/samples/3.x/RequestResponseSample/Startup.cs?name=GetListOfStringsFromStream)]
+[!code-csharp[](request-response/samples/RequestResponseSample/Startup.cs?name=GetListOfStringsFromStream)]
 
 This code works, but there are some issues:
 
@@ -54,7 +51,7 @@ Here's an example that fixes some of the preceding issues:
 > * Is used to demonstrate the solutions to some problems in the preceding code while not solving all the problems.
 > * Is not intended to be used in production apps.
 
-[!code-csharp[](request-response/samples/3.x/RequestResponseSample/Startup.cs?name=GetListOfStringsFromStreamMoreEfficient)]
+[!code-csharp[](request-response/samples/RequestResponseSample/Startup.cs?name=GetListOfStringsFromStreamMoreEfficient)]
 
 This preceding example:
 
@@ -72,7 +69,7 @@ These issues are fixable, but the code is becoming progressively more complicate
 
 The following example shows how the preceding stream scenario can be handled using a [PipeReader](/dotnet/standard/io/pipelines#pipe):
 
-[!code-csharp[](request-response/samples/3.x/RequestResponseSample/Startup.cs?name=GetListOfStringFromPipe)]
+[!code-csharp[](request-response/samples/RequestResponseSample/Startup.cs?name=GetListOfStringFromPipe)]
 
 This example fixes many issues that the streams implementations had:
 
@@ -95,9 +92,9 @@ The `Body`, `BodyReader`, and `BodyWriter` properties are available for `HttpReq
 
 `HttpResponse.StartAsync` is used to indicate that headers are unmodifiable and to run `OnStarting` callbacks. When using Kestrel as a server, calling `StartAsync` before using the `PipeReader` guarantees that memory returned by `GetMemory` belongs to Kestrel's internal <xref:System.IO.Pipelines.Pipe> rather than an external buffer.
 
-## Additional resources
+## Related content
 
 * [System.IO.Pipelines in .NET](/dotnet/standard/io/pipelines)
-* <xref:fundamentals/middleware/write>
+* [Write custom ASP.NET Core middleware](write.md)
 
-<!-- Test with Fiddler, .http files for Visual Studio, dotnet httprepl for CLI or other tool. See image in static directory. -->
+<!-- Test with Fiddler, .http files for Visual Studio, curl for CLI or other tool. See image in static directory. -->

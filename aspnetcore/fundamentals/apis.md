@@ -1,20 +1,16 @@
 ---
 title: APIs overview
-author: JeremyLikness
 description: Learn how to build fast HTTP APIs with ASP.NET Core using Minimal APIs, the recommended approach for new projects.
 ai-usage: ai-assisted
-ms.author: wpickett
 ms.date: 05/04/2026
 ms.reviewer: jeliknes
-monikerRange: '>= aspnetcore-6.0'
-uid: fundamentals/apis
+monikerRange: '>= aspnetcore-10.0'
 ---
 
 # APIs overview
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
- :::moniker range=">= aspnetcore-7.0"
 
 ASP.NET Core provides two approaches for building HTTP APIs: **Minimal APIs** and controller-based APIs. **For new projects, we recommend using Minimal APIs** as they provide a simplified, high-performance approach for building APIs with minimal code and configuration.
 
@@ -34,12 +30,12 @@ app.Run();
 
 Most APIs accept parameters as part of the route:
 
-```csharp 
+```csharp
 var builder = WebApplication.CreateBuilder(args);
 
 var app = builder.Build();
 
-app.MapGet("/users/{userId}/books/{bookId}", 
+app.MapGet("/users/{userId}/books/{bookId}",
     (int userId, int bookId) => $"The user id is {userId} and book id is {bookId}");
 
 app.Run();
@@ -49,9 +45,9 @@ Minimal APIs support the configuration and customization needed to scale to mult
 
 ### Getting started with Minimal APIs
 
-* **Tutorial**: <xref:tutorials/min-web-api>
-* **Quick reference**: <xref:fundamentals/minimal-apis>
-* **Examples**: For a full list of common scenarios with code examples, see <xref:fundamentals/minimal-apis>
+* **Tutorial**: [Tutorial: Create a Minimal API with ASP.NET Core](../tutorials/min-web-api.md)
+* **Quick reference**: [Minimal APIs quick reference](minimal-apis.md)
+* **Examples**: For a full list of common scenarios with code examples, see [Minimal APIs quick reference](minimal-apis.md)
 
 ## Controller-based APIs - Alternative approach
 
@@ -88,76 +84,14 @@ Both API projects refer to the following class:
 
 * Model binding extensibility (<xref:Microsoft.AspNetCore.Mvc.ModelBinding.IModelBinderProvider>, <xref:Microsoft.AspNetCore.Mvc.ModelBinding.IModelBinder>)
 * Advanced validation features (<xref:Microsoft.AspNetCore.Mvc.ModelBinding.Validation.IModelValidator>)
-* [Application parts](xref:mvc/extensibility/app-parts) or the [application model](xref:mvc/controllers/application-model)
+* [Application parts](../mvc/advanced/app-parts.md) or the [application model](../mvc/controllers/application-model.md)
 * [OData](https://www.nuget.org/packages/Microsoft.AspNetCore.OData/) support
 
 Most of these features can be implemented in Minimal APIs with custom solutions, but controllers provide them out of the box.
 
 ## See also
 
-* <xref:tutorials/min-web-api> - Minimal API tutorial
-* <xref:fundamentals/minimal-apis> - Minimal APIs quick reference
-* <xref:web-api/index> - Controller-based APIs overview
-* <xref:tutorials/first-web-api> - Controller-based API tutorial
-
-:::moniker-end
-
-:::moniker range="= aspnetcore-6.0"
-
-ASP.NET Core provides two approaches for building HTTP APIs: **Minimal APIs** and controller-based APIs. **For new projects, we recommend using Minimal APIs** as they provide a simplified, high-performance approach for building APIs with minimal code and configuration.
-
-## Minimal APIs - Recommended for new projects
-
-Minimal APIs are the recommended approach for building fast HTTP APIs with ASP.NET Core. They allow you to build fully functioning REST endpoints with minimal code and configuration.
-
-Here's a simple example:
-
-```csharp
-var app = WebApplication.Create(args);
-
-app.MapGet("/", () => "Hello World!");
-
-app.Run();
-```
-
-### Getting started with Minimal APIs
-
-* **Tutorial**: <xref:tutorials/min-web-api>
-* **Quick reference**: <xref:fundamentals/minimal-apis>
-
-## Controller-based APIs - Alternative approach
-
-Controllers are classes that derive from <xref:Microsoft.AspNetCore.Mvc.ControllerBase>. This approach follows traditional object-oriented patterns.
-
-Here's sample code for an API based on controllers:
-
-:::code language="csharp" source="~/fundamentals/apis/APIWithControllers/Program.cs":::
-
-:::code language="csharp" source="~/fundamentals/apis/APIWithControllers/Controllers/WeatherForecastController.cs":::
-
-The following code provides the same functionality using the recommended Minimal API approach:
-
-:::code language="csharp" source="~/fundamentals/apis/MinimalAPI/Program.cs":::
-
-Both API projects refer to the following class:
-
-:::code language="csharp" source="~/fundamentals/apis/APIWithControllers/WeatherForecast.cs":::
-
-## Choosing between approaches
-
-**Start with Minimal APIs** for new projects. Consider controller-based APIs if you need:
-
-* Model binding extensibility (<xref:Microsoft.AspNetCore.Mvc.ModelBinding.IModelBinderProvider>, <xref:Microsoft.AspNetCore.Mvc.ModelBinding.IModelBinder>)
-* Form binding support, including <xref:Microsoft.AspNetCore.Http.IFormFile>
-* Advanced validation features (<xref:Microsoft.AspNetCore.Mvc.ModelBinding.Validation.IModelValidator>)
-* [Application parts](xref:mvc/extensibility/app-parts) or the [application model](xref:mvc/controllers/application-model)
-* [OData](https://www.nuget.org/packages/Microsoft.AspNetCore.OData/) support
-
-## See also
-
-* <xref:tutorials/min-web-api> - Minimal API tutorial
-* <xref:fundamentals/minimal-apis> - Minimal APIs quick reference
-* <xref:web-api/index> - Controller-based APIs overview
-* <xref:tutorials/first-web-api> - Controller-based API tutorial
-
-:::moniker-end
+* [Tutorial: Create a Minimal API with ASP.NET Core](../tutorials/min-web-api.md) - Minimal API tutorial
+* [Minimal APIs quick reference](minimal-apis.md) - Minimal APIs quick reference
+* [Create web APIs with ASP.NET Core](../web-api/index.md) - Controller-based APIs overview
+* [Tutorial: Create a controller-based web API with ASP.NET Core](../tutorials/first-web-api.md) - Controller-based API tutorial

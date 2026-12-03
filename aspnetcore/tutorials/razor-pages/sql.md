@@ -1,43 +1,38 @@
 ---
 title: Part 4, work with a database
-author: wadepickett
+ai-usage: ai-assisted
 description: Part 4 of tutorial series on Razor Pages.
-ms.author: wpickett
-ms.date: 01/09/2026
-uid: tutorials/razor-pages/sql
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 10/20/2026
 ---
 
 # Part 4 of tutorial series on Razor Pages
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
-
 By [Joe Audette](https://twitter.com/joeaudette)
 
-:::moniker range=">= aspnetcore-10.0"
-
-The `RazorPagesMovieContext` object handles the task of connecting to the database and mapping `Movie` objects to database records. Register the database context with the [Dependency Injection](xref:fundamentals/dependency-injection) container in `Program.cs`:
+The `RazorPagesMovieContext` object handles the task of connecting to the database and mapping `Movie` objects to database records. Register the database context with the [dependency injection](../../fundamentals/dependency-injection.md) container in `Program.cs`:
 
 # [Visual Studio](#tab/visual-studio)
 
-[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/Program.cs?name=snippet_di&highlight=8-9)]
+[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/Program.cs?name=snippet_di&highlight=5)]
 
 # [Visual Studio Code](#tab/visual-studio-code)
 
-[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/Program.cs?name=snippet_di_sl&highlight=7-8)]
+[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/Program.cs?name=snippet_di_sl&highlight=5)]
 
 ---
 
-The ASP.NET Core [Configuration](xref:fundamentals/configuration/index) system reads the `ConnectionString` key. For local development, the configuration gets the connection string from the `appsettings.json` file.
+The ASP.NET Core [Configuration](../../fundamentals/configuration/index.md) system reads the `ConnectionString` key. For local development, the configuration gets the connection string from the `appsettings.json` file.
 
 # [Visual Studio](#tab/visual-studio)
 
 The generated connection string is similar to the following JSON:
 
-[!code-json[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/appsettings.json?highlight=9-11)]
+[!code-json[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/appsettings.json?highlight=9-11)]
 
 # [Visual Studio Code](#tab/visual-studio-code)
 
-[!code-json[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/appsettings_SQLite.json?highlight=9-11)]
+[!code-json[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/appsettings_SQLite.json?highlight=9-11)]
 
 ---
 
@@ -100,7 +95,7 @@ You can download many third-party tools to manage and view a SQLite database. Th
 <!-- Next version put it in the Data folder -->
 Create a new class named `SeedData` in the *Models* folder with the following code:
 
-[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/Models/SeedData.cs?name=snippet_1)]
+[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/Models/SeedData.cs?name=snippet_1)]
 
 If the database contains any movies, the seed initializer returns and doesn't add any movies.
 
@@ -119,19 +114,20 @@ Update `Program.cs` with the following highlighted code:
 
 # [Visual Studio](#tab/visual-studio)
 
-[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/ProgramSeed.cs?name=snippet_all&highlight=3,13-18)]
+[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/ProgramSeed.cs?name=snippet_all&highlight=2,13-18)]
 
 # [Visual Studio Code](#tab/visual-studio-code)
 
-[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/snapshot-sample10/ProgramSeed.cs?name=snippet_all_sl&highlight=3,13-18)]
+[!code-csharp[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/ProgramSeed.cs?name=snippet_all_sl&highlight=2,13-18)]
 
 ---
 
 In the preceding code, you modify `Program.cs` to do the following steps:
 
-* Get a database context instance from the dependency injection (DI) container.
-* Call the `seedData.Initialize` method, passing the database context instance.
-* Dispose the context when the seed method completes. The [using statement](/dotnet/csharp/language-reference/keywords/using-statement) ensures the context is disposed.
+* Create a service scope with `app.Services.CreateScope()`.
+* Obtain the service provider (<xref:System.IServiceProvider>) from the scope.
+* Call the `SeedData.Initialize` method, passing the service provider.
+* Dispose the service scope when the seed method completes. The [`using` statement](/dotnet/csharp/language-reference/keywords/using-statement) ensures the scope is disposed.
 
 The following exception occurs when you don't run `Update-Database`:
 
@@ -149,19 +145,5 @@ The app shows the seeded data:
 ## Next steps
 
 > [!div class="step-by-step"]
-> [Previous: Scaffolded Razor Pages](xref:tutorials/razor-pages/page)
-> [Next: Update the pages](xref:tutorials/razor-pages/da1)
-
-:::moniker-end
-
-[!INCLUDE[](~/tutorials/razor-pages/sql/includes/sql9.md)]
-
-[!INCLUDE[](~/tutorials/razor-pages/sql/includes/sql8.md)]
-
-[!INCLUDE[](~/tutorials/razor-pages/sql/includes/sql7.md)]
-
-[!INCLUDE[](~/tutorials/razor-pages/sql/includes/sql6.md)]
-
-[!INCLUDE[](~/tutorials/razor-pages/sql/includes/sql5.md)]
-
-[!INCLUDE[](~/tutorials/razor-pages/sql/includes/sql3.md)]
+> [Previous: Scaffolded Razor Pages](page.md)
+> [Next: Update the pages](da1.md)

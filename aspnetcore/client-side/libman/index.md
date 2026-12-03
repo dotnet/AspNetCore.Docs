@@ -1,10 +1,8 @@
 ---
 title: Client-side library acquisition in ASP.NET Core with LibMan
-author: wadepickett
 description: Learn how to install client-side library assets in an ASP.NET Core project using Library Manager (LibMan).
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/14/2018
-uid: client-side/libman/index
 ---
 # Client-side library acquisition in ASP.NET Core with LibMan
 
@@ -22,8 +20,8 @@ LibMan offers the following benefits:
 
 LibMan isn't a package management system. If you're already using a package manager, such as npm or [yarn](https://yarnpkg.com), continue doing so. LibMan wasn't developed to replace those tools.
 
-## Additional resources
+## Related content
 
-* <xref:client-side/libman/libman-vs>
-* <xref:client-side/libman/libman-cli>
+* [Use LibMan with ASP.NET Core in Visual Studio](libman-vs.md)
+* [Use the LibMan CLI with ASP.NET Core](libman-cli.md)
 * [LibMan GitHub repository](https://github.com/aspnet/LibraryManager)

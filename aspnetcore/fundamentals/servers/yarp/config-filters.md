@@ -1,9 +1,7 @@
 ---
-uid: fundamentals/servers/yarp/config-filters
 title: YARP Configuration Filters
 description: YARP Configuration Filters
-author: wadepickett
-ms.author: wpickett
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 2/6/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution
@@ -13,7 +11,7 @@ ai-usage: ai-assisted
 # YARP Configuration Filters
 
 ## Introduction
-YARP configuration for routes, clusters, and destinations can be loaded from [configuration files](xref:fundamentals/servers/yarp/config-files) or from [configuration providers](xref:fundamentals/servers/yarp/config-providers). Configuration filters can be used to modify that raw input before it's validated and applied.
+YARP configuration for routes, clusters, and destinations can be loaded from [configuration files](config-files.md) or from [configuration providers](config-providers.md). Configuration filters can be used to modify that raw input before it's validated and applied.
 
 Filters can be used for a variety of purposes such as:
 
