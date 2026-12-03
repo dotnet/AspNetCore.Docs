@@ -533,6 +533,10 @@
             "redirect_url": "/aspnet/core/fundamentals/servers/"
         },
         {
+            "source_path": "aspnetcore/fundamentals/servers/yarp/lets-encrypt.md",
+            "redirect_url": "/previous-versions/aspnet/core/fundamentals/servers/yarp/lets-encrypt"
+        },
+        {
             "source_path": "aspnetcore/getting-started-1.1.md",
             "redirect_url": "/aspnet/core/get-started"
         },
