@@ -71,7 +71,7 @@ var connection = new HubConnectionBuilder()
     .Build();
 ```
 
-In the preceding example, the cookie name must match the server's cookie authentication configuration (`.AspNetCore.Identity.Application` for `AddDefaultIdentity`, or `.AspNetCore.Cookies` for standalone cookie authentication), and `cookieValue` is the server-issued authentication cookie value.
+In the preceding example, the cookie name must match the server's cookie authentication configuration (`.AspNetCore.Identity.Application` for `AddDefaultIdentity` or `.AspNetCore.Cookies` for standalone cookie authentication), and `cookieValue` is the server-issued authentication cookie value.
 
 [!INCLUDE[](~/includes/api-endpoint-auth.md)]
 
