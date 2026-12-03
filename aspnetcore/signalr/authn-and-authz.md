@@ -57,7 +57,11 @@ Cookies are a browser-specific way to send access tokens, but nonbrowser clients
 
 ```csharp
 var cookieContainer = new CookieContainer();
-cookieContainer.Add(new Cookie(".AspNetCore.Cookies", cookieValue, "/", "example.com"));
+cookieContainer.Add(new Cookie(
+    ".AspNetCore.Identity.Application",
+    cookieValue,
+    "/",
+    "example.com"));
 
 var connection = new HubConnectionBuilder()
     .WithUrl("https://example.com/chathub", options =>
@@ -66,6 +70,8 @@ var connection = new HubConnectionBuilder()
     })
     .Build();
 ```
+
+In the preceding example, the cookie name must match the server's cookie authentication configuration (`.AspNetCore.Identity.Application` for `AddDefaultIdentity`, or `.AspNetCore.Cookies` for standalone cookie authentication), and `cookieValue` is the server-issued authentication cookie value.
 
 [!INCLUDE[](~/includes/api-endpoint-auth.md)]
 
