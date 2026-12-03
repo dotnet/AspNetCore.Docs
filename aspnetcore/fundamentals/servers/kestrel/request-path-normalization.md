@@ -24,7 +24,7 @@ This article describes:
 * How to use the framework safely for different kinds of apps.
 * Middleware and helpers that apps can use to reject ambiguous request paths.
 
-For other Kestrel security behavior, see <xref:fundamentals/servers/kestrel/security-considerations>.
+For other Kestrel security behavior, see [Security considerations for the ASP.NET Core Kestrel web server](security-considerations.md).
 
 ## The raw target and the request path
 
@@ -114,7 +114,7 @@ Use `Request.Path.Value` for comparisons and decisions. `Request.Path.ToString()
 
 ### Control characters
 
-HTTP/1.1 requests can contain raw control characters such as `0x1B` (ESC) in the path. For more information, see [Request line validation](xref:fundamentals/servers/kestrel/security-considerations#request-line-validation). For all protocols, percent-encoded control characters such as `%0A` are decoded into `Request.Path`. Treat the path as untrusted when you write it to logs, headers, or other output.
+HTTP/1.1 requests can contain raw control characters such as `0x1B` (ESC) in the path. For more information, see [Request line validation](security-considerations.md#request-line-validation). For all protocols, percent-encoded control characters such as `%0A` are decoded into `Request.Path`. Treat the path as untrusted when you write it to logs, headers, or other output.
 
 ### Case sensitivity
 
@@ -124,7 +124,7 @@ Kestrel doesn't change the case of the path. Routing and <xref:Microsoft.AspNetC
 
 ### HTTP.sys
 
-HTTP.sys parses each request before the app sees it. HTTP.sys produces a canonicalized ("cooked") URL in which `%2F` is decoded to `/`. Because that changes the meaning of the path, the [HTTP.sys server](xref:fundamentals/servers/httpsys) ignores the cooked path and builds `Request.Path` from the raw URL instead:
+HTTP.sys parses each request before the app sees it. HTTP.sys produces a canonicalized ("cooked") URL in which `%2F` is decoded to `/`. Because that changes the meaning of the path, the [HTTP.sys server](../httpsys.md) ignores the cooked path and builds `Request.Path` from the raw URL instead:
 
 * It percent-decodes valid UTF-8 sequences, except `%2F`.
 * It doesn't accept encoded null characters.
@@ -136,9 +136,9 @@ HTTP.sys itself selects the request queue and applies its own validation based o
 
 ### IIS
 
-With [in-process hosting](xref:host-and-deploy/iis/in-process-hosting), the ASP.NET Core IIS server computes `Request.Path` from the raw URL in the same way as the HTTP.sys server. IIS native features run before the app and use the URL as IIS canonicalized it. These features include request filtering, URL authorization, `<location>` configuration, and the IIS URL Rewrite module. The URL that those features evaluate isn't always the same as `Request.Path`. For example, the IIS features see `%2F` as `/`.
+With [in-process hosting](../../../host-and-deploy/iis/in-process-hosting.md), the ASP.NET Core IIS server computes `Request.Path` from the raw URL in the same way as the HTTP.sys server. IIS native features run before the app and use the URL as IIS canonicalized it. These features include request filtering, URL authorization, `<location>` configuration, and the IIS URL Rewrite module. The URL that those features evaluate isn't always the same as `Request.Path`. For example, the IIS features see `%2F` as `/`.
 
-With [out-of-process hosting](xref:host-and-deploy/iis/out-of-process-hosting), the ASP.NET Core Module forwards the request to Kestrel by using the URL as IIS canonicalized it, not the raw URL that the client sent. Kestrel then applies its own normalization to the forwarded URL. As a result, IIS native features and the app evaluate similar paths, but some information from the original request is lost before the app sees it. For example, `%2F` reaches the app as `/`, so the app can't distinguish an encoded slash from a path separator.
+With [out-of-process hosting](../../../host-and-deploy/iis/out-of-process-hosting.md), the ASP.NET Core Module forwards the request to Kestrel by using the URL as IIS canonicalized it, not the raw URL that the client sent. Kestrel then applies its own normalization to the forwarded URL. As a result, IIS native features and the app evaluate similar paths, but some information from the original request is lost before the app sees it. For example, `%2F` reaches the app as `/`, so the app can't distinguish an encoded slash from a path separator.
 
 The same request can therefore produce a different `Request.Path` in in-process hosting than in out-of-process hosting. If you switch hosting models, retest any behavior that depends on the exact form of the path.
 
@@ -199,7 +199,7 @@ How strict an app needs to be depends on what it does with the path.
 
 When the path only selects an endpoint, normalization differences can't change which file is read. They can still change which endpoint runs, or whether a path-based check applies.
 
-* Apply authorization to endpoints with [ASP.NET Core authorization](xref:security/authorization/introduction), such as `[Authorize]` or <xref:Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization%2A>. Endpoint authorization runs after routing, so it applies to the endpoint that actually runs, whatever the request target looked like.
+* Apply authorization to endpoints with [ASP.NET Core authorization](../../../security/authorization/introduction.md), such as `[Authorize]` or <xref:Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization%2A>. Endpoint authorization runs after routing, so it applies to the endpoint that actually runs, whatever the request target looked like.
 * Avoid middleware that allows or denies requests by comparing `Request.Path` to a string. If you need a path check, use <xref:Microsoft.AspNetCore.Http.PathString.StartsWithSegments%2A?displayProperty=nameWithType>, which compares whole segments and ignores case by default.
 * Don't decode route values again. If a route value must contain `/`, either use a catch-all parameter (`{**path}`) or explicitly decode `%2F` in that one value.
 * Consider rejecting dot segments, empty segments, encoded backslashes, and double encoding. Legitimate clients rarely send them: browsers and <xref:System.Net.Http.HttpClient> resolve dot segments before they send a request.
@@ -208,7 +208,7 @@ When the path only selects an endpoint, normalization differences can't change w
 
 Apps that serve files or build file system paths from the request need the strictest handling. In addition to the guidance for APIs:
 
-* Serve files through <xref:Microsoft.Extensions.FileProviders.PhysicalFileProvider> or [static file middleware](xref:fundamentals/static-files), not by passing the path to `File` APIs directly. `PhysicalFileProvider` rejects absolute paths and paths that leave the root directory, and by default it excludes hidden, system, and dot-prefixed files.
+* Serve files through <xref:Microsoft.Extensions.FileProviders.PhysicalFileProvider> or [static file middleware](../../static-files.md), not by passing the path to `File` APIs directly. `PhysicalFileProvider` rejects absolute paths and paths that leave the root directory, and by default it excludes hidden, system, and dot-prefixed files.
 * If you must build a file system path yourself:
   * Use <xref:System.IO.Path.Join%2A?displayProperty=nameWithType>, not <xref:System.IO.Path.Combine%2A?displayProperty=nameWithType>. `Path.Combine` discards the root directory when the second argument is rooted, for example `/etc/passwd` or `C:\Windows`.
   * Canonicalize the result with <xref:System.IO.Path.GetFullPath%2A?displayProperty=nameWithType>, then confirm that it's under the root directory. For an example, see [Resolve file system paths safely](#resolve-file-system-paths-safely).
@@ -499,10 +499,10 @@ With a root directory of `C:\app\files` on Windows:
 
 ## Additional resources
 
-* <xref:fundamentals/servers/kestrel/security-considerations>
-* <xref:fundamentals/routing>
-* <xref:fundamentals/static-files>
-* <xref:fundamentals/file-providers>
-* <xref:fundamentals/url-rewriting>
-* <xref:host-and-deploy/proxy-load-balancer>
+* [Security considerations for the ASP.NET Core Kestrel web server](security-considerations.md)
+* [Routing in ASP.NET Core](../../routing.md)
+* [Serve static files in ASP.NET Core apps](../../static-files.md)
+* [File Providers in ASP.NET Core](../../file-providers.md)
+* [URL rewriting middleware in ASP.NET Core](../../url-rewriting.md)
+* [Configure ASP.NET Core to work with proxy servers and load balancers](../../../host-and-deploy/proxy-load-balancer.md)
 * [RFC 3986: Uniform Resource Identifier (URI): Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986)
