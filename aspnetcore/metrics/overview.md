@@ -2,7 +2,7 @@
 title: ASP.NET Core metrics
 ai-usage: ai-assisted
 description: Learn how ASP.NET Core metrics work, from instrumentation to alerting. Explore built-in instruments, custom meters, and testing metrics in integration tests.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/09/2026
 ms.topic: concept-article
 ---
@@ -110,7 +110,6 @@ The preceding example:
 > [!NOTE]
 > Follow the [multi-dimensional metrics](/dotnet/core/diagnostics/metrics-instrumentation#multi-dimensional-metrics) best practices when enriching with custom tags. Tags that are too numerous or have an unbound range create many tag combinations, resulting in high dimensions. Collection tools have limits on supported dimensions for a counter and might filter results to prevent excessive memory use.
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Opt out of HTTP metrics on certain endpoints and requests
 
@@ -130,7 +129,6 @@ Alternatively, the <xref:Microsoft.AspNetCore.Http.Features.IHttpMetricsTagsFeat
 
 :::code language="csharp" source="~/metrics/samples/DisableMetrics/Program.cs" id="snippet_2":::
 
-:::moniker-end
 
 ## Create custom metrics
 
@@ -303,7 +301,6 @@ The preceding test:
 * Makes an HTTP request to the web app.
 * Asserts the test by using results from the metrics collector.
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## ASP.NET Core Identity metrics
 
@@ -346,7 +343,6 @@ For example, to monitor all Identity metrics with `dotnet-counters`:
 dotnet-counters monitor -n YourAppName --counters Microsoft.AspNetCore.Identity
 ```
 
-:::moniker-end
 
 ## ASP.NET Core meters and counters
 

@@ -2,13 +2,13 @@
 title: Use HTTP/3 with the ASP.NET Core Kestrel web server
 ai-usage: ai-assisted
 description: "HTTP/3 support in Kestrel: Discover how to configure ASP.NET Core for HTTP/3, improve performance, and optimize your web server setup."
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/14/2026
 ---
 
 # Use HTTP/3 with the ASP.NET Core Kestrel web server
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -103,5 +103,3 @@ For more information about how to use HTTP/3 with `HttpClient`, see [HTTP/3 with
 :::moniker-end
 
 [!INCLUDE[](~/fundamentals/servers/kestrel/includes/http3-8-10.md)]
-
-[!INCLUDE[](~/fundamentals/servers/kestrel/includes/http3-6-7.md)]

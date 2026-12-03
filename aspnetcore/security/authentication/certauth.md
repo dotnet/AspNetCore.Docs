@@ -10,7 +10,6 @@ ms.reviewer: shalter
 ---
 # Configure certificate authentication in ASP.NET Core
 
-
 `Microsoft.AspNetCore.Authentication.Certificate` contains an implementation similar to [Certificate Authentication](https://datatracker.ietf.org/doc/html/rfc5246#section-7.4.4) for ASP.NET Core. Certificate authentication happens at the TLS level before it ever gets to ASP.NET Core. More accurately, this functionality is an authentication handler that validates the certificate and then gives you an event where you can resolve that certificate to a `ClaimsPrincipal`.
 
 You **must** [configure your server](#configure-your-server-to-require-certificates) for certificate authentication with IIS, Kestrel, Azure Web Apps, or your preferred solution.
@@ -32,9 +31,9 @@ Acquire an HTTPS certificate, apply it, and [configure your server](#configure-y
 
 In the web app:
 
-- Add a reference to the [Microsoft.AspNetCore.Authentication.Certificate](https://www.nuget.org/packages/Microsoft.AspNetCore.Authentication.Certificate) NuGet package.
+* Add a reference to the [Microsoft.AspNetCore.Authentication.Certificate](https://www.nuget.org/packages/Microsoft.AspNetCore.Authentication.Certificate) NuGet package.
 
-- In the _Program.cs_ file, call the
+* In the _Program.cs_ file, call the
 `builder.Services.AddAuthentication(CertificateAuthenticationDefaults.AuthenticationScheme).AddCertificate(...);` method. Provide a delegate for the `OnCertificateValidated` event handler to complete any supplementary validation on the client certificate sent with requests. Turn that information into a `ClaimsPrincipal` value and set it on the `context.Principal` property.
 
 If authentication fails, this handler returns a `403 (Forbidden)` response rather than a `401 (Unauthorized)`, as you might expect. The handler returns a different response because it expects authentication to occur during the initial TLS connection. By the time it reaches the handler, it's too late. There's no way to upgrade the connection from an anonymous connection to one with a certificate.
@@ -332,37 +331,37 @@ This section provides information for apps that must protect a subset of the app
 
 There are two approaches for implementing optional client certificates:
 
-- Option 1: Use separate host names (SNI) and redirection. While this option involves more work to configure, the approach is recommended because it works in most environments and protocols.
-- Option 2: Renegotiation during an HTTP request. This approach has several limitations and isn't recommended.
+* Option 1: Use separate host names (SNI) and redirection. While this option involves more work to configure, the approach is recommended because it works in most environments and protocols.
+* Option 2: Renegotiation during an HTTP request. This approach has several limitations and isn't recommended.
 
 ### Separate hosts (SNI)
 
 At the start of the connection, only the Server Name Indication (SNI)&dagger; is known. Client certificates can be configured per host name so one host requires the certificates and another doesn't.
 
-- Set up binding for the domain and subdomain.
+* Set up binding for the domain and subdomain.
 
-   For example, set up bindings on `contoso.com` and `myClient.contoso.com`. The `contoso.com` host doesn't require a client certificate but `myClient.contoso.com` does.
+  For example, set up bindings on `contoso.com` and `myClient.contoso.com`. The `contoso.com` host doesn't require a client certificate but `myClient.contoso.com` does.
 
-   For more information, see the following resources:
+  For more information, see the following resources:
 
-   - [Kestrel web server](../../fundamentals/servers/kestrel.md)
-      - [Configure HTTPS in code (listenOptions.UseHttps)](../../fundamentals/servers/kestrel/endpoints.md#configure-https-in-code)
-      - <xref:Microsoft.AspNetCore.Server.Kestrel.Https.HttpsConnectionAdapterOptions.ClientCertificateMode> property
+  * [Kestrel web server](../../fundamentals/servers/kestrel.md)
+    * [Configure HTTPS in code (listenOptions.UseHttps)](../../fundamentals/servers/kestrel/endpoints.md#configure-https-in-code)
+    * <xref:Microsoft.AspNetCore.Server.Kestrel.Https.HttpsConnectionAdapterOptions.ClientCertificateMode> property
 
-   - IIS
-      - [Create the IIS site](../../tutorials/publish-to-iis.md#create-the-iis-site)
-      - [Configure security on IIS](/iis/manage/configuring-security/how-to-set-up-ssl-on-iis#configure-ssl-settings-2)
+  * IIS
+    * [Create the IIS site](../../tutorials/publish-to-iis.md#create-the-iis-site)
+    * [Configure security on IIS](/iis/manage/configuring-security/how-to-set-up-ssl-on-iis#configure-ssl-settings-2)
 
-   - HTTP.sys
-      - [Configure Windows Server](../../fundamentals/servers/httpsys.md#configure-windows-server)
+  * HTTP.sys
+    * [Configure Windows Server](../../fundamentals/servers/httpsys.md#configure-windows-server)
 
-   .NET 5 and later offers more convenient support for redirecting to acquire optional client certificates. For more information, see the [Optional certificates sample](https://github.com/dotnet/aspnetcore/tree/9ce4a970a21bace3fb262da9591ed52359309592/src/Security/Authentication/Certificate/samples/Certificate.Optional.Sample).
+  .NET 5 and later offers more convenient support for redirecting to acquire optional client certificates. For more information, see the [Optional certificates sample](https://github.com/dotnet/aspnetcore/tree/9ce4a970a21bace3fb262da9591ed52359309592/src/Security/Authentication/Certificate/samples/Certificate.Optional.Sample).
 
-- For requests to the web app that require a client certificate and don't have one, redirect to the same page by using the client certificate protected subdomain.
+* For requests to the web app that require a client certificate and don't have one, redirect to the same page by using the client certificate protected subdomain.
 
-   For example, redirect to `myClient.contoso.com/requestedPage`. Because the request to `myClient.contoso.com/requestedPage` is a different hostname than `contoso.com/requestedPage`, the client establishes a different connection and the client certificate is provided.
+  For example, redirect to `myClient.contoso.com/requestedPage`. Because the request to `myClient.contoso.com/requestedPage` is a different hostname than `contoso.com/requestedPage`, the client establishes a different connection and the client certificate is provided.
 
-   For more information, see [Introduction to authorization in ASP.NET Core](../authorization/introduction.md).
+  For more information, see [Introduction to authorization in ASP.NET Core](../authorization/introduction.md).
 
 &dagger; Server Name Indication (SNI) is a TLS extension that's used to include a virtual domain as a part of SSL negotiation. This approach effectively means the virtual domain name, or a hostname, can be used to identify the network end point.
 
@@ -408,14 +407,11 @@ Kestrel controls client certificate negotiation with the <xref:Microsoft.AspNetC
 If you programmatically configure the TLS settings per SNI host name, call the [UseHttps](../../fundamentals/servers/kestrel/endpoints.md#configure-https-in-code)
 overload (.NET 6 or later) that takes a <xref:Microsoft.AspNetCore.Server.Kestrel.Https.TlsHandshakeCallbackOptions> class object. This option controls client certificate renegotiation via the <xref:Microsoft.AspNetCore.Server.Kestrel.Https.TlsHandshakeCallbackContext.AllowDelayedClientCertificateNegotation> property. For more information, see the [ListenOptionsHttpsExtensions.UseHttps](/dotnet/api/microsoft.aspnetcore.hosting.listenoptionshttpsextensions.usehttps) method.
 
-
-
-
 Leave questions, comments, and other feedback on optional client certificates in the discussion thread for [GitHub issue #18720](https://github.com/dotnet/AspNetCore.Docs/issues/18720).
 
 ## Related content
 
-- [Overview of ASP.NET Core authentication](index.md)
-- [Introduction to authorization in ASP.NET Core](../authorization/introduction.md)
-- [Use TLS/SSL certificates in your app code (Azure documentation)](/azure/app-service/configure-ssl-certificate-in-code)
-- [Important changes to App Service managed certificates (Blog, November 2025)](https://techcommunity.microsoft.com/blog/appsonazureblog/follow-up-to-%E2%80%98important-changes-to-app-service-managed-certificates%E2%80%99-november-20/4466120)
+* [Overview of ASP.NET Core authentication](index.md)
+* [Introduction to authorization in ASP.NET Core](../authorization/introduction.md)
+* [Use TLS/SSL certificates in your app code (Azure documentation)](/azure/app-service/configure-ssl-certificate-in-code)
+* [Important changes to App Service managed certificates (Blog, November 2025)](https://techcommunity.microsoft.com/blog/appsonazureblog/follow-up-to-%E2%80%98important-changes-to-app-service-managed-certificates%E2%80%99-november-20/4466120)

@@ -1,4 +1,3 @@
-:::moniker range=">= aspnetcore-8.0"
 
 [WebApplication](../../minimal-apis/webapplication.md) automatically adds the following middleware in ASP.NET Core apps depending on certain conditions:
 
@@ -86,5 +85,3 @@ app.Run(context =>
 Terminal middleware is middleware that runs if no endpoint handles the request.
 
 For information on antiforgery middleware in Minimal APIs, see [Prevent Cross-Site Request Forgery (XSRF/CSRF) attacks in ASP.NET Core](../../../security/anti-request-forgery.md#antiforgery-with-minimal-apis).
-
-:::moniker-end

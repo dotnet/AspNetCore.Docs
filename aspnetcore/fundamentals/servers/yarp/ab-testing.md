@@ -1,6 +1,7 @@
 ---
 title: YARP A/B Testing and Rolling Upgrades
 description: YARP A/B Testing and Rolling Upgrades
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 2/6/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution
@@ -51,4 +52,3 @@ Once the cluster is selected, `ReassignProxyRequest` can be called to assign the
 ## Session affinity
 
 Note that session affinity functionality is split between middleware, which reads it settings from the current cluster, and transforms, which are part of the original route. Clusters used for A/B testing should use the same session affinity configuration to avoid conflicts.
-

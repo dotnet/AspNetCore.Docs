@@ -1,13 +1,13 @@
 ---
 title: Use connection middleware with the ASP.NET Core Kestrel web server
 description: Learn about using connection middleware with Kestrel, the cross-platform web server for ASP.NET Core.
-monikerRange: '>= aspnetcore-5.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 06/21/2023
 ---
 
 # Connection middleware
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Kestrel supports connection middleware. Connection middleware is software that is assembled into a connection pipeline and runs when Kestrel receives a new connection. Each component:
 

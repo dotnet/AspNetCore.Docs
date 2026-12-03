@@ -1,6 +1,7 @@
 ---
 title: YARP Destination health checks
 description: YARP Destination health checks
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/06/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution

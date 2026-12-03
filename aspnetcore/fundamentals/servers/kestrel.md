@@ -2,7 +2,7 @@
 title: Kestrel web server in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn about Kestrel, the cross-platform web server for ASP.NET Core.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/02/2026
 ---
 # Kestrel web server in ASP.NET Core
@@ -11,7 +11,6 @@ ms.date: 09/02/2026
 
 By [Tom Dykstra](https://github.com/tdykstra), [Chris Ross](https://github.com/Tratcher), and [Stephen Halter](https://twitter.com/halter73)
 
-:::moniker range=">= aspnetcore-10.0"
 
 Kestrel is a cross-platform [web server for ASP.NET Core](index.md). Kestrel is the recommended server for ASP.NET Core, and it's configured by default in ASP.NET Core project templates.
 
@@ -60,7 +59,3 @@ For more information on configuring `WebApplication` and `WebApplicationBuilder`
 * [Configure ASP.NET Core to work with proxy servers and load balancers](../../host-and-deploy/proxy-load-balancer.md)
 * [RFC 9110: HTTP Semantics (Section 7.2: Host and :authority)](https://www.rfc-editor.org/rfc/rfc9110#field.host)
 * When using UNIX sockets on Linux, the socket isn't automatically deleted on app shutdown. For more information, see [this GitHub issue](https://github.com/dotnet/aspnetcore/issues/14134).
-
-:::moniker-end
-
-[!INCLUDE[](~/fundamentals/servers/kestrel/includes/kestrel6.md)]
