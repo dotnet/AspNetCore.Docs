@@ -1,17 +1,18 @@
 ---
 title: ASP.NET Core Web Host
 description: Learn about Web Host in ASP.NET Core, which is responsible for app startup and lifetime management.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/22/2026
 
 # customer intent: As an ASP.NET developer, I want to explore the Web Host in ASP.NET Core, so I can configure startup and management for my web app.
 ---
 # ASP.NET Core Web Host
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 ASP.NET Core apps configure and launch a *host*. The host is responsible for app startup and lifetime management. At a minimum, the host configures a server and a request processing pipeline. The host can also set up logging, dependency injection, and configuration.
 
-This article covers the Web Host, which remains available only for backward compatibility. The ASP.NET Core templates create a <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder> and <xref:Microsoft.AspNetCore.Builder.WebApplication>, which is recommended for web apps. For more information on `WebApplicationBuilder` and `WebApplication`, see [Migrate from ASP.NET Core in .NET 5 to .NET 6](../../migration/50-to-60.md#new-hosting-model).
+This article covers the Web Host, which remains available only for backward compatibility. The ASP.NET Core templates create a <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder> and <xref:Microsoft.AspNetCore.Builder.WebApplication>, which is recommended for web apps. For more information on `WebApplicationBuilder` and `WebApplication`, see [Migrate from ASP.NET Core in .NET 5 to .NET 6](../minimal-apis/webapplication.md).
 
 ## Set up a host
 
@@ -52,7 +53,7 @@ The `CreateDefaultBuilder` method performs the following tasks:
 
 * Configures [logging](../logging/index.md) for console and debug output. Logging includes [log filtering](../logging/index.md#apply-log-filter-rules-in-code) rules specified in a Logging configuration section of an _appsettings.json_ or _appsettings.{Environment}.json_ file.
 
-* When the application runs behind IIS with the [ASP.NET Core Module](../../host-and-deploy/aspnet-core-module.md), `CreateDefaultBuilder` enables [IIS Integration](../../host-and-deploy/iis/index.md), which configures the application base address and port. IIS Integration also configures the app to [capture startup errors](#capture-startup-errors). For the IIS default options, see [Host ASP.NET Core on Windows with IIS](../../host-and-deploy/iis/index.md#iis-options).
+* When the application runs behind IIS with the [ASP.NET Core Module](../../host-and-deploy/aspnet-core-module.md), `CreateDefaultBuilder` enables [IIS Integration](../../host-and-deploy/iis/index.md), which configures the application base address and port. IIS Integration also configures the app to [capture startup errors](#capture-startup-errors). For the IIS default options, see [Host ASP.NET Core on Windows with IIS](../../host-and-deploy/iis/out-of-process-hosting.md#enable-the-iisintegration-components).
 
 * Sets the <xref:Microsoft.Extensions.DependencyInjection.ServiceProviderOptions.ValidateScopes> property to `true`, if the application environment is `Development`. For more information, see [Configure scope validation](#configure-scope-validation).
 

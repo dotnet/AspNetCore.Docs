@@ -3,7 +3,7 @@ title: Distributed caching in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to use an ASP.NET Core distributed cache to improve app performance and scalability, especially in a cloud or server farm environment.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/07/2026
+ms.date: 11/19/2026
 ms.sfi.ropc: t
 ---
 # Distributed caching in ASP.NET Core
@@ -12,7 +12,6 @@ By [Mohsin Nasir](https://github.com/mohsinnasir) and [smandia](https://github.c
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 A distributed cache is a cache shared by multiple app servers. The cache is typically maintained as an external service for the app servers that access it. A distributed cache can improve the performance and scalability of an ASP.NET Core app, especially when a cloud service or a server farm hosts the app.
 
@@ -92,7 +91,7 @@ Register an implementation of <xref:Microsoft.Extensions.Caching.Distributed.IDi
 
 The distributed Redis cache delivers the best performance and is recommended for production apps. [Redis](https://redis.io/) is an open source in-memory data store, which is often used as a distributed cache. You can configure an [Azure Cache for Redis](/azure/azure-cache-for-redis/cache-overview) for an Azure-hosted ASP.NET Core app, and use an Azure Cache for Redis for local development. For more information, see [Review cache recommendations](#review-cache-recommendations).
 
-An app configures the cache implementation with a <xref:Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache> instance by calling the <xref:Microsoft.Extensions.DependencyInjection.StackExchangeRedisCacheServiceCollectionExtensions.AddStackExchangeRedisCache*> method. For [output caching](output.md#cache-storage), use the <xref:Microsoft.Extensions.DependencyInjection.StackExchangeRedisOutputCacheServiceCollectionExtensions.AddStackExchangeRedisOutputCache*> method.
+An app configures the cache implementation with a <xref:Microsoft.Extensions.Caching.StackExchangeRedis.RedisCache> instance by calling the <xref:Microsoft.Extensions.DependencyInjection.StackExchangeRedisCacheServiceCollectionExtensions.AddStackExchangeRedisCache*> method. For [output caching](output.md#explore-cache-storage-options), use the <xref:Microsoft.Extensions.DependencyInjection.StackExchangeRedisOutputCacheServiceCollectionExtensions.AddStackExchangeRedisOutputCache*> method.
 
 1. Create an instance of Azure Cache for Redis.
 
@@ -141,6 +140,24 @@ Table and index were created successfully.
 The table created by the `sql-cache` tool has the following schema:
 
 :::image type="content" source="~/performance/caching/distributed/_static/SqlServerCacheTable.png" alt-text="Screenshot that shows the schema of a SQL Server cache table created with the 'sql-cache create' command.":::
+
+Alternatively, you can create the table and index directly using T-SQL—for example, via SQL Server Management Studio or database migration scripts:
+
+```sql
+CREATE TABLE [dbo].[TestCache](
+    [Id] nvarchar(449) COLLATE SQL_Latin1_General_CP1_CS_AS NOT NULL,
+    [Value] varbinary(max) NOT NULL,
+    [ExpiresAtTime] datetimeoffset NOT NULL,
+    [SlidingExpirationInSeconds] bigint NULL,
+    [AbsoluteExpiration] datetimeoffset NULL,
+    PRIMARY KEY (Id)
+);
+
+CREATE NONCLUSTERED INDEX Index_ExpiresAtTime ON [dbo].[TestCache](ExpiresAtTime);
+```
+
+> [!NOTE]
+> `Id` is configured with a maximum length of 449 characters to ensure the primary key remains within SQL Server's 900-byte index limit and uses the `SQL_Latin1_General_CP1_CS_AS` collation to maintain case-sensitive cache keys. The `Index_ExpiresAtTime` nonclustered index enables efficient deletion of expired cache entries.
 
 > [!NOTE]
 > An app should manipulate cache values by using an instance of <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache>, not an instance of <xref:Microsoft.Extensions.Caching.SqlServer.SqlServerCache>.
@@ -323,5 +340,3 @@ If SQL Server is the distributed cache backing store, and the cache and app data
 * [Cache Tag Helper in ASP.NET Core MVC](../../mvc/views/tag-helpers/built-in/cache-tag-helper.md)
 * [Distributed Cache Tag Helper in ASP.NET Core](../../mvc/views/tag-helpers/built-in/distributed-cache-tag-helper.md)
 * [Host ASP.NET Core in a web farm](../../host-and-deploy/web-farm.md)
-
-:::moniker-end

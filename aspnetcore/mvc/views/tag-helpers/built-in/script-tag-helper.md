@@ -1,6 +1,7 @@
 ---
 title: Script Tag Helper in ASP.NET Core
 description: Discover the ASP.NET Core Script Tag Helper attributes and the role each attribute plays in extending behavior of the HTML Script tag.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 9/12/2024
 ---
 # Script Tag Helper in ASP.NET Core

@@ -8,7 +8,6 @@ ms.date: 03/25/2022
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 <xref:Microsoft.AspNetCore.Http.IMiddlewareFactory>/<xref:Microsoft.AspNetCore.Http.IMiddleware> is an extensibility point for [middleware](index.md) activation that offers the following benefits:
 
@@ -65,5 +64,3 @@ The default <xref:Microsoft.AspNetCore.Http.IMiddlewareFactory> implementation, 
 * [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/fundamentals/middleware/extensibility/samples) ([how to download](../index.md#how-to-download-a-sample))
 * [ASP.NET Core middleware](index.md)
 * [Middleware activation with a third-party container in ASP.NET Core](extensibility-third-party-container.md)
-
-:::moniker-end

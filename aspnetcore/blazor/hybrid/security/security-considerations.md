@@ -2,12 +2,12 @@
 title: ASP.NET Core Blazor Hybrid security considerations
 ai-usage: ai-assisted
 description: Learn about security considerations when developing apps in Blazor Hybrid.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor Hybrid security considerations
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 <!-- This topic drops loc for "Mac Catalyst" -->
 

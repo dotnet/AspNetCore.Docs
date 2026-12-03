@@ -2,7 +2,7 @@
 title: Remote app setup
 ai-usage: ai-assisted
 description: Remote app setup
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/26/2026
 ms.topic: concept-article
 zone_pivot_groups: migration-remote-app-setup

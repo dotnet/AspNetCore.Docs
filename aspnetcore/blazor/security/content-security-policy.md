@@ -1,12 +1,12 @@
 ---
 title: Enforce a Content Security Policy for ASP.NET Core Blazor
 description: Learn how to use a Content Security Policy (CSP) with ASP.NET Core Blazor apps to help protect against Cross-Site Scripting (XSS) attacks.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/18/2026
 ---
 # Enforce a Content Security Policy for ASP.NET Core Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to use a Content Security Policy (CSP) with ASP.NET Core Blazor apps to help protect against certain types of malicious attacks, such as [Cross-Site Scripting (XSS)](../../security/cross-site-scripting.md) and [clickjacking](https://developer.mozilla.org/docs/Web/Security/Attacks/Clickjacking) attacks. XSS is a security vulnerability where a cyberattacker places one or more malicious client-side scripts into an app's rendered content. In a clickjacking attack, a user is tricked into interactions with a decoy website that has your app embedded within it.
 
@@ -35,7 +35,6 @@ CSP is supported in most modern desktop and mobile browsers, including Chrome, E
 
 The following directives and sources are commonly used for Blazor apps. Add additional directives and sources as needed. The following directives are used in the [*Apply the policy*](#apply-the-policy) section of this article, where example security policies for Blazor apps are provided:
 
-:::moniker range=">= aspnetcore-8.0"
 
 * [`base-uri`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/base-uri): Restricts the URLs for a page's `<base>` tag. Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
 * [`default-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/default-src): Indicates a fallback for source directives that aren't explicitly specified by the policy. Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
@@ -55,77 +54,9 @@ The following directives and sources are commonly used for Blazor apps. Add addi
 * [`connect-src`](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/connect-src): Restricts the URLs that can be loaded using script interfaces. The scheme sources `http:`, `ws:` (WebSocket protocol), and `wss:` (WebSocket Secure protocol) are specified.
 * [upgrade-insecure-requests](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/upgrade-insecure-requests): Indicates that content URLs from insecure (HTTP) sources should be acquired securely over HTTPS.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-* [`base-uri`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/base-uri): Restricts the URLs for a page's `<base>` tag. Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
-* [`default-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/default-src): Indicates a fallback for source directives that aren't explicitly specified by the policy. Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
-* [`img-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/img-src): Indicates valid sources for images.
-  * Specify `data:` to permit loading images from `data:` URLs.
-  * Specify `https:` to permit loading images from HTTPS endpoints.
-* [`object-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/object-src): Indicates valid sources for the `<object>`, `<embed>`, and `<applet>` tags. Specify `none` to prevent all URL sources.
-* [`script-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/script-src): Indicates valid sources for scripts.
-  * Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
-  * In a client-side Blazor app:
-    * Specify `unsafe-eval` to permit the client-side Blazor Mono runtime to function.
-    * Specify any additional hashes to permit your required *non-framework scripts* to load.
-  * In a server-side Blazor app, specify hashes to permit required scripts to load.
-* [`style-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/style-src): Indicates valid sources for stylesheets.
-  * Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
-  * If the app uses inline styles, specify `unsafe-inline` to allow the use of your inline styles.
-* [`connect-src`](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/connect-src): Restricts the URLs that can be loaded using script interfaces. The scheme sources `http:`, `ws:` (WebSocket protocol), and `wss:` (WebSocket Secure protocol) are specified.
-* [`upgrade-insecure-requests`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/upgrade-insecure-requests): Indicates that content URLs from insecure (HTTP) sources should be acquired securely over HTTPS.
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-* [`base-uri`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/base-uri): Restricts the URLs for a page's `<base>` tag. Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
-* [`default-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/default-src): Indicates a fallback for source directives that aren't explicitly specified by the policy. Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
-* [`img-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/img-src): Indicates valid sources for images.
-  * Specify `data:` to permit loading images from `data:` URLs.
-  * Specify `https:` to permit loading images from HTTPS endpoints.
-* [`object-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/object-src): Indicates valid sources for the `<object>`, `<embed>`, and `<applet>` tags. Specify `none` to prevent all URL sources.
-* [`script-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/script-src): Indicates valid sources for scripts.
-  * Specify the `https://stackpath.bootstrapcdn.com/` host source for Bootstrap scripts.
-  * Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
-  * In a client-side Blazor app:
-    * Specify `unsafe-eval` to permit the client-side Blazor Mono runtime to function.
-    * Specify any additional hashes to permit your required *non-framework scripts* to load.
-  * In a server-side Blazor app, specify hashes to permit required scripts to load.
-* [`style-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/style-src): Indicates valid sources for stylesheets.
-  * Specify the `https://stackpath.bootstrapcdn.com/` host source for Bootstrap stylesheets.
-  * Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
-  * Specify `unsafe-inline` to allow the use of inline styles.
-* [`connect-src`](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/connect-src): Restricts the URLs that can be loaded using script interfaces. The scheme sources `http:`, `ws:` (WebSocket protocol), and `wss:` (WebSocket Secure protocol) are specified.
-* [`upgrade-insecure-requests`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/upgrade-insecure-requests): Indicates that content URLs from insecure (HTTP) sources should be acquired securely over HTTPS.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-* [`base-uri`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/base-uri): Restricts the URLs for a page's `<base>` tag. Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
-* [`default-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/default-src): Indicates a fallback for source directives that aren't explicitly specified by the policy. Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
-* [`img-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/img-src): Indicates valid sources for images.
-  * Specify `data:` to permit loading images from `data:` URLs.
-  * Specify `https:` to permit loading images from HTTPS endpoints.
-* [`object-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/object-src): Indicates valid sources for the `<object>`, `<embed>`, and `<applet>` tags. Specify `none` to prevent all URL sources.
-* [`script-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/script-src): Indicates valid sources for scripts.
-  * Specify the `https://stackpath.bootstrapcdn.com/` host source for Bootstrap scripts.
-  * Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
-  * In a client-side Blazor app:
-    * Specify hashes to permit required scripts to load.
-    * Specify `unsafe-eval` to use `eval()` and methods for creating code from strings.
-  * In a server-side Blazor app, specify hashes to permit required scripts to load.
-* [`style-src`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/style-src): Indicates valid sources for stylesheets.
-  * Specify the `https://stackpath.bootstrapcdn.com/` host source for Bootstrap stylesheets.
-  * Specify `self` to indicate that the app's origin, including the scheme and port number, is a valid source.
-  * Specify `unsafe-inline` to allow the use of inline styles. The inline declaration is required for the UI for reconnecting the client and server after the initial request. In a future release, inline styling might be removed so that `unsafe-inline` is no longer required.
-* [`connect-src`](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/connect-src): Restricts the URLs that can be loaded using script interfaces. The scheme sources `http:`, `ws:` (WebSocket protocol), and `wss:` (WebSocket Secure protocol) are specified.
-* [`upgrade-insecure-requests`](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/upgrade-insecure-requests): Indicates that content URLs from insecure (HTTP) sources should be acquired securely over HTTPS.
-
-:::moniker-end
 
 The preceding directives are supported by all browsers except Microsoft Internet Explorer.
 
@@ -240,63 +171,8 @@ Blazor Web Apps also have an `ImportMap` component in `<head>` content that rend
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-For Blazor Server apps:
 
-```html
-<meta http-equiv="Content-Security-Policy" content="
-    base-uri 'self';
-    default-src 'self';
-    img-src data: https:;
-    object-src 'none';
-    script-src 'self';
-    style-src 'self';
-    connect-src 'self' http: ws: wss:;
-    upgrade-insecure-requests">
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-For Blazor Server apps:
-
-```html
-<meta http-equiv="Content-Security-Policy" content="
-    base-uri 'self';
-    default-src 'self';
-    img-src data: https:;
-    object-src 'none';
-    script-src 'self' https://stackpath.bootstrapcdn.com/;
-    style-src 'self' 'unsafe-inline' https://stackpath.bootstrapcdn.com/;
-    connect-src 'self' http: ws: wss:;
-    upgrade-insecure-requests">
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-For Blazor Server apps:
-
-```html
-<meta http-equiv="Content-Security-Policy" content="
-    base-uri 'self';
-    default-src 'self';
-    img-src data: https:;
-    object-src 'none';
-    script-src 'self' https://stackpath.bootstrapcdn.com/ 
-        'sha256-34WLX60Tw3aG6hylk0plKbZZFXCuepeQ6Hu7OqRf8PI=';
-    style-src 'unsafe-inline' https://stackpath.bootstrapcdn.com/;
-    connect-src 'self' http: ws: wss:;
-    upgrade-insecure-requests">
-```
-
-> [!NOTE]
-> The preceding SHA256 hash is for demonstration purposes. You may need to calculate a new hash for your CSP.
-
-:::moniker-end
 
 :::moniker range=">= aspnetcore-5.0 < aspnetcore-11.0"
 
@@ -316,7 +192,6 @@ For guidance on applying a CSP to an app in C# code at startup, see [ASP.NET Cor
 
 The following example is a starting point for further development. In the [`<head>` content](../project-structure.md#location-of-head-and-body-content), apply the directives described in the *Policy directives* section:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```html
 <meta http-equiv="Content-Security-Policy" content="
@@ -330,77 +205,10 @@ The following example is a starting point for further development. In the [`<hea
     upgrade-insecure-requests">
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-```html
-<meta http-equiv="Content-Security-Policy" content="
-    base-uri 'self';
-    default-src 'self';
-    img-src data: https:;
-    object-src 'none';
-    script-src 'self' 'unsafe-eval';
-    style-src 'self';
-    connect-src 'none';
-    upgrade-insecure-requests">
-```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-```html
-<meta http-equiv="Content-Security-Policy" content="
-    base-uri 'self';
-    default-src 'self';
-    img-src data: https:;
-    object-src 'none';
-    script-src 'self' 'unsafe-eval' 
-        'sha256-v8v3RKRPmN4odZ1CWM5gw80QKPCCWMcpNeOmimNL2AA=';
-    style-src 'self';
-    connect-src 'none';
-    upgrade-insecure-requests">
-```
-
-> [!NOTE]
-> The `sha256-v8v3RKRPmN4odZ1CWM5gw80QKPCCWMcpNeOmimNL2AA=` hash represents the [inline](https://github.com/dotnet/aspnetcore/blob/57501251222b199597b9ac16888f362a69eb13c1/src/Components/Web.JS/src/Platform/Mono/MonoPlatform.ts#L212) script that's used for client-side Blazor apps. This may be removed in the future.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-```html
-<meta http-equiv="Content-Security-Policy" content="
-    base-uri 'self';
-    default-src 'self';
-    img-src data: https:;
-    object-src 'none';
-    script-src 'self' 'unsafe-eval' https://stackpath.bootstrapcdn.com/ 
-        'sha256-v8v3RKRPmN4odZ1CWM5gw80QKPCCWMcpNeOmimNL2AA=';
-    style-src 'self' 'unsafe-inline' https://stackpath.bootstrapcdn.com/;
-    upgrade-insecure-requests">
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-```html
-<meta http-equiv="Content-Security-Policy" content="
-    base-uri 'self';
-    default-src 'self';
-    img-src data: https:;
-    object-src 'none';
-    script-src 'self' 'unsafe-eval' https://stackpath.bootstrapcdn.com/ 
-        'sha256-v8ZC9OgMhcnEQ/Me77/R9TlJfzOBqrMTW8e1KuqLaqc=' 
-        'sha256-If//FtbPc03afjLezvWHnC3Nbu4fDM04IIzkPaf3pH0=' 
-        'sha256-v8v3RKRPmN4odZ1CWM5gw80QKPCCWMcpNeOmimNL2AA=';
-    style-src 'self' 'unsafe-inline' https://stackpath.bootstrapcdn.com/;
-    upgrade-insecure-requests">
-```
-
-:::moniker-end
 
 Add additional `script-src` and `style-src` hashes as required by the app. During development, use an online tool or browser developer tools to have the hashes calculated for you. For example, the following browser tools console error reports the hash for a required script not covered by the policy:
 
@@ -550,7 +358,6 @@ For more information, see [MDN CSP Guide: Nonces](https://developer.mozilla.org/
 > [!NOTE]
 > If additional attributes must be splatted on the `ImportMap` components's rendered `<script>` element, you can pass a dictionary of all of the attributes to the `ImportMap` component in its <xref:Microsoft.AspNetCore.Components.ImportMap.AdditionalAttributes> property. The nonce name-value pair is passed in the dictionary with the rest of the additional passed attributes.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Apply a CSP in non-`Development` environments
 
@@ -617,7 +424,6 @@ In the `App` component's `<head>` content, apply the CSP when not in the `Develo
 
 Alternatively, use the preceding code but apply CSPs on a per-layout basis in the `Layout` folder. Make sure that every layout specifies a CSP.
 
-:::moniker-end
 
 ## Meta tag limitations
 

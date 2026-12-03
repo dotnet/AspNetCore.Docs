@@ -1,7 +1,7 @@
 ---
 title: Part 3, Razor Pages with EF Core in ASP.NET Core - Sort, Filter, Paging
 description: Part 3 of Razor Pages and Entity Framework tutorial series.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 3/3/2021
 ---
 
@@ -10,8 +10,6 @@ ms.date: 3/3/2021
 By [Tom Dykstra](https://github.com/tdykstra), [Jeremy Likness](https://twitter.com/jeremylikness), and [Jon P Smith](https://twitter.com/thereformedprog)
 
 [!INCLUDE [about the series](~/includes/RP-EF/intro.md)]
-
-:::moniker range=">= aspnetcore-3.0"
 
 This tutorial adds sorting, filtering, and paging functionality to the Students pages.
 
@@ -61,7 +59,6 @@ When an `IQueryable` is created or modified, no query is sent to the database. T
 
 [!code-csharp[Main](intro/samples/cu30snapshots/3-sorting/Pages/Students/Index1.cshtml.cs?name=snippet_SortOnlyRtn)]
 
-`OnGetAsync` could get verbose with a large number of sortable columns. For information about an alternative way to code this functionality, see [Use dynamic LINQ to simplify code](../ef-mvc/advanced.md#dynamic-linq) in the MVC version of this tutorial series.
 
 ### Add column heading hyperlinks to the Student Index page
 
@@ -264,5 +261,3 @@ In the next tutorial, the app uses migrations to update the data model.
 > [!div class="step-by-step"]
 > [Previous tutorial](crud.md)
 > [Next tutorial](migrations.md)
-
-:::moniker-end

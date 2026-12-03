@@ -1,26 +1,24 @@
 ### New `DisplayName` component and support for `[Display]` and `[DisplayName]` attributes
 
-<!-- UPDATE 11.0 - API cross-link
+The <xref:Microsoft.AspNetCore.Components.Forms.DisplayName`1> component can be used to display property names from metadata attributes.
 
-<xref:Microsoft.AspNetCore.Components.Forms.DisplayName`1>
--->
-The `DisplayName` component can be used to display property names from metadata attributes:
-
-```csharp
-[Required, DisplayName("Production Date")]
-public DateTime ProductionDate { get; set; }
-```
-
-The [`[Display]` attribute](xref:System.ComponentModel.DataAnnotations.DisplayAttribute) on the model class property is supported:
+Use the [`[Display]` attribute](xref:System.ComponentModel.DataAnnotations.DisplayAttribute) on the model class property:
 
 ```csharp
 [Required, Display(Name = "Production Date")]
 public DateTime ProductionDate { get; set; }
 ```
 
-Of the two approaches, the `[Display]` attribute is recommended, which makes additional properties available. The `[Display]` attribute also enables assigning a resource type for localization. When both attributes are present, `[Display]` takes precedence over `[DisplayName]`. If neither attribute is present, the component falls back to the property name.
+The [`[DisplayName]` attribute](xref:System.ComponentModel.DisplayNameAttribute) is also supported:
 
-Use the `DisplayName` component in labels or table headers:
+```csharp
+[Required, DisplayName("Production Date")]
+public DateTime ProductionDate { get; set; }
+```
+
+The `[Display]` attribute is recommended, which makes additional properties available. The `[Display]` attribute also enables assigning a resource type for localization. When both attributes are present, `[Display]` takes precedence over the `[DisplayName]` attribute. If neither attribute is present, the component falls back to the property name.
+
+Use the <xref:Microsoft.AspNetCore.Components.Forms.DisplayName`1> component in labels or table headers:
 
 ```razor
 <label>
@@ -422,15 +420,17 @@ The feature includes built-in CSS styling that applies a pointer cursor to click
 
 By default, client-side prerendering on the server (`.Client` project in a Blazor Web App) persists the server's <xref:System.Globalization.CultureInfo.CurrentCulture> and <xref:System.Globalization.CultureInfo.CurrentUICulture> into component state and applies them on the client before satellite assemblies load.
 
-Apps that require the client to choose a culture independently of the server can opt out with `WebAssemblyComponentsOptions.UseCultureFromServer` in the Blazor Web App's `Program` file:
+The server's culture is persisted when localization services are registered in the server project (<xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>). To turn the behavior on or off explicitly, set the `Components:UseCultureFromServer` configuration value to `true` or `false`. For example, in the server project's `appsettings.json` file:
 
-```csharp
-builder.Services.AddRazorComponents()
-    .AddInteractiveWebAssemblyComponents(options =>
-    {
-        options.UseCultureFromServer = false;
-    });
+```json
+{
+  "Components": {
+    "UseCultureFromServer": false
+  }
+}
 ```
+
+The stored culture is applied after the code in the `.Client` project's `Program` file runs. It replaces a culture set there, for example from browser local storage as shown in the [Dynamically set the client-side culture by user preference](../../../blazor/globalization-localization.md#dynamically-set-the-client-side-culture-by-user-preference) section. Apps that choose the culture on the client must either set `Components:UseCultureFromServer` to `false` or make the server use the same culture, for example with a localization cookie and the request localization middleware (<xref:Microsoft.AspNetCore.Builder.ApplicationBuilderExtensions.UseRequestLocalization*>).
 
 ### Persist session data between HTTP requests during static server-side rendering (static SSR)
 

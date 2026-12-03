@@ -2,6 +2,7 @@
 title: Author Tag Helpers in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to author Tag Helpers in ASP.NET Core.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 12/05/2019
 ---
 # Author Tag Helpers in ASP.NET Core

@@ -2,16 +2,15 @@
 title: gRPC-Web in ASP.NET Core gRPC apps
 ai-usage: ai-assisted
 description: Learn how to configure gRPC services on ASP.NET Core to be callable from browser apps using gRPC-Web.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/10/2025
 ---
 # gRPC-Web in ASP.NET Core gRPC apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 
-:::moniker range=">= aspnetcore-8.0"
 
 Learn how to configure an existing ASP.NET Core gRPC service to be callable from browser apps, using the [gRPC-Web](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-WEB.md) protocol. gRPC-Web allows browser JavaScript and Blazor apps to call gRPC services. It's not possible to call an HTTP/2 gRPC service from a browser-based app. gRPC services hosted in ASP.NET Core can be configured to support gRPC-Web alongside HTTP/2 gRPC.
 
@@ -111,7 +110,7 @@ A JavaScript gRPC-Web client exists. For instructions on how to use gRPC-Web fro
 
 ### Configure gRPC-Web with the .NET gRPC client
 
-The .NET gRPC client can be configured to make gRPC-Web calls. This is useful for [Blazor WebAssembly](../blazor/index.md#blazor-webassembly) apps, which are hosted in the browser and have the same HTTP limitations of JavaScript code. Calling gRPC-Web with a .NET client is the same as [HTTP/2 gRPC](client.md). The only modification is how the channel is created.
+The .NET gRPC client can be configured to make gRPC-Web calls. This is useful for [Blazor WebAssembly](../blazor/hosting-models.md#blazor-webassembly) apps, which are hosted in the browser and have the same HTTP limitations of JavaScript code. Calling gRPC-Web with a .NET client is the same as [HTTP/2 gRPC](client.md). The only modification is how the channel is created.
 
 To use gRPC-Web:
 
@@ -165,9 +164,3 @@ For more information, see [gRPC client factory integration in .NET](clientfactor
 * [gRPC for Web Clients GitHub project](https://github.com/grpc/grpc-web)
 * [Enable Cross-Origin Requests (CORS) in ASP.NET Core](../security/cors.md)
 * [gRPC JSON transcoding in ASP.NET Core gRPC apps](json-transcoding.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/grpc/grpcweb/includes/grpcweb6-7.md)]
-
-[!INCLUDE[](~/grpc/grpcweb/includes/grpcweb3-5.md)]

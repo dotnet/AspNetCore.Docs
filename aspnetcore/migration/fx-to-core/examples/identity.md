@@ -1,6 +1,7 @@
 ---
 title: Migrate Authentication and Identity to ASP.NET Core
 description: Learn how to migrate authentication and identity from an ASP.NET MVC project to an ASP.NET Core MVC project.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/29/2024
 ---
 <!-- ms.sfi.ropc: t -->

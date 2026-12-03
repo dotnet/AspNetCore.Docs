@@ -3,17 +3,16 @@ title: Create responses in Minimal API applications
 ai-usage: ai-assisted
 description: Learn how to create responses for Minimal APIs in ASP.NET Core.
 ms.reviewer: brolivei
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/26/2026
 ---
 
 # How to create responses in Minimal API apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to create responses for Minimal API endpoints in ASP.NET Core. Minimal APIs provide several ways to return data and HTTP status codes.
 
-:::moniker range=">= aspnetcore-10.0"
 
 Minimal endpoints support the following types of return values:
 
@@ -73,7 +72,7 @@ The <xref:Microsoft.AspNetCore.Http.Results> and <xref:Microsoft.AspNetCore.Http
 Returning `TypedResults` rather than `Results` has the following advantages:
 
 * `TypedResults` helpers return strongly typed objects, which can improve code readability, unit testing, and reduce the chance of runtime errors.
-* The implementation type [automatically provides the response type metadata for OpenAPI](../openapi/aspnetcore-openapi.md#describe-response-types) to describe the endpoint.
+* The implementation type [automatically provides the response type metadata for OpenAPI](../openapi/include-metadata.md#describe-response-types) to describe the endpoint.
 
 Consider the following endpoint, for which a `200 OK` status code with the expected JSON response is produced.
 
@@ -216,7 +215,6 @@ Always return the stream through `TypedResults.ServerSentEvents`. A handler that
 
 The `SseItem<T>` overload doesn't take an `eventType` parameter, because each `SseItem<T>` carries its own event type. To apply a single event name to every message in the stream, pass a plain `IAsyncEnumerable<T>` and supply `eventType`.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -224,7 +222,6 @@ Endpoints that stream `SseItem<T>` are described in generated OpenAPI 3.2 docume
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 #### Redirect
 
@@ -304,7 +301,6 @@ the CLR type of the content in the file result in order to get the desired OpenA
 
 In particular, there are three common schemas for file results:
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-10.0 < aspnetcore-11.0"
 
@@ -333,7 +329,6 @@ app.MapGet("/report", () => TypedResults.File(File.OpenRead("report.pdf"), Media
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 In a controller-based app, use the [`[Produces]`](xref:Microsoft.AspNetCore.Mvc.ProducesAttribute) or the [`[ProducesResponseType]`](xref:Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute) attribute:
 
@@ -342,7 +337,6 @@ In a controller-based app, use the [`[Produces]`](xref:Microsoft.AspNetCore.Mvc.
 As with Minimal APIs, you should choose the `Type` parameter of the `[Produces]` and `[ProducesResponseType]` attributes
 that corresponds to the desired OpenAPI schema for your file result responses:
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -360,7 +354,6 @@ that corresponds to the desired OpenAPI schema for your file result responses:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### File result support for conditional requests
 
@@ -470,8 +463,6 @@ As an alternative, use an overload of <xref:Microsoft.AspNetCore.Http.HttpRespon
 
 * [Authentication and authorization in Minimal APIs](security.md)
 
-:::moniker-end
 
-[!INCLUDE[](~/fundamentals/minimal-apis/includes/responses9.md)]
 
 [!INCLUDE[](~/fundamentals/minimal-apis/includes/responses7-8.md)]
