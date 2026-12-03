@@ -2,6 +2,7 @@
 title: Microsoft identity platform and Microsoft Entra ID with ASP.NET Core
 ai-usage: ai-assisted
 description: Discover topics related to authentication with Microsoft identity platform and Microsoft Entra ID for web apps and APIs in ASP.NET Core.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 03/25/2026
 ---
 # Microsoft Entra ID with ASP.NET Core

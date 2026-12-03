@@ -1,6 +1,7 @@
 ---
 title: Key immutability and key settings in ASP.NET Core
 description: Learn the implementation details of the ASP.NET Core Data Protection key immutability APIs.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 
