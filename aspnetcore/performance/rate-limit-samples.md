@@ -1,6 +1,6 @@
 ---
 title: Rate limiting middleware samples
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 description: Samples for using ASP.NET rate limitng middleware
 ms.date: 11/18/2026
 ---
@@ -54,7 +54,6 @@ The following sample:
 
 See [the samples repository for the complete `Program.cs`](https://github.com/dotnet/AspNetCore.Docs.Samples/blob/main/fundamentals/middleware/rate-limit/WebRateLimitAuth/Program.cs#L145,L281) file.
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Chained limiters in a named policy
 
@@ -92,6 +91,3 @@ builder.Services.AddRateLimiter(options =>
 > <xref:System.Threading.RateLimiting.RateLimiter.CreateChained*> doesn't dispose its inner limiters when the returned chained limiter is disposed. When partitions are evicted from the partition cache, only the top-level limiter is disposed. If inner limiters manage background resources, such as an auto-replenishing <xref:System.Threading.RateLimiting.TokenBucketRateLimiter>, return an owning wrapper that disposes the inner limiters in both <xref:System.Threading.RateLimiting.RateLimiter.Dispose*> and <xref:System.Threading.RateLimiting.RateLimiter.DisposeAsync*>.
 
 For more information, see [Chain limiters in a named policy](rate-limit.md#chain-limiters-in-a-named-policy).
-
-:::moniker-end
-

@@ -1,12 +1,12 @@
 ---
 title: Request and Response operations in ASP.NET Core
 description: Learn how to read the request body and write the response body in ASP.NET Core.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/24/2025
 ---
 # Request and response operations in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Justin Kotalik](https://github.com/jkotalik)
 

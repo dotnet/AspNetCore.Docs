@@ -9,7 +9,6 @@ ms.date: 09/22/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range="> aspnetcore-5.0"
 
 By [Hisham Bin Ateya](https://twitter.com/hishambinateya), [Damien Bowden](https://github.com/damienbod), [Bart Calixto](https://twitter.com/bartmax) and [Nadeem Afana](https://afana.me/)
 
@@ -108,7 +107,6 @@ The following code shows how to use one resource string for validation attribute
 
 In the preceding code, `SharedResource` is the class corresponding to the *.resx* file where the validation messages are stored. With this approach, DataAnnotations only uses `SharedResource`, rather than the resource for each class.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -129,7 +127,6 @@ The integration doesn't apply to MVC and Razor Pages apps. For those frameworks,
 
 :::moniker-end
 
-:::moniker range="> aspnetcore-5.0"
 
 ## Configure localization services
 
@@ -164,5 +161,3 @@ Localizing an app also involves the following tasks:
 * [Localization.StarterWeb project](https://github.com/aspnet/Entropy/tree/master/samples/Localization.StarterWeb) used in the article.
 * [Resources in .resx Files](/dotnet/framework/resources/working-with-resx-files-programmatically)
 * [Localization & Generics](http://hishambinateya.com/localization-and-generics)
-
-:::moniker-end

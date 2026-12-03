@@ -1,7 +1,7 @@
 ---
 title: Debug .NET and ASP.NET Core source code with Visual Studio
 description: Debug .NET and ASP.NET Core source code with Visual Studio
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 3/5/2022
 ---
 # Debug .NET and ASP.NET Core source code with Visual Studio

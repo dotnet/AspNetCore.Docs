@@ -1,20 +1,19 @@
 ---
 title: Overview of caching in ASP.NET Core
 description: Explore caching in ASP.NET Core, including in-memory, distributed, hybrid, response, and output caching.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/01/2026
 
 # customer intent: As an ASP.NET developer, I want to explore caching options in ASP.NET Core, so I can use various types of caching in my apps.
 ---
 # Overview of caching in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT) and [Tom Dykstra](https://twitter.com/tdykstra)
 
 This article provides an overview of caching in ASP.NET Core with an introduction to in-memory, distributed, hybrid, response, and output caching.
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## In-memory caching
 
@@ -76,10 +75,7 @@ Cache the content from an MVC view or Razor Page in distributed cloud or web far
 
 For more information, see [Distributed Cache Tag Helper in ASP.NET Core](../../mvc/views/tag-helpers/built-in/distributed-cache-tag-helper.md).
 
-:::moniker-end
 
-[!INCLUDE[](~/performance/caching/overview/includes/overview7-8.md)]
-[!INCLUDE[](~/performance/caching/overview/includes/overview6.md)]
 
 ## Related content
 

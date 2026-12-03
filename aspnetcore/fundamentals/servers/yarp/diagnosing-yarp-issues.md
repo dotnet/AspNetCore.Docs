@@ -1,6 +1,7 @@
 ---
 title: YARP Diagnosing YARP-based proxies
 description: YARP Diagnosing YARP-based proxies
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 2/6/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution
