@@ -74,16 +74,11 @@ The following table shows the resulting `Request.Path.Value` for several request
 | `/caf%C3%A9` | `/café` | Valid UTF-8 is decoded. |
 | `/a%C0%AFb` | `/a%C0%AFb` | Invalid UTF-8 stays encoded. |
 
-<!-- REVIEW: The table was verified against Kestrel on .NET 10 by sending raw HTTP/1.1 requests. -->
-
 ### Absolute-form request targets
 
 HTTP/1.1 clients can send the full URL as the request target, for example `GET http://contoso.com/a/b HTTP/1.1`. Clients normally send this form only to proxies, but servers must accept it. Kestrel extracts the path from the URL and then applies the same decoding and dot-segment removal.
 
 In .NET 12 or later, Kestrel rejects absolute-form targets that contain `\` in the path. In earlier versions, `\` is treated as a separator in absolute-form targets only, so `GET http://contoso.com/a\..\b HTTP/1.1` produces a `Request.Path` of `/b`, while the origin-form `GET /a\..\b HTTP/1.1` produces `/a\..\b`.
-
-<!-- REVIEW: dotnet/aspnetcore#68880 is in the 12.0-preview1 milestone. Confirm whether it's serviced into earlier versions. -->
-
 ## Behaviors to be aware of
 
 ### Encoded slashes stay encoded
@@ -113,9 +108,7 @@ Kestrel doesn't merge `//` into `/`. An empty segment counts as a segment when d
 * `/a/%252e%252e/b` arrives as `/a/%2e%2e/b`. Decoding again produces `/a/../b`, which a file system or a downstream server resolves to `/b`.
 * `/a%252Fb` arrives as `/a%2Fb`. Decoding again produces `/a/b`.
 
-Don't pass `Request.Path` or route values through <xref:Microsoft.AspNetCore.Http.PathString.FromUriComponent%2A?displayProperty=nameWithType>, <xref:System.Uri.UnescapeDataString%2A?displayProperty=nameWithType>, or <xref:System.Net.WebUtility.UrlDecode%2A?displayProperty=nameWithType> unless you intend to decode a second time. Be careful with URL rewrite rules that capture part of the path and assign it back to the path, because the assignment can decode the captured text again.
-
-<!-- REVIEW: The rewrite double-decode behavior is tracked by dotnet/aspnetcore#69650. Update or remove this sentence after it's fixed. -->
+Don't decode `Request.Path` or route values again. APIs such as <xref:Microsoft.AspNetCore.Http.PathString.FromUriComponent%2A?displayProperty=nameWithType>, <xref:System.Uri.UnescapeDataString%2A?displayProperty=nameWithType>, and <xref:System.Net.WebUtility.UrlDecode%2A?displayProperty=nameWithType> all decode their input. Be careful with any code or configuration that reads the path, changes it, and assigns it back, such as URL rewrite rules or custom middleware. Each step that converts between the escaped and unescaped forms of the path can decode it again.
 
 Use `Request.Path.Value` for comparisons and decisions. `Request.Path.ToString()` returns an escaped form that's intended for building URLs.
 
@@ -145,9 +138,9 @@ HTTP.sys itself selects the request queue and applies its own validation based o
 
 With [in-process hosting](xref:host-and-deploy/iis/in-process-hosting), the ASP.NET Core IIS server computes `Request.Path` from the raw URL in the same way as the HTTP.sys server. IIS native features run before the app and use the URL as IIS canonicalized it. These features include request filtering, URL authorization, `<location>` configuration, and the IIS URL Rewrite module. The URL that those features evaluate isn't always the same as `Request.Path`. For example, the IIS features see `%2F` as `/`.
 
-With [out-of-process hosting](xref:host-and-deploy/iis/out-of-process-hosting), the ASP.NET Core Module forwards the request to Kestrel, and Kestrel normalizes the forwarded URL as described earlier. The same request can therefore produce a different `Request.Path` in out-of-process hosting than in in-process hosting.
+With [out-of-process hosting](xref:host-and-deploy/iis/out-of-process-hosting), the ASP.NET Core Module forwards the request to Kestrel by using the URL as IIS canonicalized it, not the raw URL that the client sent. Kestrel then applies its own normalization to the forwarded URL. As a result, IIS native features and the app evaluate similar paths, but some information from the original request is lost before the app sees it. For example, `%2F` reaches the app as `/`, so the app can't distinguish an encoded slash from a path separator.
 
-<!-- REVIEW: Verify which URL form ANCM forwards in out-of-process hosting today. See aspnet/AspNetCoreModule#60 for the historical discussion. -->
+The same request can therefore produce a different `Request.Path` in in-process hosting than in out-of-process hosting. If you switch hosting models, retest any behavior that depends on the exact form of the path.
 
 Don't use IIS URL-based configuration as the only protection for endpoints that the ASP.NET Core app serves. Use ASP.NET Core authorization instead.
 
@@ -157,19 +150,17 @@ Don't use IIS URL-based configuration as the only protection for endpoints that 
 
 ## Comparison with other web servers and proxies
 
-Servers and proxies make different choices about path normalization. The following table summarizes the default behavior of some common servers. Note, that this section does not claim the behavior will stay the same especially for other known servers; it only illustrates the differences in behavior.
+Servers and proxies make different choices about path normalization. The following table summarizes the default behavior of some common servers at the time of writing. It illustrates how servers differ. It doesn't guarantee how any server behaves, and the behavior of servers other than ASP.NET Core can change in later versions or with different configuration.
 
 | Server | `%2F` in the path | Dot segments | Repeated slashes | `\` |
 |---|---|---|---|---|
 | Kestrel | Kept encoded | Removed after decoding | Kept | Ordinary character |
-| HTTP.sys and IIS (ASP.NET Core `Request.Path`) | Kept encoded | Removed after decoding | Kept | Ordinary character in `Path` |
+| HTTP.sys and IIS in-process (ASP.NET Core `Request.Path`) | Kept encoded | Removed after decoding | Kept | Ordinary character in `Path` |
 | [nginx](https://nginx.org/en/docs/http/ngx_http_core_module.html#location) | Decoded to `/` before `location` matching | Removed after decoding | Merged (`merge_slashes on`) | Ordinary character |
 | [Apache HTTP Server](https://httpd.apache.org/docs/2.4/mod/core.html#allowencodedslashes) | Rejected with `404` (`AllowEncodedSlashes Off`) | Removed | Merged (`MergeSlashes ON`) | `%5C` rejected on Windows |
 | [Apache Tomcat](https://tomcat.apache.org/tomcat-11.0-doc/config/http.html) | Rejected with `400` (`encodedSolidusHandling="reject"`) | Removed | — | Not a separator (`allowBackslash="false"`); `%5C` decoded |
 
 Behavior marked with "—" isn't described in this article. For the behavior of a specific version, see the server's documentation.
-
-<!-- REVIEW: Rows for nginx, Apache, and Tomcat are summarized from their documentation as of 12/2026. -->
 
 ### Parser differentials
 
