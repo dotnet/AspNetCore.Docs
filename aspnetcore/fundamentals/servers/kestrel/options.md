@@ -2,14 +2,13 @@
 title: Configure options for the ASP.NET Core Kestrel web server
 ai-usage: ai-assisted
 description: Learn about configuring options for Kestrel, the cross-platform web server for ASP.NET Core.
-monikerRange: '>= aspnetcore-5.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/04/2026
 ---
 # Configure options for the ASP.NET Core Kestrel web server
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-6.0"
 
 Kestrel provides configurable limits for connection counts, request sizes, and timeouts. Review the defaults and your app's requirements before changing them. To configure Kestrel options, call <xref:Microsoft.AspNetCore.Hosting.WebHostBuilderKestrelExtensions.ConfigureKestrel*> in `Program.cs`:
 
@@ -31,7 +30,7 @@ This timeout is not enforced when a debugger is attached to the Kestrel process.
 
 Both connection limits default to `null` (unlimited). Don't set a connection cap solely because an app is internet-facing. Monitor active and rejected connections and consider expected traffic before deciding whether a limit is appropriate. A limit that's too low or an unexpected traffic surge can cause legitimate connections to be rejected.
 
-The value `100` in the following examples demonstrates configuration syntax, not a recommended production limit. Connection limits aren't a substitute for upstream DDoS protection. For more information, see [Edge server guidance](security-considerations.md?view=aspnetcore-10.0#edge-server-direct-internet-exposure).
+The value `100` in the following examples demonstrates configuration syntax, not a recommended production limit. Connection limits aren't a substitute for upstream DDoS protection. For more information, see [Edge server guidance](security-considerations.md#edge-server-direct-internet-exposure).
 
 <xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits.MaxConcurrentConnections> gets or sets the maximum number of open connections:
 
@@ -61,7 +60,7 @@ The following example configures `MaxRequestBodySize` for a specific request usi
 
 If the app attempts to configure the limit on a request after it starts to read the request, an exception is thrown. Use the <xref:Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature.IsReadOnly?displayProperty=nameWithType> property to check if it's safe to set the `MaxRequestBodySize` property.
 
-When an app runs [out-of-process](../../../host-and-deploy/iis/index.md#out-of-process-hosting-model) behind the [ASP.NET Core Module](../../../host-and-deploy/aspnet-core-module.md), IIS sets the limit and Kestrel's request body size limit is disabled.
+When an app runs [out-of-process](../../../host-and-deploy/iis/out-of-process-hosting.md) behind the [ASP.NET Core Module](../../../host-and-deploy/aspnet-core-module.md), IIS sets the limit and Kestrel's request body size limit is disabled.
 
 ### Minimum request body data rate
 
@@ -89,7 +88,6 @@ Server-wide rate limits configured via <xref:Microsoft.AspNetCore.Server.Kestrel
 
 This timeout is not enforced when a debugger is attached to the Kestrel process.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -103,7 +101,6 @@ This timeout is not enforced when a debugger is attached to the Kestrel process.
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## HTTP/2 limits
 
@@ -195,255 +192,3 @@ The following timeout and rate limit options aren't enforced when a debugger is 
 * <xref:Microsoft.AspNetCore.Server.Kestrel.Core.Features.IConnectionTimeoutFeature>
 * <xref:Microsoft.AspNetCore.Server.Kestrel.Core.Features.IHttpMinRequestBodyDataRateFeature>
 * <xref:Microsoft.AspNetCore.Server.Kestrel.Core.Features.IHttpMinResponseDataRateFeature>
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Kestrel provides configurable limits for connection counts, request sizes, and timeouts. Review the defaults and your app's requirements before changing them.
-
-To provide more configuration after calling <xref:Microsoft.Extensions.Hosting.GenericHostBuilderExtensions.ConfigureWebHostDefaults*>, use <xref:Microsoft.AspNetCore.Hosting.WebHostBuilderKestrelExtensions.ConfigureKestrel*>:
-
-```csharp
-public static IHostBuilder CreateHostBuilder(string[] args) =>
-    Host.CreateDefaultBuilder(args)
-        .ConfigureWebHostDefaults(webBuilder =>
-        {
-            webBuilder.ConfigureKestrel(serverOptions =>
-            {
-                // Set properties and call methods on options
-            })
-            .UseStartup<Startup>();
-        });
-```
-
-Configure limits with the <xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerOptions.Limits> property of the <xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerOptions> class. The `Limits` property holds an instance of the <xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits> class.
-
-The following examples use the <xref:Microsoft.AspNetCore.Server.Kestrel.Core> namespace:
-
-```csharp
-using Microsoft.AspNetCore.Server.Kestrel.Core;
-```
-
-> [!NOTE]
-> <xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerOptions> and [endpoint configuration](endpoints.md) are configurable from configuration providers. Remaining Kestrel configuration must be configured in C# code.
-
-## General limits
-
-The connection caps of `100` in the following code samples are illustrative, not recommended production limits. Both connection limits default to `null` (unlimited). Monitor connection counts and expected traffic before choosing a limit. A limit that's too low or an unexpected traffic surge can reject legitimate connections.
-
-### Keep-alive timeout
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits.KeepAliveTimeout>
-
-Gets or sets the [keep-alive timeout](https://www.rfc-editor.org/rfc/rfc9112.html#name-keep-alive-connections). Defaults to 2 minutes.
-
-:::code language="csharp" source="samples/5.x/KestrelSample/Program.cs" id="snippet_Limits" highlight="19-20":::
-
-### Maximum client connections
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits.MaxConcurrentConnections><br>
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits.MaxConcurrentUpgradedConnections>
-
-If your app requires a connection limit, the following code demonstrates how to configure one. The value `100` is illustrative, not a recommended production limit:
-
-:::code language="csharp" source="samples/5.x/KestrelSample/Program.cs" id="snippet_Limits" highlight="3":::
-
-There's a separate limit for connections that have been upgraded from HTTP or HTTPS to another protocol (for example, on a WebSockets request). After a connection is upgraded, it isn't counted against the `MaxConcurrentConnections` limit.
-
-:::code language="csharp" source="samples/5.x/KestrelSample/Program.cs" id="snippet_Limits" highlight="4":::
-
-The maximum number of connections is unlimited (null) by default.
-
-### Maximum request body size
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits.MaxRequestBodySize>
-
-The default maximum request body size is 30,000,000 bytes, which is approximately 28.6 MB.
-
-The recommended approach to override the limit in an ASP.NET Core MVC app is to use the <xref:Microsoft.AspNetCore.Mvc.RequestSizeLimitAttribute> attribute on an action method:
-
-```csharp
-[RequestSizeLimit(100000000)]
-public IActionResult MyActionMethod()
-```
-
-The following example shows how to configure the constraint for the app on every request:
-
-:::code language="csharp" source="samples/5.x/KestrelSample/Program.cs" id="snippet_Limits" highlight="5":::
-
-Override the setting on a specific request in middleware:
-
-:::code language="csharp" source="samples/5.x/KestrelSample/Startup.cs" id="snippet_Limits" highlight="3-4":::
-
-An exception is thrown if the app configures the limit on a request after the app has started to read the request. There's an `IsReadOnly` property that indicates if the `MaxRequestBodySize` property is in read-only state, meaning it's too late to configure the limit.
-
-When an app runs [out-of-process](../../../host-and-deploy/iis/index.md#out-of-process-hosting-model) behind the [ASP.NET Core Module](../../../host-and-deploy/aspnet-core-module.md), Kestrel's request body size limit is disabled. IIS already sets the limit.
-
-### Minimum request body data rate
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits.MinRequestBodyDataRate><br>
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits.MinResponseDataRate>
-
-Kestrel checks every second if data is arriving at the specified rate in bytes/second. If the rate drops below the minimum, the connection is timed out. The grace period is the amount of time Kestrel allows the client to increase its send rate up to the minimum. The rate isn't checked during that time. The grace period helps avoid dropping connections that are initially sending data at a slow rate because of TCP slow-start.
-
-The default minimum rate is 240 bytes/second with a 5-second grace period.
-
-A minimum rate also applies to the response. The code to set the request limit and the response limit is the same except for having `RequestBody` or `Response` in the property and interface names.
-
-Here's an example that shows how to configure the minimum data rates in `Program.cs`:
-
-:::code language="csharp" source="samples/5.x/KestrelSample/Program.cs" id="snippet_Limits" highlight="6-11":::
-
-Override the minimum rate limits per request in middleware:
-
-:::code language="csharp" source="samples/5.x/KestrelSample/Startup.cs" id="snippet_Limits" highlight="6-21":::
-
-The <xref:Microsoft.AspNetCore.Server.Kestrel.Core.Features.IHttpMinResponseDataRateFeature> referenced in the prior sample isn't present in <xref:Microsoft.AspNetCore.Http.HttpContext.Features?displayProperty=nameWithType> for HTTP/2 requests. Modifying rate limits on a per-request basis isn't generally supported for HTTP/2 because of the protocol's support for request multiplexing. However, the <xref:Microsoft.AspNetCore.Server.Kestrel.Core.Features.IHttpMinRequestBodyDataRateFeature> is still present `HttpContext.Features` for HTTP/2 requests, because the read rate limit can still be *disabled entirely* on a per-request basis by setting <xref:Microsoft.AspNetCore.Server.Kestrel.Core.Features.IHttpMinResponseDataRateFeature.MinDataRate?displayProperty=nameWithType> to `null` even for an HTTP/2 request. Attempting to read `IHttpMinRequestBodyDataRateFeature.MinDataRate` or attempting to set it to a value other than `null` will result in a <xref:System.NotSupportedException> being thrown given an HTTP/2 request.
-
-Server-wide rate limits configured via <xref:Microsoft.AspNetCore.Server.Kestrel.KestrelServerOptions.Limits?displayProperty=nameWithType> still apply to both HTTP/1.x and HTTP/2 connections.
-
-### Request headers timeout
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits.RequestHeadersTimeout>
-
-Gets or sets the maximum amount of time the server spends receiving request headers. Defaults to 30 seconds.
-
-:::code language="csharp" source="samples/5.x/KestrelSample/Program.cs" id="snippet_Limits" highlight="21-22":::
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits.RequestHeadersTimeout> applies only to initial request headers, not request trailers.
-
-## HTTP/2 limits
-
-The limits in this section are set on <xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits.Http2?displayProperty=nameWithType>.
-
-### Maximum streams per connection
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.Http2Limits.MaxStreamsPerConnection>
-
-Limits the number of concurrent request streams per HTTP/2 connection. Excess streams are refused.
-
-```csharp
-webBuilder.ConfigureKestrel(serverOptions =>
-{
-    serverOptions.Limits.Http2.MaxStreamsPerConnection = 100;
-});
-```
-
-The default value is 100.
-
-### Header table size
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.Http2Limits.HeaderTableSize>
-
-The HPACK decoder decompresses HTTP headers for HTTP/2 connections. `HeaderTableSize` limits the size of the header compression table that the HPACK decoder uses. The value is provided in octets and must be greater than zero (0).
-
-```csharp
-webBuilder.ConfigureKestrel(serverOptions =>
-{
-    serverOptions.Limits.Http2.HeaderTableSize = 4096;
-});
-```
-
-The default value is 4096.
-
-### Maximum frame size
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.Http2Limits.MaxFrameSize>
-
-Indicates the maximum allowed size of an HTTP/2 connection frame payload received or sent by the server. The value is provided in octets and must be between 2^14 (16,384) and 2^24-1 (16,777,215).
-
-```csharp
-webBuilder.ConfigureKestrel(serverOptions =>
-{
-    serverOptions.Limits.Http2.MaxFrameSize = 16384;
-});
-```
-
-The default value is 2^14 (16,384).
-
-### Maximum request header size
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.Http2Limits.MaxRequestHeaderFieldSize>
-
-Indicates the maximum allowed size in octets of request header values. This limit applies to both name and value in their compressed and uncompressed representations. The value must be greater than zero (0).
-
-```csharp
-webBuilder.ConfigureKestrel(serverOptions =>
-{
-    serverOptions.Limits.Http2.MaxRequestHeaderFieldSize = 8192;
-});
-```
-
-The default value is 8,192.
-
-### Initial connection window size
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.Http2Limits.InitialConnectionWindowSize>
-
-Indicates the maximum request body data in bytes the server buffers at one time, aggregated across all requests (streams) per connection. Requests are also limited by `Http2.InitialStreamWindowSize`. The value must be greater than or equal to 65,535 and less than 2^31 (2,147,483,648).
-
-```csharp
-webBuilder.ConfigureKestrel(serverOptions =>
-{
-    serverOptions.Limits.Http2.InitialConnectionWindowSize = 131072;
-});
-```
-
-The default value is 128 KB (131,072).
-
-### Initial stream window size
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.Http2Limits.InitialStreamWindowSize>
-
-Indicates the maximum request body data in bytes the server buffers at one time per request (stream). Requests are also limited by [`InitialConnectionWindowSize`](#initial-connection-window-size). The value must be greater than or equal to 65,535 and less than 2^31 (2,147,483,648).
-
-```csharp
-webBuilder.ConfigureKestrel(serverOptions =>
-{
-    serverOptions.Limits.Http2.InitialStreamWindowSize = 98304;
-});
-```
-
-The default value is 96 KB (98,304).
-
-### HTTP/2 keep alive ping configuration
-
-Kestrel can be configured to send HTTP/2 pings to connected clients. HTTP/2 pings serve multiple purposes:
-
-* Keep idle connections alive. Some clients and proxy servers close connections that are idle. HTTP/2 pings are considered as activity on a connection and prevent the connection from being closed as idle.
-* Close unhealthy connections. Connections where the client doesn't respond to the keep alive ping in the configured time are closed by the server.
-
-There are two configuration options related to HTTP/2 keep alive pings:
-
-* <xref:Microsoft.AspNetCore.Server.Kestrel.Core.Http2Limits.KeepAlivePingDelay> is a <xref:System.TimeSpan> that configures the ping interval. The server sends a keep alive ping to the client if it doesn't receive any frames for this period of time. Keep alive pings are disabled when this option is set to <xref:System.TimeSpan.MaxValue?displayProperty=nameWithType>. The default value is <xref:System.TimeSpan.MaxValue?displayProperty=nameWithType>.
-* <xref:Microsoft.AspNetCore.Server.Kestrel.Core.Http2Limits.KeepAlivePingTimeout> is a <xref:System.TimeSpan> that configures the ping timeout. If the server doesn't receive any frames, such as a response ping, during this timeout then the connection is closed. Keep alive timeout is disabled when this option is set to <xref:System.TimeSpan.MaxValue?displayProperty=nameWithType>. The default value is 20 seconds.
-
-```csharp
-webBuilder.ConfigureKestrel(serverOptions =>
-{
-    serverOptions.Limits.Http2.KeepAlivePingDelay = TimeSpan.FromSeconds(30);
-    serverOptions.Limits.Http2.KeepAlivePingTimeout = TimeSpan.FromSeconds(60);
-});
-```
-
-## Other options
-
-### Synchronous I/O
-
-<xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerOptions.AllowSynchronousIO> controls whether synchronous I/O is allowed for the request and response. The default value is `false`.
-
-> [!WARNING]
-> A large number of blocking synchronous I/O operations can lead to thread pool starvation, which makes the app unresponsive. Only enable `AllowSynchronousIO` when using a library that doesn't support asynchronous I/O.
-
-The following example enables synchronous I/O:
-
-:::code language="csharp" source="samples/5.x/KestrelSample/Program.cs" id="snippet_SyncIO":::
-
-For information about other Kestrel options and limits, see:
-
-* <xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerOptions>
-* <xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits>
-* <xref:Microsoft.AspNetCore.Server.Kestrel.Core.ListenOptions>
-
-:::moniker-end

@@ -2,6 +2,7 @@
 title: ASP.NET Core built-in HTTP metrics
 ai-usage: ai-assisted
 description: Learn about built-in HTTP metrics for ASP.NET Core apps, including hosting, routing, rate limiting, header parsing, Kestrel, and SignalR.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/01/2026
 ms.topic: reference
 ---
@@ -228,11 +229,6 @@ Attribute | Type | Description | Examples | Presence
 
 As this metric is tracking the connection duration, and ideally HTTP connections are used for multiple requests, the buckets should be longer than those used for request durations. For example, using [ 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 30, 60, 120, 300] provides an upper bucket of 5 mins.
 
-:::moniker range="= aspnetcore-9.0"
-
-When a connection ends with a known error, the `error.type` attribute value is set to the known error type. Known connection errors can be found at [Semantic Conventions for Kestrel web server metrics](https://opentelemetry.io/docs/specs/semconv/dotnet/dotnet-kestrel-metrics/).
-
-:::moniker-end
 
 ### Metric: `kestrel.rejected_connections`
 

@@ -2,6 +2,7 @@
 title: Learn to upgrade from ASP.NET MVC, Web API, and Web Forms to ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to upgrade ASP.NET Framework MVC, Web API, or Web Forms projects to ASP.NET Core using migration tooling.
+monikerRange: '>= aspnetcore-10.0'
 ms.collection: ce-skilling-ai-copilot
 ms.date: 07/07/2026
 ---

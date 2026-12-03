@@ -2,6 +2,7 @@
 title: Link Tag Helper in ASP.NET Core
 ai-usage: ai-assisted
 description: Discover the ASP.NET Core Link Tag Helper attributes and the role each attribute plays in extending behavior of the HTML Link tag.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/24/2019
 ---
 # Link Tag Helper in ASP.NET Core

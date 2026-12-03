@@ -2,7 +2,7 @@
 title: Razor Pages architecture and concepts in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn the architecture, concepts, and patterns of Razor Pages in ASP.NET Core for building page-focused web applications.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/27/2025
 ---
 
@@ -10,8 +10,7 @@ ms.date: 08/27/2025
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT), [Dave Brock](https://twitter.com/daveabrock), and [Kirk Larkin](https://twitter.com/serpent5)
 
-
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Razor Pages can make coding page-focused scenarios easier and more productive than using controllers and views.
 
@@ -20,8 +19,6 @@ If you're looking for a tutorial that uses the Model-View-Controller approach, s
 This article covers the architecture, concepts, and patterns that make Razor Pages effective for building page-focused web applications. It explains how Razor Pages work, their key components, and best practices for implementation. If you prefer hands-on learning with step-by-step instructions, see [Tutorial: Create a Razor Pages web app with ASP.NET Core](../tutorials/razor-pages/index.md). For an overview of ASP.NET Core, see the [Introduction to ASP.NET Core](../overview.md).
 
 ## Prerequisites
-
-:::moniker range=">= aspnetcore-6.0"
 
 # [Visual Studio](#tab/visual-studio)
 
@@ -606,7 +603,3 @@ Add <xref:Microsoft.Extensions.DependencyInjection.MvcRazorPagesMvcCoreBuilderEx
 * [Razor Pages route and app conventions in ASP.NET Core](razor-pages-conventions.md)
 * [Razor Pages unit tests in ASP.NET Core](../test/razor-pages-tests.md)
 * [Partial views in ASP.NET Core](../mvc/views/partial.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/razor-pages/index/includes/index35.md)]

@@ -1,4 +1,3 @@
-:::moniker range=">= aspnetcore-10.0"
 
 ## ASP.NET Core Docker images
 
@@ -167,5 +166,3 @@ The Git repository that contains the sample app also includes documentation. For
 
 > [!div class="nextstepaction"]
 > [Developing ASP.NET Core Applications with Docker over HTTPS](https://github.com/dotnet/dotnet-docker/blob/main/samples/run-aspnetcore-https-development.md)
-
-:::moniker-end

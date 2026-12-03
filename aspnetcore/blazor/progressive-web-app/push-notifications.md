@@ -2,12 +2,12 @@
 title: Push notifications for ASP.NET Core Blazor Progressive Web Applications (PWAs)
 ai-usage: ai-assisted
 description: Learn how to issue push notifications in Blazor Progressive Web Applications (PWAs).
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Push notifications for ASP.NET Core Blazor Progressive Web Applications (PWAs)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Blazor PWAs can receive and display *push notifications* (data messages) from a backend server, even when the user isn't actively using the app. For example, push notifications can be sent when a different user performs an action in their installed PWA or when the app or users interacting directly with the backend server app perform an action.
 

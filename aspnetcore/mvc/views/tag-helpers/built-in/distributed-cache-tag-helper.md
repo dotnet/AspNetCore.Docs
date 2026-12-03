@@ -1,6 +1,7 @@
 ---
 title: Distributed Cache Tag Helper in ASP.NET Core
 description: Learn how to use the Distributed Cache Tag Helper.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/24/2025
 ---
 # Distributed Cache Tag Helper in ASP.NET Core

@@ -1,14 +1,13 @@
 ---
 title: Request timeouts middleware in ASP.NET Core
 description: Learn how to configure and use request timeout middleware in ASP.NET Core.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/25/2023
 ---
 # Request timeouts middleware in ASP.NET Core
 
 By [Tom Dykstra](https://github.com/tdykstra)
 
-:::moniker range=">= aspnetcore-8.0"
 
 Apps can apply timeout limits selectively to requests. ASP.NET Core servers don't do this by default since request processing times vary widely by scenario. For example, WebSockets, static files, and calling expensive APIs would each require a different timeout limit. So ASP.NET Core provides middleware that configures timeouts per endpoint as well as a global timeout.
 
@@ -95,5 +94,3 @@ To cancel a timeout that has already been started, use the <xref:Microsoft.AspNe
 
 * <xref:Microsoft.AspNetCore.Http.Timeouts>
 * [ASP.NET Core middleware](../fundamentals/middleware/index.md)
-
-:::moniker-end

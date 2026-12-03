@@ -2,7 +2,7 @@
 title: Rate limiting middleware in ASP.NET Core
 ai-usage: ai-assisted
 description: Rate limiting middleware in ASP.NET Core protects APIs from abuse and overload. Learn to configure fixed window, sliding window, token bucket, and concurrency limiters.
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/27/2026
 ---
 
@@ -10,7 +10,6 @@ ms.date: 10/27/2026
 
 By [Arvin Kahbazi](https://github.com/Kahbazi), [Maarten Balliauw](https://github.com/maartenba), and [Rick Anderson](https://twitter.com/RickAndMSFT)
 
-:::moniker range=">= aspnetcore-7.0"
 
 The `Microsoft.AspNetCore.RateLimiting` middleware provides rate limiting middleware. Apps configure rate limiting policies and then attach the policies to endpoints. Apps using rate limiting should be carefully load tested and reviewed before deploying. See [Testing endpoints with rate limiting](#test7) in this article for more information.
 
@@ -489,7 +488,6 @@ builder.Services.AddRateLimiter(options =>
 
 The example requires `using System.Globalization;` and `using System.Threading.RateLimiting;`.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -498,7 +496,6 @@ The example requires `using System.Globalization;` and `using System.Threading.R
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-7.0"
 
 Another option is to queue the request:
 
@@ -564,5 +561,3 @@ If you create partitions by using user input, your app becomes vulnerable to [De
 
 * [Rate limiting middleware](https://blog.maartenballiauw.be/posts/2022-09-26-aspnet-core-rate-limiting-middleware) by Maarten Balliauw provides an excellent introduction and overview to rate limiting.
 * [Rate limit an HTTP handler in .NET](/dotnet/core/extensions/http-ratelimiter)
-
-:::moniker-end

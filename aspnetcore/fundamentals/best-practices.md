@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Best Practices
 description: Tips for maximizing performance and reliability in ASP.NET Core apps.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 12/29/2025
 ---
 # ASP.NET Core Best Practices
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Mike Rousos](https://github.com/mjrousos)
 
