@@ -133,9 +133,9 @@ If you haven't already done so, enable IIS to host ASP.NET Core apps. For more i
 
 Enable the IIS Role Service for Windows Authentication. For more information, see [Enable Windows Authentication in IIS Role Services (see Step 2)](../../host-and-deploy/iis/advanced.md#iis-configuration).
 
-[IIS integration middleware](../../host-and-deploy/iis/index.md#enable-the-iisintegration-components) is configured to automatically authenticate requests by default. For more information, see [Host ASP.NET Core on Windows with IIS: IIS options (AutomaticAuthentication)](../../host-and-deploy/iis/index.md#iis-options).
+[IIS integration middleware](../../host-and-deploy/iis/out-of-process-hosting.md#enable-the-iisintegration-components) is configured to automatically authenticate requests by default. For more information, see [Out-of-process hosting with IIS and ASP.NET Core: Application configuration (AutomaticAuthentication)](../../host-and-deploy/iis/out-of-process-hosting.md#application-configuration).
 
-The ASP.NET Core Module is configured to forward the Windows Authentication token to the app by default. For more information, see [ASP.NET Core Module configuration reference: Attributes of the aspNetCore element](../../host-and-deploy/aspnet-core-module.md#attributes-of-the-aspnetcore-element).
+The ASP.NET Core Module is configured to forward the Windows Authentication token to the app by default. For more information, see [ASP.NET Core Module configuration reference: Attributes of the aspNetCore element](../../host-and-deploy/iis/web-config.md#attributes-of-the-aspnetcore-element).
 
 Use **either** of the following approaches:
 
@@ -156,7 +156,7 @@ Use **either** of the following approaches:
 
   [!code-xml[](windowsauth/samples/snapshot/web_1.config?highlight=4-5)]
 
-  The `<system.webServer>` section added to the *web.config* file by IIS Manager is outside of the app's `<location>` section added by the .NET SDK when the app is published. Because the section is added outside of the `<location>` node, the settings are inherited by any [sub-apps](../../host-and-deploy/iis/index.md#sub-applications) to the current app. To prevent inheritance, move the added `<security>` section inside of the `<location><system.webServer>` section that the .NET SDK provided.
+  The `<system.webServer>` section added to the *web.config* file by IIS Manager is outside of the app's `<location>` section added by the .NET SDK when the app is published. Because the section is added outside of the `<location>` node, the settings are inherited by any [sub-apps](../../host-and-deploy/iis/advanced.md#sub-applications) to the current app. To prevent inheritance, move the added `<security>` section inside of the `<location><system.webServer>` section that the .NET SDK provided.
 
   When IIS Manager is used to add the IIS configuration, it only affects the app's *web.config* file on the server. A subsequent deployment of the app may overwrite the settings on the server if the server's copy of *web.config* is replaced by the project's *web.config* file. Use **either** of the following approaches to manage the settings:
 
@@ -305,7 +305,7 @@ When both Windows Authentication and anonymous access are enabled, use the [`[Au
 
 ## Impersonation
 
-ASP.NET Core doesn't implement impersonation. Apps run with the app's identity for all requests, using app pool or process identity. If the app should perform an action on behalf of a user, use <xref:System.Security.Principal.WindowsIdentity.RunImpersonated*?displayProperty=nameWithType> or <xref:System.Security.Principal.WindowsIdentity.RunImpersonatedAsync*> in a [terminal inline middleware](../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-iapplicationbuilder) in `Program.cs`. Run a single action in this context and then close the context.
+ASP.NET Core doesn't implement impersonation. Apps run with the app's identity for all requests, using app pool or process identity. If the app should perform an action on behalf of a user, use <xref:System.Security.Principal.WindowsIdentity.RunImpersonated*?displayProperty=nameWithType> or <xref:System.Security.Principal.WindowsIdentity.RunImpersonatedAsync*> in a [terminal inline middleware](../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-webapplication) in `Program.cs`. Run a single action in this context and then close the context.
 
 [!code-csharp[](windowsauth/samples/WebRPwinAuth/Program.cs?name=snippet_imp&highlight=10-19)]
 
@@ -454,11 +454,11 @@ IIS uses the [ASP.NET Core Module](../../host-and-deploy/aspnet-core-module.md) 
 
 If you haven't already done so, enable IIS to host ASP.NET Core apps. For more information, see [Host ASP.NET Core on Windows with IIS](../../host-and-deploy/iis/index.md).
 
-Enable the IIS Role Service for Windows Authentication. For more information, see [Enable Windows Authentication in IIS Role Services (see Step 2)](../../host-and-deploy/iis/index.md#iis-configuration).
+Enable the IIS Role Service for Windows Authentication. For more information, see [Enable Windows Authentication in IIS Role Services (see Step 2)](../../host-and-deploy/iis/advanced.md#iis-configuration).
 
-[IIS integration middleware](../../host-and-deploy/iis/index.md#enable-the-iisintegration-components) is configured to automatically authenticate requests by default. For more information, see [Host ASP.NET Core on Windows with IIS: IIS options (AutomaticAuthentication)](../../host-and-deploy/iis/index.md#iis-options).
+[IIS integration middleware](../../host-and-deploy/iis/out-of-process-hosting.md#enable-the-iisintegration-components) is configured to automatically authenticate requests by default. For more information, see [Out-of-process hosting with IIS and ASP.NET Core: Application configuration (AutomaticAuthentication)](../../host-and-deploy/iis/out-of-process-hosting.md#application-configuration).
 
-The ASP.NET Core Module is configured to forward the Windows Authentication token to the app by default. For more information, see [ASP.NET Core Module configuration reference: Attributes of the aspNetCore element](../../host-and-deploy/aspnet-core-module.md#attributes-of-the-aspnetcore-element).
+The ASP.NET Core Module is configured to forward the Windows Authentication token to the app by default. For more information, see [ASP.NET Core Module configuration reference: Attributes of the aspNetCore element](../../host-and-deploy/iis/web-config.md#attributes-of-the-aspnetcore-element).
 
 Use **either** of the following approaches:
 
@@ -466,7 +466,7 @@ Use **either** of the following approaches:
 
   [!code-xml[](windowsauth/samples/snapshot/web_2.config)]
 
-  When the project is published by the .NET SDK (without the `<IsTransformWebConfigDisabled>` property set to `true` in the project file), the published *web.config* file includes the `<location><system.webServer><security><authentication>` section. For more information on the `<IsTransformWebConfigDisabled>` property, see [Host ASP.NET Core on Windows with IIS](../../host-and-deploy/iis/index.md#webconfig-file).
+  When the project is published by the .NET SDK (without the `<IsTransformWebConfigDisabled>` property set to `true` in the project file), the published *web.config* file includes the `<location><system.webServer><security><authentication>` section. For more information on the `<IsTransformWebConfigDisabled>` property, see [`web.config` file location](../../host-and-deploy/iis/web-config.md#webconfig-file-location).
 
 * **After publishing and deploying the project,** perform server-side configuration with the IIS Manager:
 
@@ -479,7 +479,7 @@ Use **either** of the following approaches:
 
   [!code-xml[](windowsauth/samples/snapshot/web_1.config?highlight=4-5)]
 
-  The `<system.webServer>` section added to the *web.config* file by IIS Manager is outside of the app's `<location>` section added by the .NET SDK when the app is published. Because the section is added outside of the `<location>` node, the settings are inherited by any [sub-apps](../../host-and-deploy/iis/index.md#sub-applications) to the current app. To prevent inheritance, move the added `<security>` section inside of the `<location><system.webServer>` section that the .NET SDK provided.
+  The `<system.webServer>` section added to the *web.config* file by IIS Manager is outside of the app's `<location>` section added by the .NET SDK when the app is published. Because the section is added outside of the `<location>` node, the settings are inherited by any [sub-apps](../../host-and-deploy/iis/advanced.md#sub-applications) to the current app. To prevent inheritance, move the added `<security>` section inside of the `<location><system.webServer>` section that the .NET SDK provided.
 
   When IIS Manager is used to add the IIS configuration, it only affects the app's *web.config* file on the server. A subsequent deployment of the app may overwrite the settings on the server if the server's copy of *web.config* is replaced by the project's *web.config* file. Use **either** of the following approaches to manage the settings:
 
@@ -614,7 +614,7 @@ When both Windows Authentication and anonymous access are enabled, use the [`[Au
 
 ## Impersonation
 
-ASP.NET Core doesn't implement impersonation. Apps run with the app's identity for all requests, using app pool or process identity. If the app should perform an action on behalf of a user, use [WindowsIdentity.RunImpersonated](xref:System.Security.Principal.WindowsIdentity.RunImpersonated*) or <xref:System.Security.Principal.WindowsIdentity.RunImpersonatedAsync*> in a [terminal inline middleware](../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-iapplicationbuilder) in `Startup.Configure`. Run a single action in this context and then close the context.
+ASP.NET Core doesn't implement impersonation. Apps run with the app's identity for all requests, using app pool or process identity. If the app should perform an action on behalf of a user, use [WindowsIdentity.RunImpersonated](xref:System.Security.Principal.WindowsIdentity.RunImpersonated*) or <xref:System.Security.Principal.WindowsIdentity.RunImpersonatedAsync*> in a [terminal inline middleware](../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-webapplication) in `Startup.Configure`. Run a single action in this context and then close the context.
 
 [!code-csharp[](windowsauth/samples/snapshot/Startup.cs?highlight=10-19)]
 

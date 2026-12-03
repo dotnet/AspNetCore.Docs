@@ -2,11 +2,12 @@
 title: Dependency injection in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how ASP.NET Core implements dependency injection and how to use it.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/22/2026
 ---
 # Dependency injection in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Kirk Larkin](https://twitter.com/serpent5), [Steve Smith](https://ardalis.com/), and [Brandon Dahler](https://github.com/brandondahler)
 
@@ -20,7 +21,7 @@ Guidance that adds to or supersedes the guidance in this article is found the fo
 * [Dependency injection into controllers in ASP.NET Core](../mvc/controllers/dependency-injection.md)
 * [Use DI services to configure options](configuration/options.md#use-di-services-to-configure-options)
 
-Code examples in this article are based on [Blazor](../blazor/index.md). To see Razor Pages examples, see the [7.0 version of this article](?view=aspnetcore-7.0&preserve-view=true).
+Code examples in this article are based on [Blazor](../blazor/index.md).
 
 [View or download sample code](https://github.com/dotnet/AspNetCore.Docs.Samples/tree/main/fundamentals/dependency-injection) ([how to download](index.md#how-to-download-a-sample))
 
@@ -40,7 +41,6 @@ public class MyDependency
 }
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 A class can create an instance of the `MyDependency` class to call its `WriteMessage` method. In the following example, the `MyDependency` class is a dependency of a Razor component.
 
@@ -59,27 +59,7 @@ A class can create an instance of the `MyDependency` class to call its `WriteMes
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-A class can create an instance of the `MyDependency` class to call its `WriteMessage` method. In the following example, the `MyDependency` class is a dependency of an `IndexModel` page class.
-
-`Pages/Index.cshtml.cs`:
-
-```csharp
-public class IndexModel : PageModel
-{
-    private readonly MyDependency _dependency = new MyDependency();
-
-    public void OnGet()
-    {
-        _dependency.WriteMessage("IndexModel.OnGet called");
-    }
-}
-```
-
-:::moniker-end
 
 The consuming class creates and directly depends on the `MyDependency` class. Taking a direct dependency, such as in the previous example, is problematic and should be avoided for the following reasons:
 
@@ -120,23 +100,13 @@ public class MyDependency : IMyDependency
 
 The app registers the `IMyDependency` service with the concrete type `MyDependency` where services are added to the service container, usually either in the `Program` file (.NET 6 or later) or `Startup.ConfigureServices` method (.NET 5 or earlier). The <xref:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped*> method registers the service with a scoped lifetime, which is the lifetime of a [Blazor circuit](../blazor/hosting-models.md#blazor-server) (.NET 8 or later) or a single request in an MVC or Razor Pages app. [Service lifetimes](#service-lifetimes) are described later in this article.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.AddScoped<IMyDependency, MyDependency>();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-```csharp
-services.AddScoped<IMyDependency, MyDependency>();
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 The `IMyDependency` service is requested and used to call the `WriteMessage` method, as the following Razor component demonstrates.
 
@@ -154,25 +124,7 @@ The `IMyDependency` service is requested and used to call the `WriteMessage` met
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-The `IMyDependency` service is requested and used to call the `WriteMessage` method, as the following page model class demonstrates.
-
-`Pages/Index.cshtml.cs`:
-
-```csharp
-public class IndexModel(IMyDependency dependency) : PageModel
-{
-    public void OnGet()
-    {
-        dependency.WriteMessage("IndexModel.OnGet called");
-    }
-}
-```
-
-:::moniker-end
 
 By using the DI pattern, the class that consumes the dependency:
 
@@ -206,7 +158,6 @@ In DI terminology, a service:
 
 The `IMyDependency` implementations shown in the preceding examples were written to demonstrate general DI principles, not to implement logging. Most apps shouldn't need to create loggers, as the preceding examples show. The following code demonstrates directly using the [framework's built-in logging API](logging/index.md), which doesn't require the registration of a custom service (`IMyDependency`).
 
-:::moniker range=">= aspnetcore-8.0"
 
 `Pages/LoggingExample.razor`:
 
@@ -222,50 +173,8 @@ The `IMyDependency` implementations shown in the preceding examples were written
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-`Pages/IndexModel.cshtml.cs`:
-
-```csharp
-public class IndexModel(ILogger<IndexModel> logger) : PageModel
-{
-    public void OnGet()
-    {
-        logger.LogInformation("IndexModel.OnGet called");
-    }
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-3.0 < aspnetcore-6.0"
-
-## Services injected into `Startup`
-
-Services can be injected into the `Startup` constructor and the `Startup.Configure` method.
-
-The Generic Host (<xref:Microsoft.Extensions.Hosting.IHostBuilder>) of ASP.NET Core 3.0 or later, uses a single service container throughout the app's lifecycle after a temporary "root" service provider uses essential services for the host to start and configure the app's main service container. Most services, including custom services and framework services not involved in host startup, aren't configured or available in the service container when the `Startup` constructor is called. Only the following services can be injected into the `Startup` constructor when using the Generic Host:
-
-* <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment>
-* <xref:Microsoft.Extensions.Hosting.IHostEnvironment>
-* <xref:Microsoft.Extensions.Configuration.IConfiguration>
-
-By restricting the available services available in the `Startup` class constructor, the Generic Host prevents you from trying to use a service before it's created or available and from creating multiple instances of custom or framework singleton services, where a singleton service created in the temporary service container could be different from one created in the final service container.
-
-Any service registered with the service container can be injected into the `Startup.Configure` method. In the following example, an <xref:Microsoft.Extensions.Logging.ILogger`1> is injected:
-
-```csharp
-public void Configure(IApplicationBuilder app, ILogger<Startup> logger)
-{
-    ...
-}
-```
-
-For more information, see [App startup in ASP.NET Core](startup.md) and [Access configuration in Startup](configuration/index.md#access-configuration-in-the-startup-class).
-
-:::moniker-end
 
 ## Service registration methods
 
@@ -275,25 +184,15 @@ It's common to use multiple implementations when mocking types for testing. For 
 
 Registering a service with only an implementation type is equivalent to registering the service with the same implementation and service type:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.AddSingleton<MyDependency>();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddSingleton<MyDependency>();
-```
-
-:::moniker-end
 
 Service registration methods can be used to register multiple service instances of the same service type. In the following example, <xref:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton*> is called twice with `IMyDependency` as the service type. The second call to `AddSingleton` overrides the previous one when resolved as `IMyDependency` and adds to the previous one when multiple services are resolved via `IEnumerable<IMyDependency>`.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.AddSingleton<IMyDependency, MyDependency>();
@@ -313,29 +212,7 @@ public class MyService
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddSingleton<IMyDependency, MyDependency>();
-services.AddSingleton<IMyDependency, DifferentDependency>();
-
-public class MyService
-{
-    public MyService(IMyDependency myDependency,
-       IEnumerable<IMyDependency> myDependencies)
-    {
-        Trace.Assert(myDependency is DifferentDependency);
-
-        var dependencyArray = myDependencies.ToArray();
-        Trace.Assert(dependencyArray[0] is MyDependency);
-        Trace.Assert(dependencyArray[1] is DifferentDependency);
-    }
-}
-```
-
-:::moniker-end
 
 ## Register groups of services with extension methods
 
@@ -343,7 +220,6 @@ The ASP.NET Core framework convention for registering a group of related service
 
 Consider the following example that configures options and registers services:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.Configure<PositionOptions>(
@@ -355,21 +231,7 @@ builder.Services.AddScoped<IMyDependency, MyDependency>();
 builder.Services.AddScoped<IMyDependency2, MyDependency2>();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.Configure<PositionOptions>(
-    builder.Configuration.GetSection(PositionOptions.Position));
-services.Configure<ColorOptions>(
-    builder.Configuration.GetSection(ColorOptions.Color));
-
-services.AddScoped<IMyDependency, MyDependency>();
-services.AddScoped<IMyDependency2, MyDependency2>();
-```
-
-:::moniker-end
 
 Related groups of registrations can be moved to an extension method to register services. In the following example:
 
@@ -405,7 +267,6 @@ public static class ConfigServiceCollectionExtensions
 
 The following code calls the preceding `AddConfig` and `AddDependencyGroup` extension methods to register the services:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services
@@ -413,17 +274,7 @@ builder.Services
     .AddDependencyGroup();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services
-    .AddConfig(builder.Configuration)
-    .AddDependencyGroup();
-```
-
-:::moniker-end
 
 We recommend that apps follow the naming convention of creating extension methods in the <xref:Microsoft.Extensions.DependencyInjection?displayProperty=fullName> namespace, which:
 
@@ -444,7 +295,6 @@ For more information, see the following resources:
 * [Write custom ASP.NET Core middleware](middleware/write.md#per-request-middleware-dependencies)
 * For more information on using keyed services with Razor components, see [ASP.NET Core Blazor dependency injection](../blazor/fundamentals/dependency-injection.md#service-lifetime).
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Keyed services
 
@@ -580,7 +430,6 @@ app.UseMiddleware<MyMiddleware>();
 
 For more information on creating middleware, see [Write custom ASP.NET Core middleware](middleware/write.md).
 
-:::moniker-end
 
 ## Constructor injection behavior
 
@@ -632,7 +481,6 @@ The following code creates multiple registrations of the `Operation` class accor
 
 Where services are registered:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.AddTransient<IOperationTransient, Operation>();
@@ -640,19 +488,8 @@ builder.Services.AddScoped<IOperationScoped, Operation>();
 builder.Services.AddSingleton<IOperationSingleton, Operation>();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-```csharp
-services.AddTransient<IOperationTransient, Operation>();
-services.AddScoped<IOperationScoped, Operation>();
-services.AddSingleton<IOperationSingleton, Operation>();
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 The following example demonstrates object lifetimes both within and between requests. The `Operation` component and the middleware request each kind of `IOperation` type and log the `OperationId` for each.
 
@@ -671,49 +508,12 @@ The following example demonstrates object lifetimes both within and between requ
 </ul>
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-The following example demonstrates object lifetimes both within and between requests. The `IndexModel` and the middleware request each kind of `IOperation` type and log the `OperationId` for each.
-
-`IndexModel.cshtml.cs`:
-
-```csharp
-public class IndexModel : PageModel
-{
-    private readonly ILogger<IndexModel> _logger;
-    private readonly IOperationTransient _transientOperation;
-    private readonly IOperationScoped _scopedOperation;
-    private readonly IOperationSingleton _singletonOperation;
-
-    public IndexModel(ILogger<IndexModel> logger,
-        IOperationTransient transientOperation,
-        IOperationScoped scopedOperation,
-        IOperationSingleton singletonOperation)
-    {
-        _logger = logger;
-        _transientOperation = transientOperation;
-        _scopedOperation = scopedOperation;
-        _singletonOperation = singletonOperation;
-    }
-
-    public void OnGet()
-    {
-        _logger.LogInformation($"Transient: {_transientOperation.OperationId}");
-        _logger.LogInformation($"Scoped: {_scopedOperation.OperationId}");
-        _logger.LogInformation($"Singleton: {_singletonOperation.OperationId}");
-    }
-}
-```
-
-:::moniker-end
 
 Middleware can also resolve and use the same services. Scoped and transient services must be resolved in the `InvokeAsync` method.
 
 `MyMiddleware.cs`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 public class MyMiddleware(ILogger<IndexModel> logger,
@@ -731,36 +531,7 @@ public class MyMiddleware(ILogger<IndexModel> logger,
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```csharp
-public class MyMiddleware
-{
-    private readonly ILogger<IndexModel> _logger;
-    private readonly IOperationSingleton _singletonOperation;
-
-    public MyMiddleware(ILogger<IndexModel> logger,
-        IOperationSingleton singletonOperation)
-    {
-        _logger = logger;
-        _singletonOperation = singletonOperation;
-    }
-
-    public async Task InvokeAsync(HttpContext context,
-        IOperationTransient transientOperation, IOperationScoped scopedOperation)
-    {
-        _logger.LogInformation($"Transient: {transientOperation.OperationId}");
-        _logger.LogInformation($"Scoped: {scopedOperation.OperationId}");
-        _logger.LogInformation($"Singleton: {_singletonOperation.OperationId}");
-
-        await _next(context);
-    }
-}
-```
-
-:::moniker-end
 
 In the app processing pipeline of the `Program` file (.NET 6 or later) or the `Startup.Configure` method (.NET 5 or earlier):
 
@@ -772,21 +543,12 @@ For more information on creating middleware, see [Write custom ASP.NET Core midd
 
 Output from the preceding examples shows:
 
-:::moniker range=">= aspnetcore-8.0"
 
 * *Transient* objects are always different. The transient `OperationId` value is different for the Razor component and in the middleware.
 * *Scoped* objects are the same for a given request but differ across new Blazor circuits.
 * *Singleton* objects are the same for every request or Blazor circuit.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* *Transient* objects are always different. The transient `OperationId` value is different for the page and in the middleware.
-* *Scoped* objects are the same for a given request but differ across new requests.
-* *Singleton* objects are the same for every request.
-
-:::moniker-end
 
 ## Resolve a service at app startup
 
@@ -929,7 +691,6 @@ In `appsettings.Development.json`:
 
 Where services are registered by the app:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 builder.Services.AddScoped<Service1>();
@@ -939,9 +700,7 @@ var key = builder.Configuration["Key"] ?? string.Empty;
 builder.Services.AddSingleton<IService3>(sp => new Service3(key));
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 services.AddScoped<Service1>();
@@ -951,9 +710,7 @@ var myKey = builder.Configuration["Key"] ?? string.Empty;
 services.AddSingleton<IService3>(sp => new Service3(myKey));
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 `Pages/DisposalExample.razor`:
 
@@ -984,58 +741,25 @@ Service1.Dispose
 
 To see the entry for the disposal of `Service1`, navigate away from the `DisposalExample` component to trigger its disposal.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-`Pages/Index.cshtml.cs`:
-
-```csharp
-public class IndexModel(
-    Service1 service1, Service2 service2, IService3 service3)
-    : PageModel
-{
-    public void OnGet()
-    {
-        service1.Write("IndexModel.OnGet");
-        service2.Write("IndexModel.OnGet");
-        service3.Write("IndexModel.OnGet");
-    }
-}
-```
-
-The debug console shows the following output after each refresh of the Index page:
-
-```console
-Service1: IndexModel.OnGet
-Service2: IndexModel.OnGet
-Service3: IndexModel.OnGet, Key = Value from appsettings.Development.json
-Service1.Dispose
-```
-
-:::moniker-end
 
 ### Services not created by the service container
 
 Consider the following code:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 builder.Services.AddSingleton(new Service1());
 builder.Services.AddSingleton(new Service2());
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 services.AddSingleton(new Service1());
 services.AddSingleton(new Service2());
 ```
 
-:::moniker-end
 
 For the preceding code:
 

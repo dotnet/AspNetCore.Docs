@@ -3,7 +3,7 @@ title: Minimal APIs quick reference
 ai-usage: ai-assisted
 content_well_notification: AI-contribution
 description: Provides an overview of Minimal APIs in ASP.NET Core
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/22/2026
 ---
 
@@ -18,9 +18,8 @@ Editorial note: This file is a quick reference summary:
 
 # Minimal APIs quick reference
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 This document provides a quick reference for Minimal APIs. For a guided introduction, see [Tutorial: Create a Minimal API with ASP.NET Core](../tutorials/min-web-api.md).
 
@@ -125,7 +124,6 @@ To implement custom validation error responses:
 
 For more information on customizing validation error responses with `IProblemDetailsService`, see [Create responses in Minimal API applications](minimal-apis/responses.md#customize-validation-error-responses-using-iproblemdetailsservice).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -153,7 +151,6 @@ For the message lookup key conventions, custom message formatting, and loading m
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Responses
 
@@ -367,10 +364,3 @@ The following code disables `ValidateScopes` and `ValidateOnBuild` in `Developme
 * [A look behind the scenes of Minimal API endpoints](https://andrewlock.net/behind-the-scenes-of-minimal-apis-1-a-first-look-behind-the-scenes-of-minimal-api-endpoints/)
 * [Organizing ASP.NET Core Minimal APIs](https://www.tessferrandez.com/blog/2023/10/31/organizing-minimal-apis.html)
 * [Fluent validation discussion on GitHub](https://github.com/dotnet/aspnetcore/issues/51834#issuecomment-1837180853)
-
-:::moniker-end
-
-[!INCLUDE[](~/fundamentals/minimal-apis/includes/minimal-apis9.md)]
-[!INCLUDE[](~/fundamentals/minimal-apis/includes/minimal-apis8.md)]
-[!INCLUDE[](~/fundamentals/minimal-apis/includes/minimal-apis7.md)]
-[!INCLUDE[](~/fundamentals/minimal-apis/includes/minimal-apis6.md)]

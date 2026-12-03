@@ -1026,10 +1026,10 @@ At the start of the connection, only the Server Name Indication (SNI)&dagger; is
   * For example, set up bindings on `contoso.com` and `myClient.contoso.com`. The `contoso.com` host doesn't require a client certificate but `myClient.contoso.com` does.
   * For more information, see:
     * [Kestrel web server in ASP.NET Core](../../fundamentals/servers/kestrel.md):
-      * [ListenOptions.UseHttps](../../fundamentals/servers/kestrel/endpoints.md#listenoptionsusehttps)
+      * [ListenOptions.UseHttps](../../fundamentals/servers/kestrel/endpoints.md#configure-https-in-code)
       * <xref:Microsoft.AspNetCore.Server.Kestrel.Https.HttpsConnectionAdapterOptions.ClientCertificateMode>
     * IIS
-      * [Hosting IIS](../../host-and-deploy/iis/index.md#create-the-iis-site)
+      * [Hosting IIS](../../tutorials/publish-to-iis.md#create-the-iis-site)
       * [Configure security on IIS](/iis/manage/configuring-security/how-to-set-up-ssl-on-iis#configure-ssl-settings-2)
     * HTTP.sys: [Configure Windows Server](../../fundamentals/servers/httpsys.md#configure-windows-server)
 
@@ -1683,11 +1683,11 @@ At the start of the connection, only the Server Name Indication (SNI)&dagger; is
   * For example, set up bindings on `contoso.com` and `myClient.contoso.com`. The `contoso.com` host doesn't require a client certificate but `myClient.contoso.com` does.
   * For more information, see:
     * [Kestrel web server in ASP.NET Core](../../fundamentals/servers/kestrel.md):
-      * [ListenOptions.UseHttps](../../fundamentals/servers/kestrel.md#listenoptionsusehttps)
+      * [ListenOptions.UseHttps](../../fundamentals/servers/kestrel/endpoints.md#configure-https-in-code)
       * <xref:Microsoft.AspNetCore.Server.Kestrel.Https.HttpsConnectionAdapterOptions.ClientCertificateMode>
       * Note Kestrel does not currently support multiple TLS configurations on one binding, you'll need two bindings with unique IPs or ports. For more information, see [this GitHub issue](https://github.com/dotnet/runtime/issues/31097).
     * IIS
-      * [Hosting IIS](../../host-and-deploy/iis/index.md#create-the-iis-site)
+      * [Hosting IIS](../../tutorials/publish-to-iis.md#create-the-iis-site)
       * [Configure security on IIS](/iis/manage/configuring-security/how-to-set-up-ssl-on-iis#configure-ssl-settings-2)
     * HTTP.sys: [Configure Windows Server](../../fundamentals/servers/httpsys.md#configure-windows-server)
 

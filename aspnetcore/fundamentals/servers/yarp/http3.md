@@ -1,6 +1,7 @@
 ---
 title: YARP HTTP/3
 description: YARP HTTP/3
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 2/6/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution
@@ -33,5 +34,3 @@ builder.WebHost.ConfigureKestrel(kestrel =>
 ## HttpClient
 
 The default version of HttpRequest should be replaced by "3", find more details about [HttpRequest configuration](http-client-config.md#httprequest).
-
-
