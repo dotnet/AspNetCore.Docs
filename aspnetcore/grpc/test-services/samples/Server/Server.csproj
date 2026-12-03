@@ -9,7 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Common\Common.csproj" />
 
-    <PackageReference Include="Grpc.AspNetCore" Version="2.41.0" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.85.0" />
   </ItemGroup>
 
 </Project>
