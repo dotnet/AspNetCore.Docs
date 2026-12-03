@@ -4,7 +4,7 @@ ai-usage: ai-assisted
 description: Learn how to create an ASP.NET Core web app with user data protected by authorization. Includes HTTPS, authentication, security, ASP.NET Core Identity.
 monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-image-nochange
-ms.date: 09/18/2026
+ms.date: 11/30/2026
 ms.sfi.ropc: t
 
 # customer intent: As an ASP.NET developer, I want to create a web app with authorization functionality, so I can protect user data with ASP.NET Core Identity.
@@ -13,7 +13,6 @@ ms.sfi.ropc: t
 # Create an ASP.NET Core web app with user data protected by authorization
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT) and [Joe Audette](https://twitter.com/joeaudette)
-
 
 This tutorial shows how to create an ASP.NET Core web app with user data protected by authorization. It displays a list of contacts created by the authenticated (registered) users. The app supports three security groups:
 
@@ -167,7 +166,7 @@ Create a `ContactIsOwnerAuthorizationHandler` class in the *Authorization* folde
 
 [!code-csharp[](secure-data/samples/final6/Authorization/ContactIsOwnerAuthorizationHandler.cs)]
 
-The `ContactIsOwnerAuthorizationHandler` calls the [context.Succeed](xref:Microsoft.AspNetCore.Authorization.AuthorizationHandlerContext.Succeed*) method if the current authenticated user is the contact owner. 
+The `ContactIsOwnerAuthorizationHandler` calls the [context.Succeed](xref:Microsoft.AspNetCore.Authorization.AuthorizationHandlerContext.Succeed*) method if the current authenticated user is the contact owner.
 
 The authorization handler generally:
 
@@ -206,13 +205,13 @@ In this section, you update the Razor Pages and add an operations requirements c
 
 Review the `ContactOperations` class. This class contains the requirements the app supports:
 
-[!code-csharp[](secure-data/samples/final3/Authorization/ContactOperations.cs)]
+:::code language="csharp" source="secure-data/samples/final6/Authorization/ContactOperations.cs":::
 
 ### Create a base class for the Contacts Razor Pages
 
 Create a base class that contains the services used in the contacts Razor Pages. The base class puts the initialization code in one location:
 
-[!code-csharp[](secure-data/samples/final3/Pages/Contacts/DI_BasePageModel.cs)]
+:::code language="csharp" source="secure-data/samples/final6/Pages/Contacts/DI_BasePageModel.cs":::
 
 The preceding code:
 
@@ -386,8 +385,6 @@ Call the `SeedData.Initialize` method from the _Program.cs_ file:
 [!code-csharp[](secure-data/samples/starter6/Program.cs?highlight=18-23)]
 
 Test the app and confirm the database is seeded. If there are any rows in the contact database, the seed method doesn't run.
-
-
 
 ## Related content
 

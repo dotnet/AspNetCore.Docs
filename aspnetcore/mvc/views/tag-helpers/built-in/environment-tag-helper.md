@@ -14,7 +14,7 @@ For an overview of Tag Helpers, see [Tag Helpers in ASP.NET Core](../intro.md).
 
 ## Environment Tag Helper Attributes
 
-### names
+### `names`
 
 `names` accepts a single hosting environment name or a comma-separated list of hosting environment names that trigger the rendering of the enclosed content.
 
@@ -28,11 +28,11 @@ The following example uses an Environment Tag Helper. The content is rendered if
 </environment>
 ```
 
-## include and exclude attributes
+## `include` and `exclude` attributes
 
 `include` & `exclude` attributes control rendering the enclosed content based on the included or excluded hosting environment names.
 
-### include
+### `include`
 
 The `include` property exhibits similar behavior to the `names` attribute. An environment listed in the `include` attribute value must match the app's hosting environment ([IWebHostEnvironment.EnvironmentName](xref:Microsoft.AspNetCore.Hosting.IHostingEnvironment.EnvironmentName)) to render the content of the `<environment>` tag.
 
@@ -42,7 +42,7 @@ The `include` property exhibits similar behavior to the `names` attribute. An en
 </environment>
 ```
 
-### exclude
+### `exclude`
 
 In contrast to the `include` attribute, the content of the `<environment>` tag is rendered when the hosting environment doesn't match an environment listed in the `exclude` attribute value.
 

@@ -7,7 +7,6 @@ ms.date: 02/02/2026
 ---
 # Tutorial: Create a gRPC client and server in ASP.NET Core
 
-:::moniker range=">= aspnetcore-10.0"
 This tutorial shows how to create a .NET [gRPC](../../grpc/index.md) client and an ASP.NET Core gRPC Server. At the end, you'll have a gRPC client that communicates with the gRPC Greeter service.
 
 In this tutorial, you:
@@ -273,5 +272,3 @@ info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
 * [Overview for gRPC on .NET](../../grpc/index.md)
 * [gRPC Services with C#](../../grpc/basics.md)
 * [Migrate gRPC from C-core to gRPC for .NET](../../grpc/migration.md)
-
-:::moniker-end

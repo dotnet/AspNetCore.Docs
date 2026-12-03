@@ -85,6 +85,10 @@
             "redirect_url": "/aspnet/core/blazor/components/integration"
         },
         {
+            "source_path": "aspnetcore/blazor/components/integration-hosted-webassembly.md",
+            "redirect_url": "/previous-versions/aspnet/core/blazor/components/integration-hosted-webassembly"
+        },
+        {
             "source_path": "aspnetcore/blazor/components/prerendering-and-integration.md",
             "redirect_url": "/aspnet/core/blazor/components/integration"
         },
@@ -121,6 +125,10 @@
             "redirect_url": "/aspnet/core/blazor/fundamentals/handle-errors"
         },
         {
+            "source_path": "aspnetcore/blazor/host-and-deploy/configure-linker.md",
+            "redirect_url": "/previous-versions/aspnet/core/blazor/host-and-deploy/configure-linker"
+        },
+        {
             "source_path": "aspnetcore/blazor/host-and-deploy/multiple-hosted-webassembly.md",
             "redirect_url": "/aspnet/core/blazor/host-and-deploy/webassembly/multiple-hosted-webassembly"
         },
@@ -147,6 +155,10 @@
         {
             "source_path": "aspnetcore/blazor/host-and-deploy/webassembly/integrity-check-failures.md",
             "redirect_url": "/aspnet/core/blazor/host-and-deploy/webassembly/bundle-caching-and-integrity-check-failures"
+        },
+        {
+            "source_path": "aspnetcore/blazor/host-and-deploy/webassembly/multiple-hosted-webassembly.md",
+            "redirect_url": "/previous-versions/aspnet/core/blazor/host-and-deploy/webassembly/multiple-hosted-webassembly"
         },
         {
             "source_path": "aspnetcore/blazor/host-and-deploy/webassembly/runtime-and-app-bundle-caching.md",
@@ -233,8 +245,24 @@
             "redirect_url": "/aspnet/core/blazor/security/webassembly/microsoft-entra-id-groups-and-roles"
         },
         {
+            "source_path": "aspnetcore/blazor/security/webassembly/hosted-with-azure-active-directory-b2c.md",
+            "redirect_url": "/previous-versions/aspnet/core/blazor/security/webassembly/hosted-with-azure-active-directory-b2c"
+        },
+        {
             "source_path": "aspnetcore/blazor/security/webassembly/hosted-with-azure-active-directory.md",
             "redirect_url": "/aspnet/core/blazor/security/webassembly/hosted-with-microsoft-entra-id"
+        },
+        {
+            "source_path": "aspnetcore/blazor/security/webassembly/hosted-with-identity-server.md",
+            "redirect_url": "/previous-versions/aspnet/core/blazor/security/webassembly/hosted-with-identity-server"
+        },
+        {
+            "source_path": "aspnetcore/blazor/security/webassembly/hosted-with-microsoft-entra-id.md",
+            "redirect_url": "/previous-versions/aspnet/core/blazor/security/webassembly/hosted-with-microsoft-entra-id"
+        },
+        {
+            "source_path": "aspnetcore/blazor/security/webassembly/microsoft-entra-id-groups-and-roles-net-5-to-7.md",
+            "redirect_url": "/previous-versions/aspnet/core/blazor/security/webassembly/microsoft-entra-id-groups-and-roles-net-5-to-7"
         },
         {
             "source_path": "aspnetcore/blazor/security/webassembly/standalone-with-azure-active-directory.md",
@@ -299,6 +327,10 @@
         {
             "source_path": "aspnetcore/client-side/less-sass-fa.md",
             "redirect_url": "https://fontawesome.com/"
+        },
+        {
+            "source_path": "aspnetcore/client-side/spa-services.md",
+            "redirect_url": "/previous-versions/aspnet/core/client-side/spa-services"
         },
         {
             "source_path": "aspnetcore/client-side/spa/blazor/get-started.md",
@@ -739,6 +771,14 @@
         {
             "source_path": "aspnetcore/migration/configuration.md",
             "redirect_url": "/aspnet/core/migration/fx-to-core/examples/configuration"
+        },
+        {
+            "source_path": "aspnetcore/migration/fx-to-core/areas/membership.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/fx-to-core/areas/membership"
+        },
+        {
+            "source_path": "aspnetcore/migration/fx-to-core/inc/blazor.md",
+            "redirect_url": "/previous-versions/aspnet/core/migration/fx-to-core/inc/blazor"
         },
         {
             "source_path": "aspnetcore/migration/fx-to-core/inc/http-modules.md",
@@ -1484,6 +1524,14 @@
         {
             "source_path": "aspnetcore/web-api/handle-errors.md",
             "redirect_url": "/aspnet/core/fundamentals/error-handling-api"
+        },
+        {
+            "source_path": "aspnetcore/web-api/http-repl/index.md",
+            "redirect_url": "/previous-versions/aspnet/core/web-api/http-repl/index"
+        },
+        {
+            "source_path": "aspnetcore/web-api/http-repl/telemetry.md",
+            "redirect_url": "/previous-versions/aspnet/core/web-api/http-repl/telemetry"
         },
         {
             "source_path": "aspnetcore/web-api/microsoft.dotnet-openapi.md",

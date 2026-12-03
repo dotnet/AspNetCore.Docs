@@ -1,13 +1,13 @@
 ---
 title: Secure an ASP.NET Core Blazor WebAssembly standalone app with Microsoft Accounts
 description: Learn how to secure an ASP.NET Core Blazor WebAssembly standalone app with Microsoft Accounts.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-ropc-nochange
 ms.date: 11/11/2025
 ---
 # Secure an ASP.NET Core Blazor WebAssembly standalone app with Microsoft Accounts
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to create a [standalone Blazor WebAssembly app](../../hosting-models.md#blazor-webassembly) that uses [Microsoft Accounts with Microsoft Entra (ME-ID)](/security/zero-trust/develop/identity-supported-account-types) for authentication.
 
@@ -162,13 +162,11 @@ For more information, see the following sections of the *Additional scenarios* a
 * [Attach tokens to outgoing requests](additional-scenarios.md#attach-tokens-to-outgoing-requests)
 * [Quickstart: Configure an application to expose web APIs](/entra/identity-platform/quickstart-configure-app-expose-web-apis)
 
-:::moniker range=">= aspnetcore-5.0"
 
 ### Login mode
 
 [!INCLUDE[](~/blazor/security/includes/msal-login-mode.md)]
 
-:::moniker-end
 
 ### Imports file
 

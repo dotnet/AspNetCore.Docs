@@ -3,20 +3,16 @@ title: Use cookie authentication without ASP.NET Core Identity
 ai-usage: ai-assisted
 description: Learn how to use cookie authentication without ASP.NET Core Identity.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 09/12/2025
+ms.date: 11/30/2026
 ---
 # Use cookie authentication without ASP.NET Core Identity
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT)
 
-
-[ASP.NET Core Identity](identity.md) is a complete, full-featured authentication provider for creating and maintaining logins. However, a cookie-based authentication provider without ASP.NET Core Identity can be used. For more information, see [Introduction to Identity on ASP.NET Core](identity.md).
-
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/security/authentication/cookie/samples) ([how to download](../../fundamentals/index.md#how-to-download-a-sample))
-
 For demonstration purposes in the sample app, the user account for the hypothetical user, Maria Rodriguez, is hardcoded into the app. Use the **Email** address `maria.rodriguez@contoso.com` and any password to sign in the user. The user is authenticated in the `AuthenticateUser` method in the `Pages/Account/Login.cshtml.cs` file. In a real-world example, the user would be authenticated against a datastore.
 
 [!INCLUDE[](~/includes/api-endpoint-auth.md)]
+
 ## Add cookie authentication
 
 * Add the authentication middleware services with the <xref:Microsoft.Extensions.DependencyInjection.AuthenticationServiceCollectionExtensions.AddAuthentication*> and <xref:Microsoft.Extensions.DependencyInjection.CookieExtensions.AddCookie*> methods.
@@ -41,7 +37,7 @@ Configure <xref:Microsoft.AspNetCore.Authentication.Cookies.CookieAuthentication
 
 ## Cookie policy middleware
 
-The 
+The
 [Cookie policy middleware (GitHub Source)](https://github.com/dotnet/aspnetcore/blob/main/src/Security/CookiePolicy/src/CookiePolicyMiddleware.cs) <xref:Microsoft.AspNetCore.Builder.CookiePolicyAppBuilderExtensions.UseCookiePolicy*> enables cookie policy capabilities. Middleware is processed in the order it's added, and cookie policy middleware should be added before cookie authentication middleware.
 
 Use <xref:Microsoft.AspNetCore.Builder.CookiePolicyOptions> provided to the cookie policy middleware to control global characteristics of cookie processing and hook into cookie processing handlers when cookies are appended or deleted.
@@ -62,7 +58,7 @@ The cookie policy middleware setting for `MinimumSameSitePolicy` can affect the 
 
 ## Create an authentication cookie
 
-To create a cookie holding user information, construct a <xref:System.Security.Claims.ClaimsPrincipal>. The user information is serialized and stored in the cookie. 
+To create a cookie holding user information, construct a <xref:System.Security.Claims.ClaimsPrincipal>. The user information is serialized and stored in the cookie.
 
 Create a <xref:System.Security.Claims.ClaimsIdentity> with any required <xref:System.Security.Claims.Claim>s and call <xref:Microsoft.AspNetCore.Authentication.AuthenticationHttpContextExtensions.SignInAsync*> to sign in the user. `Login.cshtml.cs` in the sample app contains the following code:
 
@@ -109,7 +105,7 @@ var claimsIdentity = new ClaimsIdentity(
     CookieAuthenticationDefaults.AuthenticationScheme);
 
 await HttpContext.SignInAsync(
-    CookieAuthenticationDefaults.AuthenticationScheme, 
+    CookieAuthenticationDefaults.AuthenticationScheme,
     new ClaimsPrincipal(claimsIdentity));
 ```
 
@@ -134,7 +130,7 @@ Consider a situation in which the user's name is updated&mdash;a decision that d
 
 ## Persistent cookies
 
-You may want the cookie to persist across browser sessions. This persistence should only be enabled with explicit user consent with a "Remember Me" checkbox on sign in or a similar mechanism. 
+You may want the cookie to persist across browser sessions. This persistence should only be enabled with explicit user consent with a "Remember Me" checkbox on sign in or a similar mechanism.
 
 The following code snippet creates an identity and corresponding cookie that survives through browser closures. Any sliding expiration settings previously configured are honored. If the cookie expires while the browser is closed, the browser clears the cookie once it's restarted.
 

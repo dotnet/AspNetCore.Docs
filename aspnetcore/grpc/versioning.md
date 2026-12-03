@@ -2,12 +2,12 @@
 title: Versioning gRPC services
 ai-usage: ai-assisted
 description: Learn how to version gRPC services.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/09/2020
 ---
 # Versioning gRPC services
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 

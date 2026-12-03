@@ -3,7 +3,7 @@ title: Policy-based authorization in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to require authenticated users by default and create, select, and use authorization policies in an ASP.NET Core app.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 09/18/2026
+ms.date: 11/30/2026
 ---
 # Policy-based authorization in ASP.NET Core
 
@@ -22,19 +22,18 @@ A named policy is applied with `[Authorize(Policy = "...")]` (Razor components, 
 
 [Role-based authorization](roles.md) and [claims-based authorization](claims.md) use a requirement, a requirement handler, and a preconfigured authorization policy. These building blocks support the expression of authorization evaluations in code.
 
-This article uses Razor component examples and focuses on [Blazor](../../blazor/index.md) authorization scenarios for ASP.NET Core 3.1 or later. For Razor Pages and MVC guidance that applies to all releases of ASP.NET Core, see the following resources after reading this article:
+This article uses Razor component examples and focuses on [Blazor](../../blazor/index.md) authorization scenarios. For Razor Pages and MVC guidance, see the following resources after reading this article:
 
 * [Policy-based authorization in ASP.NET Core Razor Pages](../../razor-pages/security/authorization/policies.md)
 * [Policy-based authorization in ASP.NET Core MVC](../../mvc/security/authorization/policies.md)
 
-Some examples in this article (ASP.NET Core 8.0 or later) use *primary constructors*, available in C# 12 (.NET 8) or later. For more information, see [Declare primary constructors for classes and structs (C# documentation tutorial)](/dotnet/csharp/whats-new/tutorials/primary-constructors) and [Primary constructors (C# Guide)](/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors).
+Some examples in this article use *primary constructors*. For more information, see [Declare primary constructors for classes and structs (C# documentation tutorial)](/dotnet/csharp/whats-new/tutorials/primary-constructors) and [Primary constructors (C# Guide)](/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors).
 
 ## Require global user authentication
 
 For a server-side app where most or all endpoints require authentication, set a fallback policy that requires an authenticated user. This secure-by-default approach protects newly added endpoints that don't specify authorization metadata.
 
 The fallback policy, not the default policy, applies to endpoints that don't specify authorization metadata. The default policy applies when an endpoint selects it with `[Authorize]` or `RequireAuthorization()` without a policy name. For complete policy selection rules, see the [Default and fallback policies](#default-and-fallback-policies) section.
-
 
 ```csharp
 var requireAuthPolicy = new AuthorizationPolicyBuilder()
@@ -44,9 +43,6 @@ var requireAuthPolicy = new AuthorizationPolicyBuilder()
 builder.Services.AddAuthorizationBuilder()
     .SetFallbackPolicy(requireAuthPolicy);
 ```
-
-
-
 
 Apply `[AllowAnonymous]` or call `AllowAnonymous()` for endpoints that are intentionally public.
 
@@ -75,15 +71,9 @@ The authorization middleware combines the authorization metadata for an endpoint
 
 The fallback policy isn't combined with a named or default policy. For the declarations shown in the preceding table, it's selected only when no authorization policy is produced from the endpoint's authorization metadata. For example, `[Authorize]` uses the default policy instead of the fallback policy, and `[Authorize(Policy = "{POLICY NAME}")]` uses the named policy instead of the fallback policy.
 
-
 Requirements supplied as endpoint metadata through <xref:Microsoft.AspNetCore.Authorization.IAuthorizationRequirementData> are added after policy selection. If no other authorization metadata produces a policy, these requirements are combined with the fallback policy when a fallback policy is configured.
 
-
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
-
-In ASP.NET Core 8.0 through 10.0, attributes that implement <xref:Microsoft.AspNetCore.Authorization.IAuthorizationRequirementData> are only enforced on Minimal API and routed endpoints. For version and hosting model support, see [Custom authorization policies with \`IAuthorizationRequirementData\`](custom-authorization-policies-with-iauthorizationrequirementdata.md).
-
-:::moniker-end
+In ASP.NET Core 10.0, attributes that implement <xref:Microsoft.AspNetCore.Authorization.IAuthorizationRequirementData> are only enforced on Minimal API and routed endpoints. For version and hosting model support, see [Custom authorization policies with \`IAuthorizationRequirementData\`](custom-authorization-policies-with-iauthorizationrequirementdata.md).
 
 ## Requirements and policy registration
 
@@ -101,23 +91,15 @@ The preceding requirement is used to create a policy that confirms the user is o
 
 Consider the following `MinimumAgeRequirement` requirement, which describes a single parameter, a minimum age, to evaluate for user authorization:
 
-
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/BlazorWebAppAuthorization/Policies/Requirements/MinimumAgeRequirement.cs":::
-
-
-
-
 
 A policy is registered as part of the authorization service configuration in the app's `Program` file by calling <xref:Microsoft.AspNetCore.Authorization.AuthorizationBuilder.AddPolicy*?displayProperty=nameWithType>. The following example creates an `AtLeast21` policy with a single requirement of a minimum age, and it sets the minimum age to 21 years old.
 
 ```csharp
 builder.Services.AddAuthorizationBuilder()
-    .AddPolicy("AtLeast21", policy => 
+    .AddPolicy("AtLeast21", policy =>
         policy.Requirements.Add(new MinimumAgeRequirement(21)));
 ```
-
-
-
 
 If an authorization policy contains multiple authorization requirements, all of the requirements must pass in order for the policy evaluation to succeed. In other words, multiple authorization requirements added to a single authorization policy are treated on an **AND** basis.
 
@@ -178,11 +160,7 @@ A requirement can have [multiple handlers](#why-would-i-want-multiple-handlers-f
 
 The following example shows a one-to-one relationship in which a minimum age handler handles a single requirement:
 
-
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/BlazorWebAppAuthorization/Policies/Handlers/MinimumAgeHandler.cs":::
-
-
-
 
 The preceding code determines if the current user principal has a date of birth claim. Authorization can't occur when the claim is missing, in which case a completed task is returned. When a claim is present, the user's age is calculated. If the user meets the minimum age defined by the requirement, authorization is considered successful. When authorization is successful, [`context.Succeed`](xref:Microsoft.AspNetCore.Authorization.AuthorizationHandlerContext.Succeed*) is invoked with the satisfied requirement as its sole parameter.
 
@@ -190,10 +168,7 @@ The preceding code determines if the current user principal has a date of birth 
 
 The following example shows a one-to-many relationship in which a permission handler can handle three different types of requirements:
 
-
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/BlazorWebAppAuthorization/Policies/Handlers/PermissionHandler.cs":::
-
-
 
 The preceding code traverses <xref:Microsoft.AspNetCore.Authorization.AuthorizationHandlerContext.PendingRequirements>&mdash;a property containing requirements not marked as successful. For a `ReadPermission` requirement, the user must be either an owner or a sponsor to access the requested resource. For an `EditPermission` or `DeletePermission` requirement, they must be an owner to access the requested resource.
 
@@ -201,12 +176,9 @@ The preceding code traverses <xref:Microsoft.AspNetCore.Authorization.Authorizat
 
 Register handlers in the services collection during configuration. The following example registers a minimum age handler (`MinimumAgeHandler`) as a singleton service, but a handler can be registered using any of the built-in [service lifetimes](../../fundamentals/dependency-injection.md#service-lifetimes):
 
-
 ```csharp
 builder.Services.AddSingleton<IAuthorizationHandler, MinimumAgeHandler>();
 ```
-
-
 
 It's possible to bundle both a requirement and a handler into a single class implementing both <xref:Microsoft.AspNetCore.Authorization.IAuthorizationRequirement> and <xref:Microsoft.AspNetCore.Authorization.IAuthorizationHandler>. This bundling creates a tight coupling between the handler and requirement and is only recommended for simple requirements and handlers. Creating a class that implements both interfaces removes the need to register the handler in the service container due to the built-in <xref:Microsoft.AspNetCore.Authorization.Infrastructure.PassThroughAuthorizationHandler> that allows requirements to handle themselves.
 
@@ -238,7 +210,6 @@ In the following example implementations:
 * `BuildingEntryRequirement` is the building entry requirement.
 * `BadgeEntryHandler` (the individual has a badge) and `TemporaryStickerHandler` (the individual has a temporary sticker) are separate handlers, each examining a single requirement.
 
-
 `BuildingEntryRequirement.cs`:
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/BlazorWebAppAuthorization/Policies/Requirements/BuildingEntryRequirement.cs":::
@@ -251,19 +222,13 @@ In the following example implementations:
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/BlazorWebAppAuthorization/Policies/Handlers/TemporaryStickerHandler.cs":::
 
-
-
 Ensure that both handlers are [registered](policies.md#handler-registration). If either of the handlers succeed when a policy evaluates the `BuildingEntryRequirement`, the policy evaluation succeeds.
 
 ## Use a `Func` to fulfill a policy
 
 There are situations where fulfilling a policy is simple to express in code with a `Func<AuthorizationHandlerContext, bool>` delegate when configuring a policy with the `RequireAssertion` policy builder. For example, the preceding `BadgeEntryHandler` can be rewritten as follows:
 
-
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/policies/6.0/AuthorizationPoliciesSample/Program.cs" range="20-21,25-29":::
-
-
-
 
 ## Authorization via an external service sample
 
