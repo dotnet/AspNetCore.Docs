@@ -17,7 +17,7 @@ Resource-based authorization requires special attention in ASP.NET Core apps. At
 
 [Create an ASP.NET Core app with user data protected by authorization](../../../security/authorization/secure-data.md) contains a sample app that uses resource-based authorization.
 
-Examples in this article use *primary constructors*, available in C# 12 (.NET 8) or later. For more information, see <xref:fundamentals/index#primary-constructors>. Sample apps that accompany the article that target versions of .NET earlier than .NET 8 use constructor injection.
+Examples in this article use *primary constructors*, available in C# 12 (.NET 8) or later. For more information, see [primary constructors](../../../fundamentals/index.md#primary-constructors). Sample apps that accompany the article that target versions of .NET earlier than .NET 8 use constructor injection.
 
 ## Use imperative authorization
 

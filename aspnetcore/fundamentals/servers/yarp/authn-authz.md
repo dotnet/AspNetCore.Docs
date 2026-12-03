@@ -3,6 +3,7 @@ title: YARP authentication and authorization
 ai-usage: ai-assisted
 content_well_notification: AI-contribution
 description: Learn how to configure authentication and authorization for YARP routes.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/18/2026
 ms.topic: concept-article
 ---

@@ -1,11 +1,12 @@
 ---
 title: Host ASP.NET Core in Docker containers
 description: Discover links to resources for learning how to host ASP.NET Core apps in Docker containers.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/08/2018
 ---
 # Host ASP.NET Core in Docker containers
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 The following articles are available for learning about hosting ASP.NET Core apps in Docker:
 

@@ -17,7 +17,7 @@ This article uses Razor component examples and focuses on [Blazor](../../blazor/
 * [Resource-based authorization in ASP.NET Core Razor Pages](../../razor-pages/security/authorization/resource-based.md)
 * [Resource-based authorization in ASP.NET Core MVC](../../mvc/security/authorization/resource-based.md)
 
-Examples in this article use *primary constructors*, available in C# 12 (.NET 8) or later. For more information, see <xref:fundamentals/index#primary-constructors>.
+Examples in this article use *primary constructors*, available in C# 12 (.NET 8) or later. For more information, see [primary constructors](../../fundamentals/index.md#primary-constructors).
 
 ## Sample app
 

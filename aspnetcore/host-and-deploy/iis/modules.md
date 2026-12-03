@@ -1,12 +1,12 @@
 ---
 title: IIS modules with ASP.NET Core
 description: Discover active and inactive IIS modules for ASP.NET Core apps and how to manage IIS modules.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/13/2020
 ---
 # IIS modules with ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Some of the native IIS modules and all of the IIS managed modules aren't able to process requests for ASP.NET Core apps. In many cases, ASP.NET Core offers an alternative to the scenarios addressed by IIS native and managed modules.
 

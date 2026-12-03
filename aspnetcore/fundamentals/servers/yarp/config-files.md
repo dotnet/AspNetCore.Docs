@@ -1,6 +1,7 @@
 ---
 title: YARP Configuration Files
 description: Explore how to work with YARP configuration files, examine the file structure and properties, define routes, clusters, and sources, and load proxy configuration. 
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/24/2026
 ms.topic: concept-article
 content_well_notification: AI-contribution

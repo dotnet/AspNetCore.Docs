@@ -1,7 +1,7 @@
 ---
 title: ASP.NET Core Request Delegate Generator (RDG) diagnostics
 description: Provides a list of diagnostic emitted by the ASP.NET Core Request Delegate Generator (RDG) for Native AOT
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 content_well_notification: AI-contribution
 ms.date: 9/23/2023
 ms.topic: concept-article
@@ -11,7 +11,7 @@ ai-usage: ai-assisted
 
 <!-- UPDATE 9.0 Activate after release and INCLUDE is updated
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 -->
 
