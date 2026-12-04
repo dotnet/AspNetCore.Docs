@@ -2207,14 +2207,6 @@ items:
         href: security/cookie-sharing.md
       - name: SameSite cookies
         href: security/samesite.md
-      - name: SameSite samples
-        items:
-          - name: Razor Pages 2.1 SameSite cookie sample
-            href: security/samesite/rp21.md
-          - name: Razor Pages 3.1 SameSite cookie sample
-            href: security/samesite/rp31.md
-          - name: MVC SameSite cookie sample
-            href: security/samesite/mvc21.md
       - name: IP safelist
         href: security/ip-safelist.md
       - name: Application security - OWASP

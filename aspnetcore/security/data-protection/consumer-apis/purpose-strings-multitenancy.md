@@ -1,6 +1,7 @@
 ---
 title: Purpose hierarchy and multi-tenancy in ASP.NET Core
 description: Learn about purpose string hierarchy and multi-tenancy as it relates to the ASP.NET Core Data Protection APIs.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 # Purpose hierarchy and multi-tenancy in ASP.NET Core

@@ -2,6 +2,7 @@
 title: Custom authorization policy providers in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to use a custom authorization policy provider (IAuthorizationPolicyProvider) in an ASP.NET Core app to dynamically generate authorization policies.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/18/2026
 ---
 # Custom authorization policy providers in ASP.NET Core
@@ -179,7 +180,6 @@ To use custom policies:
   * [`MinimumAgeHandler` class for one requirement](policies.md#use-a-handler-for-one-requirement)
   * [Register the `MinimumAgeHandler`](policies.md#handler-registration)
 
-:::moniker range=">= aspnetcore-6.0"
 
 * Register the custom policy provider type to replace the default policy provider.
 
@@ -189,19 +189,7 @@ To use custom policies:
   builder.Services.AddSingleton<IAuthorizationPolicyProvider, MinimumAgePolicyProvider>();
   ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-* Register the custom policy provider type to replace the default policy provider.
-
-  In `Startup.ConfigureServices` of the `Startup.cs` file:
-
-  ```csharp
-  services.AddSingleton<IAuthorizationPolicyProvider, MinimumAgePolicyProvider>();
-  ```
-
-:::moniker-end
 
 The [sample app](#sample-app) institutes application cookie redirect mapping with the following code:
 

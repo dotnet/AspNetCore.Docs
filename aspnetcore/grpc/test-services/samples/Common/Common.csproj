@@ -9,9 +9,8 @@
 
   <ItemGroup>
     <Protobuf Include="..\Proto\test.proto" Link="Protos\test.proto" />
-
     <PackageReference Include="Google.Protobuf" Version="3.36.2" />
-    <PackageReference Include="Grpc.Tools" Version="2.41.0" PrivateAssets="All" />
+    <PackageReference Include="Grpc.Tools" Version="2.85.0" PrivateAssets="All" />
     <PackageReference Include="Grpc.Core.Api" Version="2.41.0" />
   </ItemGroup>
 

@@ -1,6 +1,7 @@
 ---
 title: Get started with the Data Protection APIs in ASP.NET Core
 description: Learn how to use the ASP.NET Core data protection APIs for protecting and unprotecting data in an app.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/12/2019
 ---
 # Get started with the Data Protection APIs in ASP.NET Core
