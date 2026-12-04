@@ -3,7 +3,7 @@ title: Request Features in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn about web server implementation details related to HTTP requests and responses that are defined in interfaces for ASP.NET Core.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/21/2026
+ms.date: 12/03/2026
 ---
 # Request Features in ASP.NET Core
 
@@ -69,7 +69,9 @@ The following feature interfaces are from <xref:Microsoft.AspNetCore.Http.Featur
 
 
 
-<xref:Microsoft.AspNetCore.Http.Features.IHttpUpgradeFeature>: Defines support for [HTTP Upgrades](https://www.rfc-editor.org/rfc/rfc9110#field.upgrade), which allow the client to specify which additional protocols it would like to use if the server wishes to switch protocols.
+<xref:Microsoft.AspNetCore.Http.Features.IHttpUpgradeFeature>: Defines support for [HTTP Upgrades](https://www.rfc-editor.org/rfc/rfc9110#field.upgrade), which allow the client to specify additional protocols if the server tries to switch protocols. To accept an HTTP upgrade request on the server, check <xref:Microsoft.AspNetCore.Http.Features.IHttpUpgradeFeature.IsUpgradableRequest?displayProperty=nameWithType> and call <xref:Microsoft.AspNetCore.Http.Features.IHttpUpgradeFeature.UpgradeAsync?displayProperty=nameWithType>, which sends an HTTP `101 - Switching Protocols` response and returns the raw transport <xref:System.IO.Stream>:
+
+  :::code language="csharp" source="request-features/snippets/UpgradeSample.cs" id="snippet_Upgrade":::
 
 <xref:Microsoft.AspNetCore.Http.Features.IHttpWebSocketFeature>: Defines an API for supporting WebSockets.
 
