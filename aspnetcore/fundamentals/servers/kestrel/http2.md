@@ -17,7 +17,7 @@ ms.date: 08/15/2022
   * Windows Server 2016/Windows 10 or later&Dagger;
   * Linux with OpenSSL 1.0.2 or later (for example, Ubuntu 16.04 or later)
   * macOS 10.15 or later
-* Target framework: .NET Core 2.2 or later
+* Target framework: .NET Core 3.0 or later
 * [Application-Layer Protocol Negotiation (ALPN)](https://tools.ietf.org/html/rfc7301#section-3) connection
 * TLS 1.2 or later connection
 
