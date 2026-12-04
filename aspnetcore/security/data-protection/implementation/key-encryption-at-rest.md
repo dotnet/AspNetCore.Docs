@@ -2,7 +2,7 @@
 title: Key encryption at rest in Windows and Azure using ASP.NET Core
 description: Learn implementation details of ASP.NET Core Data Protection key encryption at rest.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 06/06/2025
+ms.date: 11/25/2026
 ---
 # Key encryption at rest in Windows and Azure using ASP.NET Core
 
@@ -49,10 +49,10 @@ services.AddDataProtection()
     .ProtectKeysWithCertificate("{CERTIFICATE THUMBPRINT}");
 ```
 
-In the following example, an <xref:System.Security.Cryptography.X509Certificates.X509Certificate2> is passed to <xref:Microsoft.AspNetCore.DataProtection.DataProtectionBuilderExtensions.ProtectKeysWithCertificate*>:
+In the following example, an X.509 certificate is loaded with <xref:System.Security.Cryptography.X509Certificates.X509CertificateLoader> and passed to <xref:Microsoft.AspNetCore.DataProtection.DataProtectionBuilderExtensions.ProtectKeysWithCertificate*>:
 
 ```csharp
-var cert = new X509Certificate2(...);
+var cert = X509CertificateLoader.<method>;
 
 services.AddDataProtection()
     .ProtectKeysWithCertificate(cert);

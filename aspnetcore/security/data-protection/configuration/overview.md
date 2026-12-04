@@ -2,7 +2,7 @@
 title: Configure ASP.NET Core Data Protection
 description: Learn how to configure Data Protection in ASP.NET Core.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/08/2025
+ms.date: 11/25/2026
 ---
 # Configure ASP.NET Core Data Protection
 <!-- ms.sfi.ropc: t -->
@@ -150,9 +150,9 @@ You can configure the system to protect keys at rest by calling any of the [`Pro
 
 
 
-You can provide an <xref:System.Security.Cryptography.X509Certificates.X509Certificate2> to <xref:Microsoft.AspNetCore.DataProtection.DataProtectionBuilderExtensions.ProtectKeysWithCertificate*> from a file by calling <xref:System.Security.Cryptography.X509Certificates.X509CertificateLoader.LoadCertificateFromFile*?displayProperty=nameWithType>:
+You can provide an <xref:System.Security.Cryptography.X509Certificates.X509Certificate2> to <xref:Microsoft.AspNetCore.DataProtection.DataProtectionBuilderExtensions.ProtectKeysWithCertificate*> from a file by calling <xref:System.Security.Cryptography.X509Certificates.X509CertificateLoader.LoadPkcs12FromFile*?displayProperty=nameWithType>:
 
-:::code language="csharp" source="samples/6.x/DataProtectionConfigurationSample/Snippets/Program.cs" id="snippet_AddDataProtectionProtectKeysWithCertificateX509Certificate2":::
+:::code language="csharp" source="samples/9.x/DataProtectionConfigurationSample/Snippets/Program.cs" id="snippet_AddDataProtectionProtectKeysWithCertificateX509Certificate2":::
 
 The following code example demonstrates how to load a certificate using a thumbprint:
 
@@ -167,7 +167,7 @@ For examples and discussion on the built-in key encryption mechanisms, see [Key 
 
 You can rotate certificates and decrypt keys at rest using an array of <xref:System.Security.Cryptography.X509Certificates.X509Certificate2> certificates with <xref:Microsoft.AspNetCore.DataProtection.DataProtectionBuilderExtensions.UnprotectKeysWithAnyCertificate*>:
 
-:::code language="csharp" source="samples/6.x/DataProtectionConfigurationSample/Snippets/Program.cs" id="snippet_AddDataProtectionUnprotectKeysWithAnyCertificate":::
+:::code language="csharp" source="samples/9.x/DataProtectionConfigurationSample/Snippets/Program.cs" id="snippet_AddDataProtectionUnprotectKeysWithAnyCertificate":::
 
 ## Set the default key lifetime (`SetDefaultKeyLifetime`)
 
