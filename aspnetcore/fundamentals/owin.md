@@ -1,6 +1,7 @@
 ---
 title: Open Web Interface for .NET (OWIN) with ASP.NET Core
 description: Discover how ASP.NET Core supports the Open Web Interface for .NET (OWIN), which allows web apps to be decoupled from web servers.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/24/2025
 ---
 # Open Web Interface for .NET (OWIN) with ASP.NET Core

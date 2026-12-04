@@ -1,13 +1,13 @@
 ---
 title: Data Protection key management and lifetime in ASP.NET Core
 description: Learn about Data Protection key management and lifetime in ASP.NET Core.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 # Data Protection key management and lifetime in ASP.NET Core
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT)
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Key management
 
@@ -16,7 +16,7 @@ The app attempts to detect its operational environment and handle key configurat
 1. If the app is hosted in [Azure Apps](https://azure.microsoft.com/services/app-service/), keys are persisted to the *%HOME%\ASP.NET\DataProtection-Keys* folder. This folder is backed by network storage and is synchronized across all machines hosting the app.
    * Keys aren't protected at rest.
    * The *DataProtection-Keys* folder supplies the key ring to all instances of an app in a single deployment slot.
-   * Separate deployment slots, such as Staging and Production, don't share a key ring. When you swap between deployment slots, for example swapping Staging to Production or using A/B testing, any app using Data Protection won't be able to decrypt stored data using the key ring inside the previous slot. This leads to users being logged out of an app that uses the standard ASP.NET Core cookie authentication, as it uses Data Protection to protect its cookies. If you desire slot-independent key rings, use an external key ring provider, such as Azure Blob Storage, Azure Key Vault, a SQL store, or Redis cache.
+   * Separate deployment slots, such as Staging and Production, each have their own key ring. During a swap, the app promoted from Staging to Production continues to use the former Staging key ring. By default, it therefore can't decrypt data, including authentication cookies, protected by the previous Production deployment. This may sign users out. To use a key ring that isn't tied to slot-specific storage, for example, one shared across slots, use an external key ring provider, such as Azure Blob Storage, Azure Key Vault, a SQL store, or Redis cache.
 
 1. If the user profile is available, keys are persisted to the *%LOCALAPPDATA%\ASP.NET\DataProtection-Keys* folder. If the operating system is Windows, the keys are encrypted at rest using DPAPI.
 
@@ -61,7 +61,3 @@ We recommend not deleting data protection keys.
 
 * [Key management extensibility in ASP.NET Core](../extensibility/key-management.md)
 * [Host ASP.NET Core in a web farm](../../../host-and-deploy/web-farm.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/security/data-protection/configuration/default-settings/includes/default-settings8.md)]

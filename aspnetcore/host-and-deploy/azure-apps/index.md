@@ -2,12 +2,12 @@
 title: Deploy ASP.NET Core apps to Azure App Service
 ai-usage: ai-assisted
 description: This article contains links to Azure host and deploy resources.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/27/2025
 ---
 # Deploy ASP.NET Core apps to Azure App Service
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 [Azure App Service](https://azure.microsoft.com/services/app-service/) is a [Microsoft cloud computing platform service](https://azure.microsoft.com/) for hosting web apps, including ASP.NET Core.
 
@@ -45,17 +45,10 @@ Understand and troubleshoot warnings and errors with ASP.NET Core projects.
 
 The platform architecture (x86/x64) of an App Services app is set in the app's settings in the Azure portal for apps that are hosted on an A-series compute (Basic) or higher hosting tier. Confirm that the app's publish settings (for example, in the Visual Studio [publish profile (.pubxml)](../visual-studio-publish-profiles.md)) match the setting in the app's service configuration in the Azure portal.
 
-:::moniker range=">= aspnetcore-2.2"
 
 ASP.NET Core apps can be published [framework-dependent](/dotnet/core/deploying/) because the runtimes for 64-bit (x64) and 32-bit (x86) apps are present on Azure App Service. The [.NET Core SDK](/dotnet/core/sdk) available on App Service is 32-bit, but you can deploy 64-bit apps built locally using the [Kudu](https://github.com/projectkudu/kudu/wiki) console or the publish process in Visual Studio. For more information, see the [Publish and deploy the app](#publish-and-deploy-the-app) section.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-2.2"
-
-For apps with native dependencies, runtimes for 32-bit (x86) apps are present on Azure App Service. The [.NET Core SDK](/dotnet/core/sdk) available on App Service is 32-bit.
-
-:::moniker-end
 
 For more information on .NET Core framework components and distribution methods, such as information on the .NET Core runtime and the .NET Core SDK, see [About .NET Core: Composition](/dotnet/core/about#composition).
 
@@ -78,21 +71,14 @@ App settings in the Azure portal permit you to set environment variables for the
 
 ## Proxy server and load balancer scenarios
 
-The [IIS integration middleware](../iis/index.md#enable-the-iisintegration-components), which configures forwarded headers middleware when hosting [out-of-process](../iis/index.md#out-of-process-hosting-model), and the ASP.NET Core Module are configured to forward the scheme (HTTP/HTTPS) and the remote IP address where the request originated. Additional configuration might be required for apps hosted behind additional proxy servers and load balancers. For more information, see [Configure ASP.NET Core to work with proxy servers and load balancers](../proxy-load-balancer.md).
+The [IIS integration middleware](../iis/out-of-process-hosting.md#enable-the-iisintegration-components), which configures forwarded headers middleware when hosting [out-of-process](../iis/out-of-process-hosting.md), and the ASP.NET Core Module are configured to forward the scheme (HTTP/HTTPS) and the remote IP address where the request originated. Additional configuration might be required for apps hosted behind additional proxy servers and load balancers. For more information, see [Configure ASP.NET Core to work with proxy servers and load balancers](../proxy-load-balancer.md).
 
 ## Monitoring and logging
 
-:::moniker range=">= aspnetcore-3.0"
 
 ASP.NET Core apps deployed to App Service automatically receive an App Service extension, **ASP.NET Core Logging Integration**. The extension enables logging integration for ASP.NET Core apps on Azure App Service.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-3.0"
-
-ASP.NET Core apps deployed to App Service automatically receive an App Service extension, **ASP.NET Core Logging Extensions**. The extension enables logging integration for ASP.NET Core apps on Azure App Service.
-
-:::moniker-end
 
 For monitoring, logging, and troubleshooting information, see the following articles:
 
@@ -113,9 +99,9 @@ See the common deployment configuration errors for apps hosted by Azure App Serv
 
 ## Data Protection key ring and deployment slots
 
-[ASP.NET Core Data Protection keys](../../security/data-protection/implementation/key-management.md#data-protection-implementation-key-management) are persisted to the *%HOME%\ASP.NET\DataProtection-Keys* folder. This folder is backed by network storage and is synchronized across all machines hosting the app. Keys aren't protected at rest. This folder supplies the key ring to all instances of an app in a single deployment slot. Separate deployment slots, such as Staging and Production, don't share a key ring.
+[ASP.NET Core Data Protection keys](../../security/data-protection/implementation/key-management.md#data-protection-implementation-key-management) are persisted to the *%HOME%\ASP.NET\DataProtection-Keys* folder. This folder is backed by network storage and is synchronized across all machines hosting the app. Keys aren't protected at rest. This folder supplies the key ring to all instances of an app in a single deployment slot. Separate deployment slots, such as Staging and Production, each have their own key ring.
 
-When swapping between deployment slots, any system using data protection won't be able to decrypt stored data using the key ring inside the previous slot. ASP.NET cookie middleware uses data protection to protect its cookies. This leads to users being signed out of an app that uses the standard ASP.NET cookie middleware. For a slot-independent key ring solution, use an external key ring provider, such as:
+During a swap, the app promoted from Staging to Production continues to use the former Staging key ring. By default, it therefore can't decrypt data, including authentication cookies, protected by the previous Production deployment. This may sign users out. To use a key ring that isn't tied to slot-specific storage, for example, one shared across slots, use an external key ring provider, such as:
 
 * Azure Blob Storage
 * Azure Key Vault
@@ -218,24 +204,14 @@ When the operation completes, the latest .NET Core preview is installed. Verify 
 >
 > The command returns `True` when the x64 preview runtime is installed.
 
-**Use the preview site extension with an ARM template**
-
-If an ARM template is used to create and deploy apps, the `Microsoft.Web/sites/siteextensions` resource type can be used to add the site extension to a web app. In the following example, the .NET 5 (x64) Runtime site extension (`AspNetCoreRuntime.5.0.x64`) is added to the app:
-
-[!code-json[](index/samples/arm.json)]
-
-For the placeholder `{SITE NAME}`, use the app's name in Azure App Service (for example, `contoso`).
-
 ## Publish and deploy the app
 
-:::moniker range=">= aspnetcore-2.2"
 
 For a 64-bit deployment:
 
 * Use a 64-bit .NET Core SDK to build a 64-bit app.
 * Set the **Platform** to **64 Bit** in the App Service's **Configuration** > **General settings**. The app must use a Basic or higher service plan to enable the choice of platform bitness.
 
-:::moniker-end
 
 ### Deploy the app framework-dependent
 

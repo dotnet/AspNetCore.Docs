@@ -2,6 +2,7 @@
 title: ASP.NET Core built-in diagnostics metrics
 ai-usage: ai-assisted
 description: Learn about built-in diagnostics metrics for ASP.NET Core apps, reported by the error handling middleware.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/05/2026
 ms.topic: reference
 ---

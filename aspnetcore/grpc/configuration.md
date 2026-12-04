@@ -2,12 +2,12 @@
 title: gRPC for .NET configuration
 ai-usage: ai-assisted
 description: Learn how to configure gRPC for .NET apps.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/23/2020
 ---
 # gRPC for .NET configuration
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 ## Configure services options
 

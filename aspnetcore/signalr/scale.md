@@ -1,7 +1,7 @@
 ---
 title: ASP.NET Core SignalR production hosting and scaling
 description: Learn how to avoid performance and scaling problems in apps that use ASP.NET Core SignalR.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: linux-related-content
 ms.date: 07/06/2026
 

@@ -1,6 +1,7 @@
 ---
 title: Context headers in ASP.NET Core
 description: Learn implementation details of ASP.NET Core Data Protection context headers.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 # Context headers in ASP.NET Core

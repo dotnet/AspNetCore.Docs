@@ -1,4 +1,3 @@
-:::moniker range=">= aspnetcore-8.0"
 
 Parameter binding is the process of converting request data into strongly typed parameters that are expressed by route handlers. A binding source determines where parameters are bound from. Binding sources can be explicit or inferred based on HTTP method and parameter type.
 
@@ -29,6 +28,3 @@ The following GET route handler uses some of these parameter binding sources:
 ---
 
 **Learn more:** For detailed information on parameter binding including advanced scenarios, validation, binding precedence, and troubleshooting, see [Parameter binding in Minimal API applications](../parameter-binding.md).
-
-
-:::moniker-end

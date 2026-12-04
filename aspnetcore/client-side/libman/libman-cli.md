@@ -1,6 +1,7 @@
 ---
 title: Use the LibMan CLI with ASP.NET Core
 description: Learn how to use the LibMan CLI in an ASP.NET Core project.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/11/2024
 ---
 # Use the LibMan CLI with ASP.NET Core

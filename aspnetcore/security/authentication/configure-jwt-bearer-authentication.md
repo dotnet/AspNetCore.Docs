@@ -2,8 +2,8 @@
 title: Configure JWT bearer authentication in ASP.NET Core
 ai-usage: ai-assisted
 description: JWT bearer tokens protect ASP.NET Core APIs from unauthorized calls. See how to add AddJwtBearer, set validation parameters, and support multiple issuer schemes.
-monikerRange: '>= aspnetcore-8.0'
-ms.date: 09/18/2026
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/18/2026
 ---
 # Configure JWT bearer authentication in ASP.NET Core
 
@@ -168,6 +168,9 @@ builder.Services.AddAuthentication()
 });
 ```
 
+> [!NOTE]
+> Specifying a custom scheme name in `AddJwtBearer("<scheme>", ...)` registers the scheme (the `<scheme>` placeholder) within ASP.NET Core, but doesn't change the HTTP header format expected by the handler. By default, <xref:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler> expects the `Authorization: Bearer <token>` header format per [RFC 6750](https://www.rfc-editor.org/rfc/rfc6750). If clients send tokens using an alternative header prefix or custom header, configure <xref:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerEvents.OnMessageReceived?displayProperty=nameWithType> to extract the token manually.
+
 ### JWT with multiple schemes
 
 APIs often need to accommodate access tokens from various issuers. You can support multiple token issuers in an API by using the following approaches:
@@ -264,7 +267,7 @@ This is easy to implement but the client application has full application access
 
 When using access tokens in a client application, the access tokens must be rotated, persisted, and stored on the server. In a web app, cookies are used to secure the session and can be used to store tokens via the <xref:Microsoft.AspNetCore.Authentication.RemoteAuthenticationOptions.SaveTokens> property.
 
-<xref:Microsoft.AspNetCore.Authentication.RemoteAuthenticationOptions.SaveTokens> doesn't refresh access tokens automatically, but this functionality is planned for a future release. In the meantime, you can manually refresh the access token as [demonstrated in the Blazor Web App with OIDC documentation](/aspnet/core/blazor/security/blazor-web-app-with-oidc?pivots=with-yarp-and-aspire#token-refresh) or use a third-party NuGet package, such as [`Duende.AccessTokenManagement.OpenIdConnect`](https://www.nuget.org/packages/Duende.AccessTokenManagement.OpenIdConnect). For more information, see [Duende token management](https://docs.duendesoftware.com/identityserver/v7/quickstarts/3a_token_management/).
+<xref:Microsoft.AspNetCore.Authentication.RemoteAuthenticationOptions.SaveTokens> doesn't refresh access tokens automatically, but this functionality is planned for a future release. In the meantime, you can manually refresh the access token as [demonstrated in the Blazor Web App with OIDC documentation](../../blazor/security/blazor-web-app-with-oidc.md?pivots=with-yarp-and-aspire#blazorwebappoidcserver-project) or use a third-party NuGet package, such as [`Duende.AccessTokenManagement.OpenIdConnect`](https://www.nuget.org/packages/Duende.AccessTokenManagement.OpenIdConnect). For more information, see [Duende token management](https://docs.duendesoftware.com/identityserver/v7/quickstarts/3a_token_management/).
 
 > [!NOTE]
 > If deploying to production, the cache should work in a multi-instance deployment. A persistent cache is normally required.
@@ -282,20 +285,13 @@ Some secure token servers encrypt access tokens. Access tokens don't require any
 
 [YARP (Yet Another Reverse Proxy)](https://dotnet.github.io/yarp/) is a useful technology for handling HTTP requests and forwarding the requests to other APIs. YARP can implement security logic for acquiring new access credentials. YARP is frequently used when adopting [Backend for Frontend (BFF) security architecture](/azure/architecture/patterns/backends-for-frontends).
 
-:::moniker range=">= aspnetcore-9.0"
 
 For Blazor examples that use YARP to implement the BFF pattern, see the following articles:
 
 * [Secure an ASP.NET Core Blazor Web App with Microsoft Entra ID](../../blazor/security/blazor-web-app-with-entra.md?pivots=with-yarp-and-aspire)
 * [Secure an ASP.NET Core Blazor Web App with OpenID Connect (OIDC)](../../blazor/security/blazor-web-app-with-oidc.md?pivots=with-yarp-and-aspire)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-For a Blazor example that uses YARP to implement the BFF pattern, see [Secure an ASP.NET Core Blazor Web App with OpenID Connect (OIDC)](../../blazor/security/blazor-web-app-with-oidc.md?pivots=with-yarp-and-aspire).
-
-:::moniker-end
 
 For more information, see [auth0: The Backend for Frontend Pattern](https://auth0.com/blog/the-backend-for-frontend-pattern-bff/).
 

@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor JavaScript interoperability (JS interop)
 description: Learn how to interact with JavaScript in Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor JavaScript interoperability (JS interop)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 A Blazor app can invoke JavaScript (JS) functions from .NET methods and .NET methods from JS functions. These scenarios are called *JavaScript interoperability* (*JS interop*).
 
@@ -16,16 +16,13 @@ Further JS interop guidance is provided in the following articles:
 * [Call .NET methods from JavaScript functions in ASP.NET Core Blazor](call-dotnet-from-javascript.md)
 * [ASP.NET Core Blazor JavaScript interoperability (JS interop) performance best practices](../performance/javascript-interoperability.md)
 
-:::moniker range=">= aspnetcore-7.0"
 
 > [!NOTE]
 > JavaScript `[JSImport]`/`[JSExport]` interop API is available for client-side components in ASP.NET Core in .NET 7 or later.
 >
 > For more information, see [JavaScript JSImport/JSExport interop with ASP.NET Core Blazor](import-export-interop.md).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Compression for interactive server components with untrusted data
 
@@ -35,7 +32,6 @@ Further JS interop guidance is provided in the following articles:
 
 With compression, which is enabled by default, avoid creating secure (authenticated/authorized) interactive server-side components that render data from untrusted sources. Untrusted sources include route parameters, query strings, data from JS interop, and any other source of data that a third-party user can control (databases, external services). For more information, see [ASP.NET Core Blazor SignalR guidance](../fundamentals/signalr.md#websocket-compression-for-interactive-server-components) and [Threat mitigation guidance for ASP.NET Core Blazor interactive server-side rendering](../security/interactive-server-side-rendering.md#interactive-server-components-with-websocket-compression-enabled).
 
-:::moniker-end
 
 ## JavaScript interop abstractions and features package
 
@@ -175,20 +171,13 @@ For more information, see the following resources:
 
 JS interop calls are asynchronous, regardless of whether the called code is synchronous or asynchronous. Calls are asynchronous to ensure that components are compatible across server-side and client-side rendering models. When adopting server-side rendering, JS interop calls must be asynchronous because they're sent over a network connection. For apps that exclusively adopt client-side rendering, synchronous JS interop calls are supported.
 
-:::moniker range=">= aspnetcore-5.0"
 
 For more information, see the following articles:
 
 * [Call JavaScript functions from .NET methods in ASP.NET Core Blazor](call-javascript-from-dotnet.md#synchronous-js-interop-in-client-side-components)
 * [Call .NET methods from JavaScript functions in ASP.NET Core Blazor](call-dotnet-from-javascript.md#synchronous-js-interop-in-client-side-components)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-For more information, see [Call JavaScript functions from .NET methods in ASP.NET Core Blazor](call-javascript-from-dotnet.md#synchronous-js-interop-in-client-side-components).
-
-:::moniker-end
 
 ## Object serialization
 
@@ -209,17 +198,10 @@ For more information, see the following resources in the .NET documentation:
 * [How to customize property names and values with `System.Text.Json`](/dotnet/standard/serialization/system-text-json-customize-properties)
 * [How to write custom converters for JSON serialization (marshalling) in .NET](/dotnet/standard/serialization/system-text-json-converters-how-to)
 
-:::moniker range=">= aspnetcore-6.0"
 
 Blazor supports optimized byte array JS interop that avoids encoding/decoding byte arrays into Base64. The app can apply custom serialization and pass the resulting bytes. For more information, see [Call JavaScript functions from .NET methods in ASP.NET Core Blazor](call-javascript-from-dotnet.md#byte-array-support).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-7.0"
-
-Blazor supports unmarshalled JS interop when a high volume of .NET objects are rapidly serialized or when large .NET objects or many .NET objects must be serialized. For more information, see [Call JavaScript functions from .NET methods in ASP.NET Core Blazor](call-javascript-from-dotnet.md#unmarshalled-javascript-interop).
-
-:::moniker-end
 
 ## DOM cleanup tasks during component disposal
 
@@ -325,7 +307,6 @@ Don't assume that observing `document.body`, instead of `target.parentNode`, is 
 
 JavaScript (JS) interop calls can't be issued after Blazor's SignalR circuit is disconnected. Without a circuit during component disposal or at any other time that a circuit doesn't exist, the following method calls fail and log a message that the circuit is disconnected as a <xref:Microsoft.JSInterop.JSDisconnectedException>:
 
-:::moniker range=">= aspnetcore-10.0"
 
 * JS interop method calls
   * <xref:Microsoft.JSInterop.IJSRuntime.InvokeAsync*?displayProperty=nameWithType>
@@ -337,17 +318,7 @@ JavaScript (JS) interop calls can't be issued after Blazor's SignalR circuit is 
   * <xref:Microsoft.JSInterop.IJSObjectReference.SetValueAsync*>
 * `Dispose`/`DisposeAsync` calls on any <xref:Microsoft.JSInterop.IJSObjectReference>.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
-
-* JS interop method calls
-  * <xref:Microsoft.JSInterop.IJSRuntime.InvokeAsync*?displayProperty=nameWithType>
-  * <xref:Microsoft.JSInterop.JSRuntimeExtensions.InvokeAsync*?displayProperty=nameWithType>
-  * <xref:Microsoft.JSInterop.JSRuntimeExtensions.InvokeVoidAsync*?displayProperty=nameWithType>
-* `Dispose`/`DisposeAsync` calls on any <xref:Microsoft.JSInterop.IJSObjectReference>.
-
-:::moniker-end
 
 In order to avoid logging <xref:Microsoft.JSInterop.JSDisconnectedException> or to log custom information, catch the exception in a [`try-catch`](/dotnet/csharp/language-reference/keywords/try-catch) statement.
 
@@ -405,10 +376,7 @@ For more information, see:
 
 For interactive components in server-side apps, JS interop calls passing data from the client to the server are limited in size by the maximum incoming SignalR message size permitted for hub methods, which is enforced by <xref:Microsoft.AspNetCore.SignalR.HubOptions.MaximumReceiveMessageSize?displayProperty=nameWithType> (default: 32 KB). JS to .NET SignalR messages larger than <xref:Microsoft.AspNetCore.SignalR.HubOptions.MaximumReceiveMessageSize> throw an error. The framework doesn't impose a limit on the size of a SignalR message from the hub to a client. For more information on the size limit, error messages, and guidance on dealing with message size limits, see [ASP.NET Core Blazor SignalR guidance](../fundamentals/signalr.md#maximum-receive-message-size).
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Determine where the app is running
 
 If it's relevant for the app to know where code is running for JS interop calls, use <xref:System.OperatingSystem.IsBrowser*?displayProperty=nameWithType> to determine if the component is executing in the context of browser on WebAssembly.
-
-:::moniker-end

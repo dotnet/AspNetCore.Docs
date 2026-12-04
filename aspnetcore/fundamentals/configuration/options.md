@@ -2,12 +2,12 @@
 title: Options pattern in ASP.NET Core
 ai-usage: ai-assisted
 description: Discover how to use the options pattern to represent groups of related settings in ASP.NET Core apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/21/2026
 --- 
 # Options pattern in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 The options pattern uses classes to provide strongly typed access to groups of related settings. When [configuration settings](index.md) are isolated by scenario into separate classes, the app adheres to two important software engineering principles:
 
@@ -18,7 +18,7 @@ Options also provide a mechanism to validate configuration data, which is descri
 
 This article provides information on the options pattern in ASP.NET Core. For information on using the options pattern in console apps, see [Options pattern in .NET](/dotnet/core/extensions/options).
 
-The examples in this article rely on a general understanding of injecting services into classes. For more information, see [Dependency injection in ASP.NET Core](../dependency-injection.md). Examples are based on [Blazor's Razor components](../../blazor/index.md). To see Razor Pages examples, see the [7.0 version of this article](?view=aspnetcore-7.0&preserve-view=true). The examples in the .NET 8 or later versions of this article use [primary constructors](/dotnet/csharp/whats-new/tutorials/primary-constructors) ([Primary constructors (C# Guide)](/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors)) and [nullable reference types (NRTs) with .NET compiler null-state static analysis](../../migration/50-to-60.md#nullable-reference-types-nrts-and-net-compiler-null-state-static-analysis).
+The examples in this article rely on a general understanding of injecting services into classes. For more information, see [Dependency injection in ASP.NET Core](../dependency-injection.md). Examples are based on [Blazor's Razor components](../../blazor/index.md). The examples in the .NET 8 or later versions of this article use [primary constructors](/dotnet/csharp/whats-new/tutorials/primary-constructors) ([Primary constructors (C# Guide)](/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors)) and [nullable reference types (NRTs) with .NET compiler null-state static analysis](/dotnet/csharp/nullable-references).
 
 ## How to use the options pattern
 
@@ -54,7 +54,6 @@ The following example:
 * Calls <xref:Microsoft.Extensions.Configuration.ConfigurationBinder.Bind*?displayProperty=nameWithType> to bind the `PositionOptions` class to the `Position` section.
 * Displays the `Position` configuration data.
 
-:::moniker range=">= aspnetcore-8.0"
 
 `BasicOptions.razor`:
 
@@ -76,49 +75,7 @@ Title: @positionOptions?.Title
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-`BasicOptions.cshtml`:
-
-```cshtml
-@page
-@model RazorPagesSample.Pages.BasicOptionsModel
-@{
-}
-```
-
-`BasicOptions.cshtml.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-
-namespace RazorPagesSample.Pages;
-
-public class BasicOptionsModel : PageModel
-{
-    private readonly IConfiguration _config;
-
-    public BasicOptionsModel(IConfiguration config)
-    {
-        _config = config;
-    }
-
-    public ContentResult OnGet()
-    {
-        var positionOptions = new PositionOptions();
-        _config.GetSection(PositionOptions.Position).Bind(positionOptions);
-
-        return Content(
-            $"Name: {positionOptions.Name}\n" +
-            $"Title: {positionOptions.Title}");
-    }
-}
-```
-
-:::moniker-end
 
 Output:
 
@@ -166,7 +123,6 @@ JSON configuration:
 
 The following example displays the `NameTitleOptions` configuration values.
 
-:::moniker range=">= aspnetcore-8.0"
 
 `AbstractClassOptions.razor`:
 
@@ -189,50 +145,7 @@ Age: @nameTitleOptions?.Age
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-`AbstractClassOptions.cshtml`:
-
-```cshtml
-@page
-@model RazorPagesSample.Pages.AbstractClassOptionsModel
-@{
-}
-```
-
-`AbstractClassOptions.cshtml.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-
-namespace RazorPagesSample.Pages;
-
-public class AbstractClassOptionsModel : PageModel
-{
-    private readonly IConfiguration _config;
-
-    public AbstractClassOptionsModel(IConfiguration config)
-    {
-        _config = config;
-    }
-
-    public ContentResult OnGet()
-    {
-        var nameTitleOptions = new NameTitleOptions(22);
-        _config.GetSection(NameTitleOptions.NameTitle).Bind(nameTitleOptions);
-
-        return Content(
-            $"Name: {nameTitleOptions.Name}\n" +
-            $"Title: {nameTitleOptions.Title}\n" +
-            $"Age: {nameTitleOptions.Age}");
-    }
-}
-```
-
-:::moniker-end
 
 Output:
 
@@ -250,7 +163,6 @@ spaces at the ends of the lines when editing the following content.
 
 <xref:Microsoft.Extensions.Configuration.ConfigurationBinder.Get*?displayProperty=nameWithType> binds and returns the specified type. The following example shows how to use <xref:Microsoft.Extensions.Configuration.ConfigurationBinder.Get*> with the `PositionOptions` class.
 
-:::moniker range=">= aspnetcore-8.0"
 
 `GetOptions.razor`:
 
@@ -270,49 +182,7 @@ Title: @positionOptions?.Title
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-`GetOptions.cshtml`:
-
-```cshtml
-@page
-@model RazorPagesSample.Pages.GetOptionsModel
-@{
-}
-```
-
-`GetOptions.cshtml.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-
-namespace RazorPagesSample.Pages;
-
-public class GetOptionsModel : PageModel
-{
-    private readonly IConfiguration _config;
-
-    public GetOptionsModel(IConfiguration config)
-    {
-        _config = config;
-    }
-
-    public ContentResult OnGet()
-    {
-        var positionOptions = _config.GetSection(PositionOptions.Position)
-            .Get<PositionOptions>();
-
-        return Content(
-            $"Name: {positionOptions?.Name}\n" +
-            $"Title: {positionOptions?.Title}");
-    }
-}
-```
-
-:::moniker-end
 
 Output:
 
@@ -361,27 +231,16 @@ public class PositionOptions
 
 Where services are registered for dependency injection in the app's `Program` file:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.Configure<PositionOptions>(
     builder.Configuration.GetSection(PositionOptions.Position));
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.Configure<PositionOptions>(
-    builder.Configuration.GetSection(PositionOptions.Position));
-```
-
-:::moniker-end
 
 The following example reads the position options.
 
-:::moniker range=">= aspnetcore-8.0"
 
 `DIOptions.razor`:
 
@@ -394,47 +253,7 @@ Name: @Options.Value.Name<br>
 Title: @Options.Value.Title
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-`DIOptions.cshtml`:
-
-```cshtml
-@page
-@model RazorPagesSample.Pages.DIOptionsModel
-@{
-}
-```
-
-`DIOptions.cshtml.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Extensions.Options;
-
-namespace RazorPagesSample.Pages;
-
-public class DIOptionsModel : PageModel
-{
-    private readonly IOptions<PositionOptions> _options;
-
-    public DIOptionsModel(IOptions<PositionOptions> options)
-    {
-        _options = options;
-    }
-    
-    public ContentResult OnGet()
-    {
-        return Content(
-            $"Name: {_options.Value.Name}\n" +
-            $"Title: {_options.Value.Title}");
-    }
-}
-```
-
-:::moniker-end
 
 Output:
 
@@ -520,7 +339,6 @@ public class PositionOptions
 
 The following example uses <xref:Microsoft.Extensions.Options.IOptionsSnapshot`1>.
 
-:::moniker range=">= aspnetcore-8.0"
 
 `SnapshotOptions.razor`:
 
@@ -533,67 +351,17 @@ Name: @Options.Value.Name<br>
 Title: @Options.Value.Title
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-`SnapshotOptions.cshtml`:
-
-```cshtml
-@page
-@model RazorPagesSample.Pages.SnapshotOptionsModel
-@{
-}
-```
-
-`SnapshotOptions.cshtml.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Extensions.Options;
-
-namespace RazorPagesSample.Pages;
-
-public class SnapshotOptionsModel : PageModel
-{
-    private readonly IOptionsSnapshot<PositionOptions> _options;
-
-    public SnapshotOptionsModel(IOptionsSnapshot<PositionOptions> options)
-    {
-        _options = options;
-    }
-
-    public ContentResult OnGet()
-    {
-        return Content(
-            $"Name: {_options.Value.Name}\n" +
-            $"Title: {_options.Value.Title}");
-    }
-}
-```
-
-:::moniker-end
 
 Where services are registered for dependency injection, the following example registers a configuration instance which `PositionOptions` binds against:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.Configure<PositionOptions>(
     builder.Configuration.GetSection(PositionOptions.Position));
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.Configure<PositionOptions>(
-    builder.Configuration.GetSection(PositionOptions.Position));
-```
-
-:::moniker-end
 
 Output:
 
@@ -644,27 +412,16 @@ public class PositionOptions
 
 Where services are registered for dependency injection, the following example registers a configuration instance which `PositionOptions` binds against:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.Configure<PositionOptions>(
     builder.Configuration.GetSection(PositionOptions.Position));
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.Configure<PositionOptions>(
-    builder.Configuration.GetSection(PositionOptions.Position));
-```
-
-:::moniker-end
 
 The following example uses <xref:Microsoft.Extensions.Options.IOptionsMonitor`1>.
 
-:::moniker range=">= aspnetcore-8.0"
 
 `MonitorOptions.razor`:
 
@@ -677,47 +434,7 @@ Name: @Options.CurrentValue.Name<br>
 Title: @Options.CurrentValue.Title
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-`MonitorOptions.cshtml`:
-
-```cshtml
-@page
-@model RazorPagesSample.Pages.MonitorOptionsModel
-@{
-}
-```
-
-`MonitorOptions.cshtml.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Extensions.Options;
-
-namespace RazorPagesSample.Pages;
-
-public class MonitorOptionsModel : PageModel
-{
-    private readonly IOptionsMonitor<PositionOptions> _options;
-
-    public MonitorOptionsModel(IOptionsMonitor<PositionOptions> options)
-    {
-        _options = options;
-    }
-
-    public ContentResult OnGet()
-    {
-        return Content(
-            $"Name: {_options.CurrentValue.Name}\n" +
-            $"Title: {_options.CurrentValue.Title}");
-    }
-}
-```
-
-:::moniker-end
 
 Output:
 
@@ -734,7 +451,6 @@ spaces at the ends of the lines when editing the following content.
 
 After the app has started, changes to the JSON configuration in the app settings file are read. To demonstrate the behavior, change one or both configuration values in the app settings file and reload the page without restarting the app.
 
-:::moniker range=">= aspnetcore-7.0"
 
 ## Specify a custom key name for a configuration property using `ConfigurationKeyName`
 
@@ -768,9 +484,7 @@ The `Name` and `Title` class properties are bound to the `PositionName` and `Pos
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 `PositionKeyNameOptions.razor`:
 
@@ -790,49 +504,7 @@ Title: @positionOptions?.Title
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-`PositionKeyName.cshtml`:
-
-```cshtml
-@page
-@model RazorPagesSample.Pages.PositionKeyNameModel
-@{
-}
-```
-
-`PositionKeyName.cshtml.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-
-namespace RazorPagesSample.Pages;
-
-public class PositionKeyNameModel : PageModel
-{
-    private readonly IConfiguration _config;
-
-    public PositionKeyNameModel(IConfiguration config)
-    {
-        _config = config;
-    }
-
-    public ContentResult OnGet()
-    {
-        var positionOptions = _config.GetSection(PositionKeyName.Position)
-            .Get<PositionKeyName>();
-
-        return Content(
-            $"Name: {positionOptions?.Name}\n" +
-            $"Title: {positionOptions?.Title}");
-    }
-}
-```
-
-:::moniker-end
 
 Output:
 
@@ -888,7 +560,6 @@ public class TopItemSettings
 
 Where services are registered for dependency injection, the following example configures the named options:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.Configure<TopItemSettings>(TopItemSettings.Month,
@@ -897,22 +568,10 @@ builder.Services.Configure<TopItemSettings>(TopItemSettings.Year,
     builder.Configuration.GetSection("TopItem:Year"));
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.Configure<TopItemSettings>(TopItemSettings.Month,
-    builder.Configuration.GetSection("TopItem:Month"));
-services.Configure<TopItemSettings>(TopItemSettings.Year,
-    builder.Configuration.GetSection("TopItem:Year"));
-```
-
-:::moniker-end
 
 The following example displays the named options:
 
-:::moniker range=">= aspnetcore-8.0"
 
 `NamedOptions.razor`:
 
@@ -936,52 +595,7 @@ Year: Name: @yearTopItem?.Name Model: @yearTopItem?.Model
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-`NamedOptions.cshtml`:
-
-```cshtml
-@page
-@model RazorPagesSample.Pages.NamedOptionsModel
-@{
-}
-```
-
-`NamedOptions.cshtml.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Extensions.Options;
-
-namespace RazorPagesSample.Pages;
-
-public class NamedOptionsModel : PageModel
-{
-    private readonly IOptionsSnapshot<TopItemSettings> _options;
-
-    public NamedOptionsModel(IOptionsSnapshot<TopItemSettings> options)
-    {
-        _options = options;
-    }
-
-    public ContentResult OnGet()
-    {
-        var monthTopItem = _options.Get(TopItemSettings.Month);
-        var yearTopItem = _options.Get(TopItemSettings.Year);
-
-        return Content(
-            $"Month:Name {monthTopItem.Name}\n" +
-            $"Month:Model {monthTopItem.Model}\n" +
-            $"Year:Name {yearTopItem.Name}\n" +
-            $"Year:Model {yearTopItem.Model}");
-    }
-}
-```
-
-:::moniker-end
 
 All options are named instances. <xref:Microsoft.Extensions.Options.IConfigureOptions`1> instances are treated as targeting the `Options.DefaultName` instance, which is `string.Empty`. <xref:Microsoft.Extensions.Options.IConfigureNamedOptions`1> also implements <xref:Microsoft.Extensions.Options.IConfigureOptions`1>. The default implementation of the <xref:Microsoft.Extensions.Options.IOptionsFactory`1> has logic to use each appropriately. The `null` named option is used to target all of the named instances instead of a specific named instance. <xref:Microsoft.Extensions.DependencyInjection.OptionsServiceCollectionExtensions.ConfigureAll*> and <xref:Microsoft.Extensions.DependencyInjection.OptionsServiceCollectionExtensions.PostConfigureAll*> use this convention.
 
@@ -1006,7 +620,6 @@ Services can be accessed from dependency injection while configuring options in 
 
 Where services are registered for dependency injection, pass a configuration delegate to <xref:Microsoft.Extensions.Options.OptionsBuilder`1.Configure*> on <xref:Microsoft.Extensions.Options.OptionsBuilder`1>. `OptionsBuilder<TOptions>` provides overloads of <xref:Microsoft.Extensions.Options.OptionsBuilder`1.Configure*> that allow use of up to five services to configure options:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.AddOptions<PositionOptions>("optionalName")
@@ -1015,18 +628,7 @@ builder.Services.AddOptions<PositionOptions>("optionalName")
             o.Property = DoSomethingWith(s, s2, s3, s4, s5));
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddOptions<PositionOptions>("optionalName")
-    .Configure<Service1, Service2, Service3, Service4, Service5>(
-        (o, s, s2, s3, s4, s5) => 
-            o.Property = DoSomethingWith(s, s2, s3, s4, s5));
-```
-
-:::moniker-end
 
 ### Configuration options service approach
 
@@ -1071,7 +673,6 @@ Where services are registered for dependency injection, the following example:
 * Calls <xref:Microsoft.Extensions.DependencyInjection.OptionsServiceCollectionExtensions.AddOptions*> to get an <xref:Microsoft.Extensions.Options.OptionsBuilder`1> that binds to the `KeyOptions` class.
 * Calls <xref:Microsoft.Extensions.DependencyInjection.OptionsBuilderDataAnnotationsExtensions.ValidateDataAnnotations*> to enable validation.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.AddOptions<KeyOptions>()
@@ -1079,23 +680,12 @@ builder.Services.AddOptions<KeyOptions>()
     .ValidateDataAnnotations();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddOptions<KeyOptions>()
-    .Bind(builder.Configuration.GetSection(KeyOptions.Key))
-    .ValidateDataAnnotations();
-```
-
-:::moniker-end
 
 The <xref:Microsoft.Extensions.DependencyInjection.OptionsBuilderDataAnnotationsExtensions.ValidateDataAnnotations*> extension method is defined in the [`Microsoft.Extensions.Options.DataAnnotations` NuGet package](https://www.nuget.org/packages/Microsoft.Extensions.Options.DataAnnotations). For web apps that use the `Microsoft.NET.Sdk.Web` SDK, this package is referenced implicitly from the [shared framework](../metapackage-app.md).
 
 Where services are registered for dependency injection, the following example applies a more complex validation rule using a delegate:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.AddOptions<KeyOptions>()
@@ -1107,23 +697,8 @@ builder.Services.AddOptions<KeyOptions>()
     }, "Key3 must be > than Key2");
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-```csharp
-services.AddOptions<KeyOptions>()
-        .Bind(builder.Configuration.GetSection(KeyOptions.Key))
-        .ValidateDataAnnotations()
-    .Validate(options =>
-    {
-        return options.Key3 > options.Key2;
-    }, "Key3 must be > than Key2");
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 The following example demonstrates how to log options validation exceptions and display an <xref:Microsoft.Extensions.Options.OptionsValidationException.Message?displayProperty=nameWithType>.
 
@@ -1174,74 +749,7 @@ The following example demonstrates how to log options validation exceptions and 
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-The following example demonstrates how to log options validation exceptions in the page model's constructor and display an <xref:Microsoft.Extensions.Options.OptionsValidationException.Message?displayProperty=nameWithType> in the page's `OnGet` method.
-
-`OptionsValidation1.cshtml`:
-
-```cshtml
-@page
-@model RazorPagesSample.Pages.OptionsValidation1Model
-@{
-}
-```
-
-`OptionsValidation1.cshtml.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Extensions.Options;
-
-namespace RazorPagesSample.Pages;
-
-public class OptionsValidation1Model : PageModel
-{
-    private readonly IOptionsSnapshot<KeyOptions>? _options;
-
-    public OptionsValidation1Model(IOptionsSnapshot<KeyOptions> options,
-        ILogger<OptionsValidation1Model> logger)
-    {
-        _options = options;
-
-        try
-        {
-            var keyOptions = _options?.Value;
-        }
-        catch (OptionsValidationException ex)
-        {
-            foreach (var failure in ex.Failures)
-            {
-                logger?.LogError("Validation: {Failure}", failure);
-            }
-        }
-    }
-
-    public ContentResult OnGet()
-    {
-        string message;
-
-        try
-        {
-            message =
-                $"Key1: {_options?.Value.Key1}\n" +
-                $"Key2: {_options?.Value.Key2}\n" +
-                $"Key3: {_options?.Value.Key3}";
-        }
-        catch (OptionsValidationException optValEx)
-        {
-            return Content(optValEx.Message);
-        }
-
-        return Content(message);
-    }
-}
-```
-
-:::moniker-end
 
 The preceding code displays the configuration values or validation errors:
 
@@ -1281,7 +789,6 @@ public class KeyOptions2
 }
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 public class KeyOptionsValidation : IValidateOptions<KeyOptions2>
@@ -1322,54 +829,10 @@ public class KeyOptionsValidation : IValidateOptions<KeyOptions2>
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```csharp
-public class KeyOptionsValidation : IValidateOptions<KeyOptions2>
-{
-    public ValidateOptionsResult Validate(string? name, KeyOptions2 options)
-    {
-        if (options == null)
-        {
-            return ValidateOptionsResult.Fail("KeyOptions not found");
-        }
-
-        StringBuilder? validationResult = new();
-        var rx = new Regex(@"^[a-zA-Z\s]{1,40}$");
-        var match = rx.Match(options.Key1!);
-
-        if (string.IsNullOrEmpty(match.Value))
-        {
-            validationResult.Append($"{options.Key1} doesn't match RegEx\n");
-        }
-
-        if (options.Key2 < 0 || options.Key2 > 1000)
-        {
-            validationResult.Append($"{options.Key2} doesn't match Range 0 - 1000\n");
-        }
-
-        if (options.Key3 < options.Key2)
-        {
-            validationResult.Append("Key3 must be > than Key2\n");
-        }
-
-        if (validationResult.Length > 0)
-        {
-            return ValidateOptionsResult.Fail(validationResult.ToString());
-        }
-
-        return ValidateOptionsResult.Success;
-    }
-}
-```
-
-:::moniker-end
 
 Where services are registered for dependency injection and using the preceding code, validation is enabled in `Program.cs` with the following example:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.Configure<KeyOptions2>(
@@ -1379,20 +842,8 @@ builder.Services.AddSingleton<IValidateOptions<KeyOptions2>,
     KeyOptionsValidation>();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-```csharp
-services.Configure<KeyOptions>(
-    builder.Configuration.GetSection(KeyOptions2.Key));
-
-services.AddSingleton<IValidateOptions<KeyOptions2>, KeyOptionsValidation>();
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 The following example demonstrates how to log options validation exceptions and display an <xref:Microsoft.Extensions.Options.OptionsValidationException.Message?displayProperty=nameWithType>.
 
@@ -1440,74 +891,7 @@ The following example demonstrates how to log options validation exceptions and 
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-The following example demonstrates how to log options validation exceptions in the page model's constructor and display an <xref:Microsoft.Extensions.Options.OptionsValidationException.Message?displayProperty=nameWithType> in the page's `OnGet` method.
-
-`OptionsValidation2.cshtml`:
-
-```cshtml
-@page
-@model RazorPagesSample.Pages.OptionsValidation2Model
-@{
-}
-```
-
-`OptionsValidation2.cshtml.cs`:
-
-```csharp
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Extensions.Options;
-
-namespace RazorPagesSample.Pages;
-
-public class OptionsValidation2Model : PageModel
-{
-    private readonly IOptionsSnapshot<KeyOptions2>? _options;
-
-    public OptionsValidation2Model(IOptionsSnapshot<KeyOptions2> options,
-        ILogger<OptionsValidation2Model> logger)
-    {
-        _options = options;
-
-        try
-        {
-            var keyOptions = _options?.Value;
-        }
-        catch (OptionsValidationException ex)
-        {
-            foreach (var failure in ex.Failures)
-            {
-                logger?.LogError("Validation: {Failure}", failure);
-            }
-        }
-    }
-
-    public ContentResult OnGet()
-    {
-        string message;
-
-        try
-        {
-            message =
-                $"Key1: {_options?.Value.Key1}\n" +
-                $"Key2: {_options?.Value.Key2}\n" +
-                $"Key3: {_options?.Value.Key3}";
-        }
-        catch (OptionsValidationException optValEx)
-        {
-            return Content(optValEx.Message);
-        }
-
-        return Content(message);
-    }
-}
-```
-
-:::moniker-end
 
 ## Class-level validation with `IValidatableObject`
 
@@ -1516,7 +900,6 @@ Options validation supports <xref:System.ComponentModel.DataAnnotations.IValidat
 * Implement the <xref:System.ComponentModel.DataAnnotations.IValidatableObject> interface and its <xref:System.ComponentModel.DataAnnotations.IValidatableObject.Validate*> method within the class.
 * Call <xref:Microsoft.Extensions.DependencyInjection.OptionsBuilderDataAnnotationsExtensions.ValidateDataAnnotations*> in the `Program` file.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ### Run options validation when the app starts with `ValidateOnStart`
 
@@ -1533,7 +916,6 @@ builder.Services.AddOptions<KeyOptions>()
     .ValidateOnStart();
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -1662,7 +1044,6 @@ The host runs every registered `IAsyncStartupValidator` during <xref:Microsoft.E
 
 Where services are registered for dependency injection, <xref:Microsoft.Extensions.Options.IPostConfigureOptions`1.PostConfigure*> is available to initialize a particular [named option](#named-options-support-using-iconfigurenamedoptions). In the following example, only `TopItem:Month:Name` is post-configured:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.Configure<TopItemSettings>(TopItemSettings.Month,
@@ -1676,23 +1057,7 @@ builder.Services.PostConfigure<TopItemSettings>(TopItemSettings.Month, options =
 });
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.Configure<TopItemSettings>(TopItemSettings.Month,
-    builder.Configuration.GetSection("TopItem:Month"));
-services.Configure<TopItemSettings>(TopItemSettings.Year,
-    builder.Configuration.GetSection("TopItem:Year"));
-
-services.PostConfigure<TopItemSettings>(TopItemSettings.Month, options =>
-{
-    options.Name = "Blue Gizmo";
-});
-```
-
-:::moniker-end
 
 Rendered output from the [named options example](#named-options-support-using-iconfigurenamedoptions), where only the `TopItem:Month:Name` is post-configured:
 
@@ -1709,7 +1074,6 @@ spaces at the ends of the lines when editing the following content.
 
 Where services are registered for dependency injection, use <xref:Microsoft.Extensions.DependencyInjection.OptionsServiceCollectionExtensions.PostConfigureAll*> to initialize all named instances of the specified options type. In the following example, all instances of `TopItem.Name` are set to `Blue Gizmo`:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.Configure<TopItemSettings>(TopItemSettings.Month,
@@ -1723,23 +1087,7 @@ builder.Services.PostConfigureAll<TopItemSettings>(options =>
 });
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.Configure<TopItemSettings>(TopItemSettings.Month,
-    builder.Configuration.GetSection("TopItem:Month"));
-services.Configure<TopItemSettings>(TopItemSettings.Year,
-    builder.Configuration.GetSection("TopItem:Year"));
-
-services.PostConfigureAll<TopItemSettings>(options =>
-{
-    options.Name = "Blue Gizmo";
-});
-```
-
-:::moniker-end
 
 Rendered output from the [named options example](#named-options-support-using-iconfigurenamedoptions), where all `TopItem:Name` options are post-configured:
 
@@ -1748,7 +1096,6 @@ Rendered output from the [named options example](#named-options-support-using-ic
 
 ## Access options in the request processing pipeline
 
-:::moniker range=">= aspnetcore-6.0"
 
 To access <xref:Microsoft.Extensions.Options.IOptions`1> or <xref:Microsoft.Extensions.Options.IOptionsMonitor`1> in the request processing pipeline, call <xref:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService*> on <xref:Microsoft.AspNetCore.Builder.WebApplication.Services?displayProperty=nameWithType>:
 
@@ -1757,28 +1104,7 @@ var name = app.Services.GetRequiredService<IOptionsMonitor<PositionOptions>>()
     .CurrentValue.Name;
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-<xref:Microsoft.Extensions.Options.IOptions`1> and <xref:Microsoft.Extensions.Options.IOptionsMonitor`1> can be used in `Startup.Configure`, since services are built before the `Configure` method executes.
-
-In the following example, <xref:Microsoft.Extensions.Options.IOptionsMonitor`1> is injected into the `Startup.Configure` method to obtain `PositionOptions` values:
-
-```csharp
-public void Configure(IApplicationBuilder app, 
-    IOptionsMonitor<PositionOptions> options)
-```
-
-Access the options in the request processing pipeline of `Startup.Configure`:
-
-```csharp
-var name = options.CurrentValue.Name;
-```
-
-Don't use <xref:Microsoft.Extensions.Options.IOptions`1> or <xref:Microsoft.Extensions.Options.IOptionsMonitor`1> in `Startup.ConfigureServices`. An inconsistent options state may exist due to the ordering of service registrations.
-
-:::moniker-end
 
 ## Related content
 

@@ -9,7 +9,6 @@ ms.date: 05/12/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT) and [Kirk Larkin](https://twitter.com/serpent5)
 
@@ -615,5 +614,3 @@ The preceding code can be tested by deploying the sample to Azure. In the **Cont
 
 * [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/docs/Web/HTTP/CORS)
 * [IIS CORS module Configuration Reference](/iis/extensions/cors-module/cors-module-configuration-reference)
-
-:::moniker-end

@@ -1,12 +1,11 @@
 ---
 title: Dependency injection in requirement handlers in ASP.NET Core
 description: Learn how to inject authorization requirement handlers into an ASP.NET Core app using dependency injection.
-monikerRange: ">= aspnetcore-2.1"
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/21/2026
 ---
 # Dependency injection in requirement handlers in ASP.NET Core
 
-:::moniker range=">= aspnetcore-6.0"
 
 [Authorization handlers must be registered](policies.md#handler-registration) in the service collection during configuration using [dependency injection](../../fundamentals/dependency-injection.md).
 
@@ -44,46 +43,3 @@ An instance of the handler is created when the app starts, and DI injects the re
 
 > [!NOTE]
 > Don't register authorization handlers that use Entity Framework (EF) as singletons.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-[Authorization handlers must be registered](policies.md#handler-registration) in the service collection during configuration using [dependency injection](../../fundamentals/dependency-injection.md).
-
-Suppose you had a repository of rules you wanted to evaluate inside an authorization handler and that repository was registered in the service collection. Authorization resolves and injects that into the constructor.
-
-For example, to use the .NET logging infrastructure, inject <xref:Microsoft.Extensions.Logging.ILoggerFactory> into the handler, as shown in the following example:
-
-```csharp
-public class SampleAuthorizationHandler : AuthorizationHandler<SampleRequirement>
-{
-    private readonly ILogger _logger;
-
-    public SampleAuthorizationHandler(ILoggerFactory loggerFactory)
-        => _logger = loggerFactory.CreateLogger(GetType().FullName);
-
-    protected override Task HandleRequirementAsync(
-        AuthorizationHandlerContext context, SampleRequirement requirement)
-    {
-        _logger.LogInformation("Inside my handler");
-        
-        // ...
-
-        return Task.CompletedTask;
-    }
-}
-```
-
-The preceding handler can be registered with any [service lifetime](/dotnet/core/extensions/dependency-injection/service-lifetimes). The following code uses <xref:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton*> to register the preceding handler:
-
-```csharp
-services.AddSingleton<IAuthorizationHandler, SampleAuthorizationHandler>();
-```
-
-An instance of the handler is created when the app starts, and DI injects the registered `ILoggerFactory` into its constructor.
-
-> [!NOTE]
-> Don't register authorization handlers that use Entity Framework (EF) as singletons.
-
-:::moniker-end

@@ -1,6 +1,7 @@
 ---
 title: Cache Tag Helper in ASP.NET Core MVC
 description: Learn how to use the Cache Tag Helper.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/22/2025
 ---
 # Cache Tag Helper in ASP.NET Core MVC

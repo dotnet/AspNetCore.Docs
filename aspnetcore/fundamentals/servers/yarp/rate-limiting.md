@@ -1,6 +1,7 @@
 ---
 title: YARP Rate Limiting
 description: YARP Rate Limiting
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 2/6/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution

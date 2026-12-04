@@ -2,6 +2,7 @@
 title: Tag Helpers in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn what Tag Helpers are and how to use them in ASP.NET Core.
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-image-nochange
 ms.date: 05/04/2026
 ---

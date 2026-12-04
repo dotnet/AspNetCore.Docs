@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core code generator tool (`aspnet-codegenerator`)
 description: The ASP.NET Core code generator tool scaffolds ASP.NET Core projects.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/09/2024
 ---
 # ASP.NET Core code generator tool (`aspnet-codegenerator`)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 The `dotnet aspnet-codegenerator` command runs the ASP.NET Core scaffolding engine. Running the `dotnet aspnet-codegenerator` command is required to scaffold from the command line or when using Visual Studio Code. The command isn't required to use scaffolding with Visual Studio, which includes the scaffolding engine by default.
 
@@ -56,7 +56,6 @@ The `dotnet aspnet-codegenerator` global command runs the ASP.NET Core code gene
 
 The code generator to run. The available generators are shown in the following table.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Generator         | Operation
 ----------------- | ---
@@ -69,20 +68,7 @@ Generator         | Operation
 `razorpage`       | [Scaffolds Razor Pages](../../tutorials/razor-pages/model.md).
 `view`            | [Scaffolds a view](../../mvc/views/overview.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Generator         | Operation
------------------ | ---
-`area`            | [Scaffolds an area](../../mvc/controllers/areas.md).
-`controller`      | [Scaffolds a controller](../../tutorials/first-mvc-app/adding-model.md).
-`identity`        | [Scaffolds Identity](../../security/authentication/scaffold-identity.md).
-`minimalapi`      | Generates an endpoints file (with CRUD API endpoints) given a model and optional database context.
-`razorpage`       | [Scaffolds Razor Pages](../../tutorials/razor-pages/model.md).
-`view`            | [Scaffolds a view](../../mvc/views/overview.md).
-
-:::moniker-end
 
 ## Options
 
@@ -118,7 +104,6 @@ The target [framework](/dotnet/standard/frameworks) to use.
 
 The following sections detail the options available for the supported generators:
 
-:::moniker range=">= aspnetcore-8.0"
 
 * [Area (`area`)](#area-options)
 * [Controller (`controller`)](#controller-options)
@@ -129,18 +114,7 @@ The following sections detail the options available for the supported generators
 * [Razor page (`razorpage`)](#razor-page-options)
 * [View (`view`)](#view-options)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* [Area (`area`)](#area-options)
-* [Controller (`controller`)](#controller-options)
-* [Identity (`identity`)](#identity-options)
-* [Minimal API (`minimalapi`)](#minimal-api-options)
-* [Razor page (`razorpage`)](#razor-page-options)
-* [View (`view`)](#view-options)
-
-:::moniker-end
 
 ### Area options
 
@@ -163,7 +137,6 @@ Use the `-h|--help` option for help:
 dotnet aspnet-codegenerator area -h
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 ### Blazor options
 
@@ -230,7 +203,6 @@ Use the `-h|--help` option for help:
 dotnet aspnet-codegenerator blazor-identity -h
 ```
 
-:::moniker-end
 
 ### Controller options
 
