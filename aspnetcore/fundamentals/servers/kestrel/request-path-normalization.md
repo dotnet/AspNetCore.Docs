@@ -28,7 +28,7 @@ For other Kestrel security behavior, see [Security considerations for the ASP.NE
 
 ## The raw target and the request path
 
-Every request has two representations of its target:
+Every request has two representations of its target.
 
 | Property | Example | Description |
 |---|---|---|
@@ -56,7 +56,7 @@ Kestrel processes the path the same way for HTTP/1.1, HTTP/2, and HTTP/3:
 
 Kestrel doesn't perform any other normalization. In particular, it doesn't merge repeated slashes, change case, apply Unicode normalization, or give special meaning to `;` or `\`.
 
-The following table shows the resulting `Request.Path.Value` for several request targets:
+The following table shows the resulting `Request.Path.Value` for several origin-form request targets.
 
 | Request target | `Request.Path.Value` | Notes |
 |---|---|---|
@@ -76,9 +76,15 @@ The following table shows the resulting `Request.Path.Value` for several request
 
 ### Absolute-form request targets
 
-HTTP/1.1 clients can send the full URL as the request target, for example `GET http://contoso.com/a/b HTTP/1.1`. Clients normally send this form only to proxies, but servers must accept it. Kestrel extracts the path from the URL and then applies the same decoding and dot-segment removal.
+HTTP/1.1 clients can send the full URL as the request target, for example `GET http://contoso.com/a/b HTTP/1.1`. Clients normally send this form only to proxies, but servers must accept it.
 
-In .NET 12 or later, Kestrel rejects absolute-form targets that contain `\` in the path. In earlier versions, `\` is treated as a separator in absolute-form targets only, so `GET http://contoso.com/a\..\b HTTP/1.1` produces a `Request.Path` of `/b`, while the origin-form `GET /a\..\b HTTP/1.1` produces `/a\..\b`.
+Kestrel parses absolute-form targets with <xref:System.Uri?displayProperty=fullName> before it computes `Request.Path`, so the guarantees for origin-form targets don't necessarily apply. Depending on the version, `Request.Path` for an absolute-form target can differ from the equivalent origin-form target. For example:
+
+* `%2F` can be decoded to `/`.
+* `\` can be treated as a path separator, so `GET http://contoso.com/a\..\b HTTP/1.1` can produce `/b`, while `GET /a\..\b HTTP/1.1` produces `/a\..\b`.
+
+Don't rely on absolute-form targets being normalized in the same way as origin-form targets. Apps that aren't proxies can reject or validate them. The middleware in [Reject ambiguous request paths](#reject-ambiguous-request-paths) validates both forms.
+
 ## Behaviors to be aware of
 
 ### Encoded slashes stay encoded
@@ -108,7 +114,7 @@ Kestrel doesn't merge `//` into `/`. An empty segment counts as a segment when d
 * `/a/%252e%252e/b` arrives as `/a/%2e%2e/b`. Decoding again produces `/a/../b`, which a file system or a downstream server resolves to `/b`.
 * `/a%252Fb` arrives as `/a%2Fb`. Decoding again produces `/a/b`.
 
-Don't decode `Request.Path` or route values again. APIs such as <xref:Microsoft.AspNetCore.Http.PathString.FromUriComponent%2A?displayProperty=nameWithType>, <xref:System.Uri.UnescapeDataString%2A?displayProperty=nameWithType>, and <xref:System.Net.WebUtility.UrlDecode%2A?displayProperty=nameWithType> all decode their input. Be careful with any code or configuration that reads the path, changes it, and assigns it back, such as URL rewrite rules or custom middleware. Each step that converts between the escaped and unescaped forms of the path can decode it again.
+Don't decode `Request.Path` or route values again. APIs such as <xref:Microsoft.AspNetCore.Http.PathString.FromUriComponent*?displayProperty=nameWithType>, <xref:System.Uri.UnescapeDataString*?displayProperty=nameWithType>, and <xref:System.Net.WebUtility.UrlDecode*?displayProperty=nameWithType> all decode their input. Be careful with any code or configuration that reads the path, changes it, and assigns it back, such as URL rewrite rules or custom middleware. Each step that converts between the escaped and unescaped forms of the path can decode it again.
 
 Use `Request.Path.Value` for comparisons and decisions. `Request.Path.ToString()` returns an escaped form that's intended for building URLs.
 
@@ -118,7 +124,7 @@ HTTP/1.1 requests can contain raw control characters such as `0x1B` (ESC) in the
 
 ### Case sensitivity
 
-Kestrel doesn't change the case of the path. Routing and <xref:Microsoft.AspNetCore.Http.PathString.StartsWithSegments%2A?displayProperty=nameWithType> compare paths case-insensitively by default, but <xref:System.String.StartsWith%2A?displayProperty=nameWithType> and `==` compare case-sensitively. A check such as `path.StartsWith("/admin")` doesn't match `/Admin`, but routing still sends `/Admin` to the `/admin` endpoint.
+Kestrel doesn't change the case of the path. Routing and <xref:Microsoft.AspNetCore.Http.PathString.StartsWithSegments*?displayProperty=nameWithType> compare paths case-insensitively by default, but <xref:System.String.StartsWith*?displayProperty=nameWithType> and `==` compare case-sensitively. A check such as `path.StartsWith("/admin")` doesn't match `/Admin`, but routing still sends `/Admin` to the `/admin` endpoint.
 
 ## Other ASP.NET Core servers
 
@@ -199,8 +205,8 @@ How strict an app needs to be depends on what it does with the path.
 
 When the path only selects an endpoint, normalization differences can't change which file is read. They can still change which endpoint runs, or whether a path-based check applies.
 
-* Apply authorization to endpoints with [ASP.NET Core authorization](../../../security/authorization/introduction.md), such as `[Authorize]` or <xref:Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization%2A>. Endpoint authorization runs after routing, so it applies to the endpoint that actually runs, whatever the request target looked like.
-* Avoid middleware that allows or denies requests by comparing `Request.Path` to a string. If you need a path check, use <xref:Microsoft.AspNetCore.Http.PathString.StartsWithSegments%2A?displayProperty=nameWithType>, which compares whole segments and ignores case by default.
+* Apply authorization to endpoints with [ASP.NET Core authorization](../../../security/authorization/introduction.md), such as `[Authorize]` or <xref:Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization*>. Endpoint authorization runs after routing, so it applies to the endpoint that actually runs, whatever the request target looked like.
+* Avoid middleware that allows or denies requests by comparing `Request.Path` to a string. If you need a path check, use <xref:Microsoft.AspNetCore.Http.PathString.StartsWithSegments*?displayProperty=nameWithType>, which compares whole segments and ignores case by default.
 * Don't decode route values again. If a route value must contain `/`, either use a catch-all parameter (`{**path}`) or explicitly decode `%2F` in that one value.
 * Consider rejecting dot segments, empty segments, encoded backslashes, and double encoding. Legitimate clients rarely send them: browsers and <xref:System.Net.Http.HttpClient> resolve dot segments before they send a request.
 
@@ -210,8 +216,8 @@ Apps that serve files or build file system paths from the request need the stric
 
 * Serve files through <xref:Microsoft.Extensions.FileProviders.PhysicalFileProvider> or [static file middleware](../../static-files.md), not by passing the path to `File` APIs directly. `PhysicalFileProvider` rejects absolute paths and paths that leave the root directory, and by default it excludes hidden, system, and dot-prefixed files.
 * If you must build a file system path yourself:
-  * Use <xref:System.IO.Path.Join%2A?displayProperty=nameWithType>, not <xref:System.IO.Path.Combine%2A?displayProperty=nameWithType>. `Path.Combine` discards the root directory when the second argument is rooted, for example `/etc/passwd` or `C:\Windows`.
-  * Canonicalize the result with <xref:System.IO.Path.GetFullPath%2A?displayProperty=nameWithType>, then confirm that it's under the root directory. For an example, see [Resolve file system paths safely](#resolve-file-system-paths-safely).
+  * Use <xref:System.IO.Path.Join*?displayProperty=nameWithType>, not <xref:System.IO.Path.Combine*?displayProperty=nameWithType>. `Path.Combine` discards the root directory when the second argument is rooted, for example `/etc/passwd` or `C:\Windows`.
+  * Canonicalize the result with <xref:System.IO.Path.GetFullPath*?displayProperty=nameWithType>, then confirm that it's under the root directory. For an example, see [Resolve file system paths safely](#resolve-file-system-paths-safely).
   * `GetFullPath` doesn't resolve symbolic links. Don't allow untrusted content to create links under the root directory.
 * Reject `\` and `%5C`, because Windows treats `\` as a separator.
 * On Windows, reject `:`. It selects a drive or an NTFS alternate data stream, for example `file.txt::$DATA`.
@@ -242,7 +248,7 @@ The following middleware inspects the raw request target and rejects requests wh
 * `%25` (double encoding).
 * Dot segments, such as `.`, `..`, `%2e`, or `.%2E`.
 * Empty segments, such as `//`. A single trailing `/` is allowed.
-* Control characters, either raw or percent-encoded.
+* Control characters, either raw or percent-encoded, including Unicode control characters such as U+0085.
 
 Each check can be turned off by using options.
 
@@ -275,7 +281,7 @@ public sealed class RequestPathValidationMiddleware
     {
         var rawTarget = context.Features.Get<IHttpRequestFeature>()?.RawTarget;
 
-        if (!string.IsNullOrEmpty(rawTarget) && !IsValid(GetRawPath(rawTarget), context.Request.Path.Value))
+        if (!string.IsNullOrEmpty(rawTarget) && !IsValid(GetRawPath(rawTarget)))
         {
             context.Response.StatusCode = StatusCodes.Status400BadRequest;
             return Task.CompletedTask;
@@ -285,26 +291,34 @@ public sealed class RequestPathValidationMiddleware
     }
 
     // Returns the path of an origin-form ("/a/b?q") or absolute-form ("http://host/a/b?q") request target.
+    // Returns an empty span for asterisk-form (OPTIONS *) and authority-form (CONNECT) targets, which don't have a path.
     private static ReadOnlySpan<char> GetRawPath(string rawTarget)
     {
         var target = rawTarget.AsSpan();
-        var schemeEnd = target.IndexOf("://".AsSpan(), StringComparison.Ordinal);
 
-        if (target[0] != '/' && schemeEnd > 0)
+        if (target[0] != '/')
         {
+            var schemeEnd = target.IndexOf("://".AsSpan(), StringComparison.Ordinal);
+
+            if (schemeEnd < 0)
+            {
+                return ReadOnlySpan<char>.Empty;
+            }
+
+            // '\' also ends the authority, so "http://host\a\..\b" is validated as "\a\..\b".
             target = target[(schemeEnd + 3)..];
-            var authorityEnd = target.IndexOfAny('/', '?', '#');
-            target = authorityEnd >= 0 && target[authorityEnd] == '/' ? target[authorityEnd..] : "/".AsSpan();
+            var authorityEnd = target.IndexOfAny("/\\?#".AsSpan());
+            target = authorityEnd >= 0 && target[authorityEnd] is '/' or '\\' ? target[authorityEnd..] : "/".AsSpan();
         }
 
-        var pathEnd = target.IndexOfAny('?', '#');
-        return pathEnd >= 0 ? target[..pathEnd] : target;
+        // Split only at '?'. A server can treat '#' as part of the path, so the text after it must be validated too.
+        var queryStart = target.IndexOf('?');
+        return queryStart >= 0 ? target[..queryStart] : target;
     }
 
-    private bool IsValid(ReadOnlySpan<char> rawPath, ReadOnlySpan<char> path)
+    private bool IsValid(ReadOnlySpan<char> rawPath)
     {
-        // Asterisk-form (OPTIONS *) and authority-form (CONNECT) targets don't have a path.
-        if (rawPath.IsEmpty || rawPath[0] != '/')
+        if (rawPath.IsEmpty)
         {
             return true;
         }
@@ -325,7 +339,9 @@ public sealed class RequestPathValidationMiddleware
             return false;
         }
 
-        if (_options.RejectControlCharacters && (ContainsControlCharacter(rawPath) || ContainsControlCharacter(path)))
+        // Decode a copy only to inspect it, so encoded control characters such as %0A and %C2%85 are found
+        // even if a later step, such as dot-segment removal, would remove them. Don't use the decoded copy elsewhere.
+        if (_options.RejectControlCharacters && ContainsControlCharacter(Uri.UnescapeDataString(rawPath.ToString())))
         {
             return false;
         }
@@ -391,11 +407,12 @@ public sealed class RequestPathValidationMiddleware
         return dots > 0;
     }
 
-    private static bool ContainsControlCharacter(ReadOnlySpan<char> value)
+    // Matches C0 controls, DEL, and C1 controls such as U+0085 (NEXT LINE).
+    private static bool ContainsControlCharacter(string value)
     {
         foreach (var c in value)
         {
-            if (c < 0x20 || c == 0x7F)
+            if (char.IsControl(c))
             {
                 return true;
             }
@@ -420,7 +437,7 @@ var app = builder.Build();
 app.UseMiddleware<RequestPathValidationMiddleware>();
 ```
 
-The middleware works with Kestrel, HTTP.sys, and IIS, because each server sets <xref:Microsoft.AspNetCore.Http.Features.IHttpRequestFeature.RawTarget?displayProperty=nameWithType>. The following table shows the result for some request targets with the default options:
+The middleware works with Kestrel, HTTP.sys, and IIS, because each server sets <xref:Microsoft.AspNetCore.Http.Features.IHttpRequestFeature.RawTarget?displayProperty=nameWithType>. The following table shows the result for some request targets with the default options.
 
 | Request target | Result |
 |---|---|
@@ -434,8 +451,11 @@ The middleware works with Kestrel, HTTP.sys, and IIS, because each server sets <
 | `/api/a%252Fb` | Rejected (double encoding) |
 | `/api/a%5Cb` | Rejected (backslash) |
 | `/api/a%0Ab` | Rejected (control character) |
+| `/api/a%C2%85b` | Rejected (control character) |
+| `/public#/../admin` | Rejected (dot segment) |
+| `http://contoso.com\a\..\admin` | Rejected (backslash) |
 
-Choose options based on the app type:
+Choose options based on the app type.
 
 | Option | API | App that maps the path to files |
 |---|---|---|
@@ -466,14 +486,17 @@ public static class SafeFilePath
             return false;
         }
 
-        var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(rootDirectory)) + Path.DirectorySeparatorChar;
+        var fullRoot = Path.GetFullPath(rootDirectory);
+
+        // A file system root such as "/" or "C:\" already ends with a separator.
+        var root = Path.EndsInDirectorySeparator(fullRoot) ? fullRoot : fullRoot + Path.DirectorySeparatorChar;
 
         // Path.Join always keeps root. Path.Combine discards root when relativePath is rooted.
         var candidate = Path.GetFullPath(Path.Join(root, relativePath));
 
-        var comparison = OperatingSystem.IsLinux() ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
-
-        if (!candidate.StartsWith(root, comparison))
+        // Ordinal comparison is correct for case-sensitive file systems, and on case-insensitive file systems
+        // it can only reject a path whose case differs from the root, never accept one outside the root.
+        if (!candidate.StartsWith(root, StringComparison.Ordinal))
         {
             return false;
         }
@@ -484,7 +507,7 @@ public static class SafeFilePath
 }
 ```
 
-With a root directory of `C:\app\files` on Windows:
+The following table shows the result with a root directory of `C:\app\files` on Windows.
 
 | `relativePath` | Result |
 |---|---|
