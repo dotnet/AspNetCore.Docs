@@ -12,6 +12,7 @@ var factory = app.Services.GetRequiredService<IServiceDiscoveryHttpMessageHandle
 using var httpClient = new HttpMessageInvoker(factory.CreateHandler(new SocketsHttpHandler
 {
     UseProxy = false,
+    UseCookies = false,
     AllowAutoRedirect = false,
     ConnectTimeout = TimeSpan.FromSeconds(15),
 }));
