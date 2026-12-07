@@ -14,6 +14,7 @@ using var httpClient = new HttpMessageInvoker(factory.CreateHandler(new SocketsH
     UseProxy = false,
     UseCookies = false,
     AllowAutoRedirect = false,
+    ActivityHeadersPropagator = new ReverseProxyPropagator(System.Diagnostics.DistributedContextPropagator.Current),
     ConnectTimeout = TimeSpan.FromSeconds(15),
 }));
 
