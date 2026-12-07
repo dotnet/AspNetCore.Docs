@@ -4,7 +4,7 @@ ai-usage: ai-assisted
 content_well_notification: AI-contribution
 description: Learn how to use YARP Direct Forwarding to take a specific request and forward it to a specific destination.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/07/2026
+ms.date: 12/07/2026
 ms.topic: concept-article
 ---
 # YARP Direct Forwarding
@@ -146,6 +146,14 @@ The http client may be customized, but the above example is recommended for comm
 Always use HttpMessageInvoker rather than HttpClient, HttpClient buffers responses by default. Buffering breaks streaming scenarios and increases memory usage and latency.
 
 Re-using a client for requests to the same destination is recommended for performance reasons as it allows you to re-use pooled connections. A client may also be re-used for requests to different destinations if the configuration is the same.
+
+#### Service discovery and a custom HTTP client
+
+When an app uses [.NET service discovery](/dotnet/core/extensions/service-discovery) (for example, in an Aspire app), call <xref:Microsoft.Extensions.DependencyInjection.ServiceDiscoveryReverseProxyServiceCollectionExtensions.AddHttpForwarderWithServiceDiscovery*> instead of <xref:Microsoft.Extensions.DependencyInjection.ReverseProxyServiceCollectionExtensions.AddHttpForwarder*>. This extension method requires the [`Microsoft.Extensions.ServiceDiscovery.Yarp` NuGet package](https://www.nuget.org/packages/Microsoft.Extensions.ServiceDiscovery.Yarp). The default <xref:Microsoft.AspNetCore.Builder.DirectForwardingIEndpointRouteBuilderExtensions.MapForwarder*> overloads then resolve service names, such as `https://api`, through the service discovery HTTP client factory.
+
+A custom <xref:System.Net.Http.HttpMessageInvoker> passed to `MapForwarder` or to <xref:Yarp.ReverseProxy.Forwarder.IHttpForwarderExtensions.SendAsync*> bypasses the HTTP client factory, so service names aren't resolved and requests fail with a "No such host" error. For correct service discovery, wrap the inner handler with the `IServiceDiscoveryHttpMessageHandlerFactory` registered by <xref:Microsoft.Extensions.DependencyInjection.ServiceDiscoveryServiceCollectionExtensions.AddServiceDiscovery*>:
+
+:::code language="csharp" source="direct-forwarding/snippets/11.0/Program.cs":::
 
 ### Transforms
 
