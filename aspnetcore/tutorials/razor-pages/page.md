@@ -24,7 +24,7 @@ The constructor uses [dependency injection](../../fundamentals/dependency-inject
 
 [!code-csharp[](~/tutorials/razor-pages/razor-pages-start/samples/snapshot-10/Pages/MoviePages/Index.cshtml.cs?name=snippet2FirstGenerated)]
 
-For more information on asynchronous programming with Entity Framework, see [Asynchronous code](../../data/ef-rp/intro.md#asynchronous-code).
+For more information on asynchronous programming with Entity Framework, see [Asynchronous code](../../data/ef-rp/intro.md#asynchronous-ef-methods-in-aspnet-core-web-apps).
 
 When a `GET` request is made for the page, the `OnGetAsync` method returns a list of movies to the Razor Page. On a Razor Page, `OnGetAsync` or `OnGet` is called to initialize the state of the page. In this case, `OnGetAsync` gets a list of movies and displays them.
 

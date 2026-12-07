@@ -1,13 +1,13 @@
 ---
 title: Data Protection key management and lifetime in ASP.NET Core
 description: Learn about Data Protection key management and lifetime in ASP.NET Core.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 # Data Protection key management and lifetime in ASP.NET Core
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT)
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Key management
 
@@ -61,7 +61,3 @@ We recommend not deleting data protection keys.
 
 * [Key management extensibility in ASP.NET Core](../extensibility/key-management.md)
 * [Host ASP.NET Core in a web farm](../../../host-and-deploy/web-farm.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/security/data-protection/configuration/default-settings/includes/default-settings8.md)]

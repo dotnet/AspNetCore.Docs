@@ -11,7 +11,6 @@ By [Glenn Condron](https://github.com/glennc) and [Juergen Gutsch](https://twitt
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 ASP.NET Core offers health checks middleware and libraries for reporting the health of app infrastructure components.
 
@@ -389,5 +388,3 @@ Because short-circuiting only bypasses middleware positioned after routing in th
 
 > [!NOTE]
 > This article was partially created with the help of artificial intelligence. Before publishing, an author reviewed and revised the content as needed. See [Our principles for using AI-generated content in Microsoft Learn](https://aka.ms/ai-content-principles).
-
-:::moniker-end

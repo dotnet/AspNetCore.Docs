@@ -2,6 +2,7 @@
 title: ASP.NET Core support for Native AOT
 description: Review ASP.NET Core support for Native ahead-of-time (AOT) applications, including publishing and deployment.
 content_well_notification: AI-contribution
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 06/02/2026
 ai-usage: ai-assisted
 ---
@@ -11,10 +12,9 @@ By [Mitch Denny](https://github.com/mitchdenny)
 
 <!-- UPDATE 9.0 Activate after release and INCLUDE is updated
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 -->
-:::moniker range=">= aspnetcore-9.0"
 
 Publishing and deploying Native ahead-of-time (AOT) applications in ASP.NET Core offers several benefits:
 
@@ -300,7 +300,3 @@ To report or review issues with Native AOT support in ASP.NET Core, see [GitHub 
 * [Publish an ASP.NET Core app with Native AOT](aot/native-aot-tutorial.md)
 * [Native AOT deployment](/dotnet/core/deploying/native-aot/)
 * [Optimize AOT deployments](/dotnet/core/deploying/native-aot/optimizing)
-
-:::moniker-end
-
-[!INCLUDE[](~/fundamentals/native-aot/includes/native-aot8.md)]

@@ -8,7 +8,6 @@ ms.date: 10/27/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 By [Kirk Larkin](https://github.com/serpent5), [Rick Anderson](https://twitter.com/RickAndMSFT), [Tom Dykstra](https://github.com/tdykstra/), and [Steve Smith](https://ardalis.com/)
 
@@ -28,7 +27,7 @@ This document applies to Razor Pages, API controllers, and controllers with view
 
 ## How filters work
 
-Filters run within the *ASP.NET Core action invocation pipeline*, sometimes referred to as the *filter pipeline*. The filter pipeline runs after ASP.NET Core selects the action to execute:
+With endpoint routing, the endpoint middleware executes the MVC or Razor Pages endpoint selected by routing. The *filter pipeline* wraps controller action or Razor Page handler and result execution:
 
 :::image source="~/mvc/controllers/filters/_static/filter-pipeline-1.png" alt-text="The request is processed through other middleware, routing middleware, Action Selection, and the Action Invocation Pipeline. The request processing continues back through Action Selection, routing middleware, and various other middleware before becoming a response sent to the client.":::
 
@@ -584,5 +583,3 @@ When passing an *instance* of a filter into `Add`, instead of its `Type`, the fi
 
 * [View or download sample](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/controllers/filters/samples) ([how to download](../../fundamentals/index.md#how-to-download-a-sample)).
 * [Filter methods for Razor Pages in ASP.NET Core](../../razor-pages/filter.md)
-
-:::moniker-end

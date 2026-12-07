@@ -3,7 +3,7 @@ title: YARP Direct Forwarding
 ai-usage: ai-assisted
 content_well_notification: AI-contribution
 description: Learn how to use YARP Direct Forwarding to take a specific request and forward it to a specific destination.
-ms.date: 12/01/2026
+ms.date: 12/07/2026
 ms.topic: concept-article
 ---
 # YARP Direct Forwarding

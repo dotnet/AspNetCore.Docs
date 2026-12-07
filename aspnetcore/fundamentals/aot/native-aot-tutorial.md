@@ -1,7 +1,7 @@
 ---
 title: "Tutorial: Publish an ASP.NET Core app using Native AOT"
 description: Learn about how to publish an ASP.NET Core app using Native AOT.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.reviewer: midenn
 ms.topic: tutorial
 content_well_notification: AI-contribution
@@ -168,4 +168,3 @@ info: Microsoft.Hosting.Lifetime[0]
 * [Exploring the new Minimal API source generator](https://andrewlock.net/exploring-the-dotnet-8-preview-exploring-the-new-minimal-api-source-generator/)
 * [Replacing method calls with Interceptors](https://andrewlock.net/exploring-the-dotnet-8-preview-changing-method-calls-with-interceptors/)
 * [Configuration-binding source generator](/dotnet/core/whats-new/dotnet-8#configuration-binding-source-generator)
-

@@ -1,7 +1,7 @@
 ---
 title: Prevent Cross-Site Scripting (XSS) in ASP.NET Core
 description: Learn about Cross-Site Scripting (XSS) and techniques for addressing this vulnerability in an ASP.NET Core app.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/13/2026
 ai-usage: ai-assisted
 
@@ -217,7 +217,6 @@ By default, encoders use a safe list limited to the Basic Latin Unicode range. A
 
 The purpose for this behavior is to protect against unknown or future browser bugs. Previous browser bugs tripped up parsing based on the processing of non-English characters. If your web site makes heavy use of non-Latin characters, such as Chinese, Cyrillic, or others, this behavior is probably not suited for your configuration.
 
-:::moniker range=">= aspnetcore-6.0"
 
 You can customize the encoder safe lists to include Unicode ranges appropriate to the app during startup. Make the customizations in the _Program.cs_ file.
 
@@ -241,33 +240,7 @@ builder.Services.AddSingleton<HtmlEncoder>(
                                                UnicodeRanges.CjkUnifiedIdeographs }));
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-You can customize the encoder safe lists to include Unicode ranges appropriate to your application during startup, in `ConfigureServices()`.
-
-For example, using the default configuration you might use a Razor HtmlHelper like so;
-
-```html
-<p>This link text is in Chinese: @Html.ActionLink("汉语/漢語", "Index")</p>
-```
-
-When you view the source of the web page you'll see it has been rendered as follows, with the Chinese text encoded;
-
-```html
-<p>This link text is in Chinese: <a href="/">&#x6C49;&#x8BED;/&#x6F22;&#x8A9E;</a></p>
-```
-
-To widen the characters treated as safe by the encoder you would insert the following line into the `ConfigureServices()` method in `startup.cs`;
-
-```csharp
-services.AddSingleton<HtmlEncoder>(
-     HtmlEncoder.Create(allowedRanges: new[] { UnicodeRanges.BasicLatin,
-                                               UnicodeRanges.CjkUnifiedIdeographs }));
-```
-
-:::moniker-end
 
 This example widens the safe list to include the Unicode Range [CJK Unified Ideographs](https://wikipedia.org/wiki/CJK_Unified_Ideographs). The following output shows the rendered view for the wider range of safe characters:
 

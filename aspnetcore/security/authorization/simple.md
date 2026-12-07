@@ -2,7 +2,7 @@
 title: Simple authorization in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to use the [Authorize] attribute to restrict access in ASP.NET Core apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/18/2026
 ---
 # Simple authorization in ASP.NET Core

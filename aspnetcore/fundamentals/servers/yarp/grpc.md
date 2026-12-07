@@ -1,6 +1,7 @@
 ---
 title: YARP Proxying gRPC
 description: YARP Proxying gRPC
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/12/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution

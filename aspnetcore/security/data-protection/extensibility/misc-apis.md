@@ -1,6 +1,7 @@
 ---
 title: Miscellaneous ASP.NET Core Data Protection APIs
 description: Learn about the ASP.NET Core Data Protection ISecret interface.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 # Miscellaneous ASP.NET Core Data Protection APIs

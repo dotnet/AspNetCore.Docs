@@ -1,6 +1,7 @@
 ---
 title: Policy schemes in ASP.NET Core
 description: Authentication policy schemes make it easier to have a single logical authentication scheme
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/07/2026
 ---
 # Policy schemes in ASP.NET Core

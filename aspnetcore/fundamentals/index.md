@@ -2,18 +2,17 @@
 title: ASP.NET Core fundamentals overview
 ai-usage: ai-assisted
 description: Learn the fundamental concepts for building ASP.NET Core apps, including dependency injection (DI), configuration, middleware, and more.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/04/2026
 ---
 # ASP.NET Core fundamentals overview
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article provides an overview of the fundamentals for building ASP.NET Core apps, including dependency injection (DI), configuration, and middleware.
 
 For Blazor fundamentals guidance, which adds to or supersedes the guidance in this article, see [ASP.NET Core Blazor fundamentals](../blazor/fundamentals/index.md).
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## The `Program` file
 
@@ -22,7 +21,6 @@ ASP.NET Core apps created from the framework's project templates contain startup
 * Services required by the app are configured.
 * The app's request handling pipeline is defined as a series of [middleware components](middleware/index.md).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -52,51 +50,8 @@ The following app startup code supports two app types:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
 
-The following app startup code supports several app types:
 
-* [Blazor Web Apps](../blazor/index.md)
-* [Razor Pages](../tutorials/razor-pages/index.md)
-* [MVC controllers with views](../tutorials/first-mvc-app/start-mvc.md)
-* [Minimal APIs](../tutorials/min-web-api.md)
-* [Web API with controllers](../tutorials/first-web-api.md)
-
-[!code-csharp[](~/fundamentals/index/snapshot/Program8.cs)]
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-The following app startup code supports:
-
-* [Razor Pages](../tutorials/razor-pages/index.md)
-* [MVC controllers with views](../tutorials/first-mvc-app/start-mvc.md)
-* [Minimal APIs](../tutorials/min-web-api.md)
-* [Web API with controllers](../tutorials/first-web-api.md)
-
-[!code-csharp[](~/fundamentals/index/snapshot/Program6.cs)]
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-## The `Startup` class
-
-The `Startup` class (`Startup.cs`) is where:
-
-* Services required by the app are configured in the `ConfigureServices` method.
-* The app's request handling pipeline is defined in the `Configure` method as a series of [middleware components](middleware/index.md).
-
-The following app startup code supports:
-
-* [Razor Pages](../tutorials/razor-pages/index.md)
-* [MVC controllers with views](../tutorials/first-mvc-app/start-mvc.md)
-* [Web API with controllers](../tutorials/first-web-api.md)
-
-[!code-csharp[](~/fundamentals/index/snapshot/Startup3.cs?highlight=3,12)]
-
-:::moniker-end
 
 For more information, see [App startup in ASP.NET Core](startup.md) and [ASP.NET Core Blazor startup](../blazor/fundamentals/startup.md).
 
@@ -104,7 +59,6 @@ For more information, see [App startup in ASP.NET Core](startup.md) and [ASP.NET
 
 ASP.NET Core features built-in [dependency injection (DI)](dependency-injection.md) that makes configured services available throughout an app for [Inversion of Control (IoC)](/dotnet/standard/modern-web-apps-azure-architecture/architectural-principles#dependency-inversion). 
 
-:::moniker range=">= aspnetcore-6.0"
 
 When the <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder> is instantiated by calling <xref:Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder*?displayProperty=nameWithType>, [framework-provided services](dependency-injection.md#framework-provided-services) are automatically added, such as services for configuration and logging:
 
@@ -114,26 +68,15 @@ var builder = WebApplication.CreateBuilder(args);
 
 Additional services are added to the DI container with <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder.Services?displayProperty=nameWithType>. The following example registers [Blazor](../blazor/index.md) services:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-```csharp
-builder.Services.AddServerSideBlazor();
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 The DI framework provides instances of requested services at run time. In Blazor apps, services are often resolved from DI at run time using the [`@inject`](../mvc/views/razor.md#inject) directive in a [Razor component](../blazor/components/index.md) file (`.razor`). In the following example, the component uses the <xref:Microsoft.AspNetCore.Components.NavigationManager> abstraction to get an instance of the navigation manager, which is used for querying and managing URI navigation, to navigate the user to a page of products at `/products` when the button is selected:
 
@@ -152,7 +95,16 @@ The DI framework provides instances of requested services at run time. In Blazor
 }
 ```
 
-Another way to resolve a service from DI is using constructor injection. In the following example, the [primary constructor (C# 12 or later)](/dotnet/csharp/whats-new/tutorials/primary-constructors) takes parameters of the types `AppDbContext` and `ILogger<OrderProcessor>` and resolves them at run time into the `context` and `logger` variables (the instances of the database and logging abstractions). The database context instance is used to process all of the orders where the `IsProcessed` field is `false` in the database, and each processed order is logged as information with its order ID (`OrderId`) using the logger instance:
+### Primary constructors
+
+In C# 12 (.NET 8) or later, constructor injection can be implemented using *primary constructors*. Primary constructor parameters are in scope throughout the declaring class or struct and can be directly used in members without boilerplate private fields.
+
+For more information on primary constructors, see:
+
+* [Declare primary constructors for classes and structs (C# documentation tutorial)](/dotnet/csharp/whats-new/tutorials/primary-constructors)
+* [Primary constructors (C# Guide)](/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors)
+
+In the following example, the primary constructor takes parameters of the types `AppDbContext` and `ILogger<OrderProcessor>` and resolves them at run time into the `context` and `logger` variables (the instances of the database and logging abstractions). The database context instance is used to process all of the orders where the `IsProcessed` field is `false` in the database, and each processed order is logged as information with its order ID (`OrderId`) using the logger instance:
 
 ```csharp
 public class OrderProcessor(AppDbContext context, ILogger<OrderProcessor> logger)
@@ -186,34 +138,7 @@ app.MapGet("/todos", async (AppDbContext context, ILogger<Program> logger) =>
 });
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-When the <xref:Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder*?displayProperty=nameWithType> is called in the `Program` file, a new instance of the <xref:Microsoft.Extensions.Hosting.HostBuilder> class is automatically initialized with [framework-provided services](dependency-injection.md#framework-provided-services), such as services for configuration and logging:
-
-```csharp
-public static IHostBuilder CreateHostBuilder(string[] args) =>
-    Host.CreateDefaultBuilder(args)
-        .ConfigureWebHostDefaults(webBuilder =>
-        {
-            webBuilder.UseStartup<Startup>();
-        });
-```
-
-Additional services are added to the DI container's service collection (<xref:Microsoft.Extensions.DependencyInjection.IServiceCollection>) in the `Startup.ConfigureServices` method (`Startup.cs`). The following example registers MVC and Razor Pages services:
-
-```csharp
-public void ConfigureServices(IServiceCollection services)
-{
-    services.AddControllersWithViews();
-    services.AddRazorPages();
-}
-```
-
-Services are typically resolved from DI using constructor injection. With constructor injection, a class declares a constructor parameter of either the required type or an interface. The DI framework provides an instance of the service at runtime.
-
-:::moniker-end
 
 If the built-in DI container doesn't meet your needs, a third-party IoC container can be used instead.
 
@@ -229,7 +154,6 @@ Execution environments are available in ASP.NET Core, such as:
 
 Specify the environment an app is running in by setting the `ASPNETCORE_ENVIRONMENT` environment variable on the host where the app is running. ASP.NET Core reads the environment variable at app startup and stores the value to control code execution around the app.
 
-:::moniker range=">= aspnetcore-6.0"
 
 Developer code can check for a given environment. In the following `Program` file example, the code in the execution block only runs when the app isn't running in the `Development` environment:
 
@@ -240,23 +164,7 @@ if (!app.Environment.IsDevelopment())
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-{
-    if (!env.IsDevelopment())
-    {
-        ...
-    }
-
-    ...
-}
-```
-
-:::moniker-end
 
 For more information, see [ASP.NET Core runtime environments](environments.md) and [ASP.NET Core Blazor environments](../blazor/fundamentals/environments.md).
 
@@ -266,7 +174,6 @@ The request handling pipeline is composed as a series of middleware components. 
 
 By convention, middleware components are added to the pipeline by invoking an extension method that starts with "`Use`." In the following example representing part of a request processing pipeline, middleware for exception handling (<xref:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler*>), [HTTP Strict Transport Security (HSTS) protocol](../security/enforcing-ssl.md#http-strict-transport-security-hsts-protocol) (<xref:Microsoft.AspNetCore.Builder.HstsBuilderExtensions.UseHsts*>), and HTTPS redirection (<xref:Microsoft.AspNetCore.Builder.HttpsPolicyBuilderExtensions.UseHttpsRedirection*>) are called. Two of the middlewares are only triggered when the app isn't under local development in the `Development` environment, such as when the app is staged for deployment (the `Staging` environment) or in production (the `Production` environment):
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 if (!app.Environment.IsDevelopment())
@@ -278,25 +185,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-if (env.IsDevelopment())
-{
-    ...
-}
-else
-{
-    app.UseExceptionHandler("/Error");
-    app.UseHsts();
-}
-
-app.UseHttpsRedirection();
-```
-
-:::moniker-end
 
 ASP.NET Core includes a rich set of built-in middleware. You can also create custom middleware components to meet an app's special request processing specifications. For more information, see [ASP.NET Core middleware](middleware/index.md).
 
@@ -310,11 +199,10 @@ On startup, an ASP.NET Core app builds a *host*. The host encapsulates all of th
 * Dependency injection (DI) services
 * Configuration
 
-:::moniker range=">= aspnetcore-6.0"
 
 There are three different hosts capable of running an ASP.NET Core app:
 
-* [ASP.NET Core WebApplication](minimal-apis/webapplication.md) (also known as the [Minimal Host](../migration/50-to-60.md#new-hosting-model))
+* [ASP.NET Core WebApplication](minimal-apis/webapplication.md) (also known as the [Minimal Host](minimal-apis/webapplication.md))
 * [.NET Generic Host](host/generic-host.md)
 * [ASP.NET Core WebHost](host/web-host.md)
 
@@ -336,41 +224,7 @@ The <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build*?displayPrope
 * Loading [configuration](configuration/index.md) from app settings files (for example, `appsettings.json`), environment variables, command line arguments, and other configuration sources.
 * Setting up logging and directing logging output to the console and debug logging providers.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-There are two hosts: 
-
-* [.NET Generic Host](host/generic-host.md)
-* [ASP.NET Core WebHost](host/web-host.md)
-
-The .NET Generic Host is recommended. The ASP.NET Core Web Host is only available for backwards compatibility.
-
-The <xref:Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder*> and <xref:Microsoft.Extensions.Hosting.GenericHostBuilderExtensions.ConfigureWebHostDefaults*> methods in the following example configure a host with a set of default options, such as:
-
-* Using [Kestrel](#servers) as the web server and enabling IIS integration.
-* Loading [configuration](configuration/index.md) from app settings files (for example, `appsettings.json`), environment variables, command line arguments, and other configuration sources.
-* Setting up logging and directing logging output to the console and debug logging providers.
-
-```csharp
-public class Program
-{
-    public static void Main(string[] args)
-    {
-        CreateHostBuilder(args).Build().Run();
-    }
-
-    public static IHostBuilder CreateHostBuilder(string[] args) =>
-        Host.CreateDefaultBuilder(args)
-            .ConfigureWebHostDefaults(webBuilder =>
-            {
-                webBuilder.UseStartup<Startup>();
-            });
-}
-```
-
-:::moniker-end
 
 For more information, see the following resources:
 
@@ -625,32 +479,9 @@ For problems with Visual Studio Code, ask for support on community support forum
 
 ## Related content
 
-:::moniker range=">= aspnetcore-8.0"
 
 * Tutorials
   * [Build a Blazor todo list app](../blazor/tutorials/build-a-blazor-app.md)
   * [Build a Blazor movie database app (Overview)](../blazor/tutorials/movie-database-app/index.md)
   * [Tutorial: Create a Minimal API with ASP.NET Core](../tutorials/min-web-api.md)
 * [ASP.NET Core Blazor fundamentals](../blazor/fundamentals/index.md)
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-* Tutorials
-  * [Build a Blazor todo list app](../blazor/tutorials/build-a-blazor-app.md)
-  * [Tutorial: Create a Minimal API with ASP.NET Core](../tutorials/min-web-api.md)
-* [ASP.NET Core Blazor fundamentals](../blazor/fundamentals/index.md)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-* Tutorials
-  * [Build a Blazor todo list app](../blazor/tutorials/build-a-blazor-app.md)
-  * [Tutorial: Create a Razor Pages web app with ASP.NET Core](../tutorials/razor-pages/index.md)
-  * [Get started with ASP.NET Core MVC](../tutorials/first-mvc-app/start-mvc.md)
-  * [Tutorial: Create a controller-based web API with ASP.NET Core](../tutorials/first-web-api.md)
-* [ASP.NET Core Blazor fundamentals](../blazor/fundamentals/index.md)
-
-:::moniker-end

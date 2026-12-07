@@ -1,6 +1,7 @@
 ---
 title: Migrate from static ClaimsPrincipal access
 description: Learn how to migrate away from static ClaimsPrincipal access to retrieve the current authenticated user's identity and claims in ASP.NET Core.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/17/2025
 ---
 # Migrate from static ClaimsPrincipal access

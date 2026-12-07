@@ -2,6 +2,7 @@
 title: Identity model customization in ASP.NET Core
 ai-usage: ai-assisted
 description: This article describes how to customize the underlying Entity Framework Core data model for ASP.NET Core Identity.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/03/2025
 ---
 <!-- ms.sfi.ropc: t -->

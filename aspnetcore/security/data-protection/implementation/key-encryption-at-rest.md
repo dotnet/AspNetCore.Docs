@@ -1,6 +1,7 @@
 ---
 title: Key encryption at rest in Windows and Azure using ASP.NET Core
 description: Learn implementation details of ASP.NET Core Data Protection key encryption at rest.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 06/06/2025
 ---
 # Key encryption at rest in Windows and Azure using ASP.NET Core
@@ -10,13 +11,11 @@ The data protection system [employs a discovery mechanism by default](../configu
 > [!WARNING]
 > If you specify an explicit [key persistence location](key-storage-providers.md), the data protection system deregisters the default key encryption at rest mechanism. Consequently, keys are no longer encrypted at rest. We recommend that you [specify an explicit key encryption mechanism](key-encryption-at-rest.md) for production deployments. The encryption-at-rest mechanism options are described in this topic.
 
-:::moniker range=">= aspnetcore-2.1"
 
 ## Azure Key Vault
 
 For more information, see [Configure ASP.NET Core Data Protection](../configuration/overview.md#protect-keys-with-azure-key-vault-protectkeyswithazurekeyvault).
 
-:::moniker-end
 
 ## Windows DPAPI
 
@@ -38,7 +37,6 @@ services.AddDataProtection()
     .ProtectKeysWithDpapi(protectToLocalMachine: true);
 ```
 
-:::moniker range=">= aspnetcore-2.0"
 
 ## X.509 certificate
 
@@ -72,7 +70,6 @@ For more information, see [Generate self-signed certificates with the .NET CLI](
 
 Due to .NET Framework limitations, only certificates with CAPI private keys are supported. See the content below for possible workarounds to these limitations.
 
-:::moniker-end
 
 ## Windows DPAPI-NG
 

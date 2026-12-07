@@ -9,7 +9,6 @@ ms.date: 03/26/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 In this section [Entity Framework Core migrations](/ef/core/managing-schemas/migrations/) is used to:
 
@@ -142,5 +141,3 @@ Run the app and verify you can create, edit, and display movies with a `Rating` 
 > [!div class="step-by-step"]
 > [Previous](~/tutorials/first-mvc-app/search.md)
 > [Next](~/tutorials/first-mvc-app/validation.md)
-
-:::moniker-end

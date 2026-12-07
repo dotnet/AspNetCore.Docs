@@ -2,6 +2,7 @@
 title: Complex migration scenarios - Deep dive areas
 ai-usage: ai-assisted
 description: Detailed guidance for complex ASP.NET Framework to ASP.NET Core migration scenarios
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 12/10/2025
 ms.reviewer: tasou
 ---
@@ -14,7 +15,6 @@ ms.reviewer: tasou
 * [HTTP Handlers](http-handlers.md)
 * [HTTP Modules](http-modules.md)
 * [Machine Key](machine-key.md)
-* [Membership](membership.md)
 * [Miscellaneous](misc.md)
 * [OWIN](owin.md)
 * [Session State](session.md)

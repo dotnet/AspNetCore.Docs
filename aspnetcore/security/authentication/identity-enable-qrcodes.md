@@ -2,7 +2,7 @@
 title: Enable QR code generation for TOTP authentication
 ai-usage: ai-assisted
 description: Discover how to enable QR code generation for time-based one-time password (TOTP) authenticator apps that work with ASP.NET Core two-factor authentication.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/26/2026
 
 # customer intent: As an ASP.NET developer, I want to enable QR code generation for TOTP authenticator apps, so I can support two-factor authentication.
@@ -15,16 +15,9 @@ ASP.NET Core includes support for authenticator applications for user authentica
 > [!WARNING]
 > Keep the ASP.NET Core TOTP code secret. The user can enter the code multiple times and authenticate successfully before it expires.
 
-:::moniker range=">= aspnetcore-8.0"
 
 The ASP.NET Core web app templates support authenticators, but they don't provide support for QR code generation. QR code generators make it easier to set up 2FA. This article provides guidance for Razor Pages and MVC apps on how to add [QR code](https://wikipedia.org/wiki/QR_code) generation to the 2FA configuration page.
 
-:::moniker-end
-:::moniker range="< aspnetcore-8.0"
-
-The ASP.NET Core web app templates support authenticators but don't provide support for QR code generation. QR code generators make it easier to set up 2FA. This article guides you through adding [QR code](https://wikipedia.org/wiki/QR_code) generation to the 2FA configuration page.
-
-:::moniker-end
 
 Two-factor authentication doesn't happen by using an external authentication provider, such as [Google](social/google-logins.md) or [Facebook](social/facebook-logins.md). External sign ins are protected by whatever mechanism the external authentication provider supports. For example, the [Microsoft](social/microsoft-logins.md) authentication provider requires a hardware key or another 2FA approach. When the default templates require 2FA for both the web app and the external authentication provider, users need to satisfy two 2FA approaches. Requiring two 2FA approaches deviates from established security practices, which typically rely on a single, strong 2FA method for authentication.
 

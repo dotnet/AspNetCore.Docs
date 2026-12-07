@@ -1,12 +1,12 @@
 ---
 title: Request and Response operations in ASP.NET Core
 description: Learn how to read the request body and write the response body in ASP.NET Core.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/24/2025
 ---
 # Request and response operations in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Justin Kotalik](https://github.com/jkotalik)
 
@@ -97,4 +97,4 @@ The `Body`, `BodyReader`, and `BodyWriter` properties are available for `HttpReq
 * [System.IO.Pipelines in .NET](/dotnet/standard/io/pipelines)
 * [Write custom ASP.NET Core middleware](write.md)
 
-<!-- Test with Fiddler, .http files for Visual Studio, dotnet httprepl for CLI or other tool. See image in static directory. -->
+<!-- Test with Fiddler, .http files for Visual Studio, curl for CLI or other tool. See image in static directory. -->

@@ -2,16 +2,15 @@
 title: gRPC JSON transcoding in ASP.NET Core gRPC apps
 ai-usage: ai-assisted
 description: Learn how to create JSON HTTP APIs for gRPC services using gRPC JSON transcoding.
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/26/2026
 ---
 # gRPC JSON transcoding in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 
-:::moniker range=">= aspnetcore-8.0"
 
 [gRPC](https://grpc.io) is a high-performance Remote Procedure Call (RPC) framework. gRPC uses HTTP/2, streaming, Protobuf, and message contracts to create high-performance, real-time services.
 
@@ -173,6 +172,5 @@ For installation and usage of grpc-gateway, see the [grpc-gateway README](https:
 * [Use gRPC in browser apps](browser.md)
 * [gRPC-Web in ASP.NET Core gRPC apps](grpcweb.md)
 
-:::moniker-end
 
 [!INCLUDE[](~/grpc/json-transcoding/includes/json-transcoding7.md)]

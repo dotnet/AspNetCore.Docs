@@ -1,6 +1,7 @@
 ---
 title: Purpose strings in ASP.NET Core
 description: Learn how purpose strings are used in the ASP.NET Core Data Protection APIs.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 # Purpose strings in ASP.NET Core

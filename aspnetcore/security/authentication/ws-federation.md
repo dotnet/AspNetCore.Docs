@@ -2,13 +2,13 @@
 title: Authenticate users with WS-Federation in ASP.NET Core
 ai-usage: ai-assisted
 description: This tutorial demonstrates how to use WS-Federation in an ASP.NET Core app.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-image-nochange
 ms.date: 11/03/2026
 ---
 # Authenticate users with WS-Federation in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This tutorial demonstrates how to enable users to sign in with a WS-Federation authentication provider like Active Directory Federation Services (ADFS) or [Microsoft Entra ID](/azure/active-directory/). It uses the ASP.NET Core sample app described in [Facebook, Google, and external provider authentication](social/index.md).
 
@@ -121,17 +121,10 @@ After registering the app, provide the following two values to the WS-Federation
 
 The WS-Federation middleware can be used without Identity. For example:
 
-:::moniker range=">= aspnetcore-3.0"
 
 :::code language="csharp" source="ws-federation/samples/StartupNon31.cs" id="snippet":::
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-3.0"
-
-:::code language="csharp" source="ws-federation/samples/StartupNon21.cs" id="snippet":::
-
-:::moniker-end
 
 ## Add WS-Federation as an external login provider for ASP.NET Core Identity
 
@@ -139,17 +132,10 @@ The WS-Federation middleware can be used without Identity. For example:
 
 * Add WS-Federation to `Startup.ConfigureServices`:
 
-:::moniker range=">= aspnetcore-3.0"
 
 :::code language="csharp" source="ws-federation/samples/Startup31.cs" id="snippet":::
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-3.0"
-
-:::code language="csharp" source="ws-federation/samples/Startup21.cs" id="snippet":::
-
-:::moniker-end
 
 [!INCLUDE [default settings configuration](social/includes/default-settings.md)]
 

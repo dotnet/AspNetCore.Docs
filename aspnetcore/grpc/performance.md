@@ -1,12 +1,12 @@
 ---
 title: Performance best practices with gRPC
 description: Learn the best practices for building high-performance gRPC services.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/16/2025
 ---
 # Performance best practices with gRPC
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 
@@ -39,7 +39,6 @@ HTTP/2 connections typically have a limit on the number of [maximum concurrent s
 
 A gRPC channel uses a single HTTP/2 connection, and concurrent calls are multiplexed on that connection. When the number of active calls reaches the connection stream limit, additional calls are queued in the client. Queued calls wait for active calls to complete before they are sent. Applications with high load, or long running streaming gRPC calls, could see performance issues caused by calls queuing because of this limit.
 
-:::moniker range=">= aspnetcore-5.0"
 
 .NET 5 introduces the <xref:System.Net.Http.SocketsHttpHandler.EnableMultipleHttp2Connections?displayProperty=nameWithType> property. When set to `true`, additional HTTP/2 connections are created by a channel when the concurrent stream limit is reached. When a `GrpcChannel` is created its internal `SocketsHttpHandler` is automatically configured to create additional HTTP/2 connections. If an app configures its own handler, consider setting `EnableMultipleHttp2Connections` to `true`:
 
@@ -57,7 +56,6 @@ var channel = GrpcChannel.ForAddress("https://localhost", new GrpcChannelOptions
 
 .NET Framework apps that make gRPC calls [must be configured to use `WinHttpHandler`](netstandard.md#net-framework). .NET Framework apps can set the <xref:System.Net.Http.WinHttpHandler.EnableMultipleHttp2Connections?displayProperty=nameWithType> property to `true` to create additional connections.
 
-:::moniker-end
 
 There are a couple of workarounds for .NET Core 3.1 apps:
 
@@ -144,7 +142,6 @@ There are many L7 proxies available. Some options are:
 * [Linkerd](https://linkerd.io/) - Service mesh for Kubernetes.
 * [YARP: Yet Another Reverse Proxy](https://dotnet.github.io/yarp/) - An open source proxy written in .NET.
 
-:::moniker range=">= aspnetcore-5.0"
 
 ## Inter-process communication
 
@@ -181,7 +178,6 @@ The preceding code configures a channel that sends a keep alive ping to the serv
 > [!NOTE]
 > Keep alive pings only help keep the connection alive. Long-running gRPC calls on the connection may still be terminated by the server or intermediary proxies for inactivity.
 
-:::moniker-end
 
 ## Flow control
 
@@ -392,5 +388,5 @@ Advice for creating high-performance applications with large binary payloads:
   *  [gRPC streaming file download](https://github.com/grpc/grpc-dotnet/tree/master/examples#downloader).
   *  [gRPC streaming file upload](https://github.com/grpc/grpc-dotnet/tree/master/examples#uploader).
 * **Consider** not using gRPC for large binary data. In ASP.NET Core, web APIs can be used alongside gRPC services. An HTTP endpoint can access the request and response stream body directly:
-  * [Read the request body in a Minimal API](../fundamentals/minimal-apis.md#read-the-request-body)
+  * [Read the request body in a Minimal API](../fundamentals/minimal-apis/parameter-binding.md#read-the-request-body)
   * [Return stream response in a Minimal API](../fundamentals/minimal-apis.md#stream)

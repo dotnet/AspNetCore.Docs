@@ -2,7 +2,7 @@
 title: Authorize with a specific scheme in ASP.NET Core
 ai-usage: ai-assisted
 description: This article explains how to limit identity to a specific scheme when working with multiple authentication methods.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/11/2026
 ---
 # Authorize with a specific scheme in ASP.NET Core
@@ -18,7 +18,6 @@ For the following <xref:Microsoft.Extensions.DependencyInjection.AuthenticationS
 * Cookie (scheme name: "Cookies"): <xref:Microsoft.Extensions.DependencyInjection.CookieExtensions.AddCookie*>
 * JWT bearer (scheme name: "Bearer"): <xref:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions.AddJwtBearer*>
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.AddAuthentication()
@@ -34,23 +33,7 @@ builder.Services.AddAuthentication()
     });
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddAuthentication()
-    .AddCookie(options => {
-        options.LoginPath = "/Account/Unauthorized/";
-        options.AccessDeniedPath = "/Account/Forbidden/";
-    })
-    .AddJwtBearer(options => {
-        options.Audience = "http://localhost:5001/";
-        options.Authority = "http://localhost:5000/";
-    });
-```
-
-:::moniker-end
 
 Specifying the default scheme when calling <xref:Microsoft.Extensions.DependencyInjection.AuthenticationServiceCollectionExtensions.AddAuthentication*> results in setting the <xref:Microsoft.AspNetCore.Http.HttpContext.User?displayProperty=nameWithType> property to a <xref:System.Security.Claims.ClaimsPrincipal> that relies on that identity. If this behavior isn't desired, invoke the parameterless form of <xref:Microsoft.Extensions.DependencyInjection.AuthenticationServiceCollectionExtensions.AddAuthentication*>, as shown in the preceding example.
 
@@ -142,7 +125,6 @@ In the following example, the `Over18` policy only runs against the identity cre
 > [!NOTE]
 > The following example requires the <xref:Microsoft.AspNetCore.Authentication.JwtBearer?displayProperty=fullName> namespace.
 
-:::moniker range=">= aspnetcore-7.0"
 
 ```csharp
 builder.Services.AddAuthorizationBuilder()
@@ -154,39 +136,8 @@ builder.Services.AddAuthorizationBuilder()
     });
 ```
 
-:::moniker-end
 
-:::moniker range="= aspnetcore-6.0"
 
-```csharp
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("Over18", policy =>
-    {
-        policy.AuthenticationSchemes.Add(JwtBearerDefaults.AuthenticationScheme);
-        policy.RequireAuthenticatedUser();
-        policy.Requirements.Add(new MinimumAgeRequirement(18));
-    });
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("Over18", policy =>
-    {
-        policy.AuthenticationSchemes.Add(JwtBearerDefaults.AuthenticationScheme);
-        policy.RequireAuthenticatedUser();
-        policy.Requirements.Add(new MinimumAgeRequirement());
-    });
-});
-```
-
-:::moniker-end
 
 Use the policy by setting <xref:Microsoft.AspNetCore.Authorization.AuthorizeAttribute.Policy?displayProperty=nameWithType>.
 
@@ -237,7 +188,6 @@ Only one JWT bearer handler is registered with the default authentication scheme
 > [!NOTE]
 > The following examples require the <xref:Microsoft.AspNetCore.Authorization?displayProperty=fullName> and <xref:Microsoft.AspNetCore.Authentication.JwtBearer?displayProperty=fullName> namespaces.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -254,30 +204,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.Audience = "https://localhost:5000/";
-        options.Authority = "https://localhost:5000/identity/";
-    })
-    .AddJwtBearer("MEID", options =>
-    {
-        options.Audience = "https://localhost:5000/";
-        options.Authority = 
-            "https://sts.windows.net/00001111-aaaa-2222-bbbb-3333cccc4444/";
-    });
-```
-
-:::moniker-end
 
 Update the default authorization policy to accept both authentication schemes:
 
-:::moniker range=">= aspnetcore-7.0"
 
 ```csharp
 var defaultAuthorizationPolicyBuilder = new AuthorizationPolicyBuilder(
@@ -290,41 +220,8 @@ builder.Services.AddAuthorizationBuilder()
     .SetDefaultPolicy(defaultAuthorizationPolicyBuilder.Build());
 ```
 
-:::moniker-end
 
-:::moniker range="= aspnetcore-6.0"
 
-```csharp
-builder.Services.AddAuthorization(options =>
-{
-    var defaultAuthorizationPolicyBuilder = new AuthorizationPolicyBuilder(
-        JwtBearerDefaults.AuthenticationScheme, "MEID");
-
-    defaultAuthorizationPolicyBuilder =
-        defaultAuthorizationPolicyBuilder.RequireAuthenticatedUser();
-
-    options.DefaultPolicy = defaultAuthorizationPolicyBuilder.Build();
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddAuthorization(options =>
-{
-    var defaultAuthorizationPolicyBuilder = new AuthorizationPolicyBuilder(
-        JwtBearerDefaults.AuthenticationScheme, "MEID");
-
-    defaultAuthorizationPolicyBuilder = 
-        defaultAuthorizationPolicyBuilder.RequireAuthenticatedUser();
-
-    options.DefaultPolicy = defaultAuthorizationPolicyBuilder.Build();
-});
-```
-
-:::moniker-end
 
 The preceding code configures default authorization with support for multiple authentication schemes:
 
