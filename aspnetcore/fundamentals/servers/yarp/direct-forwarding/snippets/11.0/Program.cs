@@ -15,11 +15,12 @@ using var httpClient =
     new HttpMessageInvoker(factory.CreateHandler(new SocketsHttpHandler
     {
         UseProxy = false,
-        UseCookies = false,
         AllowAutoRedirect = false,
-        ActivityHeadersPropagator = new ReverseProxyPropagator(
-            System.Diagnostics.DistributedContextPropagator.Current),
-        ConnectTimeout = TimeSpan.FromSeconds(15),
+        AutomaticDecompression = DecompressionMethods.None,
+        UseCookies = false,
+        EnableMultipleHttp2Connections = true,
+        ActivityHeadersPropagator = new ReverseProxyPropagator(DistributedContextPropagator.Current),
+        ConnectTimeout = TimeSpan.FromSeconds(15.0),
     }));
 
 app.MapForwarder("/api/{**catch-all}", "https://api", ForwarderRequestConfig.Empty, 
