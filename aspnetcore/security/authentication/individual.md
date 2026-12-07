@@ -2,6 +2,7 @@
 title: Articles based on ASP.NET Core projects created with individual accounts
 ai-usage: ai-assisted
 description: ASP.NET Core individual accounts let you scaffold Identity UI, sign-in pages, and authentication code. Explore the authentication options and related articles.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/23/2026
 ---
 # Articles based on ASP.NET Core projects created with individual accounts
@@ -10,23 +11,13 @@ ASP.NET Core Identity is included in project templates in Visual Studio with the
 
 The authentication templates are available in .NET CLI with `-au Individual`:
 
-:::moniker range=">= aspnetcore-2.1"
 
 ```dotnetcli
 dotnet new mvc -au Individual
 dotnet new webapp -au Individual
 ```
 
-:::moniker-end
 
-:::moniker range="= aspnetcore-2.0"
-
-```dotnetcli
-dotnet new mvc -au Individual
-dotnet new razor -au Individual
-```
-
-:::moniker-end
 
 For more information about web API authentication, see [this GitHub issue](https://github.com/dotnet/AspNetCore/issues/5833).
 

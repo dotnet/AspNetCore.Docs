@@ -2,7 +2,7 @@
 title: Safe storage of app secrets in development
 description: Learn how to store and retrieve sensitive information during the development of an ASP.NET Core app, including the Secret Manager tool.
 ms.custom: sfi-ropc-nochange
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/13/2026
 
 # customer intent: As an ASP.NET Core developer, I want to store and retrieve sensitive information during development of my app, so I can ensure my app secrets remain secure.
@@ -10,9 +10,8 @@ ms.date: 05/13/2026
 <!-- ms.sfi.ropc: t -->
 # Safe storage of app secrets in development in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-6.0"
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT) and [Kirk Larkin](https://twitter.com/serpent5)
 
@@ -86,7 +85,7 @@ This command adds a `UserSecretsId` element within a `PropertyGroup` of the proj
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <UserSecretsId>0000a1a1-b2b2-c3c3-d4d4-eeeeee555555</UserSecretsId>
   </PropertyGroup>
 
@@ -349,7 +348,3 @@ class Program
 * [GitHub dotnet/aspnetcore.docs issue #16328 (Running in IIS)](https://github.com/dotnet/AspNetCore.Docs/issues/16328)
 * [Configuration in ASP.NET Core](../fundamentals/configuration/index.md)
 * [Azure Key Vault configuration provider](key-vault-configuration.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/security/app-secrets/includes/app-secrets-3-5.md)]

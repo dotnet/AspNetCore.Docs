@@ -1,6 +1,7 @@
 ---
 title: Authenticated encryption details in ASP.NET Core
 description: Learn implementation details of ASP.NET Core Data Protection authenticated encryption.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 # Authenticated encryption details in ASP.NET Core

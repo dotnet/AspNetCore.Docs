@@ -2,7 +2,7 @@
 title: Role-based authorization in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to restrict ASP.NET Core Blazor Razor component access with the AuthorizeView component and by passing roles to the Authorize attribute.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/07/2026
 ---
 # Role-based authorization in ASP.NET Core
@@ -16,11 +16,6 @@ This article uses Razor component examples and focuses on Blazor authorization s
 * [Role-based authorization in ASP.NET Core Razor Pages](../../razor-pages/security/authorization/roles.md)
 * [Role-based authorization in ASP.NET Core MVC](../../mvc/security/authorization/roles.md)
 
-:::moniker range="< aspnetcore-6.0"
-
-Identity configuration changed with the release of .NET 6. Examples in this article demonstrate approaches that configure Identity services in the app's `Program` file. For .NET apps prior to the release of .NET 6 (and before Blazor Web Apps were released with .NET 8), services are configured in `Startup.ConfigureServices` of the `Startup.cs` file. The syntax for Identity configuration is shown in the companion [Razor Pages roles-based authorization article](../../razor-pages/security/authorization/roles.md) and the [MVC roles-based authorization article](../../mvc/security/authorization/roles.md). See the preceding resources and set the article version selector to the version of .NET that your app targets.
-
-:::moniker-end
 
 ## Sample app
 
@@ -31,7 +26,6 @@ The Blazor Web App sample for this article is the [`BlazorWebAppAuthorization` s
 
 ## Add Role services to Identity
 
-:::moniker range=">= aspnetcore-6.0"
 
 Register role-based authorization services in the `Program` file by calling <xref:Microsoft.AspNetCore.Identity.IdentityBuilder.AddRoles*> with the role type in the app's Identity configuration. The role type in the following example is `IdentityRole`:
 
@@ -51,31 +45,8 @@ builder.Services.AddIdentityCore<IdentityUser>()
     ...
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-Register role-based authorization services in `Startup.ConfigureServices` (`Startup.cs`) by calling <xref:Microsoft.AspNetCore.Identity.IdentityBuilder.AddRoles*> with the role type in the app's Identity configuration. The role type in the following example is `IdentityRole`:
-
-```csharp
-services.AddDefaultIdentity<IdentityUser>()
-    .AddRoles<IdentityRole>()
-    ...
-```
-
-The preceding code requires the [`Microsoft.AspNetCore.Identity.UI` NuGet package](https://www.nuget.org/packages/Microsoft.AspNetCore.Identity.UI) and a `using` directive for <xref:Microsoft.AspNetCore.Identity?displayProperty=fullName>.
-
-In cases where the app takes granular control to build Identity manually, call <xref:Microsoft.AspNetCore.Identity.IdentityBuilder.AddRoles*> on <xref:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionExtensions.AddIdentityCore*>:
-
-```csharp
-services.AddIdentityCore<IdentityUser>()
-    .AddRoles<IdentityRole>()
-    ...
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 In Blazor Web Apps (.NET 8 or later), calling <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*> in the `Program` file isn't required.
 
@@ -86,31 +57,9 @@ app.UseAuthentication(); // Only present if not called internally
 app.UseAuthorization();
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-In Blazor Server apps (not Blazor Web Apps), call <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*> in the `Program` file after the line that calls <xref:Microsoft.AspNetCore.Builder.AuthAppBuilderExtensions.UseAuthentication*> (if present):
 
-```csharp
-app.UseAuthentication(); // Only present if not called internally
-app.UseAuthorization();
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-In Blazor Server apps (not Blazor Web Apps), call <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*> in `Startup.Configure` (`Startup.cs`) after the line that calls <xref:Microsoft.AspNetCore.Builder.AuthAppBuilderExtensions.UseAuthentication*> (if present):
-
-```csharp
-app.UseAuthentication(); // Only present if not called internally
-app.UseAuthorization();
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0"
 
 Blazor WebAssembly apps call <xref:Microsoft.Extensions.DependencyInjection.AuthorizationServiceCollectionExtensions.AddAuthorizationCore*> in the `Program` file to add authorization services:
 
@@ -118,7 +67,6 @@ Blazor WebAssembly apps call <xref:Microsoft.Extensions.DependencyInjection.Auth
 builder.Services.AddAuthorizationCore();
 ```
 
-:::moniker-end
 
 ## Role-based authorization checks
 
@@ -219,7 +167,6 @@ In the following example:
 * The `RequireAdminRole` policy specifies that users must be in the `Admin` role.
 * The `RequireSuperUserRole` policy specifies that users must be in the `SuperUser` role.
 
-:::moniker range=">= aspnetcore-7.0"
 
 ```csharp
 builder.Services.AddAuthorizationBuilder()
@@ -229,35 +176,8 @@ builder.Services.AddAuthorizationBuilder()
          policy => policy.RequireRole("SuperUser"));
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
 
-```csharp
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("RequireAdminRole",
-        policy => policy.RequireRole("Admin"));
-    options.AddPolicy("RequireSuperUserRole",
-        policy => policy.RequireRole("SuperUser"));
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("RequireAdminRole",
-        policy => policy.RequireRole("Admin"));
-    options.AddPolicy("RequireSuperUserRole",
-        policy => policy.RequireRole("SuperUser"));
-});
-```
-
-:::moniker-end
 
 For policy-based authorization using an <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeView> component, use the <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeView.Policy?displayProperty=nameWithType> parameter with a single policy name.
 
@@ -325,7 +245,6 @@ Policies are applied to an entire Razor component using the <xref:Microsoft.AspN
 
 To specify multiple allowed roles in a requirement, specify the roles as parameters to the <xref:Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder.RequireRole*> method. In the following example, users are authorized if they belong to the `Admin` *or* `SuperUser` roles:
 
-:::moniker range=">= aspnetcore-7.0"
 
 ```csharp
 builder.Services.AddAuthorizationBuilder()
@@ -333,37 +252,13 @@ builder.Services.AddAuthorizationBuilder()
         policy.RequireRole("Admin", "SuperUser"));
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
 
-```csharp
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("ElevatedRights", policy =>
-        policy.RequireRole("Admin", "SuperUser"));
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("ElevatedRights", policy =>
-        policy.RequireRole("Admin", "SuperUser"));
-});
-```
-
-:::moniker-end
 
 If you want the policy to require all of the preceding roles, either chain the roles to the policy builder or specify them to the policy builder individually in a [statement lambda](/dotnet/csharp/language-reference/operators/lambda-expressions#statement-lambdas).
 
 Chained to the policy builder:
 
-:::moniker range=">= aspnetcore-7.0"
 
 ```csharp
 builder.Services.AddAuthorizationBuilder()
@@ -385,77 +280,15 @@ builder.Services.AddAuthorizationBuilder()
         });
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
 
-```csharp
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("ElevatedRights", policy => 
-        policy
-            .RequireRole("Admin")
-            .RequireRole("SuperUser"));
-});
-```
-
-Alternatively, use a statement lambda:
-
-```csharp
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("ElevatedRights",
-        policy =>
-        {
-            policy.RequireRole("Admin");
-            policy.RequireRole("SuperUser");
-        });
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("ElevatedRights", policy => 
-        policy
-            .RequireRole("Admin")
-            .RequireRole("SuperUser"));
-});
-```
-
-Alternatively, use a statement lambda:
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("ElevatedRights",
-        policy =>
-        {
-            policy.RequireRole("Admin");
-            policy.RequireRole("SuperUser");
-        });
-});
-```
-
-:::moniker-end
 
 ## Windows Authentication security groups as app roles
 
-:::moniker range=">= aspnetcore-9.0"
 
 After the app is [configured for Windows Authentication](../authentication/windowsauth.md) ([Blazor-specific guidance](../../blazor/security/blazor-web-app-with-windows-authentication.md)) with the client and server machines part of the same Windows domain, user security groups are automatically included as claims in the user's <xref:System.Security.Claims.ClaimsPrincipal>.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-After the app is [configured for Windows Authentication](../authentication/windowsauth.md) with the client and server machines part of the same Windows domain, user security groups are automatically included as claims in the user's <xref:System.Security.Claims.ClaimsPrincipal>.
-
-:::moniker-end
 
 The `User.Identity` is typically a <xref:System.Security.Principal.WindowsIdentity> when using Windows Authentication, and you can retrieve the SID group claims or check if a user is in a role with the following code, where the `{DOMAIN}` placeholder is the domain and the `{SID GROUP NAME}` is the SID group name:
 
@@ -487,17 +320,10 @@ else
 }
 ```
 
-:::moniker range=">= aspnetcore-9.0"
 
 For a demonstration of related code that translates SID group claims into human-readable values in a Blazor app, see the `UserClaims` component in [Secure an ASP.NET Core Blazor Web App with Windows Authentication](../../blazor/security/blazor-web-app-with-windows-authentication.md). Such an approach to retrieving SID group claims can be combined with [adding claims with an `IClaimsTransformation`](../authentication/claims.md#extend-or-add-custom-claims-using-iclaimstransformation) to create custom role claims when a user is authenticated.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-An approach similar to the preceding example for retrieving SID group claims can be combined with [adding claims with an `IClaimsTransformation`](../authentication/claims.md#extend-or-add-custom-claims-using-iclaimstransformation) to create custom role claims when a user is authenticated.
-
-:::moniker-end
 
 ## Related content
 

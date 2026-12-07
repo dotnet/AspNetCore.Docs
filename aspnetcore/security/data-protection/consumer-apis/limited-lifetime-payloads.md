@@ -1,6 +1,7 @@
 ---
 title: Limit the lifetime of protected payloads in ASP.NET Core
 description: Learn how to limit the lifetime of a protected payload using the ASP.NET Core Data Protection APIs.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 # Limit the lifetime of protected payloads in ASP.NET Core

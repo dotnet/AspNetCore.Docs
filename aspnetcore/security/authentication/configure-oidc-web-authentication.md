@@ -2,7 +2,7 @@
 title: Configure OpenID Connect Web (UI) authentication in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to set up OpenID Connect authentication in an ASP.NET Core app.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/24/2026
 ---
 # Configure OpenID Connect Web (UI) authentication in ASP.NET Core

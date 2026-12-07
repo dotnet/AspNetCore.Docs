@@ -2,7 +2,7 @@
 title: Generate tokens with dotnet user-jwts
 ai-usage: ai-assisted
 description: Learn how to generate and manage JSON Web Tokens in development with the dotnet user-jwts command.
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/13/2026
 
 # customer intent: As an ASP.NET developer, I want to use the dotnet user-jwts command, so I can generate and manage JSON Web Tokens in development.
