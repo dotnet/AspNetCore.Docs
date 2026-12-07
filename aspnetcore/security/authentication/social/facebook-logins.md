@@ -2,7 +2,7 @@
 title: Facebook external login setup in ASP.NET Core
 ai-usage: ai-assisted
 description: Tutorial with code examples demonstrating the integration of Facebook account user authentication into an existing ASP.NET Core app.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 02/27/2026
 ---
 
@@ -47,27 +47,12 @@ Store sensitive settings such as the Facebook app ID and secret values with [Sec
 
 ## Configure Facebook Authentication
 
-:::moniker range="< aspnetcore-6.0"
 
-Add the Authentication service to the `Startup.ConfigureServices`:
-
-```csharp
-services.AddAuthentication().AddFacebook(facebookOptions =>
-{
-    facebookOptions.AppId = Configuration["Authentication:Facebook:AppId"];
-    facebookOptions.AppSecret = Configuration["Authentication:Facebook:AppSecret"];
-});
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 Add the Authentication service to the `Program`:
 
 [!code-csharp[](~/security/authentication/social/social-code/6.x/ProgramFacebook.cs)]
 
-:::moniker-end
 
 [!INCLUDE [default settings configuration](includes/default-settings.md)]
 

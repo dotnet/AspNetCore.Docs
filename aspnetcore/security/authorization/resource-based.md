@@ -2,6 +2,7 @@
 title: Resource-based authorization in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to implement resource-based authorization in an ASP.NET Core app when an [Authorize] attribute doesn't suffice.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/21/2026
 ---
 # Resource-based authorization in ASP.NET Core
@@ -17,7 +18,7 @@ This article uses Razor component examples and focuses on [Blazor](../../blazor/
 * [Resource-based authorization in ASP.NET Core Razor Pages](../../razor-pages/security/authorization/resource-based.md)
 * [Resource-based authorization in ASP.NET Core MVC](../../mvc/security/authorization/resource-based.md)
 
-Examples in this article use *primary constructors*, available in C# 12 (.NET 8) or later. For more information, see [Declare primary constructors for classes and structs (C# documentation tutorial)](/dotnet/csharp/whats-new/tutorials/primary-constructors) and [Primary constructors (C# Guide)](/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors).
+Examples in this article use *primary constructors*, available in C# 12 (.NET 8) or later. For more information, see [primary constructors](../../fundamentals/index.md#primary-constructors).
 
 ## Sample app
 
@@ -125,7 +126,6 @@ public class DocumentAuthorizationHandler :
 public class SameAuthorRequirement : IAuthorizationRequirement { }
 ```
 
-:::moniker range=">= aspnetcore-6.0"
 
 Register the requirement and handler in `Program.cs`:
 
@@ -137,23 +137,7 @@ builder.Services.AddAuthorizationBuilder()
 builder.Services.AddSingleton<IAuthorizationHandler, DocumentAuthorizationHandler>();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Register the requirement and handler in `Startup.ConfigureServices`:
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("SameAuthorPolicy", policy =>
-        policy.Requirements.Add(new SameAuthorRequirement()));
-});
-
-services.AddSingleton<IAuthorizationHandler, DocumentAuthorizationHandler>();
-```
-
-:::moniker-end
 
 For more information on creating authorization policies, see [Policy-based authorization in ASP.NET Core](policies.md).
 

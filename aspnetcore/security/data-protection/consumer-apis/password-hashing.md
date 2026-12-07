@@ -1,6 +1,7 @@
 ---
 title: Hash passwords in ASP.NET Core
 description: Learn how to hash passwords using the ASP.NET Core Data Protection APIs.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/15/2026
 
 # customer intent: As an ASP.NET developer, I want to use the Data Protection APIs, so I can hash passwords in my ASP.NET Core apps.
@@ -26,17 +27,10 @@ The following code shows how to use the `KeyDerivation.Pbkdf2` method to generat
 
 <!-- See https://github.com/dotnet/AspNetCore.Docs/pull/26253#issuecomment-1187984822 for detailed reasoning -->
 
-:::moniker range=">= aspnetcore-6.0"
 
 [!code-csharp[](password-hashing/samples/6.x/passwordhasher.cs)]
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-[!code-csharp[](password-hashing/samples/5.x/passwordhasher.cs)]
-
-:::moniker-end
 
 For a real-world use case of the ASP.NET Core Identity `PasswordHasher` type, see the [source code](https://github.com/dotnet/AspNetCore/blob/main/src/Identity/Extensions.Core/src/PasswordHasher.cs) on GitHub.
 

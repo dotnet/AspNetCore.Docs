@@ -1258,6 +1258,18 @@
             "redirect_url": "/aspnet/core/security/"
         },
         {
+            "source_path": "aspnetcore/security/samesite/mvc21.md",
+            "redirect_url": "/previous-versions/aspnet/core/security/samesite/mvc21"
+        },
+        {
+            "source_path": "aspnetcore/security/samesite/rp21.md",
+            "redirect_url": "/previous-versions/aspnet/core/security/samesite/rp21"
+        },
+        {
+            "source_path": "aspnetcore/security/samesite/rp31.md",
+            "redirect_url": "/previous-versions/aspnet/core/security/samesite/rp31"
+        },
+        {
             "source_path": "aspnetcore/signalr/clients.md",
             "redirect_url": "/aspnet/core/signalr/supported-platforms"
         },

@@ -1,6 +1,7 @@
 ---
 title: Consumer APIs overview for ASP.NET Core
 description: Receive a brief overview of the various consumer APIs available within the ASP.NET Core data protection library.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 06/11/2019
 ---
 # Consumer APIs overview for ASP.NET Core
