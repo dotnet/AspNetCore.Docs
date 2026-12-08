@@ -264,7 +264,7 @@ To fingerprint the file when the app is published, specify the fingerprint expre
 </ItemGroup>
 ```
 
-Without the item, developer-supplied JS files are fingerprinted during development, but the *published* `index.html` references the original file name, and the published JS files aren't renamed with the fingerprint.
+Without the item, developer-supplied JS files are fingerprinted during development, but the published `index.html` references the original file name, and the published JS files aren't renamed with the fingerprint.
 
 The trailing `!` in the `Expression` is required. Without it, publish renames the file on disk, but `index.html` still references the original file name, so the script fails to load.
 
