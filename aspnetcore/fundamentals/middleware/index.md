@@ -3,7 +3,7 @@ title: ASP.NET Core middleware
 ai-usage: ai-assisted
 description: ASP.NET Core middleware handles requests and responses through a configurable pipeline. Learn how to use Run, Map, and Use delegates, branch pipelines, and order middleware correctly.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 08/19/2026
+ms.date: 12/08/2026
 ---
 # ASP.NET Core middleware
 
@@ -436,6 +436,16 @@ Authentication doesn't short-circuit unauthenticated requests. Although authenti
 
 
 For information about Single Page Applications, see the guides for the [React](../../client-side/spa/react.md) and [Angular](../../client-side/spa/angular.md) project templates.
+
+## Authentication and authorization middleware order
+
+Authorization middleware evaluates the policies of the endpoint selected by routing against the user established by authentication. Calling the middleware in a different order doesn't produce an error at startup, but it changes how requests are authorized:
+
+* <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*> must be called after <xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting*> and before <xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseEndpoints*>. If authorization middleware runs before routing, no endpoint is selected, so endpoint authorization metadata isn't evaluated, and requests to endpoints with authorization metadata throw an <xref:System.InvalidOperationException>. The [ASP0001](../../diagnostics/asp0001.md) analyzer warns about this configuration.
+* <xref:Microsoft.AspNetCore.Builder.AuthAppBuilderExtensions.UseAuthentication*> must be called before `UseAuthorization`. If authorization middleware runs first, policies are evaluated against an unauthenticated <xref:Microsoft.AspNetCore.Http.HttpContext.User?displayProperty=nameWithType>. Built-in requirements, such as <xref:Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder.RequireAuthenticatedUser*>, fail and the request is challenged. Custom requirements that succeed for unauthenticated users allow the request, and authentication runs afterward. ASP0001 doesn't detect this configuration.
+* When an app uses <xref:Microsoft.AspNetCore.Builder.WebApplication>, call both `UseAuthentication` and `UseAuthorization`, or call neither. `WebApplication` [adds each middleware automatically](#middleware-added-automatically-by-webapplication) only when the app doesn't call it, so calling only `UseAuthentication` results in automatically added authorization middleware that runs before the app's authentication middleware.
+
+Policies that specify authentication schemes with <xref:Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder.AddAuthenticationSchemes*> authenticate the request with those schemes during authorization, independently of where authentication middleware is placed.
 
 ## `UseCors` and `UseStaticFiles` order
 
