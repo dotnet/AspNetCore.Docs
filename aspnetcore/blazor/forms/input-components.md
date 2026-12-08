@@ -3,7 +3,7 @@ title: ASP.NET Core Blazor input components
 ai-usage: ai-assisted
 description: Learn about built-in Blazor input components.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 11/13/2026
+ms.date: 12/08/2026
 ---
 # ASP.NET Core Blazor input components
 
@@ -15,10 +15,7 @@ This article describes Blazor's built-in input components.
 
 The Blazor framework provides built-in input components to receive and validate user input. The built-in input components in the following table are supported in an <xref:Microsoft.AspNetCore.Components.Forms.EditForm> with an <xref:Microsoft.AspNetCore.Components.Forms.EditContext>.
 
-
 The components in the table are also supported outside of a form in Razor component markup. Inputs are validated when they're changed and when a form is submitted.
-
-
 
 | Input component | Rendered as&hellip; |
 | --------------- | ------------------- |
@@ -35,8 +32,6 @@ The components in the table are also supported outside of a form in Razor compon
 
 For more information on the <xref:Microsoft.AspNetCore.Components.Forms.InputFile> component, see [ASP.NET Core Blazor file uploads](../file-uploads.md).
 
-
-
 All of the input components, including <xref:Microsoft.AspNetCore.Components.Forms.EditForm>, support arbitrary attributes. Any attribute that doesn't match a component parameter is added to the rendered HTML element.
 
 Input components provide default behavior for validating when a field is changed:
@@ -46,17 +41,13 @@ Input components provide default behavior for validating when a field is changed
 
 Some components include useful parsing logic. For example, <xref:Microsoft.AspNetCore.Components.Forms.InputDate`1> and <xref:Microsoft.AspNetCore.Components.Forms.InputNumber`1> handle unparseable values gracefully by registering unparseable values as validation errors. Types that can accept null values also support nullability of the target field (for example, `int?` for a nullable integer).
 
-
 The <xref:Microsoft.AspNetCore.Components.Forms.InputNumber`1> component supports the [`type="range"` attribute](https://developer.mozilla.org/docs/Web/HTML/Element/input/range), which creates a range input that supports model binding and form validation, typically rendered as a slider or dial control rather than a text box:
 
 ```razor
 <InputNumber @bind-Value="..." max="..." min="..." step="..." type="range" />
 ```
 
-
-
 For more information on the <xref:Microsoft.AspNetCore.Components.Forms.InputFile> component, see [ASP.NET Core Blazor file uploads](../file-uploads.md).
-
 
 ## Example form
 
@@ -71,14 +62,7 @@ The following `Starship` type, which is used in several of this article's exampl
 
 `Starship.cs`:
 
-
 :::code language="csharp" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Starship.cs":::
-
-
-
-
-
-
 
 The following form accepts and validates user input using:
 
@@ -89,15 +73,26 @@ When the model property for the ship's classification (`Classification`) is set,
 
 `Starship3.razor`:
 
-
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship3.razor":::
-
-
-
 
 The <xref:Microsoft.AspNetCore.Components.Forms.EditForm> in the preceding example creates an <xref:Microsoft.AspNetCore.Components.Forms.EditContext> based on the assigned `Starship` instance (`Model="..."`) and handles a valid form. The next example demonstrates how to assign an <xref:Microsoft.AspNetCore.Components.Forms.EditContext> to a form and validate when the form is submitted.
 
 In the following example:
+
+:::moniker range=">= aspnetcore-11.0"
+
+* A shortened version of the earlier `Starfleet Starship Database` form (`Starship3` component) is used that only accepts a value for the starship's Id. The other `Starship` properties receive valid default values when an instance of the `Starship` type is created.
+* The `Submit` method executes when the **`Submit`** button is selected.
+* The form is validated by calling <xref:Microsoft.AspNetCore.Components.Forms.EditContext.ValidateAsync*?displayProperty=nameWithType> in the `Submit` method.
+* Logging is executed depending on the validation result.
+
+`Starship4.razor`:
+
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/Starship4.razor":::
+
+:::moniker-end
+
+:::moniker range="< aspnetcore-11.0"
 
 * A shortened version of the earlier `Starfleet Starship Database` form (`Starship3` component) is used that only accepts a value for the starship's Id. The other `Starship` properties receive valid default values when an instance of the `Starship` type is created.
 * The `Submit` method executes when the **`Submit`** button is selected.
@@ -106,15 +101,12 @@ In the following example:
 
 `Starship4.razor`:
 
+:::code language="razor" source="~/../blazor-samples/10.0/BlazorSample_BlazorWebApp/Components/Pages/Starship4.razor":::
 
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship4.razor":::
-
-
-
+:::moniker-end
 
 > [!NOTE]
 > Changing the <xref:Microsoft.AspNetCore.Components.Forms.EditContext> after it's assigned is **not** supported.
-
 
 ## Multiple option selection with the `InputSelect` component
 
@@ -124,21 +116,13 @@ In the following example, the user must select at least two starship classificat
 
 `Starship5.razor`:
 
-
-
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship5.razor":::
 
-
-
-
-
 For information on how empty strings and `null` values are handled in data binding, see the [Binding `InputSelect` options to C# object `null` values](#binding-inputselect-options-to-c-object-null-values) section.
-
 
 ## Binding `InputSelect` options to C# object `null` values
 
 For information on how empty strings and `null` values are handled in data binding, see [ASP.NET Core Blazor data binding](../components/data-binding.md#binding-select-element-options-to-c-object-null-values).
-
 
 ## Display name support
 
@@ -170,7 +154,6 @@ Set the <xref:Microsoft.AspNetCore.Components.Forms.InputBase`1.DisplayName> pro
 The validation summary displays the friendly name when the field's value is invalid:
 
 > The Production Date field must be a date.
-
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -290,9 +273,6 @@ Assign a custom template to <xref:Microsoft.AspNetCore.Components.Forms.InputDat
 ```
 
 > The Production Date field has an incorrect date value.
-
-
-
 
 ## `InputHidden` component to handle hidden input fields in forms
 
