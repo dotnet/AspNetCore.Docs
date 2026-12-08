@@ -2,7 +2,7 @@
 title: Test gRPC services with gRPCurl and gRPCui in ASP.NET Core
 description: Learn how to test services with gRPC tools. gRPCurl a command-line tool for interacting with gRPC services. gRPCui is an interactive web UI.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 04/03/2024
+ms.date: 12/07/2026
 ---
 # Test gRPC services with gRPCurl and gRPCui in ASP.NET Core
 
@@ -40,7 +40,7 @@ gRPC ASP.NET Core has built-in support for gRPC reflection with the [`Grpc.AspNe
   * `AddGrpcReflection` to register services that enable reflection.
   * `MapGrpcReflectionService` to add a reflection service endpoint.
 
-[!code-csharp[](~/grpc/test-tools/samples/6.x/Program.cs?name=snippet_1&highlight=2,10-13)]
+[!code-csharp[](~/grpc/test-tools/samples/Program.cs?name=snippet_1&highlight=2,10-13)]
 
 When gRPC reflection is set up:
 
