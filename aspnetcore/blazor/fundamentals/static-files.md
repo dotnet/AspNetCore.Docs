@@ -264,11 +264,11 @@ To fingerprint the file when the app is published, specify the fingerprint expre
 </ItemGroup>
 ```
 
-Without the item, a developer-supplied JS file with the marker is fingerprinted during development, but the published `index.html` references the original file name.
+Without the item, developer-supplied JS files are fingerprinted during development, but the *published* `index.html` references the original file name, and the published JS files aren't renamed with the fingerprint.
 
 The trailing `!` in the `Expression` is required. Without it, publish renames the file on disk, but `index.html` still references the original file name, so the script fails to load.
 
-The `*.js` pattern matches all JS files in the project, including library files, such as those under `wwwroot/lib`. Publish renames matching files, so an `index.html` reference to a matching file without the fingerprint marker still points to the original file name and fails to load. Add the marker to each such reference, or use a narrower pattern for the files that require fingerprinting.
+The `*.js` pattern matches all JS files in the project, including library files, such as those under `wwwroot/lib`. To constrain fingerprinted assets during publish, use a narrower pattern.
 
 ## Fingerprint client-side static assets in Blazor Web Apps
 
