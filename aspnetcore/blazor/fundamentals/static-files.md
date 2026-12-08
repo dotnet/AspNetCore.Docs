@@ -3,7 +3,7 @@ title: ASP.NET Core Blazor static files
 ai-usage: ai-assisted
 description: Learn how to configure and manage static files for Blazor apps.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 08/24/2026
+ms.date: 12/08/2026
 ---
 # ASP.NET Core Blazor static files
 
@@ -255,7 +255,7 @@ A module named `scripts.js` in the app's `wwwroot/js` folder is fingerprinted by
 <script type="module" src="js/scripts#[.{fingerprint}].js"></script>
 ```
 
-Specify the fingerprint expression with the `<StaticWebAssetFingerprintPattern>` property in the app's project file (`.csproj`):
+To fingerprint the file when the app is published, specify the fingerprint expression with the `<StaticWebAssetFingerprintPattern>` item in the app's project file (`.csproj`):
 
 ```xml
 <ItemGroup>
@@ -264,7 +264,11 @@ Specify the fingerprint expression with the `<StaticWebAssetFingerprintPattern>`
 </ItemGroup>
 ```
 
-Any JS file (`*.js`) in `index.html` with the fingerprint marker is fingerprinted by the framework, including when the app is published.
+Without the item, a developer-supplied JS file with the marker is fingerprinted during development, but the published `index.html` references the original file name.
+
+The trailing `!` in the `Expression` is required. Without it, publish renames the file on disk, but `index.html` still references the original file name, so the script fails to load.
+
+The `*.js` pattern matches all JS files in the project, including library files, such as those under `wwwroot/lib`. Publish renames matching files, so an `index.html` reference to a matching file without the fingerprint marker still points to the original file name and fails to load. Add the marker to each such reference, or use a narrower pattern for the files that require fingerprinting.
 
 ## Fingerprint client-side static assets in Blazor Web Apps
 
