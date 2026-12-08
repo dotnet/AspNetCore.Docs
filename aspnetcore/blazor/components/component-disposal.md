@@ -2,7 +2,7 @@
 title: ASP.NET Core Razor component disposal
 description: Learn about ASP.NET Core Razor component component disposal with IDisposable and IAsyncDisposable.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 11/11/2025
+ms.date: 12/08/2026
 ---
 # ASP.NET Core Razor component disposal
 
@@ -220,6 +220,26 @@ When [anonymous functions](/dotnet/csharp/programming-guide/statements-expressio
 
 Anonymous lambda method approach (explicit disposal not required):
 
+:::moniker range=">= aspnetcore-11.0"
+
+```csharp
+private async void HandleFieldChanged(object sender, FieldChangedEventArgs e)
+{
+    formInvalid = await !editContext.Validate();
+    StateHasChanged();
+}
+
+protected override void OnInitialized()
+{
+    editContext = new(starship);
+    editContext.OnFieldChanged += (s, e) => HandleFieldChanged((editContext)s, e);
+}
+```
+
+:::moniker-end
+
+:::moniker range="< aspnetcore-11.0"
+
 ```csharp
 private void HandleFieldChanged(object sender, FieldChangedEventArgs e)
 {
@@ -233,6 +253,8 @@ protected override void OnInitialized()
     editContext.OnFieldChanged += (s, e) => HandleFieldChanged((editContext)s, e);
 }
 ```
+
+:::moniker-end
 
 Anonymous lambda expression approach (explicit disposal not required):
 
