@@ -1,4 +1,4 @@
-The <xref:Microsoft.Extensions.Caching.Hybrid.HybridCache> API bridges gaps in the <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> and <xref:Microsoft.Extensions.Caching.Memory.IMemoryCache> APIs. `HybridCache` is an abstract class with a default implementation that handles most aspects of saving to cache and retrieving from cache.
+The <xref:Microsoft.Extensions.Caching.Hybrid.HybridCache> API bridges gaps in the <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache> and <xref:Microsoft.Extensions.Caching.Memory.IMemoryCache> APIs. `HybridCache` is an abstract class with a default implementation that handles most aspects of saving to cache and retrieving from cache, and a custom implementation by [NCache Open Source](https://www.nuget.org/packages/NCache.OSS.Caching.Hybrid) that lets L1 caches on multiple app servers sync with each other through a common L2 clustered cache.
 
 ### Features of HybridCache
 
@@ -84,3 +84,4 @@ For more information, see the following resources:
 * [HybridCache library in ASP.NET Core](../../hybrid.md)
 * [Hybrid Cache API proposal (GitHub dotnet/aspnetcore issue #54647)](https://github.com/dotnet/aspnetcore/issues/54647)
 * [HybridCache source code](https://source.dot.net/#Microsoft.Extensions.Caching.Abstractions/Hybrid/HybridCache.cs,8c0fe94693d1ac8d) <!--keep-->
+* [NCache-HybridCache source code](https://github.com/Alachisoft/NCache-HybridCache)
