@@ -3,7 +3,7 @@ title: Call .NET methods from JavaScript functions in ASP.NET Core Blazor
 description: Learn how to invoke .NET methods from JavaScript functions in Blazor apps.
 monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-ropc-nochange
-ms.date: 07/14/2026
+ms.date: 12/09/2026
 ---
 # Call .NET methods from JavaScript functions in ASP.NET Core Blazor
 
@@ -77,11 +77,11 @@ In the following component, the `ReturnArrayAsync` C# method returns an `int` ar
 
 `CallDotnet1.razor`:
 
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet1.razor":::
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet1.razor":::
 
 `CallDotnet1.razor.js`:
 
-:::code language="javascript" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet1.razor.js":::
+:::code language="javascript" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet1.razor.js":::
 
 The `addHandlers` JS function adds a [`click`](https://developer.mozilla.org/docs/Web/API/Element/click_event) event to the button. The `returnArrayAsync` JS function is assigned as the handler.
 
@@ -276,7 +276,7 @@ For the following component:
 
 `CallDotnet2.razor`:
 
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet2.razor":::
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet2.razor":::
 
 In the preceding example, the variable name `dotNetHelper` is arbitrary and can be changed to any preferred name.
 
@@ -298,7 +298,7 @@ Provide the parameter list to the .NET method.
 
 `CallDotnet3.razor`:
 
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet3.razor":::
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet3.razor":::
 
 In the preceding example, the variable name `dotNetHelper` is arbitrary and can be changed to any preferred name.
 
@@ -626,13 +626,13 @@ The following `HelloHelper` class has a JS-invokable .NET method named `GetHello
 
 `HelloHelper.cs`:
 
-:::code language="csharp" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/HelloHelper.cs":::
+:::code language="csharp" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/HelloHelper.cs":::
 
 The `CallHelloHelperGetHelloMessage` method in the following `JsInteropClasses3` class invokes the JS function `sayHello1` with a new instance of `HelloHelper`.
 
 `JsInteropClasses3.cs`:
 
-:::code language="csharp" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/JsInteropClasses3.cs":::
+:::code language="csharp" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/JsInteropClasses3.cs":::
 
 To avoid a memory leak and allow garbage collection, the .NET object reference created by <xref:Microsoft.JSInterop.DotNetObjectReference> is disposed when the object reference goes out of scope with [`using var` syntax](/dotnet/csharp/language-reference/keywords/using-statement).
 
@@ -640,7 +640,7 @@ When the **`Trigger .NET instance method`** button is selected in the following 
 
 `CallDotnet4.razor`:
 
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet4.razor":::
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet4.razor":::
 
 The following image shows the rendered component with the name `Amy Pond` in the `Name` field. After the button is selected, `Hello, Amy Pond!` is displayed in the UI:
 
@@ -651,7 +651,7 @@ The preceding pattern shown in the `JsInteropClasses3` class can also be impleme
 
 `CallDotnet5.razor`:
 
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet5.razor":::
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet5.razor":::
 
 To avoid a memory leak and allow garbage collection, the .NET object reference created by <xref:Microsoft.JSInterop.DotNetObjectReference> is disposed when the object reference goes out of scope with [`using var` syntax](/dotnet/csharp/language-reference/keywords/using-statement).
 
@@ -689,7 +689,7 @@ The following `MessageUpdateInvokeHelper` class maintains a JS-invokable .NET me
 
 `MessageUpdateInvokeHelper.cs`:
 
-:::code language="csharp" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/MessageUpdateInvokeHelper.cs":::
+:::code language="csharp" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/MessageUpdateInvokeHelper.cs":::
 
 The following `updateMessageCaller` JS function invokes the `UpdateMessageCaller` .NET method.
 
@@ -713,7 +713,7 @@ When a `ListItem1` component's **`InteropCall`** button is selected, `updateMess
 
 `ListItem1.razor`:
 
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ListItem1.razor":::
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/ListItem1.razor":::
 
 [`StateHasChanged`](../components/lifecycle.md#state-changes-statehaschanged) is called to update the UI when `message` is set in `UpdateMessage`. If `StateHasChanged` isn't called, Blazor has no way of knowing that the UI should be updated when the <xref:System.Action> is invoked.
 
@@ -721,7 +721,7 @@ The following parent component includes four list items, each an instance of the
 
 `CallDotnet6.razor`:
 
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet6.razor":::
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet6.razor":::
 
 The following image shows the rendered parent component after the second **`InteropCall`** button is selected:
 
@@ -754,7 +754,7 @@ The following `assignDotNetHelper` JS function assigns the <xref:Microsoft.JSInt
 
 `ListItem2.razor.js`:
 
-:::code language="javascript" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ListItem2.razor.js":::
+:::code language="javascript" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/ListItem2.razor.js":::
 
 > [!NOTE]
 > For general guidance on JS location and our recommendations for production apps, see [JavaScript location in ASP.NET Core Blazor apps](location-of-javascript.md).
@@ -771,13 +771,13 @@ The <xref:Microsoft.JSInterop.DotNetObjectReference> is disposed when the compon
 
 `ListItem2.razor`:
 
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ListItem2.razor":::
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/ListItem2.razor":::
 
 The following parent component includes four list items, each an instance of the `ListItem2` component.
 
 `CallDotnet7.razor`:
 
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet7.razor":::
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet7.razor":::
 
 ## Synchronous JS interop in client-side components
 
@@ -834,14 +834,14 @@ Provide a `sendByteArray` JS function. The function is called statically, which 
 
 `CallDotnet8.razor.js`:
 
-:::code language="javascript" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet8.razor.js":::
+:::code language="javascript" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet8.razor.js":::
 
 > [!NOTE]
 > For general guidance on JS location and our recommendations for production apps, see [JavaScript location in ASP.NET Core Blazor apps](location-of-javascript.md).
 
 `CallDotnet8.razor`:
 
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet8.razor":::
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet8.razor":::
 
 For information on using a byte array when calling JavaScript from .NET, see [Call JavaScript functions from .NET methods in ASP.NET Core Blazor](call-javascript-from-dotnet.md#byte-array-support).
 

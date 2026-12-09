@@ -2,7 +2,7 @@
 title: Avoid overwriting parameters in ASP.NET Core Blazor
 description: Learn how to avoid overwriting parameters in Blazor apps during rerendering.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 11/11/2025
+ms.date: 12/09/2026
 ---
 # Avoid overwriting parameters in ASP.NET Core Blazor
 
@@ -40,14 +40,7 @@ After the following `ShowMoreExpander` component demonstrates an overwritten par
 
 `ShowMoreExpander.razor`:
 
-
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/BadShowMoreExpander.razor":::
-
-
-
-
-
-
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/BadShowMoreExpander.razor":::
 
 The `ShowMoreExpander` component is added to the following `Expanders` parent component that may call <xref:Microsoft.AspNetCore.Components.ComponentBase.StateHasChanged*>:
 
@@ -56,14 +49,7 @@ The `ShowMoreExpander` component is added to the following `Expanders` parent co
 
 `Expanders.razor`:
 
-
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Expanders.razor":::
-
-
-
-
-
-
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/Expanders.razor":::
 
 Initially, the `ShowMoreExpander` components behave independently when their `InitiallyExpanded` properties are set. The child components maintain their states as expected.
 
@@ -90,14 +76,7 @@ The following revised `ShowMoreExpander` component:
 
 `ShowMoreExpander.razor`:
 
-
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ShowMoreExpander.razor":::
-
-
-
-
-
-
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/ShowMoreExpander.razor":::
 
 > [!NOTE]
 > The revised `ShowMoreExpander` doesn't reflect changes to the `InitiallyExpanded` parameter after initialization (`OnInitialized`). In certain scenarios, an already initialized component might receive new parameter values. This can happen, for example, in a primary-subordinate view where the same component is used to render different detail views or when the `/item/{id}` route parameter changes to display a different item.
@@ -109,27 +88,13 @@ Consider following `ToggleExpander` component that:
 
 `ToggleExpander.razor`:
 
-
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ToggleExpander.razor":::
-
-
-
-
-
-
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/ToggleExpander.razor":::
 
 The `ToggleExpander` component should be used with the `@bind-Expanded="{field}"` binding syntax, allowing two-way synchronization of the parameter.
 
 `ExpandersToggle.razor`:
 
-
-:::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/ExpandersToggle.razor":::
-
-
-
-
-
-
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/ExpandersToggle.razor":::
 
 For more information on parent-child binding, see the following resources:
 
