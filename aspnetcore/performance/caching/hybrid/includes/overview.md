@@ -77,6 +77,14 @@ The code is simpler, and the library provides stampede protection and other feat
 
 The `HybridCache` library supports older .NET runtimes, including .NET Framework 4.7.2 and .NET Standard 2.0.
 
+### NCache `HybridCache` Integration
+
+The NCache integration for `HybridCache` permits L1 caches on multiple app servers to sync with each other through a common L2 clustered cache. For more information, see the following resources:
+
+* [`NCache.OSS.Caching.Hybrid` NuGet package](https://www.nuget.org/packages/NCache.OSS.Caching.Hybrid)
+* [NCache-HybridCache GitHub repository](https://github.com/Alachisoft/NCache-HybridCache)
+* [NCache-HybridCache Getting Started](https://www.alachisoft.com/resources/docs/ncache/prog-guide/hybrid-cache.html)
+
 ### More information
 
 For more information, see the following resources:
