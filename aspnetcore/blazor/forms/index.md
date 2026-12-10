@@ -113,7 +113,7 @@ The <xref:Microsoft.AspNetCore.Components.Forms.EditForm> provides the following
 
 * Use <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnValidSubmit> to assign an event handler to run when a form with valid fields is submitted.
 * Use <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnInvalidSubmit> to assign an event handler to run when a form with invalid fields is submitted.
-* Use <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnSubmit> to assign an event handler to run regardless of the form fields' validation status. The form is validated by calling <xref:Microsoft.AspNetCore.Components.Forms.EditContext.ValidateAsync*?displayProperty=nameWithType> in the event handler method. If <xref:Microsoft.AspNetCore.Components.Forms.EditContext.ValidateAsync*> returns `true`, the form is valid.
+* Use <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnSubmit> to assign an event handler to run regardless of the form fields' validation status. Validate the form by awaiting <xref:Microsoft.AspNetCore.Components.Forms.EditContext.ValidateAsync*?displayProperty=nameWithType> in an asynchronous event handler method. If the awaited result is `true`, the form is valid.
 
 :::moniker-end
 
