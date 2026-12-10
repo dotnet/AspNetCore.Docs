@@ -59,7 +59,7 @@ The following steps show how to use the rate limiting middleware in an ASP.NET C
   In the `Program.cs` file, configure the rate limiting services by adding the appropriate rate limiting policies. Define policies as either global or named policies. The following example permits 10 requests per minute by user (identity) or globally:
 
   > [!CAUTION]
-  > The following sample is for demonstration purposes only. In production, you must evaluate the partition key carefully to prevent potential DoS attacks if multiple unrelated users can share the same partition key. Additionally, be aware that `Host` header is client-controlled and so clients can be able to both bypass rate limiting and also cause DoS attacks.
+  > The following sample is for demonstration purposes only. In production, you must evaluate the partition key carefully to prevent potential DoS attacks if multiple unrelated users can share the same partition key. Additionally, be aware that the `Host` header is client-controlled, so clients can both bypass rate limiting and cause DoS attacks.
 
   ```csharp
   builder.Services.AddRateLimiter(options =>
