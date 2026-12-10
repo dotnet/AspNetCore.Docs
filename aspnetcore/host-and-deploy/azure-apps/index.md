@@ -154,7 +154,7 @@ Follow the guidance in the [Deploy the app self-contained](#deploy-the-app-self-
 ### Use Docker with Web Apps for containers
 
 <!--
-     Doc author note on the Docker Hub cross-link (@guardrex 1/11/24)
+     Doc author note on the Docker Hub cross-link (1/11/24)
 
      The landing page at https://hub.docker.com/_/microsoft-dotnet
      is throwing 401/404/405 errors on load, which is triggering a 
