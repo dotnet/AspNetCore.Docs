@@ -4,7 +4,7 @@ ai-usage: ai-assisted
 description: Learn about URL rewriting and redirecting with URL rewriting middleware in ASP.NET Core applications.
 monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-image-nochange
-ms.date: 11/24/2026
+ms.date: 12/10/2026
 ---
 # URL rewriting middleware in ASP.NET Core
 
@@ -223,6 +223,28 @@ The rewrite rule, `^rewrite-rule/(\d+)/(\d+)`, only matches paths if they start 
 Following the `^rewrite-rule/` portion of the expression, there are two capture groups, `(\d+)/(\d+)`. The `\d` signifies *match a digit (number)*. The plus sign (`+`) means *match one or more of the preceding character*. Therefore, the URL must contain a number followed by a forward-slash followed by another number. These capture groups are injected into the rewritten URL as `$1` and `$2`. The rewrite rule replacement string places the captured groups into the query string. The requested path `/rewrite-rule/1234/5678` is rewritten to return the resource at `/rewritten?var1=1234&var2=5678`. If a query string is present on the original request, it's preserved when the URL is rewritten.
 
 There's no round trip to the server to return the resource. If the resource exists, it's fetched and returned to the client with a *200 - OK* status code. Because the client isn't redirected, the URL in the browser's address bar doesn't change. Clients can't detect that a URL rewrite operation occurred on the server.
+
+#### Rewrite rule safety
+
+A rewrite normally changes the request path without changing the address shown to the client. However, if the evaluated replacement contains `://`, the middleware can interpret it as an absolute URL and change `Request.Scheme` and `Request.Host`. A fixed path prefix doesn't prevent this. For example, a request-derived value in `/archive/$1` can still contain `://host`.
+
+```csharp
+// Unsafe: $1 can contain "://host".
+options.AddRewrite("^arch/(.*)$", "/archive/$1", skipRemainingRules: true);
+
+// Safer for this rule: $1 can't contain ':'.
+options.AddRewrite("^arch/([^:]*)$", "/archive/$1", skipRemainingRules: true);
+
+// Unsafe: $1 can supply the complete absolute URL.
+options.AddRewrite("^(.*)/$", "$1", skipRemainingRules: true);
+
+// Safer for this rule: $1 can't contain ':'.
+options.AddRewrite("^([^:]*)/$", "$1", skipRemainingRules: true);
+```
+
+Constrain every request-derived value used in a rewrite so it can't introduce or complete `://`. For simple captures, excluding `:` is one option; review imported IIS URL Rewrite and Apache `mod_rewrite` rules for the same issue.
+
+If the app doesn't intend rewrites to change the request authority, it can also reject requests where `Request.Scheme` or `Request.Host` changes during rewriting. Use a configured canonical origin, rather than `Request.Host`, when generating security-sensitive absolute links.
 
 ### Performance tips for URL rewrite and redirect
 
