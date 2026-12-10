@@ -83,6 +83,9 @@ The preceding reference is required for the app to call the generated client cod
 |-------------|-------------|---------|
 | source-URL | The source to create a reference from. Must be a URL. |dotnet openapi add url `https://contoso.com/openapi.json` |
 
+> [!IMPORTANT]
+> You must NOT run this command with an untrusted URL.
+
 ## Remove
 
 Removes the OpenAPI reference matching the given filename from the `.csproj` file. When the OpenAPI reference is removed, clients won't be generated. Local `.json` and `.yaml` files are deleted.

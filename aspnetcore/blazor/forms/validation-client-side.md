@@ -120,11 +120,11 @@ Implement `IClientValidationRuleProvider` on the validation attribute and return
 
 The following `StartsWithAttribute` validates server-side in `IsValid` and contributes a `startswith` client-side rule with a `prefix` parameter:
 
-:::code language="csharp" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Validation/StartsWithAttribute.cs":::
+:::code language="csharp" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp2/Validation/StartsWithAttribute.cs":::
 
 Apply the attribute to the model in the usual way:
 
-:::code language="csharp" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Validation/ShipModel.cs":::
+:::code language="csharp" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp2/Validation/ShipModel.cs":::
 
 ### Register the JavaScript validator
 
@@ -143,7 +143,7 @@ Either startup style | A JavaScript initializer's `afterWebStarted` callback
 
 A [JavaScript initializer](../fundamentals/startup.md#javascript-initializers) works with either startup style. In a file named `{ASSEMBLY NAME}.lib.module.js` in the app's `wwwroot` folder:
 
-:::code language="javascript" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/wwwroot/BlazorSample.lib.module.js":::
+:::code language="javascript" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp2/wwwroot/BlazorSample.lib.module.js":::
 
 With automatic startup, an app-specific validator script can instead be loaded immediately after `blazor.web.js`:
 
@@ -156,11 +156,11 @@ The second script can call `Blazor.formValidation.addValidator` directly.
 
 With manual startup, define the registration in an app script:
 
-:::code language="javascript" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/wwwroot/js/custom-validation.js":::
+:::code language="javascript" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp2/wwwroot/js/custom-validation.js":::
 
 Load the scripts with automatic startup disabled, and register the validators after `Blazor.start()` completes:
 
-:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/AppManualStartup.razor":::
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp2/Components/AppManualStartup.razor":::
 
 > [!IMPORTANT]
 > Register validators from app startup code, not from a page or form component. A component script can run before Blazor starts, and scripts added by enhanced navigation aren't executed. Static SSR components also can't use `IJSRuntime` because they don't have an interactive .NET runtime.
