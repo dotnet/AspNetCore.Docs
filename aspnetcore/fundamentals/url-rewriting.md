@@ -228,9 +228,9 @@ There's no round trip to the server to return the resource. If the resource exis
 
 A rewrite normally changes the request path without changing the address shown to the client. However, if the evaluated replacement contains `://`, the middleware can interpret it as an absolute URL and change `Request.Scheme` and `Request.Host`. A fixed path prefix doesn't prevent this. For example, a request-derived value in `/archive/$1` can still contain `://host`.
 
-The following snippet shows unsafe and constrained rewrite patterns:
+The following examples compare unsafe rules with constrained alternatives. Use the constrained rule instead of registering both versions.
 
-:::code language="csharp" source="url-rewriting/snippets/Program.cs":::
+:::code language="csharp" source="url-rewriting/snippets/Program.cs" id="snippet_RewriteRuleSafety":::
 
 Constrain every request-derived value used in a rewrite so it can't introduce or complete `://`. For simple captures, excluding `:` is one option; review imported IIS URL Rewrite and Apache `mod_rewrite` rules for the same issue.
 
