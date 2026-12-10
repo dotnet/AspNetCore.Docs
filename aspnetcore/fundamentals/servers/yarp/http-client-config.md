@@ -1,13 +1,12 @@
 ---
 title: YARP HTTP Client Configuration
+ai-usage: ai-assisted
+content_well_notification: AI-contribution
 description: YARP HTTP Client Configuration
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 11/01/2025
+ms.date: 12/10/2026
 ms.topic: concept-article
-content_well_notification: AI-contribution
-ai-usage: ai-assisted
 ---
-
 # YARP HTTP Client Configuration
 
 ## Introduction
@@ -199,17 +198,18 @@ services.AddReverseProxy()
 
 ## Configuring the http client
 
-`ConfigureHttpClient` provides a callback to customize the `SocketsHttpHandler` settings used for proxying requests. This will be called each time a cluster is added or changed. Cluster settings are applied to the handler before the callback. Custom data can be provided in the cluster metadata. This example shows adding a client certificate that will authenticate the proxy to the destination servers.
+<xref:Microsoft.Extensions.DependencyInjection.ReverseProxyServiceCollectionExtensions.ConfigureHttpClient*> provides a callback to customize the <xref:System.Net.Http.SocketsHttpHandler> settings used for proxying requests. The callback is made each time a cluster is added or changed. Cluster settings are applied to the handler before the callback. Custom data can be provided in the cluster metadata. The following example shows adding a client certificate that authenticates the proxy to the destination servers. `clientCert` represents an X.509 certificate loaded from an <xref:System.Security.Cryptography.X509Certificates.X509CertificateLoader> method:
 
 ```csharp
-// On .NET 8, add a reference to the Microsoft.Bcl.Cryptography NuGet package.
-var clientCert = X509CertificateLoader.LoadPkcs12FromFile("certificate.pfx", password: null);
 services.AddReverseProxy()
     .ConfigureHttpClient((context, handler) =>
     {
         handler.SslOptions.ClientCertificates.Add(clientCert);
     });
 ```
+
+> [!NOTE]
+> When targeting .NET 8, add a package reference for the [`Microsoft.Bcl.Cryptography` NuGet package](https://www.nuget.org/packages/Microsoft.Bcl.Cryptography), which is a downlevel polyfill package that backports cryptographic types, such as <xref:System.Security.Cryptography.X509Certificates.X509CertificateLoader>. There's no need to target the package in apps that target .NET 9 or later, which provide such types via the shared framework.
 
 ### Using the default system proxy
 
