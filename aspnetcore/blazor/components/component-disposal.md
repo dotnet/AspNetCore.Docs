@@ -220,41 +220,20 @@ When [anonymous functions](/dotnet/csharp/programming-guide/statements-expressio
 
 Anonymous lambda method approach (explicit disposal not required):
 
-:::moniker range=">= aspnetcore-11.0"
-
-```csharp
-private async void HandleFieldChanged(object sender, FieldChangedEventArgs e)
-{
-    formInvalid = await !editContext.Validate();
-    StateHasChanged();
-}
-
-protected override void OnInitialized()
-{
-    editContext = new(starship);
-    editContext.OnFieldChanged += (s, e) => HandleFieldChanged((editContext)s, e);
-}
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-11.0"
-
 ```csharp
 private void HandleFieldChanged(object sender, FieldChangedEventArgs e)
 {
-    formInvalid = !editContext.Validate();
+    // ...
     StateHasChanged();
 }
 
 protected override void OnInitialized()
 {
-    editContext = new(starship);
+    // ...
+    editContext = new(Model);
     editContext.OnFieldChanged += (s, e) => HandleFieldChanged((editContext)s, e);
 }
 ```
-
-:::moniker-end
 
 Anonymous lambda expression approach (explicit disposal not required):
 
