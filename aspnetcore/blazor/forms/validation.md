@@ -485,6 +485,8 @@ Live pending indicators require an interactive render mode. During a static SSR 
 }
 ```
 
+<!-- UPDATE 13.0 - Remove the following point-in-time remark for Validate() -->
+
 The synchronous <xref:Microsoft.AspNetCore.Components.Forms.EditContext.Validate*> method is obsolete in apps that target .NET 11 or later. It doesn't await asynchronous validation and throws if a handler attempts to register asynchronous work.
 
 For interactive forms, the form-level pending state can be used to disable submission while `ValidateAsync` is running:

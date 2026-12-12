@@ -2,7 +2,7 @@
 title: ASP.NET Core Razor component disposal
 description: Learn about ASP.NET Core Razor component component disposal with IDisposable and IAsyncDisposable.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 11/11/2025
+ms.date: 12/08/2026
 ---
 # ASP.NET Core Razor component disposal
 
@@ -223,13 +223,14 @@ Anonymous lambda method approach (explicit disposal not required):
 ```csharp
 private void HandleFieldChanged(object sender, FieldChangedEventArgs e)
 {
-    formInvalid = !editContext.Validate();
+    // ...
     StateHasChanged();
 }
 
 protected override void OnInitialized()
 {
-    editContext = new(starship);
+    // ...
+    editContext = new(Model);
     editContext.OnFieldChanged += (s, e) => HandleFieldChanged((editContext)s, e);
 }
 ```
