@@ -49,6 +49,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 ```
 
+If the app calls only one of `UseAuthentication` or `UseAuthorization`, the other is still added automatically as described earlier, which can place authorization before authentication. For more information, see [Authentication and authorization middleware order](../index.md#authentication-and-authorization-middleware-order).
+
 If middleware should run before route matching occurs, <xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting*> should be called and the middleware should be placed before the call to `UseRouting`. <xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseEndpoints*> isn't required in this case because it's automatically added as described earlier:
 
 ```csharp
