@@ -1,12 +1,12 @@
 ---
 title: Reuse Razor components in ASP.NET Core Blazor Hybrid apps
 description: Learn how to author and organize Razor components for the web and Web Views in Blazor Hybrid apps.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Reuse Razor components in ASP.NET Core Blazor Hybrid
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to author and organize Razor components for the web and :::no-loc text="Web Views"::: in Blazor Hybrid apps.
 
@@ -65,11 +65,9 @@ The following example demonstrates the concepts for images in an app that organi
 
 ![A .NET MAUI Blazor Hybrid app uses InputPhoto from a Razor class library (RCL) that it references. The .NET MAUI app also references a .NET MAUI class library. InputPhoto in the RCL injects an ICameraService interface defined in the RCL. CameraService partial class implementations for ICameraService are in the .NET MAUI class library (CameraService.Windows.cs, CameraService.iOS.cs, CameraService.Android.cs), which references the RCL.](~/blazor/hybrid/reuse-razor-components/_static/diagram4.png)
 
-:::moniker range=">= aspnetcore-8.0"
 
 For an example, see [Build a .NET MAUI Blazor Hybrid app with a Blazor Web App](tutorials/maui-blazor-web-app.md#using-interfaces-to-support-different-device-implementations).
 
-:::moniker-end
 
 ## Related content
 

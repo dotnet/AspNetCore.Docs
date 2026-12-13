@@ -1,13 +1,13 @@
 ---
 title: Host and deploy ASP.NET Core server-side Blazor apps
 description: Learn how to host and deploy server-side Blazor apps (Blazor Web Apps and Blazor Server apps) using ASP.NET Core.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: linux-related-content
 ms.date: 11/11/2025
 ---
 # Host and deploy server-side Blazor apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to host and deploy server-side Blazor apps (Blazor Web Apps and Blazor Server apps) using ASP.NET Core.
 
@@ -37,7 +37,6 @@ For guidance on building secure and scalable server-side Blazor apps, see the fo
 
 Each circuit uses approximately 250 KB of memory for a minimal *Hello World*-style app. The size of a circuit depends on the app's code and the state maintenance requirements associated with each component. We recommend that you measure resource demands during development for your app and infrastructure, but the following baseline can be a starting point in planning your deployment target: If you expect your app to support 5,000 concurrent users, consider budgeting at least 1.3 GB of server memory to the app (or ~273 KB per user).
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Blazor WebAssembly static asset preloading
 
@@ -52,7 +51,6 @@ A Razor component is used instead of `<link>` elements because:
 * The component permits the base URL (`<base>` tag's `href` attribute value) to correctly identify the root of the Blazor app within an ASP.NET Core app.
 * The feature can be removed by removing the `ResourcePreloader` component tag from the `App` component. This is helpful in cases where the app is using a [`loadBootResource` callback](../../fundamentals/startup.md#load-client-side-boot-resources) to modify URLs.
 
-:::moniker-end
 
 ## SignalR configuration
 
@@ -60,7 +58,6 @@ A Razor component is used instead of `<link>` elements because:
 
 For more information on SignalR in Blazor apps, including configuration guidance, see [ASP.NET Core Blazor SignalR guidance](../../fundamentals/signalr.md).
 
-:::moniker range=">= aspnetcore-6.0"
 
 ### Transports
 
@@ -78,7 +75,6 @@ Recommendations for global deployments to geographical data centers:
 * Take into consideration the increased latency for traffic across continents. To control the appearance of the reconnection UI, see [ASP.NET Core Blazor SignalR guidance](../../fundamentals/signalr.md#control-when-the-reconnection-ui-appears).
 * Consider using the [Azure SignalR Service](#azure-signalr-service).
 
-:::moniker-end
 
 ## Azure App Service
 
@@ -106,11 +102,9 @@ The service isn't required for Blazor apps hosted in Azure App Service or Azure 
 * To facilitate connection scale out.
 * Handle global distribution.
 
-:::moniker range=">= aspnetcore-8.0"
 
 The Azure SignalR Service with SDK [v1.26.1](https://github.com/Azure/azure-signalr/releases/tag/v1.26.1) or later supports [SignalR stateful reconnect](../../../signalr/configuration.md#configure-stateful-reconnect) (<xref:Microsoft.AspNetCore.SignalR.Client.HubConnectionBuilderHttpExtensions.WithStatefulReconnect*>).
 
-:::moniker-end
 
 In the event that the app uses Long Polling or falls back to Long Polling instead of [WebSockets](../../../fundamentals/websockets.md), you may need to configure the maximum poll interval (`MaxPollIntervalInSeconds`, default: 5 seconds, limit: 1-300 seconds), which defines the maximum poll interval allowed for Long Polling connections in the Azure SignalR Service. If the next poll request doesn't arrive within the maximum poll interval, the service closes the client connection.
 
@@ -123,7 +117,6 @@ For more information, see:
 * [ASP.NET Core SignalR production hosting and scaling](../../../signalr/scale.md#azure-signalr-service)
 * [Publish an ASP.NET Core SignalR app to Azure App Service](../../../signalr/publish-to-azure-web-app.md)
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Azure Container Apps
 
@@ -163,7 +156,6 @@ For a deeper exploration of scaling server-side Blazor apps on the Azure Contain
 
    Repeat the preceding settings for the key vault. Select the appropriate key vault service and key in the **Basics** tab.
 
-:::moniker-end
 
 > [!NOTE]
 > The preceding example uses <xref:Azure.Identity.DefaultAzureCredential> to simplify authentication while developing apps that deploy to Azure by combining credentials used in Azure hosting environments with credentials used in local development. When moving to production, an alternative is a better choice, such as <xref:Azure.Identity.ManagedIdentityCredential>. For more information, see [Authenticate Azure-hosted .NET apps to Azure resources using a system-assigned managed identity](/dotnet/azure/sdk/authentication/system-assigned-managed-identity).
@@ -259,61 +251,12 @@ For more information and configuration guidance, consult the following resources
 
 `MeasureLatency.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/MeasureLatency.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/MeasureLatency.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Shared/host-and-deploy/MeasureLatency.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Shared/host-and-deploy/MeasureLatency.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-```razor
-@inject IJSRuntime JS
-
-@if (latency is null)
-{
-    <span>Calculating...</span>
-}
-else
-{
-    <span>@(latency.Value.TotalMilliseconds)ms</span>
-}
-
-@code {
-    private DateTime startTime;
-    private TimeSpan? latency;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            startTime = DateTime.UtcNow;
-            var _ = await JS.InvokeAsync<string>("toString");
-            latency = DateTime.UtcNow - startTime;
-            StateHasChanged();
-        }
-    }
-}
-```
-
-:::moniker-end
 
 For a reasonable UI experience, we recommend a sustained UI latency of 250 ms or less.

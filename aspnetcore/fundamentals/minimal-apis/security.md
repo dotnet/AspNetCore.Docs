@@ -3,12 +3,12 @@ title: Authentication and authorization in Minimal APIs
 ai-usage: ai-assisted
 content_well_notification: AI-contribution
 description: Learn how to configure authentication and authorization in Minimal API apps, explore concepts, define policies, and run development tests.
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/18/2026
 ---
 # Authentication and authorization in Minimal APIs
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Minimal APIs support all authentication and authorization options available in ASP.NET Core, and provide extra functionality to improve the experience for managing authentication.
 

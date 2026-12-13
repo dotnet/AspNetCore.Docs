@@ -2,7 +2,7 @@
 title: Route handlers in Minimal API apps
 ai-usage: ai-assisted
 description: Learn how to handle route requests in Minimal API apps, define preferred methods, bind route parameters, and process the request response.
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/28/2026
 
 # customer intent: As an ASP.NET developer, I want to use route handlers in Minimal APIs, so I can define my preferred methods to execute when a route matches.
@@ -10,7 +10,7 @@ ms.date: 04/28/2026
 
 # Route handlers in Minimal API apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 A configured `WebApplication` supports `Map{Verb}` and the <xref:Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods*>, where `{Verb}` is a Pascal-cased HTTP method like `Get`, `Post`, `Put`, or `Delete`:
 

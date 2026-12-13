@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Razor component disposal
 description: Learn about ASP.NET Core Razor component component disposal with IDisposable and IAsyncDisposable.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Razor component disposal
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains the ASP.NET Core Razor component disposal process with <xref:System.IDisposable> and <xref:System.IAsyncDisposable>.
 
@@ -63,106 +63,32 @@ The following component:
 
 If a single object requires disposal, a lambda can be used to dispose of the object when <xref:System.IDisposable.Dispose*> is called. The following example appears in the [ASP.NET Core Razor component rendering](rendering.md#receiving-a-call-from-something-external-to-the-blazor-rendering-and-event-handling-system) article and demonstrates the use of a lambda expression for the disposal of a <xref:System.Timers.Timer>.
 
-:::moniker range=">= aspnetcore-9.0"
 
 `TimerDisposal1.razor`:
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/TimerDisposal1.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-`TimerDisposal1.razor`:
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/TimerDisposal1.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-`CounterWithTimerDisposal1.razor`:
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/lifecycle/CounterWithTimerDisposal1.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-`CounterWithTimerDisposal1.razor`:
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/lifecycle/CounterWithTimerDisposal1.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-`CounterWithTimerDisposal1.razor`:
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/lifecycle/CounterWithTimerDisposal1.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-`CounterWithTimerDisposal1.razor`:
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/lifecycle/CounterWithTimerDisposal1.razor":::
-
-:::moniker-end
 
 > [!NOTE]
 > In the preceding example, the call to <xref:Microsoft.AspNetCore.Components.ComponentBase.StateHasChanged*> is wrapped by a call to <xref:Microsoft.AspNetCore.Components.ComponentBase.InvokeAsync*?displayProperty=nameWithType> because the callback is invoked outside of Blazor's synchronization context. For more information, see [ASP.NET Core Razor component rendering](rendering.md#receiving-a-call-from-something-external-to-the-blazor-rendering-and-event-handling-system).
 
 If the object is created in a lifecycle method, such as [`OnInitialized{Async}`](lifecycle.md#component-initialization-oninitializedasync), check for `null` before calling `Dispose`.
 
-:::moniker range=">= aspnetcore-9.0"
 
 `TimerDisposal2.razor`:
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/TimerDisposal2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-`TimerDisposal2.razor`:
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/TimerDisposal2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-`CounterWithTimerDisposal2.razor`:
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/lifecycle/CounterWithTimerDisposal2.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-`CounterWithTimerDisposal2.razor`:
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/lifecycle/CounterWithTimerDisposal2.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-`CounterWithTimerDisposal2.razor`:
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/lifecycle/CounterWithTimerDisposal2.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-`CounterWithTimerDisposal2.razor`:
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/lifecycle/CounterWithTimerDisposal2.razor":::
-
-:::moniker-end
 
 For more information, see:
 

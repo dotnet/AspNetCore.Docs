@@ -1,14 +1,14 @@
 ---
 title: Access HttpContext in ASP.NET Core
 description: Learn about using HttpContext in ASP.NET Core apps. HttpContext isn't thread-safe and can throw an exception when accessed.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/27/2026
 
 # customer intent: As an ASP.NET developer, I want to understand how to access HttpContext in my ASP.NET Core apps, so I can address related exceptions and thread issues.
 ---
 # Access HttpContext in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 The <xref:Microsoft.AspNetCore.Http.HttpContext> encapsulates all information about an individual HTTP request and response. An `HttpContext` instance is initialized when an HTTP request is received. The `HttpContext` instance is accessible by middleware and app frameworks such as Web API controllers, Razor Pages, [SignalR](../signalr/introduction.md), gRPC, and more.
 
@@ -73,7 +73,6 @@ public class HomeController : Controller
 }
 ```
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Access HttpContext from Minimal APIs
 
@@ -83,7 +82,6 @@ To use `HttpContext` from [Minimal APIs](minimal-apis.md):
 app.MapGet("/", (HttpContext context) => context.Response.WriteAsync("Hello World"));
 ```
 
-:::moniker-end
 
 ## Access HttpContext from middleware
 
@@ -125,7 +123,6 @@ To use `HttpContext` from [gRPC](../grpc/aspnetcore.md) methods, see [Resolve Ht
 
 For other framework and custom components that require access to `HttpContext`, the recommended approach is to register a dependency by using the built-in [Dependency Injection (DI)](dependency-injection.md) container. The DI container supplies the `IHttpContextAccessor` to any classes that declare it as a dependency in their constructors:
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -135,26 +132,12 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddTransient<IUserRepository, UserRepository>();
 ```
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-public void ConfigureServices(IServiceCollection services)
-{
-     services.AddControllersWithViews();
-     services.AddHttpContextAccessor();
-     services.AddTransient<IUserRepository, UserRepository>();
-}
-```
-
-:::moniker-end
 
 In the following example:
 
 * The `UserRepository` instance declares its dependency on `IHttpContextAccessor`.
 * The dependency is supplied when DI resolves the dependency chain and creates an instance of `UserRepository`.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 public class UserRepository : IUserRepository
@@ -173,28 +156,6 @@ public class UserRepository : IUserRepository
 }
 ```
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-public class UserRepository : IUserRepository
-{
-    private readonly IHttpContextAccessor _httpContextAccessor;
-
-    public UserRepository(IHttpContextAccessor httpContextAccessor)
-    {
-        _httpContextAccessor = httpContextAccessor;
-    }
-
-    public void LogCurrentUser()
-    {
-        var username = _httpContextAccessor.HttpContext.User.Identity.Name;
-        service.LogAccessRequest(username);
-    }
-}
-```
-
-:::moniker-end
 
 ## Access HttpContext from a background thread
 
@@ -211,7 +172,6 @@ To safely do background work with `HttpContext` data:
 
 To avoid unsafe code, never pass `HttpContext` into a method that does background work. Pass the required data instead. 
 
-:::moniker range=">= aspnetcore-6.0"
 
 In the following example, the `SendEmail` method calls the `SendEmailCoreAsync` method to start sending an email. The value of the `X-Correlation-Id` header is passed to `SendEmailCoreAsync` instead of the `HttpContext`. Code execution doesn't wait for `SendEmailCoreAsync` to complete:
 
@@ -234,31 +194,6 @@ public class EmailController : Controller
 }
 ```
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-In the following example, the `SendEmailCore` method is called to start sending an email. The `correlationId` parameter is passed to `SendEmailCore`, not the `HttpContext`. Code execution doesn't wait for `SendEmailCore` to complete:
-
-```csharp
-public class EmailController : Controller
-{
-    public IActionResult SendEmail(string email)
-    {
-        var correlationId = HttpContext.Request.Headers["x-correlation-id"].ToString();
-
-        _ = SendEmailCore(correlationId);
-
-        return View();
-    }
-
-    private async Task SendEmailCore(string correlationId)
-    {
-        // ...
-    }
-}
-```
-
-:::moniker-end
 
 ## Access IHttpContextAccessor or HttpContext in Razor components (Blazor)
 

@@ -1,12 +1,12 @@
 ---
 title: Error handling with gRPC on .NET
 description: Learn how to do error handling with gRPC on .NET.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/09/2024
 ---
 # Error handling with gRPC
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 

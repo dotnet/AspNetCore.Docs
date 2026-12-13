@@ -2,12 +2,12 @@
 title: Test Minimal API apps
 description: Unit and integration tests in Minimal API apps
 ms.date: 09/15/2025
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ---
 
 # Unit and integration tests in Minimal API apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Fiyaz Bin Hasan](https://github.com/fiyazbinhasan), and [Rick Anderson](https://twitter.com/RickAndMSFT)
 

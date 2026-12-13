@@ -2,7 +2,7 @@
 title: Troubleshoot gRPC on .NET
 ai-usage: ai-assisted
 description: Troubleshoot errors when using gRPC on .NET.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: linux-related-content
 ms.date: 07/23/2024
 ---
@@ -11,9 +11,8 @@ ms.date: 07/23/2024
 
 By [James Newton-King](https://twitter.com/jamesnk)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 This document discusses commonly encountered problems when developing gRPC apps on .NET.
 
@@ -45,7 +44,7 @@ The .NET gRPC client requires the service to have a trusted certificate. The fol
 > Unhandled exception. System.Net.Http.HttpRequestException: The SSL connection could not be established, see inner exception.
 > ---> System.Security.Authentication.AuthenticationException: The remote certificate is invalid according to the validation procedure.
 
-You may see this error if you are testing your app locally and the ASP.NET Core HTTPS development certificate is not trusted. For instructions to fix this issue, see [Trust the ASP.NET Core HTTPS development certificate on Windows and macOS](../security/enforcing-ssl.md#trust-the-aspnet-core-https-development-certificate-on-windows-and-macos).
+You may see this error if you are testing your app locally and the ASP.NET Core HTTPS development certificate is not trusted. For instructions to fix this issue, see [Trust the ASP.NET Core HTTPS development certificate on Windows and macOS](../security/enforcing-ssl.md#trust-the-aspnet-core-https-development-certificate).
 
 If you are calling a gRPC service on another machine and are unable to trust the certificate then the gRPC client can be configured to ignore the invalid certificate. The following code uses <xref:System.Net.Http.HttpClientHandler.ServerCertificateCustomValidationCallback?displayProperty=nameWithType> to allow calls without a trusted certificate:
 
@@ -65,18 +64,10 @@ The .NET gRPC client can call insecure gRPC services by specifying `http` in the
 There are some additional requirements to call insecure gRPC services depending on the .NET version an app is using:
 
 * .NET 5 or later requires [Grpc.Net.Client](https://www.nuget.org/packages/Grpc.Net.Client) version 2.32.0 or later.
-* .NET Core 3.x requires additional configuration. The app must set the `System.Net.Http.SocketsHttpHandler.Http2UnencryptedSupport` switch to `true`. For more information see [Asp.Net Core 3.x: Call insecure gRPC services with the .NET client](troubleshoot.md?view=aspnetcore-3.1&preserve-view=true#call-insecure-grpc-services-with-net-client-2):
+* .NET Core 3.x requires additional configuration. The app must set the `System.Net.Http.SocketsHttpHandler.Http2UnencryptedSupport` switch to `true`.
 
 > [!IMPORTANT]
 > Insecure gRPC services must be hosted on a HTTP/2-only port. For more information, see [ASP.NET Core protocol negotiation](aspnetcore.md#protocol-negotiation).
-
-## Unable to start ASP.NET Core gRPC app on macOS
-
-Kestrel doesn't support HTTP/2 with TLS on macOS before .NET 8. The ASP.NET Core gRPC template and samples use TLS by default. You'll see the following error message when you attempt to start the gRPC server:
-
-> Unable to bind to https://localhost:5001 on the IPv4 loopback interface: 'HTTP/2 over TLS is not supported on macOS due to missing ALPN support.'.
-
-To work around this issue in .NET 7 or earlier, configure Kestrel and the gRPC client to use HTTP/2 *without* TLS. You should only do this during development. Not using TLS will result in gRPC messages being sent without encryption. For more information see [ASP.NET Core in .NET 7: Unable to start ASP.NET Core gRPC app on macOS](troubleshoot.md?view=aspnetcore-7.0&preserve-view=true#unable-to-start-aspnet-core-grpc-app-on-macos).
 
 ## gRPC C# assets are not code generated from `.proto` files
 
@@ -221,6 +212,5 @@ Alternatively, avoid creating `HttpClient` and set `GrpcChannel.HttpHandler` ins
 
 [!code-csharp[](~/grpc/troubleshoot/samples/GrpcGreeterClient/Program.cs?name=snippet_CallTimeoutSetGrpcChannel&highlight=4)]
 
-:::moniker-end
 
 [!INCLUDE[](~/grpc/troubleshoot/includes/troubleshoot3-7.md)]

@@ -2,6 +2,7 @@
 title: Introduction to authorization in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn the basics of authorization and how authorization works in ASP.NET Core apps.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/18/2026
 ---
 # Introduction to authorization in ASP.NET Core

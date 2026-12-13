@@ -2,14 +2,13 @@
 title: Overview of ASP.NET Core SignalR
 ai-usage: ai-assisted
 description: Explore ASP.NET Core SignalR, where you can add real-time capabilities to your apps with automatic connection management and scalable messaging solutions.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/20/2026
 
 # customer intent: As an ASP.NET developer, I want to use SignalR with ASP.NET Core, so I can add real-time capabilities to my apps.
 ---
 # Overview of ASP.NET Core SignalR
 
-:::moniker range=">= aspnetcore-10.0"
 
 ASP.NET Core SignalR is an open-source library that simplifies adding real-time web functionality to apps. Real-time web functionality enables server-side code to push content to clients instantly. There are many scenarios where an ASP.NET Core application can benefit from SignalR:
 
@@ -71,9 +70,3 @@ Hubs call client-side code by sending messages that contain the name and paramet
 * [ASP.NET Core SignalR production hosting and scaling](scale.md)
 * [ASP.NET Core SignalR JavaScript client](javascript-client.md)
 * [ASP.NET Core Blazor SignalR guidance](../blazor/fundamentals/signalr.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/signalr/introduction/includes/introduction-9.md)]
-
-[!INCLUDE[](~/signalr/introduction/includes/introduction-2-8.md)]

@@ -2,7 +2,7 @@
 title: Claim-based authorization in ASP.NET Core MVC
 ai-usage: ai-assisted
 description: Learn how to add claims checks for authorization in an ASP.NET Core MVC app.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/07/2026
 ---
 # Claim-based authorization in ASP.NET Core MVC
@@ -26,41 +26,13 @@ Claims in code specify claims which the current user must possess, and optionall
 
 The simplest type of claim policy looks for the presence of a claim and doesn't check the value.
 
-:::moniker range=">= aspnetcore-7.0"
 
 Build and register the policy and call <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*> (place the call after the line that calls <xref:Microsoft.AspNetCore.Builder.AuthAppBuilderExtensions.UseAuthentication*>). Registering the policy takes place as part of the Authorization service configuration, typically in the `Program` file:
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/claims/7.x/WebAll/Program.cs" id="snippet" highlight="6-7,21":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
 
-Build and register the policy and call <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*> (place the call after the line that calls <xref:Microsoft.AspNetCore.Builder.AuthAppBuilderExtensions.UseAuthentication*>). Registering the policy takes place as part of the Authorization service configuration, typically in the `Program` file:
-
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/claims/6.x/WebAll/Program.cs" id="snippet" highlight="6-9,23":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Build and register the policy in `Startup.ConfigureServices` (`Startup.cs`) in the Authorization service's configuration:
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("EmployeeOnly", 
-        policy => policy.RequireClaim("EmployeeNumber"));
-});
-```
-
-Call <xref:Microsoft.AspNetCore.Builder.AuthorizationAppBuilderExtensions.UseAuthorization*> in `Startup.Configure` (`Startup.cs`) immediately after <xref:Microsoft.AspNetCore.Builder.AuthAppBuilderExtensions.UseAuthentication*> is called:
-
-```csharp
-app.UseAuthorization();
-```
-
-:::moniker-end
 
 Apply the policy using the `Policy` property on the [`[Authorize]`](xref:Microsoft.AspNetCore.Authorization.AuthorizeAttribute) attribute to specify the policy name. In the following example, the `EmployeeOnly` policy checks for the presence of an `EmployeeNumber` claim on the current identity:
 
@@ -82,35 +54,16 @@ If you have a controller that's protected by the `[Authorize]` attribute but wan
 
 You can specify a list of allowed values when creating a policy. The following policy only passes for employees whose employee number is 1, 2, 3, 4, or 5:
 
-:::moniker range=">= aspnetcore-7.0"
 
 :::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/claims/7.x/WebAll/Program.cs" id="snippet2" highlight="6-8":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
 
-:::code language="csharp" source="~/../AspNetCore.Docs.Samples/security/authorization/claims/6.x/WebAll/Program.cs" id="snippet2" highlight="6-10":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("Founder", policy =>
-        policy.RequireClaim("EmployeeNumber", "1", "2", "3", "4", "5"));
-});
-```
-
-:::moniker-end
 
 ### Add a generic claim check
 
 If the claim value isn't a single value or you need more flexible claim evaluation logic, such as pattern matching, checking the claim issuer, or parsing complex claim values, use <xref:Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder.RequireAssertion*> with <xref:System.Security.Claims.ClaimsPrincipal.HasClaim*>. For example, the following policy requires that the user's `email` claim ends with a specific domain:
 
-:::moniker range=">= aspnetcore-7.0"
 
 ```csharp
 builder.Services.AddAuthorizationBuilder()
@@ -121,37 +74,8 @@ builder.Services.AddAuthorizationBuilder()
                 c.Value.EndsWith("@contoso.com", StringComparison.OrdinalIgnoreCase))));
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
 
-```csharp
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("ContosoOnly", policy =>
-        policy.RequireAssertion(context =>
-            context.User.HasClaim(c =>
-                c.Type == "email" &&
-                c.Value.EndsWith("@contoso.com", StringComparison.OrdinalIgnoreCase))));
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("ContosoOnly", policy =>
-        policy.RequireAssertion(context =>
-            context.User.HasClaim(c =>
-                c.Type == "email" &&
-                c.Value.EndsWith("@contoso.com", StringComparison.OrdinalIgnoreCase))));
-});
-```
-
-:::moniker-end
 
 For more information, see [Policy-based authorization in ASP.NET Core](../../../security/authorization/policies.md#use-a-func-to-fulfill-a-policy).
 

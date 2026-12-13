@@ -438,8 +438,6 @@ items:
                 href: data/ef-rp/update-related-data.md
               - name: Handle concurrency conflicts
                 href: data/ef-rp/concurrency.md
-          - name: EF Core with MVC (archived)
-            href: /previous-versions/aspnet/core/data/ef-mvc/index
       - name: Learn modules
         items:
           - name: Web apps >>
@@ -825,8 +823,6 @@ items:
                 href: blazor/components/quickgrid.md
               - name: Integrate with MVC/Razor Pages
                 href: blazor/components/integration.md
-              - name: Integrate with MVC/Razor Pages (hosted WebAssembly)
-                href: blazor/components/integration-hosted-webassembly.md
               - name: Class libraries
                 href: blazor/components/class-libraries.md
               - name: Class libraries with static SSR
@@ -907,18 +903,10 @@ items:
                     href: blazor/security/webassembly/standalone-with-microsoft-entra-id.md
                   - name: Standalone with AAD B2C
                     href: blazor/security/webassembly/standalone-with-azure-active-directory-b2c.md
-                  - name: Hosted with ME-ID
-                    href: blazor/security/webassembly/hosted-with-microsoft-entra-id.md
-                  - name: Hosted with AAD B2C
-                    href: blazor/security/webassembly/hosted-with-azure-active-directory-b2c.md
-                  - name: Hosted with Identity Server
-                    href: blazor/security/webassembly/hosted-with-identity-server.md
                   - name: Additional scenarios
                     href: blazor/security/webassembly/additional-scenarios.md
                   - name: ME-ID groups and roles
                     href: blazor/security/webassembly/microsoft-entra-id-groups-and-roles.md
-                  - name: ME-ID groups and roles
-                    href: blazor/security/webassembly/microsoft-entra-id-groups-and-roles-net-5-to-7.md
                   - name: Graph API
                     href: blazor/security/webassembly/graph-api.md
               - name: Blazor Web App with Entra
@@ -1017,12 +1005,8 @@ items:
                     href: blazor/host-and-deploy/webassembly/bundle-caching-and-integrity-check-failures.md
                   - name: HTTP caching issues
                     href: blazor/host-and-deploy/webassembly/http-caching-issues.md
-                  - name: Multiple hosted WebAssembly apps
-                    href: blazor/host-and-deploy/webassembly/multiple-hosted-webassembly.md
                   - name: Deployment layout
                     href: blazor/host-and-deploy/webassembly/deployment-layout.md
-              - name: Configure the Linker
-                href: blazor/host-and-deploy/configure-linker.md
               - name: Configure the Trimmer
                 href: blazor/host-and-deploy/configure-trimmer.md
           - name: Blazor with EF Core
@@ -1047,8 +1031,6 @@ items:
                 href: client-side/spa/angular.md
               - name: React
                 href: client-side/spa/react.md
-              - name: JavaScript Services
-                href: client-side/spa-services.md
           - name: LibMan
             items:
               - name: Overview
@@ -1199,14 +1181,6 @@ items:
             href: fundamentals/openapi/using-openapi-documents.md
           - name: OpenAPI tools
             href: fundamentals/openapi/openapi-tools.md
-          - name: Swagger / NSwag
-            items:
-              - name: Overview
-                href: tutorials/web-api-help-pages-using-swagger.md
-              - name: Get started with Swashbuckle
-                href: tutorials/getting-started-with-swashbuckle.md
-              - name: Get started with NSwag
-                href: tutorials/getting-started-with-NSwag.md
       - name: Controller-based APIs
         items:
         - name: Overview
@@ -1227,12 +1201,6 @@ items:
           href: web-api/advanced/analyzers.md
         - name: Conventions
           href: web-api/advanced/conventions.md
-        - name: Test with HttpRepl
-          items:
-            - name: Overview
-              href: web-api/http-repl/index.md
-            - name: Telemetry
-              href: web-api/http-repl/telemetry.md
   - name: Real-time apps
     displayName: signalr
     items:
@@ -1624,9 +1592,6 @@ items:
               - name: Cross-Origin Requests (CORS)
                 displayName: yarp
                 href: fundamentals/servers/yarp/cors.md
-              - name: Let's Encrypt
-                displayName: yarp
-                href: fundamentals/servers/yarp/lets-encrypt.md
               - name: WebSockets and SPDY
                 displayName: yarp
                 href: fundamentals/servers/yarp/websockets.md
@@ -1689,14 +1654,6 @@ items:
       - name: Visual Studio .http files
         displayName: test, .rest, REST, HTTP
         href: test/http-files.md
-      - name: HttpRepl
-        items:
-          - name: Overview
-            displayName: test, httprepl
-            href: web-api/http-repl/index.md
-          - name: Telemetry
-            displayName: test, httprepl
-            href: web-api/http-repl/telemetry.md
       - name: Test Minimal API
         href: fundamentals/minimal-apis/test-min-api.md
       - name: Blazor tests
@@ -1892,8 +1849,6 @@ items:
                 href: data/ef-rp/update-related-data.md
               - name: Handle concurrency conflicts
                 href: data/ef-rp/concurrency.md
-          - name: EF Core with MVC (archived)
-            href: /previous-versions/aspnet/core/data/ef-mvc/index
       - name: Scaffold a data model with dotnet scaffold in RP
         href: data/scaffold_RP.md
       - name: EF 6 with ASP.NET Core
@@ -2252,14 +2207,6 @@ items:
         href: security/cookie-sharing.md
       - name: SameSite cookies
         href: security/samesite.md
-      - name: SameSite samples
-        items:
-          - name: Razor Pages 2.1 SameSite cookie sample
-            href: security/samesite/rp21.md
-          - name: Razor Pages 3.1 SameSite cookie sample
-            href: security/samesite/rp31.md
-          - name: MVC SameSite cookie sample
-            href: security/samesite/mvc21.md
       - name: IP safelist
         href: security/ip-safelist.md
       - name: Application security - OWASP
@@ -2372,8 +2319,6 @@ items:
         href: fundamentals/target-aspnetcore.md
       - name: Microsoft.AspNetCore.App metapackage
         href: fundamentals/metapackage-app.md
-      - name: Microsoft.AspNetCore.All metapackage
-        href: fundamentals/metapackage.md
       - name: High performance logging
         displayName: loggermessage
         href: /dotnet/core/extensions/high-performance-logging?toc=/aspnet/core/toc.json&bc=/aspnet/core/breadcrumb/toc.json
@@ -2396,46 +2341,6 @@ items:
           - name: 9 to 10
             displayName: migrate, migration
             href: migration/90-to-100.md
-          - name: 8 to 9
-            displayName: migrate, migration
-            href: migration/80-to-90.md
-          - name: 7 to 8
-            displayName: migrate, migration
-            href: migration/70-to-80.md
-          - name: 6 to 7
-            displayName: migrate, migration
-            href: migration/60-to-70.md
-          - name: 5 to 6
-            displayName: migrate, migration
-            href: migration/50-to-60.md
-          - name: 3.1/5.0 Code to 6
-            displayName: migrate, migration
-            href: migration/50-to-60-samples.md
-          - name: 3.1 to 6 LTS
-            displayName: migrate, migration, LTS
-            href: migration/31-to-60.md
-          - name: Older versions
-            items:
-              - name: 3.1 to 5.0
-                displayName: migrate, migration
-                href: migration/31-to-50.md
-              - name: 3.0 to 3.1
-                displayName: migrate, migration
-                href: migration/30-to-31.md
-              - name: 2.2 to 3.0
-                displayName: migrate, migration
-                href: migration/22-to-30.md
-              - name: 2.1 to 2.2
-                displayName: migrate, migration
-                href: migration/21-to-22.md
-              - name: Logging 2.1 to 2.2 or 3.0
-                displayName: migrate, migration
-                href: migration/Logging-nonaspnetcore.md
-              - name: 2.0 to 2.1
-                displayName: migrate, migration
-                href: migration/20-to-21.md
-              - name: 1.x to 2.0 (archived)
-                href: /previous-versions/aspnet/core/migration/1x-to-2x/index
       - name: ASP.NET to ASP.NET Core
         displayName: migrate, migration
         items:
@@ -2454,8 +2359,6 @@ items:
               href: migration/fx-to-core/inc/remote-app-setup.md
             - name: A/B Testing endpoints
               href: migration/fx-to-core/inc/ab-testing.md
-            - name: Blazor support with YARP
-              href: migration/fx-to-core/inc/blazor.md
           - name: Technology Areas
             items:
             - name: Overview
@@ -2474,8 +2377,6 @@ items:
               href: migration/fx-to-core/areas/session.md
             - name: Authentication
               href: migration/fx-to-core/areas/authentication.md
-            - name: Membership
-              href: migration/fx-to-core/areas/membership.md
             - name: OWIN
               href: migration/fx-to-core/areas/owin.md
             - name: Web API

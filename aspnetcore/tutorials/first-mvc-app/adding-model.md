@@ -11,7 +11,6 @@ ms.date: 01/22/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 In this tutorial, classes are added for managing movies in a database. These classes are the "**M**odel" part of the **M**VC app.
 
@@ -177,7 +176,7 @@ The following highlighted code in `Program.cs` shows how to use SQLite in develo
 
 ## Initial migration
 
-Use the EF Core [Migrations](/previous-versions/aspnet/core/data/ef-mvc/migrations) feature to create the database. *Migrations* is a set of tools that create and update a database to match the data model.
+Use the EF Core [Migrations](/ef/core/managing-schemas/migrations/) feature to create the database. *Migrations* is a set of tools that create and update a database to match the data model.
 
 # [Visual Studio](#tab/visual-studio)
 
@@ -415,5 +414,3 @@ Because the `Model` object is strongly typed as an `IEnumerable<Movie>` object, 
 > [!div class="step-by-step"]
 > [Previous: Adding a View](~/tutorials/first-mvc-app/adding-view.md)
 > [Next: Working with SQL](~/tutorials/first-mvc-app/working-with-sql.md)
-
-:::moniker-end

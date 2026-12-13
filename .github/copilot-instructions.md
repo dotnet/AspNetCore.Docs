@@ -105,15 +105,14 @@ When working on an issue:
      ```json
      {
          "source_path": "aspnetcore/path/to/deleted-file.md",
-         "redirect_url": "/aspnet/core/path/to/target-file",
-         "redirect_document_id": false
+         "redirect_url": "/aspnet/core/path/to/target-file"
      }
      ```
      * [ ] Use relative URLs for redirection to pages in the `learn.microsoft.com` domain
         * [ ] Example: `/aspnet/core/path/to/target-file`
      * [ ] For URLs in a different domain, use absolute URLs including the domain.
         * [ ] Example: `https://learn.microsoft.com/dotnet/core/introduction`
-     * [ ] Set `redirect_document_id` to `false` unless specifically instructed otherwise
+     * [ ] Omit `redirect_document_id`, which defaults to `false`, unless explicitly asked to redirect the document ID for telemetry purposes
      * [ ] Maintain alphabetical order of the `source_path` entries for better organization
      * [ ] Ensure proper JSON formatting with correct commas between entries
 * [ ] When selecting a redirect target, choose the most relevant existing content that would serve the user's original intent

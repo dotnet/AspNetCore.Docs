@@ -2,7 +2,7 @@
 title: ASP.NET machineKey to ASP.NET Core migration
 ai-usage: ai-assisted
 description: Migrate ASP.NET machineKey-based cryptography to ASP.NET Core data protection in incremental and full migrations.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 12/10/2025
 ms.reviewer: tasou
 ms.topic: concept-article

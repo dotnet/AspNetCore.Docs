@@ -2,6 +2,7 @@
 title: ASP.NET Core SignalR Swift client
 ai-usage: ai-assisted
 description: Overview of the ASP.NET Core SignalR Swift client library.
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: devx-track-swift
 ms.date: 03/20/2025
 ---

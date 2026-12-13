@@ -2,6 +2,7 @@
 title: General Data Protection Regulation (GDPR) support in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to access the GDPR extension points in an ASP.NET Core web app.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/11/2019
 ---
 # EU General Data Protection Regulation (GDPR) support in ASP.NET Core
@@ -10,7 +11,6 @@ By [Rick Anderson](https://twitter.com/RickAndMSFT)
 
 ASP.NET Core provides APIs and templates to help meet some of the [EU General Data Protection Regulation (GDPR)](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-does-general-data-protection-regulation-gdpr-govern_en) requirements:
 
-:::moniker range=">= aspnetcore-7.0"
 
 * The project templates include extension points and stubbed markup that you can replace with your privacy and cookie use policy.
 * The `Pages/Privacy.cshtml` page or `Views/Home/Privacy.cshtml` view provides a page to detail your site's privacy policy.
@@ -31,7 +31,6 @@ In the preceding code, <xref:Microsoft.AspNetCore.Builder.CookiePolicyOptions> a
 
   [!code-cshtml[Main](~/security/gdpr/samples/RP6.0/WebGDPR/Pages/Shared/_CookieConsentPartial.cshtml)]
 
-* Select the ASP.NET Core [2.2 version](gdpr.md?view=aspnetcore-2.2&preserve-view=true) of this article to read about the cookie consent feature.
 
 ## Customize the cookie consent value
 
@@ -65,9 +64,3 @@ For databases that don't provide built-in encryption at rest, you may be able to
 
 * [Microsoft Trust Center: Safeguard individual privacy with cloud services from Microsoft: GDPR](https://www.microsoft.com/trust-center/privacy/gdpr-overview)
 * [European Commission: Data protection explained](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-does-general-data-protection-regulation-gdpr-govern_en)
-
-:::moniker-end
-
-[!INCLUDE[](~//security/gdpr/includes/gdpr2.md)]
-[!INCLUDE[](~//security/gdpr/includes/gdpr35.md)]
-[!INCLUDE[](~//security/gdpr/includes/gdpr6.md)]

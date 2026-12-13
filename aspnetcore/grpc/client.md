@@ -1,12 +1,12 @@
 ---
 title: Call gRPC services with the .NET client
 description: Learn how to call gRPC services with the .NET gRPC client.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 03/06/2025
 ---
 # Call gRPC services with the .NET client
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 A .NET gRPC client library is available in the [Grpc.Net.Client](https://www.nuget.org/packages/Grpc.Net.Client) NuGet package. This document explains how to:
 

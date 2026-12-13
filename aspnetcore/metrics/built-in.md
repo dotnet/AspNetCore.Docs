@@ -2,6 +2,7 @@
 title: ASP.NET Core built-in metrics
 ai-usage: ai-assisted
 description: Learn about built-in metrics for ASP.NET Core apps.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/01/2026
 ms.topic: reference
 ---

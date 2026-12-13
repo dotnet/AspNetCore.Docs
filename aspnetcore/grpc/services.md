@@ -1,12 +1,12 @@
 ---
 title: Create gRPC services and methods
 description: Learn how to create gRPC services and methods.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/18/2022
 ---
 # Create gRPC services and methods
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 

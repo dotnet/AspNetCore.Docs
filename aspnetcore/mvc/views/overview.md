@@ -1,7 +1,7 @@
 ---
 title: Views in ASP.NET Core MVC
 description: Learn how views handle the app's data presentation and user interaction in ASP.NET Core MVC.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/29/2026
 ---
 # Views in ASP.NET Core MVC
@@ -383,10 +383,6 @@ Generating custom HTML markup can be achieved with many built-in HTML Helpers. [
 
 Like many other aspects of ASP.NET Core, views support [dependency injection](../../fundamentals/dependency-injection.md), allowing services to be [injected into views](dependency-injection.md).
 
-:::moniker range=">= aspnetcore-6.0"
-
 ## CSS isolation
 
 [!INCLUDE[](~/includes/css-isolation.md)]
-
-:::moniker-end

@@ -1,7 +1,7 @@
 ---
 title: Partial Tag Helper in ASP.NET Core
 description: Discover the ASP.NET Core Partial Tag Helper and the role each of its attributes play in rendering a partial view.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/18/2026
 ---
 # Partial Tag Helper in ASP.NET Core

@@ -1,7 +1,7 @@
 ---
 title: Part 3, Razor Pages with EF Core in ASP.NET Core - Sort, Filter, Paging
 description: Part 3 of Razor Pages and Entity Framework tutorial series.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 3/3/2021
 ---
 
@@ -59,7 +59,6 @@ When an `IQueryable` is created or modified, no query is sent to the database. T
 
 [!code-csharp[Main](intro/samples/cu30snapshots/3-sorting/Pages/Students/Index1.cshtml.cs?name=snippet_SortOnlyRtn)]
 
-`OnGetAsync` could get verbose with a large number of sortable columns. For information about an alternative way to code this functionality, see [Use dynamic LINQ to simplify code](/previous-versions/aspnet/core/data/ef-mvc/advanced#dynamic-linq) in the MVC version of this tutorial series.
 
 ### Add column heading hyperlinks to the Student Index page
 

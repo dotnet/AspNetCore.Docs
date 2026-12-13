@@ -10,7 +10,6 @@ ms.date: 01/22/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 Open the Movie controller and examine the `Details` method:
 
@@ -55,5 +54,3 @@ For information on deploying to Azure, see [Tutorial: Build an ASP.NET Core and 
 
 > [!div class="step-by-step"]
 > [Previous](~/tutorials/first-mvc-app/validation.md)
-
-:::moniker-end

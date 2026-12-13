@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor logging
 description: Learn about Blazor app logging, particularly in client-side logging scenarios.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor logging
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 <!--
     NOTE: The console output block quotes in this topic use a double-space 
@@ -26,11 +26,9 @@ At default log levels and without configuring additional logging providers:
 * On the server, logging only occurs to the server-side .NET console in the `Development` environment at the <xref:Microsoft.Extensions.Logging.LogLevel.Information?displayProperty=nameWithType> level or higher.
 * On the client, logging only occurs to the client-side [browser developer tools](https://developer.mozilla.org/docs/Glossary/Developer_Tools) console at the <xref:Microsoft.Extensions.Logging.LogLevel.Information?displayProperty=nameWithType> level or higher.
 
-:::moniker range=">= aspnetcore-6.0"
 
 When the app is configured in the project file to use implicit namespaces (`<ImplicitUsings>enable</ImplicitUsings>`), a `using` directive for <xref:Microsoft.Extensions.Logging> or any API in the <xref:Microsoft.Extensions.Logging.LoggerExtensions> class isn't required to support API [Visual Studio IntelliSense](/visualstudio/ide/using-intellisense) completions or building apps. If implicit namespaces aren't enabled, Razor components must explicitly define [`@using` directives](../../mvc/views/razor.md#using) for logging namespaces that aren't imported via the imports file (`_Imports.razor`).
 
-:::moniker-end
 
 ## Log levels
 
@@ -40,15 +38,6 @@ Log levels conform to ASP.NET Core app log levels, which are listed in the API d
 
 Not every feature of [ASP.NET Core logging](../../fundamentals/logging/index.md) is supported client-side. For example, client-side components don't have access to the client's file system or network, so writing logs to the client's physical or network storage isn't possible. When using a third-party logging service designed to work with single-page apps (SPAs), follow the service's security guidance. Keep in mind that every piece of data, including keys or secrets stored client-side are ***insecure*** and can be easily discovered by malicious users.
 
-:::moniker range="< aspnetcore-6.0"
-
-Depending on the framework version and logging features, logging implementations may require adding the namespace for <xref:Microsoft.Extensions.Logging?displayProperty=fullName> to the `Program` file:
-
-```csharp
-using Microsoft.Extensions.Logging;
-```
-
-:::moniker-end
 
 Configure logging in client-side apps with the <xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.WebAssemblyHostBuilder.Logging?displayProperty=nameWithType> property. The <xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.WebAssemblyHostBuilder.Logging> property is of type <xref:Microsoft.Extensions.Logging.ILoggingBuilder>, so the extension methods of <xref:Microsoft.Extensions.Logging.ILoggingBuilder> are supported.
 
@@ -58,7 +47,6 @@ To set the minimum logging level, call <xref:Microsoft.Extensions.Logging.Loggin
 builder.Logging.SetMinimumLevel(LogLevel.Warning);
 ```
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Log in the client-side `Program` file
 
@@ -244,7 +232,6 @@ In the `Program` file, logging messages specific to <xref:Microsoft.AspNetCore.C
 
 After ***either*** of the preceding filters is added to the app, the console output at the **Verbose** level doesn't show logging messages from the <xref:Microsoft.AspNetCore.Components.RenderTree> API.
 
-:::moniker-end
 
 ## Client-side custom logger provider
 
@@ -415,7 +402,6 @@ In the following `CustomLoggerExample` component:
 
 `CustomLoggerExample.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/custom-logger-example"
@@ -437,32 +423,7 @@ In the following `CustomLoggerExample` component:
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@page "/custom-logger-example"
-@using Microsoft.Extensions.Logging
-@inject ILogger<CustomLoggerExample> Logger
-
-<p>
-    <button @onclick="LogMessages">Log Messages</button>
-</p>
-
-@code{
-    private void LogMessages()
-    {
-        Logger.LogDebug(1, "This is a debug message.");
-        Logger.LogInformation(3, "This is an information message.");
-        Logger.LogWarning(5, "This is a warning message.");
-        Logger.LogError(7, "This is an error message.");
-        Logger.LogTrace(5!, "This is a trace message.");
-    }
-}
-```
-
-:::moniker-end
 
 The following output is seen in the browser's developer tools console when the **`Log Messages`** button is selected. The log entries reflect the appropriate formats applied by the custom logger (the client app is named `LoggingTest`):
 
@@ -505,7 +466,6 @@ Run the app again. Select the **`Log Messages`** button. Notice that the logging
 > :::no-loc text="[ 5: Warning     ] LoggingTest.Pages.CustomLoggerExample - This is a warning message.":::  
 > :::no-loc text="[ 7: Error       ] LoggingTest.Pages.CustomLoggerExample - This is an error message.":::
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Client-side log scopes
 
@@ -547,7 +507,6 @@ Output:
 
 The `{CLASS}` placeholder in the preceding example is `BlazorWebAssemblyScopesLogger.Pages.CustomLoggerExample`.
 
-:::moniker-end
 
 ## Prerendered component logging
 
@@ -579,7 +538,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```html
 <script src="{BLAZOR SCRIPT}" autostart="false"></script>
@@ -594,7 +552,6 @@ Blazor Web App:
 </script>
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -627,7 +584,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```html
 <script src="{BLAZOR SCRIPT}" autostart="false"></script>
@@ -644,7 +600,6 @@ Blazor Web App:
 
 **In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -756,7 +711,6 @@ protected override async Task OnInitializedAsync()
 
 For more information on setting the app's environment, see [ASP.NET Core Blazor environments](environments.md).
 
-:::moniker range=">= aspnetcore-7.0"
 
 ## Client-side authentication logging
 
@@ -792,7 +746,6 @@ Use ***either*** of the following approaches:
 > [!NOTE]
 > Razor components rendered on the client only log to the client-side [browser developer tools](https://developer.mozilla.org/docs/Glossary/Developer_Tools) console.
 
-:::moniker-end
 
 ## Related content
 

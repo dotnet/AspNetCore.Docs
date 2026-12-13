@@ -2,7 +2,7 @@
 title: ASP.NET Core Blazor `QuickGrid` component
 ai-usage: ai-assisted
 description: The QuickGrid component is a Razor component for quickly and efficiently displaying data in tabular form.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/13/2026
 ---
 # ASP.NET Core Blazor `QuickGrid` component
@@ -80,29 +80,6 @@ To implement a `QuickGrid` component:
 
 :::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-* Specify tags for the `QuickGrid` component in Razor markup (`<QuickGrid>...</QuickGrid>`).
-* Name a queryable source of data for the grid. Use ***either*** of the following data sources:
-  * <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.Items>: A nullable `IQueryable<TGridItem>`, where `TGridItem` is the type of data represented by each row in the grid.
-  * <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.ItemsProvider>: A callback that supplies data for the grid.
-* <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.Class>: An optional CSS class name. If provided, the class name is included in the `class` attribute of the rendered table.
-* <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.Theme>: A theme name (default value: `default`). This affects which styling rules match the table.
-* <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.Virtualize>: If true, the grid is rendered with virtualization. This is normally used in conjunction with scrolling and causes the grid to fetch and render only the data around the current scroll viewport. This can greatly improve the performance when scrolling through large data sets. If you use <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.Virtualize>, you should supply a value for <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.ItemSize> and must ensure that every row renders with a constant height. Generally, it's preferable not to use <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.Virtualize> if the amount of data rendered is small or if you're using pagination.
-* <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.ItemSize>: Only applicable when using <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.Virtualize>. <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.ItemSize> defines an expected height in pixels for each row, allowing the virtualization mechanism to fetch the correct number of items to match the display size and to ensure accurate scrolling.
-* <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.ItemKey>: Optionally defines a value for `@key` on each rendered row. Typically, this is used to specify a unique identifier, such as a primary key value, for each data item. This allows the grid to preserve the association between row elements and data items based on their unique identifiers, even when the `TGridItem` instances are replaced by new copies (for example, after a new query against the underlying data store). If not set, the `@key` is the `TGridItem` instance.
-* <xref:Microsoft.AspNetCore.Components.QuickGrid.QuickGrid`1.Pagination>: Optionally links this `TGridItem` instance with a <xref:Microsoft.AspNetCore.Components.QuickGrid.PaginationState> model, causing the grid to fetch and render only the current page of data. This is normally used in conjunction with a <xref:Microsoft.AspNetCore.Components.QuickGrid.Paginator> component or some other UI logic that displays and updates the supplied <xref:Microsoft.AspNetCore.Components.QuickGrid.PaginationState> instance. <xref:Microsoft.AspNetCore.Components.QuickGrid.PaginationState> includes API for interacting with the current zero-based page index, the number of items on each page, the zero-based index of the last page, and the total number of items across all pages.
-* In the QuickGrid child content (<xref:Microsoft.AspNetCore.Components.RenderFragment>), specify <xref:Microsoft.AspNetCore.Components.QuickGrid.PropertyColumn`2>s, which represent `TGridItem` columns whose cells display values:
-  * <xref:Microsoft.AspNetCore.Components.QuickGrid.PropertyColumn`2.Property>: Defines the value to be displayed in this column's cells.
-  * <xref:Microsoft.AspNetCore.Components.QuickGrid.PropertyColumn`2.Format>: Optionally specifies a format string for the value. Using <xref:Microsoft.AspNetCore.Components.QuickGrid.PropertyColumn`2.Format> requires the `TProp` type to implement <xref:System.IFormattable>.
-  * <xref:Microsoft.AspNetCore.Components.QuickGrid.ColumnBase`1.Sortable>: Indicates whether the data should be sortable by this column. The default value may vary according to the column type. For example, a <xref:Microsoft.AspNetCore.Components.QuickGrid.TemplateColumn`1> is sorted if any <xref:Microsoft.AspNetCore.Components.QuickGrid.TemplateColumn`1.SortBy> parameter is specified.
-  * <xref:Microsoft.AspNetCore.Components.QuickGrid.ColumnBase`1.InitialSortDirection>: Indicates the sort direction if <xref:Microsoft.AspNetCore.Components.QuickGrid.ColumnBase`1.IsDefaultSortColumn> is `true`.
-  * <xref:Microsoft.AspNetCore.Components.QuickGrid.ColumnBase`1.IsDefaultSortColumn>: Indicates whether this column should be sorted by default.
-  * <xref:Microsoft.AspNetCore.Components.QuickGrid.ColumnBase`1.PlaceholderTemplate>: If specified, virtualized grids use this template to render cells whose data hasn't been loaded.
-  * <xref:Microsoft.AspNetCore.Components.QuickGrid.ColumnBase`1.HeaderTemplate>: An optional template for this column's header cell. If not specified, the default header template includes the <xref:Microsoft.AspNetCore.Components.QuickGrid.ColumnBase`1.Title>, along with any applicable sort indicators and options buttons.
-  * <xref:Microsoft.AspNetCore.Components.QuickGrid.ColumnBase`1.Title>: Title text for the column. The title is rendered automatically if <xref:Microsoft.AspNetCore.Components.QuickGrid.ColumnBase`1.HeaderTemplate> isn't used.
-
-:::moniker-end
 
 For example, add the following component to render a grid.
 
@@ -114,17 +91,10 @@ For Blazor Web Apps, the `QuickGrid` component must adopt an [interactive render
 
 `PromotionGrid.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/PromotionGrid.razor":::
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/PromotionGrid.razor":::
-
-:::moniker-end
 
 Access the component in a browser at the relative path `/promotion-grid`.
 
@@ -660,7 +630,6 @@ QuickGrid also supports passing custom attributes and style classes (<xref:Micro
 <QuickGrid Items="..." custom-attribute="value" Class="custom-class">
 ```
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Style a table row based on the row item
 
@@ -684,9 +653,7 @@ In the following example:
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Close `QuickGrid` column options
 
@@ -715,7 +682,6 @@ The following example closes the column options UI as soon as the title filter i
 }
 ```
 
-:::moniker-end
 
 ## Entity Framework Core (EF Core) data source
 

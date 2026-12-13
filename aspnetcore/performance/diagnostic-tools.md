@@ -1,7 +1,7 @@
 ---
 title: Performance Diagnostics Tools
 description: Useful tools for diagnosing performance issues in ASP.NET Core apps.
-monikerRange: '>= aspnetcore-1.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/11/2019
 ---
 # Performance Diagnostic Tools

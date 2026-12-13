@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Razor component rendering
 description: Learn about Razor component rendering in ASP.NET Core Blazor apps, including when to manually trigger a component to render.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Razor component rendering
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains Razor component rendering in ASP.NET Core Blazor apps, including when to call <xref:Microsoft.AspNetCore.Components.ComponentBase.StateHasChanged*> to manually trigger a component to render.
 
@@ -37,7 +37,6 @@ In most cases, <xref:Microsoft.AspNetCore.Components.ComponentBase> conventions 
 
 For more information on the performance implications of the framework's conventions and how to optimize an app's component hierarchy for rendering, see [ASP.NET Core Blazor rendering performance best practices](../performance/rendering.md).
 
-::: moniker range=">= aspnetcore-8.0"
 
 ## Streaming rendering
 
@@ -49,9 +48,7 @@ Streaming rendering requires the server to avoid buffering the output. The respo
 
 To stream content updates when using static server-side rendering (static SSR) or prerendering, apply the [`[StreamRendering]` attribute](xref:Microsoft.AspNetCore.Components.StreamRenderingAttribute) in .NET 9 or later (use `[StreamRendering(true)]` in .NET 8) to the component. Streaming rendering must be explicitly enabled because streamed updates may cause content on the page to shift. Components without the attribute automatically adopt streaming rendering if the parent component uses the feature. Pass `false` to the attribute in a child component to disable the feature at that point and further down the component subtree. The attribute is functional when applied to components supplied by a [Razor class library](class-libraries.md).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 If [enhanced navigation](../fundamentals/navigation.md#enhanced-navigation-and-form-handling) is active, streaming rendering renders [Not Found responses](../fundamentals/navigation.md#not-found-responses) without reloading the page. When enhanced navigation is blocked, the framework redirects to Not Found content with a page refresh. 
 
@@ -71,9 +68,7 @@ Non-streaming `NavigationManager.NotFound` content rendering uses (in order):
 
 [Status code pages re-execution middleware](../../fundamentals/error-handling.md#usestatuscodepageswithreexecute) with <xref:Microsoft.AspNetCore.Builder.StatusCodePagesExtensions.UseStatusCodePagesWithReExecute*> takes precedence for browser-based address routing problems, such as an incorrect URL typed into the browser's address bar or selecting a link that has no endpoint in the app.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 The following example is based on the `Weather` component in an app created from the [Blazor Web App project template](../project-structure.md#blazor-web-app). The call to <xref:System.Threading.Tasks.Task.Delay*?displayProperty=nameWithType> simulates retrieving weather data asynchronously. The component initially renders placeholder content ("`Loading...`") without waiting for the asynchronous delay to complete. When the asynchronous delay completes and the weather data content is generated, the content is streamed to the response and patched into the weather forecast table.
 
@@ -123,7 +118,6 @@ else
 }
 ```
 
-:::moniker-end
 
 ## Suppress UI refreshing (`ShouldRender`)
 
@@ -133,41 +127,14 @@ Even if <xref:Microsoft.AspNetCore.Components.ComponentBase.ShouldRender*> is ov
 
 `ControlRender.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/ControlRender.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/ControlRender.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/rendering/ControlRender.razor":::
-
-::: moniker-end
-
-::: moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/rendering/ControlRender.razor":::
-
-::: moniker-end
-
-::: moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/rendering/ControlRender.razor":::
-
-::: moniker-end
-
-::: moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/rendering/ControlRender.razor":::
-
-::: moniker-end
 
 For more information on performance best practices pertaining to <xref:Microsoft.AspNetCore.Components.ComponentBase.ShouldRender*>, see [ASP.NET Core Blazor rendering performance best practices](../performance/rendering.md#avoid-unnecessary-rendering-of-component-subtrees).
 
@@ -236,41 +203,14 @@ Consider the following `CounterState1` component, which updates the count four t
 
 `CounterState1.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CounterState1.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CounterState1.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/rendering/CounterState1.razor":::
-
-::: moniker-end
-
-::: moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/rendering/CounterState1.razor":::
-
-::: moniker-end
-
-::: moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/rendering/CounterState1.razor":::
-
-::: moniker-end
-
-::: moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/rendering/CounterState1.razor":::
-
-::: moniker-end
 
 ### Receiving a call from something external to the Blazor rendering and event handling system
 
@@ -287,41 +227,14 @@ Because the callback is invoked outside of Blazor's synchronization context, the
 
 `CounterState2.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CounterState2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CounterState2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/rendering/CounterState2.razor":::
-
-::: moniker-end
-
-::: moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/rendering/CounterState2.razor":::
-
-::: moniker-end
-
-::: moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/rendering/CounterState2.razor":::
-
-::: moniker-end
-
-::: moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/rendering/CounterState2.razor":::
-
-::: moniker-end
 
 ### To render a component outside the subtree that's rerendered by a particular event
 

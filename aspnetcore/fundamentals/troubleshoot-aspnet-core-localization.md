@@ -1,6 +1,7 @@
 ---
 title: Troubleshoot ASP.NET Core localization
 description: Learn how to diagnose problems with localization in ASP.NET Core apps.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/03/2024
 ---
 # Troubleshoot ASP.NET Core localization
@@ -66,7 +67,6 @@ The <xref:Microsoft.AspNetCore.Localization.CustomRequestCultureProvider> allows
 
 A common reason for a custom provider not working properly is that it isn't the first provider in the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.RequestCultureProviders> list. To resolve this issue:
 
-:::moniker range=">= aspnetcore-3.0"
 
 * Insert the custom provider at position zero in the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.RequestCultureProviders> list:
 
@@ -79,22 +79,7 @@ A common reason for a custom provider not working properly is that it isn't the 
       }));
   ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-3.0"
-
-* Insert the custom provider at position zero in the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.RequestCultureProviders> list:
-
-  ```csharp
-  options.RequestCultureProviders.Insert(0, 
-      new CustomRequestCultureProvider(async context =>
-      {
-          // My custom request culture logic
-          return new ProviderCultureResult("en");
-      }));
-  ```
-
-:::moniker-end
 
 * Use the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptionsExtensions.AddInitialRequestCultureProvider*> extension method to set the custom provider as the initial provider.
 

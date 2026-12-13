@@ -1,6 +1,7 @@
 ---
 title: Community OSS authentication options for ASP.NET Core
 description: Discover open-source authentication options for ASP.NET Core.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/01/2024
 ---
 # Community OSS authentication options for ASP.NET Core

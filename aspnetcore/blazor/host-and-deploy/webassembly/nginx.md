@@ -2,7 +2,7 @@
 title: Host and deploy ASP.NET Core Blazor WebAssembly with Nginx
 ai-usage: ai-assisted
 description: Learn how to host and deploy Blazor WebAssembly using Nginx.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: linux-related-content
 ms.date: 01/21/2026
 ---
@@ -10,7 +10,7 @@ ms.date: 01/21/2026
 
 By [Andrii Annenko](https://github.com/aannenko)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to host and deploy Blazor WebAssembly that targets .NET 8, 9 or 10 using [Nginx](https://nginx.org/).
 
@@ -180,46 +180,6 @@ docker run --rm -p {PORT}:80 blazor-wasm-nginx
 
 For more information, refer to [Nginx Docker guide](https://hub.docker.com/_/nginx).
 
-:::moniker range="< aspnetcore-8.0"
-
-## Hosted deployment on Linux (Nginx)
-
-Configure the app with <xref:Microsoft.AspNetCore.Builder.ForwardedHeadersOptions> to forward the `X-Forwarded-For` and `X-Forwarded-Proto` headers by following the guidance in [Configure ASP.NET Core to work with proxy servers and load balancers](../../../host-and-deploy/proxy-load-balancer.md).
-
-For more information on setting the app's base path, including sub-app path configuration, see [ASP.NET Core Blazor app base path](../app-base-path.md).
-
-Follow the guidance for an [ASP.NET Core SignalR app](../../../signalr/scale.md#linux-with-nginx) with the following changes:
-
-* Remove the configuration for proxy buffering (`proxy_buffering off;`) because the setting only applies to [Server-Sent Events (SSE)](https://developer.mozilla.org/docs/Web/API/Server-sent_events), which aren't relevant to Blazor app client-server interactions.
-* Change the `location` path from `/hubroute` (`location /hubroute { ... }`) to the sub-app path `/{PATH}` (`location /{PATH} { ... }`), where the `{PATH}` placeholder is the sub-app path.
-
-  The following example configures the server for an app that responds to requests at the root path `/`:
-
-  ```nginx
-  http {
-      server {
-          ...
-          location / {
-              ...
-          }
-      }
-  }
-  ```
-
-  The following example configures the sub-app path of `/blazor`:
-
-  ```nginx
-  http {
-      server {
-          ...
-          location /blazor {
-              ...
-          }
-      }
-  }
-  ```
-
-:::moniker-end
 
 ## Related content
 

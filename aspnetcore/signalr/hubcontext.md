@@ -2,7 +2,7 @@
 title: SignalR HubContext
 ai-usage: ai-assisted
 description: Learn how to use the ASP.NET Core SignalR HubContext service for sending notifications to clients from outside a hub.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 02/20/2023
 ---
 # Send messages from outside a hub
@@ -103,7 +103,6 @@ public class ChatController : Controller
 
 See [Use strongly typed hubs](hubs.md#use-strongly-typed-hubs) for more information.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ### Use `IHubContext` in generic code
 
@@ -139,11 +138,9 @@ This is useful when:
 * Writing libraries that don't have a reference to the specific `Hub` type the app is using.
 * Writing code that is generic and can apply to multiple different `Hub` implementations
 
-:::moniker-end
 
 ## Related content
 
-* [SignalR assemblies in shared framework](../migration/22-to-30.md#signalr-assemblies-in-shared-framework)
-* [Get started with ASP.NET Core SignalR](../tutorials/signalr.md)
+[Get started with ASP.NET Core SignalR](../tutorials/signalr.md)
 * [Use hubs in ASP.NET Core SignalR](hubs.md)
 * [Publish an ASP.NET Core SignalR app to Azure App Service](publish-to-azure-web-app.md)

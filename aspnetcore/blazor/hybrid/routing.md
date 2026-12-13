@@ -2,13 +2,13 @@
 title: ASP.NET Core Blazor Hybrid routing and navigation
 ai-usage: ai-assisted
 description: Learn how to manage request routing and navigation in Blazor Hybrid apps.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/31/2026
 zone_pivot_groups: blazor-hybrid-frameworks
 ---
 # ASP.NET Core Blazor Hybrid routing and navigation
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to manage request routing and navigation in Blazor Hybrid apps.
 
@@ -109,7 +109,6 @@ blazorWebView.UrlLoading +=
 
 :::zone-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Get or set a path for initial navigation
 
@@ -155,7 +154,6 @@ blazorWebView1.StartPath = "/welcome";
 
 :::zone-end
 
-:::moniker-end
 
 :::zone pivot="maui"
 
@@ -272,7 +270,6 @@ For more information, see the following resources:
 
 :::zone-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 :::zone pivot="maui"
 
@@ -286,5 +283,3 @@ For more information, see the following articles in the .NET MAUI documentation:
 * [Apple universal links](/dotnet/maui/macios/universal-links)
 
 :::zone-end
-
-:::moniker-end

@@ -2,7 +2,7 @@
 title: Test ASP.NET Core middleware
 ai-usage: ai-assisted
 description: Learn how to test ASP.NET Core middleware with TestServer.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/18/2022
 ---
 # Test ASP.NET Core middleware

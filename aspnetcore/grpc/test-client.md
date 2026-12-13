@@ -2,12 +2,12 @@
 title: Mock gRPC client in tests
 ai-usage: ai-assisted
 description: Learn how to mock gRPC client in .NET tests.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/02/2022
 ---
 # Mock gRPC client in tests
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By: [James Newton-King](https://twitter.com/jamesnk)
 

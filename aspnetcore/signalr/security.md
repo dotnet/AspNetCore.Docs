@@ -2,14 +2,13 @@
 title: Security considerations in ASP.NET Core SignalR
 ai-usage: ai-assisted
 description: Learn about security in ASP.NET Core SignalR.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/15/2026
 ---
 # Security considerations in ASP.NET Core SignalR
 
 By [Ashley Stanton-Nurse](https://github.com/analogrelay)
 
-:::moniker range=">= aspnetcore-8.0"
 This article provides information on securing SignalR.
 
 ## Cross-Origin Resource Sharing
@@ -115,11 +114,3 @@ There are limits for incoming and outgoing messages, both can be configured on t
 * `TransportMaxBufferSize` represents the maximum number of bytes the server can send. If the server attempts to send a message (including return values from hub methods) larger than this limit, an exception will be thrown.
 
 Setting the limit to `0` disables the limit. Removing the limit allows a client to send a message of any size. Malicious clients sending large messages can cause excess memory to be allocated. Excess memory usage can significantly reduce the number of concurrent connections.
-
-:::moniker-end
-
-[!INCLUDE[](~/signalr/security/includes/security7.md)]
-
-[!INCLUDE[](~/signalr/security/includes/security6.md)]
-
-[!INCLUDE[](~/signalr/security/includes/security2.1-5.md)]

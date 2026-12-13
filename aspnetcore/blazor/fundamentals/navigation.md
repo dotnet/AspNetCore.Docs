@@ -2,24 +2,17 @@
 title: ASP.NET Core Blazor navigation
 ai-usage: ai-assisted
 description: Learn about navigation in Blazor, including how to use the Navigation Manager and NavLink component for navigation.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/13/2026
 ---
 # ASP.NET Core Blazor navigation
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 This article explains how to trigger and handle page navigation in Blazor. While users can navigate between different pages using normal HTML links, Blazor enhances navigation within the application to avoid full page reloads and deliver a smoother experience. Use the <xref:Microsoft.AspNetCore.Components.Routing.NavLink> component to create navigation links that automatically apply styling when the link matches the current page. For programmatic navigation and URI management in C# code, use the <xref:Microsoft.AspNetCore.Components.NavigationManager> service.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-This article explains how to trigger and handle page navigation in Blazor. Use the <xref:Microsoft.AspNetCore.Components.Routing.NavLink> component to create navigation links that automatically apply styling when the link matches the current page. For programmatic navigation and URI management in C# code, use the <xref:Microsoft.AspNetCore.Components.NavigationManager> service.
-
-:::moniker-end
 
 > [!IMPORTANT]
 > Code examples throughout this article show methods called on `Navigation`, which is an injected <xref:Microsoft.AspNetCore.Components.NavigationManager> in classes and components.
@@ -45,7 +38,6 @@ In the `NavMenu` component (`NavMenu.razor`) of a Blazor app created from a Blaz
 
 In the preceding example, the Home <xref:Microsoft.AspNetCore.Components.Routing.NavLink> `href=""` matches the home URL and only receives the `active` CSS class at the app's default base path (`/`). The second <xref:Microsoft.AspNetCore.Components.Routing.NavLink> receives the `active` class when the user visits the `Counter` component at `/counter`.
 
-:::moniker range=">= aspnetcore-10.0"
 
 There are two <xref:Microsoft.AspNetCore.Components.Routing.NavLinkMatch> options that you can assign to the <xref:Microsoft.AspNetCore.Components.Routing.NavLink.Match> attribute of the `<NavLink>` element:
 
@@ -64,16 +56,7 @@ public class CustomNavLink : NavLink
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
-
-There are two <xref:Microsoft.AspNetCore.Components.Routing.NavLinkMatch> options that you can assign to the <xref:Microsoft.AspNetCore.Components.Routing.NavLink.Match> attribute of the `<NavLink>` element:
-
-* <xref:Microsoft.AspNetCore.Components.Routing.NavLinkMatch.All?displayProperty=nameWithType>: The <xref:Microsoft.AspNetCore.Components.Routing.NavLink> is active when it matches the entire current URL, including the query string and fragment.
-* <xref:Microsoft.AspNetCore.Components.Routing.NavLinkMatch.Prefix?displayProperty=nameWithType> (*default*): The <xref:Microsoft.AspNetCore.Components.Routing.NavLink> is active when it matches any prefix of the current URL.
-
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -133,7 +116,6 @@ The following HTML markup is rendered:
 
 Use <xref:Microsoft.AspNetCore.Components.NavigationManager> to manage URIs and navigation in C# code. <xref:Microsoft.AspNetCore.Components.NavigationManager> provides the event and methods shown in the following table.
 
-:::moniker range=">= aspnetcore-10.0"
 
 Member | Description
 --- | ---
@@ -147,64 +129,10 @@ Member | Description
 [`RegisterLocationChangingHandler`](#handleprevent-location-changes) | Registers a handler to process incoming navigation events. Calling <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> always invokes the handler.
 <xref:Microsoft.AspNetCore.Components.NavigationManagerExtensions.GetUriWithQueryParameter*> | Returns a URI constructed by updating <xref:Microsoft.AspNetCore.Components.NavigationManager.Uri?displayProperty=nameWithType> with a single parameter added, updated, or removed. For more information, see the [Query strings](#query-strings) section.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
 
-Member | Description
---- | ---
-<xref:Microsoft.AspNetCore.Components.NavigationManager.Uri> | Gets the current absolute URI.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.BaseUri> | Gets the base URI (with a trailing slash) that can be prepended to relative URI paths to produce an absolute URI. Typically, <xref:Microsoft.AspNetCore.Components.NavigationManager.BaseUri> corresponds to the `href` attribute on the document's `<base>` element ([location of `<head>` content](../project-structure.md#location-of-head-and-body-content)).
-<xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> | Navigates to the specified URI. If `forceLoad` is `false`:<ul><li>And enhanced navigation is available at the current URL, Blazor's enhanced navigation is activated.</li><li>Otherwise, Blazor performs a full-page reload for the requested URL.</li></ul>If `forceLoad` is `true`:<ul><li>Client-side routing is bypassed.</li><li>The browser is forced to load the new page from the server, whether or not the URI is normally handled by the client-side interactive router.</li></ul><p>For more information, see the [Enhanced navigation and form handling](#enhanced-navigation-and-form-handling) section.</p><p>If `replace` is `true`, the current URI in the browser history is replaced instead of pushing a new URI onto the history stack.</p>
-<xref:Microsoft.AspNetCore.Components.NavigationManager.LocationChanged> | An event that fires when the navigation location has changed. For more information, see the [Location changes](#location-changes) section.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.ToAbsoluteUri*> | Converts a relative URI into an absolute URI.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.ToBaseRelativePath*> | Based on the app's base URI, converts an absolute URI into a URI relative to the base URI prefix. For an example, see the [Produce a URI relative to the base URI prefix](#produce-a-uri-relative-to-the-base-uri-prefix) section.
-[`RegisterLocationChangingHandler`](#handleprevent-location-changes) | Registers a handler to process incoming navigation events. Calling <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> always invokes the handler.
-<xref:Microsoft.AspNetCore.Components.NavigationManagerExtensions.GetUriWithQueryParameter*> | Returns a URI constructed by updating <xref:Microsoft.AspNetCore.Components.NavigationManager.Uri?displayProperty=nameWithType> with a single parameter added, updated, or removed. For more information, see the [Query strings](#query-strings) section.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-Member | Description
---- | ---
-<xref:Microsoft.AspNetCore.Components.NavigationManager.Uri> | Gets the current absolute URI.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.BaseUri> | Gets the base URI (with a trailing slash) that can be prepended to relative URI paths to produce an absolute URI. Typically, <xref:Microsoft.AspNetCore.Components.NavigationManager.BaseUri> corresponds to the `href` attribute on the document's `<base>` element ([location of `<head>` content](../project-structure.md#location-of-head-and-body-content)).
-<xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> | Navigates to the specified URI. If `forceLoad` is `true`:<ul><li>Client-side routing is bypassed.</li><li>The browser is forced to load the new page from the server, whether or not the URI is normally handled by the client-side router.</li></ul>If `replace` is `true`, the current URI in the browser history is replaced instead of pushing a new URI onto the history stack.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.LocationChanged> | An event that fires when the navigation location has changed. For more information, see the [Location changes](#location-changes) section.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.ToAbsoluteUri*> | Converts a relative URI into an absolute URI.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.ToBaseRelativePath*> | Based on the app's base URI, converts an absolute URI into a URI relative to the base URI prefix. For an example, see the [Produce a URI relative to the base URI prefix](#produce-a-uri-relative-to-the-base-uri-prefix) section.
-[`RegisterLocationChangingHandler`](#handleprevent-location-changes) | Registers a handler to process incoming navigation events. Calling <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> always invokes the handler.
-<xref:Microsoft.AspNetCore.Components.NavigationManagerExtensions.GetUriWithQueryParameter*> | Returns a URI constructed by updating <xref:Microsoft.AspNetCore.Components.NavigationManager.Uri?displayProperty=nameWithType> with a single parameter added, updated, or removed. For more information, see the [Query strings](#query-strings) section.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-Member | Description
---- | ---
-<xref:Microsoft.AspNetCore.Components.NavigationManager.Uri> | Gets the current absolute URI.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.BaseUri> | Gets the base URI (with a trailing slash) that can be prepended to relative URI paths to produce an absolute URI. Typically, <xref:Microsoft.AspNetCore.Components.NavigationManager.BaseUri> corresponds to the `href` attribute on the document's `<base>` element ([location of `<head>` content](../project-structure.md#location-of-head-and-body-content)).
-<xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> | Navigates to the specified URI. If `forceLoad` is `true`:<ul><li>Client-side routing is bypassed.</li><li>The browser is forced to load the new page from the server, whether or not the URI is normally handled by the client-side router.</li></ul>If `replace` is `true`, the current URI in the browser history is replaced instead of pushing a new URI onto the history stack.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.LocationChanged> | An event that fires when the navigation location has changed. For more information, see the [Location changes](#location-changes) section.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.ToAbsoluteUri*> | Converts a relative URI into an absolute URI.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.ToBaseRelativePath*> | Based on the app's base URI, converts an absolute URI into a URI relative to the base URI prefix. For an example, see the [Produce a URI relative to the base URI prefix](#produce-a-uri-relative-to-the-base-uri-prefix) section.
-<xref:Microsoft.AspNetCore.Components.NavigationManagerExtensions.GetUriWithQueryParameter*> | Returns a URI constructed by updating <xref:Microsoft.AspNetCore.Components.NavigationManager.Uri?displayProperty=nameWithType> with a single parameter added, updated, or removed. For more information, see the [Query strings](#query-strings) section.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Member | Description
---- | ---
-<xref:Microsoft.AspNetCore.Components.NavigationManager.Uri> | Gets the current absolute URI.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.BaseUri> | Gets the base URI (with a trailing slash) that can be prepended to relative URI paths to produce an absolute URI. Typically, <xref:Microsoft.AspNetCore.Components.NavigationManager.BaseUri> corresponds to the `href` attribute on the document's `<base>` element ([location of `<head>` content](../project-structure.md#location-of-head-and-body-content)).
-<xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> | Navigates to the specified URI. If `forceLoad` is `true`:<ul><li>Client-side routing is bypassed.</li><li>The browser is forced to load the new page from the server, whether or not the URI is normally handled by the client-side router.</li></ul>
-<xref:Microsoft.AspNetCore.Components.NavigationManager.LocationChanged> | An event that fires when the navigation location has changed.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.ToAbsoluteUri*> | Converts a relative URI into an absolute URI.
-<xref:Microsoft.AspNetCore.Components.NavigationManager.ToBaseRelativePath*> | Based on the app's base URI, converts an absolute URI into a URI relative to the base URI prefix. For an example, see the [Produce a URI relative to the base URI prefix](#produce-a-uri-relative-to-the-base-uri-prefix) section.
-
-:::moniker-end
 
 ## Location changes
 
@@ -251,15 +179,12 @@ The following component:
 
 For more information on component disposal, see [ASP.NET Core Razor component disposal](../components/component-disposal.md).
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Navigation Manager redirect behavior during static server-side rendering (static SSR)
 
 For a redirect during static server-side rendering (static SSR), <xref:Microsoft.AspNetCore.Components.NavigationManager> relies on throwing a <xref:Microsoft.AspNetCore.Components.NavigationException> that gets captured by the framework, which converts the error into a redirect. Code that exists after the call to <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> isn't called. When using Visual Studio, the debugger breaks on the exception, requiring you to deselect the checkbox for **Break when this exception type is user-handled** in the Visual Studio UI to avoid the debugger stopping for future redirects.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 You can use the `<BlazorDisableThrowNavigationException>` MSBuild property set to `true` in the app's project file to opt-in to no longer throwing a <xref:Microsoft.AspNetCore.Components.NavigationException>. Also, code after the call to <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> executes when it wouldn't have run before. This behavior is enabled by default in the .NET 10 or later Blazor Web App project template:
 
@@ -267,16 +192,8 @@ You can use the `<BlazorDisableThrowNavigationException>` MSBuild property set t
 <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0 < aspnetcore-10.0"
 
-> [!NOTE]
-> In .NET 10 or later, you can opt-in to not throwing a <xref:Microsoft.AspNetCore.Components.NavigationException> by setting the `<BlazorDisableThrowNavigationException>` MSBuild property to `true` in the app's project file. To take advantage of the new MSBuild property and behavior, upgrade the app to .NET 10 or later.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-10.0"
 
 ## Not Found responses
 
@@ -656,9 +573,7 @@ In `NavMenu.razor`:
 </div>
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Enhanced navigation and form handling
 
@@ -774,7 +689,6 @@ To disable enhanced navigation and form handling globally, see [ASP.NET Core Bla
 
 Enhanced navigation with [static server-side rendering (static SSR)](../components/render-modes.md#static-server-side-rendering-static-ssr) requires special attention when loading JavaScript. For more information, see [ASP.NET Core Blazor JavaScript with static server-side rendering (static SSR)](../javascript-interoperability/static-server-rendering.md).
 
-:::moniker-end
 
 ## Produce a URI relative to the base URI prefix
 
@@ -804,7 +718,6 @@ Passing `https://localhost:8001/segment` in `inputURI` results in the following 
 
 > :::no-loc text="System.ArgumentException: 'The URI 'https://localhost:8001/segment' is not contained by the base URI 'https://localhost:8000/'.'":::
 
-:::moniker range=">= aspnetcore-7.0"
 
 ## Navigation history state
 
@@ -814,7 +727,6 @@ The <xref:Microsoft.AspNetCore.Components.NavigationManager> uses the browser's 
 
 Pass <xref:Microsoft.AspNetCore.Components.NavigationOptions> to <xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*> to control the following behaviors:
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -861,24 +773,11 @@ For more information on obtaining the state associated with the target history e
 
 ## Query strings
 
-:::moniker range=">= aspnetcore-8.0"
 
 Use the [`[SupplyParameterFromQuery]` attribute](xref:Microsoft.AspNetCore.Components.SupplyParameterFromQueryAttribute) to specify that a component parameter comes from the query string.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Use the [`[SupplyParameterFromQuery]` attribute](xref:Microsoft.AspNetCore.Components.SupplyParameterFromQueryAttribute) with the [`[Parameter]` attribute](xref:Microsoft.AspNetCore.Components.ParameterAttribute) to specify that a component parameter of a *routable* component comes from the query string.
-
-> [!NOTE]
-> Component parameters can only receive query parameter values in routable components with an [`@page`](../../mvc/views/razor.md#page) directive.
->
-> Only routable components directly receive query parameters in order to avoid subverting top-down information flow and to make parameter processing order clear, both by the framework and by the app. This design avoids subtle bugs in app code that was written assuming a specific parameter processing order. You're free to define custom cascading parameters or directly assign to regular component parameters in order to pass query parameter values to non-routable components.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 Component parameters supplied from the query string support the following types:
 
@@ -888,7 +787,6 @@ Component parameters supplied from the query string support the following types:
 
 The correct culture-invariant formatting is applied for the given type (<xref:System.Globalization.CultureInfo.InvariantCulture?displayProperty=nameWithType>).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -897,13 +795,10 @@ The correct culture-invariant formatting is applied for the given type (<xref:Sy
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 Specify the `[SupplyParameterFromQuery]` attribute's <xref:Microsoft.AspNetCore.Components.SupplyParameterFromQueryAttribute.Name> property to use a query parameter name different from the component parameter name. In the following example, the C# name of the component parameter is `{COMPONENT PARAMETER NAME}`. A different query parameter name is specified for the `{QUERY PARAMETER NAME}` placeholder:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 Unlike component parameter properties (`[Parameter]`), `[SupplyParameterFromQuery]` properties can be marked `private` in addition to `public`.
 
@@ -912,21 +807,8 @@ Unlike component parameter properties (`[Parameter]`), `[SupplyParameterFromQuer
 private string? {COMPONENT PARAMETER NAME} { get; set; }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Just like component parameter properties (`[Parameter]`), `[SupplyParameterFromQuery]` properties are always `public` properties in .NET 6/7. In .NET 8 or later, `[SupplyParameterFromQuery]` properties can be marked `public` or `private`.
-
-```csharp
-[Parameter]
-[SupplyParameterFromQuery(Name = "{QUERY PARAMETER NAME}")]
-public string? {COMPONENT PARAMETER NAME} { get; set; }
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 In the following example with a URL of `/search?filter=scifi%20stars&page=3&star=LeVar%20Burton&star=Gary%20Oldman`:
 
@@ -934,9 +816,7 @@ In the following example with a URL of `/search?filter=scifi%20stars&page=3&star
 * The `Page` property resolves to `3`.
 * The `Stars` array is filled from query parameters named `star` (`Name = "star"`) and resolves to `LeVar Burton` and `Gary Oldman`.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 > [!NOTE]
 > The query string parameters in the following routable page component also work in a *non-routable* component without an `@page` directive (for example, `Search.razor` for a shared `Search` component used in other components).
@@ -976,51 +856,8 @@ In the following example with a URL of `/search?filter=scifi%20stars&page=3&star
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-`Search.razor`:
-
-```razor
-@page "/search"
-
-<h1>Search Example</h1>
-
-<p>Filter: @Filter</p>
-
-<p>Page: @Page</p>
-
-@if (Stars is not null)
-{
-    <p>Stars:</p>
-
-    <ul>
-        @foreach (var name in Stars)
-        {
-            <li>@name</li>
-        }
-    </ul>
-}
-
-@code {
-    [Parameter]
-    [SupplyParameterFromQuery]
-    public string? Filter { get; set; }
-
-    [Parameter]
-    [SupplyParameterFromQuery]
-    public int? Page { get; set; }
-
-    [Parameter]
-    [SupplyParameterFromQuery(Name = "star")]
-    public string[]? Stars { get; set; }
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 Use <xref:Microsoft.AspNetCore.Components.NavigationManagerExtensions.GetUriWithQueryParameter*> to add, change, or remove one or more query parameters on the current URL.
 
@@ -1190,29 +1027,7 @@ Navigation.NavigateTo(
     Navigation.GetUriWithQueryParameter("name", "Morena Baccarin"));
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-The query string of a request is obtained from the <xref:Microsoft.AspNetCore.Components.NavigationManager.Uri?displayProperty=nameWithType> property:
-
-```razor
-@inject NavigationManager Navigation
-
-...
-
-var query = new Uri(Navigation.Uri).Query;
-```
-
-To parse a query string's parameters, one approach is to use [`URLSearchParams`](https://developer.mozilla.org/docs/Web/API/URLSearchParams) with [JavaScript (JS) interop](../javascript-interoperability/call-javascript-from-dotnet.md):
-
-```javascript
-export createQueryString = (string queryString) => new URLSearchParams(queryString);
-```
-
-For more information on JavaScript isolation with JavaScript modules, see [Call JavaScript functions from .NET methods in ASP.NET Core Blazor](../javascript-interoperability/call-javascript-from-dotnet.md#javascript-isolation-in-javascript-modules).
-
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -1245,7 +1060,6 @@ The method uses `string.Create` for optimal performance and works correctly with
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Navigate to an element with a hashed (`#`) reference
 
@@ -1271,7 +1085,6 @@ Examples for each of the following approaches demonstrate navigation to an eleme
   Navigation.NavigateTo("/counter#targetElement");
   ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -1399,7 +1212,6 @@ Add the following `FragmentRouting` component to the app.
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-7.0"
 
 ## Handle/prevent location changes
 
@@ -1531,7 +1343,6 @@ In the following `NavLock` component:
 
 For additional example code, see the [`ConfigurableNavigationLock` component in the `BasicTestApp` (`dotnet/aspnetcore` reference source)](https://github.com/dotnet/aspnetcore/blob/main/src/Components/test/testassets/BasicTestApp/RouterTest/ConfigurableNavigationLock.razor).
 
-:::moniker-end
 
 ## Dynamically-generated `NavLink` components via reflection
 
@@ -1588,8 +1399,5 @@ The preceding example doesn't include the following pages in the rendered list o
 * `Home` page: The page is listed separately from the automatically generated links because it should appear at the top of the list and set the `Match` parameter.
 * `Error` page: The error page is only navigated to by the framework and shouldn't be listed.
 
-:::moniker range=">= aspnetcore-8.0"
 
 For an demonstration of the preceding code in a sample app, obtain the [**Blazor Web App** or **Blazor WebAssembly** sample app](index.md#sample-apps).
-
-:::moniker-end

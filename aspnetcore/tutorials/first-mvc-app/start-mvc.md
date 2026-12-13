@@ -8,7 +8,6 @@ ms.date: 01/22/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 [!INCLUDE [consider RP](~/includes/razor.md)]
 
@@ -152,5 +151,3 @@ In the next tutorial in this series, you learn about MVC and start writing some 
 
 > [!div class="step-by-step"]
 > [Next: Add a controller](~/tutorials/first-mvc-app/adding-controller.md)
-
-:::moniker-end

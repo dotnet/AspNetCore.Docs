@@ -1,6 +1,7 @@
 ---
 title: Key management extensibility in ASP.NET Core
 description: Learn about ASP.NET Core Data Protection key management extensibility.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/24/2018
 ---
 # Key management extensibility in ASP.NET Core
@@ -19,17 +20,10 @@ The `IKey` interface is the basic representation of a key in cryptosystem. The t
 
 * Key identifier (a GUID)
 
-:::moniker range=">= aspnetcore-2.0"
 
 Additionally, `IKey` exposes a `CreateEncryptor` method which can be used to create an [IAuthenticatedEncryptor](core-crypto.md#data-protection-extensibility-core-crypto-iauthenticatedencryptor) instance tied to this key.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-2.0"
-
-Additionally, `IKey` exposes a `CreateEncryptorInstance` method which can be used to create an [IAuthenticatedEncryptor](core-crypto.md#data-protection-extensibility-core-crypto-iauthenticatedencryptor) instance tied to this key.
-
-:::moniker-end
 
 > [!NOTE]
 > There's no API to retrieve the raw cryptographic material from an `IKey` instance.
@@ -53,7 +47,6 @@ The `XmlKeyManager` type is the in-box concrete implementation of `IKeyManager`.
 
 `XmlKeyManager` depends on several other components in the course of fulfilling its tasks:
 
-:::moniker range=">= aspnetcore-2.0"
 
 * `AlgorithmConfiguration`, which dictates the algorithms used by new keys.
 
@@ -63,45 +56,22 @@ The `XmlKeyManager` type is the in-box concrete implementation of `IKeyManager`.
 
 * `IKeyEscrowSink` [optional], which provides key escrow services.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-2.0"
-
-* `IXmlRepository`, which controls where keys are persisted in storage.
-
-* `IXmlEncryptor` [optional], which allows encrypting keys at rest.
-
-* `IKeyEscrowSink` [optional], which provides key escrow services.
-
-:::moniker-end
 
 Below are high-level diagrams which indicate how these components are wired together within `XmlKeyManager`.
 
-:::moniker range=">= aspnetcore-2.0"
 
 ![Key Creation](key-management/_static/keycreation2.png)
 
-*Key Creation / CreateNewKey*
+Key creation (`CreateNewKey`)
 
 In the implementation of `CreateNewKey`, the `AlgorithmConfiguration` component is used to create a unique `IAuthenticatedEncryptorDescriptor`, which is then serialized as XML. If a key escrow sink is present, the raw (unencrypted) XML is provided to the sink for long-term storage. The unencrypted XML is then run through an `IXmlEncryptor` (if required) to generate the encrypted XML document. This encrypted document is persisted to long-term storage via the `IXmlRepository`. (If no `IXmlEncryptor` is configured, the unencrypted document is persisted in the `IXmlRepository`.)
 
 ![Key Retrieval](key-management/_static/keyretrieval2.png)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-2.0"
 
-![Key Creation](key-management/_static/keycreation1.png)
-
-*Key Creation / CreateNewKey*
-
-In the implementation of `CreateNewKey`, the `IAuthenticatedEncryptorConfiguration` component is used to create a unique `IAuthenticatedEncryptorDescriptor`, which is then serialized as XML. If a key escrow sink is present, the raw (unencrypted) XML is provided to the sink for long-term storage. The unencrypted XML is then run through an `IXmlEncryptor` (if required) to generate the encrypted XML document. This encrypted document is persisted to long-term storage via the `IXmlRepository`. (If no `IXmlEncryptor` is configured, the unencrypted document is persisted in the `IXmlRepository`.)
-
-![Key Retrieval](key-management/_static/keyretrieval1.png)
-
-:::moniker-end
-
-*Key Retrieval / GetAllKeys*
+Key retrieval (`GetAllKeys`)
 
 In the implementation of `GetAllKeys`, the XML documents representing keys and revocations are read from the underlying `IXmlRepository`. If these documents are encrypted, the system will automatically decrypt them. `XmlKeyManager` creates the appropriate `IAuthenticatedEncryptorDescriptorDeserializer` instances to deserialize the documents back into `IAuthenticatedEncryptorDescriptor` instances, which are then wrapped in individual `IKey` instances. This collection of `IKey` instances is returned to the caller.
 
@@ -119,23 +89,13 @@ Implementations of `IXmlRepository` don't need to parse the XML passing through 
 
 There are four built-in concrete types which implement `IXmlRepository`:
 
-:::moniker range=">= aspnetcore-2.2"
 
 * <xref:Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository>
 * <xref:Microsoft.AspNetCore.DataProtection.Repositories.RegistryXmlRepository>
 * [AzureStorage.AzureBlobXmlRepository](xref:Microsoft.AspNetCore.DataProtection.AzureStorage.AzureBlobXmlRepository)
 * <xref:Microsoft.AspNetCore.DataProtection.StackExchangeRedis.RedisXmlRepository>
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-2.2"
-
-* <xref:Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository>
-* <xref:Microsoft.AspNetCore.DataProtection.Repositories.RegistryXmlRepository>
-* [AzureStorage.AzureBlobXmlRepository](xref:Microsoft.AspNetCore.DataProtection.AzureStorage.AzureBlobXmlRepository)
-* <xref:Microsoft.AspNetCore.DataProtection.RedisXmlRepository>
-
-:::moniker-end
 
 See the [key storage providers document](../implementation/key-storage-providers.md) for more information.
 
@@ -143,21 +103,12 @@ Registering a custom `IXmlRepository` is appropriate when using a different back
 
 To change the default repository application-wide, register a custom `IXmlRepository` instance:
 
-:::moniker range=">= aspnetcore-2.0"
 
 ```csharp
 services.Configure<KeyManagementOptions>(options => options.XmlRepository = new MyCustomXmlRepository());
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-2.0"
-
-```csharp
-services.AddSingleton<IXmlRepository>(new MyCustomXmlRepository());
-```
-
-:::moniker-end
 
 ## IXmlEncryptor
 
@@ -178,21 +129,12 @@ See the [key encryption at rest document](../implementation/key-encryption-at-re
 
 To change the default key-encryption-at-rest mechanism application-wide, register a custom `IXmlEncryptor` instance:
 
-:::moniker range=">= aspnetcore-2.0"
 
 ```csharp
 services.Configure<KeyManagementOptions>(options => options.XmlEncryptor = new MyCustomXmlEncryptor());
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-2.0"
-
-```csharp
-services.AddSingleton<IXmlEncryptor>(new MyCustomXmlEncryptor());
-```
-
-:::moniker-end
 
 ## IXmlDecryptor
 

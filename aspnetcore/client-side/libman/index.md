@@ -1,6 +1,7 @@
 ---
 title: Client-side library acquisition in ASP.NET Core with LibMan
 description: Learn how to install client-side library assets in an ASP.NET Core project using Library Manager (LibMan).
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/14/2018
 ---
 # Client-side library acquisition in ASP.NET Core with LibMan

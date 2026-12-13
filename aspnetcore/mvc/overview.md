@@ -1,6 +1,7 @@
 ---
 title: Overview of ASP.NET Core MVC
 description: Learn how ASP.NET Core MVC is a rich framework for building web apps and APIs using the Model-View-Controller design pattern.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/05/2026
 ---
 # Overview of ASP.NET Core MVC

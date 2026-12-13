@@ -11,7 +11,6 @@ ms.date: 3/21/2022
 
 By [Dhananjay Kumar](https://twitter.com/debug_mode) and [Rick Anderson](https://twitter.com/RickAndMSFT)
 
-:::moniker range=">= aspnetcore-10.0"
 
 Areas are an ASP.NET feature used to organize related functionality into a group as a separate:
 
@@ -225,5 +224,3 @@ In Solution Explorer, right click the project and select **ADD > New Scaffolded 
 
 * [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/controllers/areas/samples/10.x) ([how to download](../../fundamentals/index.md#how-to-download-a-sample)). The download sample provides a basic app for testing areas.
 * [!INCLUDE[](~/includes/MyDisplayRouteInfoBoth.md)]
-
-:::moniker-end

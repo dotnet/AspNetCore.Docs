@@ -1,6 +1,7 @@
 ---
 title: Subkey derivation and authenticated encryption in ASP.NET Core
 description: Learn implementation details of ASP.NET Core Data Protection subkey derivation and authenticated encryption.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 # Subkey derivation and authenticated encryption in ASP.NET Core

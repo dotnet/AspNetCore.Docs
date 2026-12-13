@@ -1,4 +1,3 @@
-:::moniker range=">= aspnetcore-10.0"
 
 ## `WebApplication`
 
@@ -263,4 +262,3 @@ For more information, see [ASP.NET Core middleware](../../middleware/index.md).
 <xref:Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder*?displayProperty=nameWithType> initializes a new instance of the <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder> class with preconfigured defaults. The developer exception page is enabled in the  preconfigured defaults. When the following code is run in the [development environment](../../environments.md), navigating to `/` renders a friendly page that shows the exception.
 
 [!code-csharp[](~/fundamentals/minimal-apis/samples/7.0/WebMinAPIs/Program.cs?name=snippet_dep)]
-:::moniker-end

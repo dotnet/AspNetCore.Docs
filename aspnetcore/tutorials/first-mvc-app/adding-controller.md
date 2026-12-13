@@ -10,7 +10,6 @@ ms.date: 09/06/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 The Model-View-Controller (MVC) architectural pattern separates an app into three main components: **M**odel, **V**iew, and **C**ontroller. The MVC pattern helps you create apps that are more testable and easier to update than traditional monolithic apps.
 
@@ -148,5 +147,3 @@ In the preceding example:
 > [!div class="step-by-step"]
 > [Previous: Get Started](~/tutorials/first-mvc-app/start-mvc.md)
 > [Next: Add a View](~/tutorials/first-mvc-app/adding-view.md)
-
-:::moniker-end

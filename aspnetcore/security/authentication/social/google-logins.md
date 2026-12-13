@@ -1,6 +1,7 @@
 ---
 title: Google external login setup in ASP.NET Core
 description: This tutorial demonstrates the integration of Google account user authentication into an existing ASP.NET Core app.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/08/2026
 ---
 # Google external login setup in ASP.NET Core
@@ -67,7 +68,6 @@ Manage API credentials and usage in the [API Console](https://console.developers
 
 ## Configure Google authentication
 
-:::moniker range=">= aspnetcore-6.0"
 
 To use Google authentication with OpenID Connect, add the [`Google.Apis.Auth.AspNetCore3` NuGet package](https://www.nuget.org/packages/Google.Apis.Auth.AspNetCore3) to the app:
 
@@ -95,27 +95,7 @@ builder.Services.AddAuthentication().AddGoogle(googleOptions =>
 });
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Add the [`Microsoft.AspNetCore.Authentication.Google` NuGet package](https://www.nuget.org/packages/Microsoft.AspNetCore.Authentication.Google) to the app:
-
-```dotnetcli
-dotnet add package Microsoft.AspNetCore.Authentication.Google
-```
-
-Add the authentication service to `Startup.ConfigureServices`:
-
-```csharp
-services.AddAuthentication().AddGoogle(googleOptions =>
-{
-    googleOptions.ClientId = configuration["Authentication:Google:ClientId"];
-    googleOptions.ClientSecret = configuration["Authentication:Google:ClientSecret"];
-});
-```
-
-:::moniker-end
 
 [!INCLUDE [default settings configuration](includes/default-settings.md)]
 

@@ -11,7 +11,6 @@ ms.date: 10/22/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Introduction
 
@@ -140,5 +139,3 @@ And a refresh of the `Movie` table shows the same data.
 > [!div class="step-by-step"]
 > [Previous: Adding a model](~/tutorials/first-mvc-app/adding-model.md)
 > [Next: Adding controller methods and views](~/tutorials/first-mvc-app/controller-methods-views.md)
-
-:::moniker-end

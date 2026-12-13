@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor WebAssembly native dependencies
 description: Learn how to build Blazor WebAssembly apps with native dependencies built to run on WebAssembly in the browser.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/06/2026
 ---
 # ASP.NET Core Blazor WebAssembly native dependencies
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Blazor WebAssembly apps can use native dependencies built to run on WebAssembly. You can statically link native dependencies into the .NET WebAssembly runtime using the **.NET WebAssembly build tools**, the same tools used to [ahead-of-time (AOT) compile](webassembly-build-tools-and-aot.md#ahead-of-time-aot-compilation) a Blazor app to WebAssembly and to [relink the runtime to remove unused features](performance/webassembly-runtime-performance.md#runtime-relinking).
 
