@@ -2,12 +2,12 @@
 title: Host and deploy ASP.NET Core Blazor WebAssembly with IIS
 ai-usage: ai-assisted
 description: Learn how to host and deploy Blazor WebAssembly using Internet Information Services (IIS).
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Host and deploy ASP.NET Core Blazor WebAssembly with IIS
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to host and deploy Blazor WebAssembly using [Internet Information Services (IIS)](https://www.iis.net/).
 
@@ -31,19 +31,11 @@ When a Blazor project is published, a `web.config` file is created with the foll
 
 To use a custom `web.config` file:
 
-:::moniker range=">= aspnetcore-8.0"
 
 1. Place the custom `web.config` file in the project's root folder.
 1. Publish the project. For more information, see [Host and deploy ASP.NET Core Blazor](../index.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-1. Place the custom `web.config` file in the project's root folder. For a hosted Blazor WebAssembly [solution](../../tooling.md#visual-studio-solution-file-sln), place the file in the **:::no-loc text="Server":::** project's folder.
-1. Publish the project. For a hosted Blazor WebAssembly solution, publish the solution from the **:::no-loc text="Server":::** project. For more information, see [Host and deploy ASP.NET Core Blazor](../index.md).
-
-:::moniker-end
 
 If the SDK's `web.config` generation or transformation during publish either doesn't move the file to published assets in the `publish` folder or modifies the custom configuration in your custom `web.config` file, use any of the following approaches as needed to take full control of the process:
 
@@ -124,17 +116,10 @@ Configure the app's base path by following the guidance in [ASP.NET Core Blazor 
 
 ## Brotli and Gzip compression
 
-:::moniker range=">= aspnetcore-8.0"
 
 *This section only applies to standalone Blazor WebAssembly apps.*
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-*This section only applies to standalone Blazor WebAssembly apps. Hosted Blazor apps use a default ASP.NET Core app `web.config` file, not the file linked in this section.*
-
-:::moniker-end
 
 IIS can be configured via `web.config` to serve Brotli or Gzip compressed Blazor assets for standalone Blazor WebAssembly apps. For an example configuration file, see [`web.config`](https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/blazor/host-and-deploy/webassembly/samples/web.config?raw=true).
 

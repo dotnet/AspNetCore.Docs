@@ -1,6 +1,7 @@
 ---
 title: External OAuth authentication providers
 description: Discover External OAuth authentication providers that work with ASP.NET Core apps.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2018
 ---
 # External OAuth authentication providers
@@ -13,8 +14,8 @@ The following list includes common external OAuth authentication providers that 
 
 * [Instagram](https://www.instagram.com/developer/register/)
 
-<!-- DOC AUTHOR NOTE: The preferences page at https://www.reddit.com/login?dest=https%3A%2F%2Fwww.reddit.com%2Fprefs%2Fapps 
-                      was linked to 'Reddit', but the URL makes a bad POST that ultimately causes our build system to claim 
+<!-- DOC AUTHOR NOTE: The preferences page at https://www.reddit.com/login?dest=https%3A%2F%2Fwww.reddit.com%2Fprefs%2Fapps
+                      was linked to 'Reddit', but the URL makes a bad POST that ultimately causes our build system to claim
                       that the link is broken.
 -->
 
@@ -30,7 +31,7 @@ The following list includes common external OAuth authentication providers that 
 
 * [Flickr](https://www.flickr.com/services/apps/create) ([Instructions](https://www.flickr.com/services/api/auth.oauth.html))
 
-* [Dribbble](https://dribbble.com/signup) ([Instructions](https://developer.dribbble.com))
+* [Dribbble](https://dribbble.com) ([Instructions](https://developer.dribbble.com))
 
 * [Vimeo](https://vimeo.com/join) ([Instructions](https://developer.vimeo.com/api/authentication))
 

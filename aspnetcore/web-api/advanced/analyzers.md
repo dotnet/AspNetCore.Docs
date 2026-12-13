@@ -2,17 +2,15 @@
 title: Use web API analyzers
 ai-usage: ai-assisted
 description: Learn about the ASP.NET Core MVC web API analyzers package.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/06/2026
 ---
 # Use web API analyzers
 
-:::moniker range=">= aspnetcore-10.0"
 
 > [!WARNING]
-> The `IncludeOpenAPIAnalyzers` MSBuild property and its associated MVC API analyzers are deprecated as of .NET 10 and will be removed in a future release. When `IncludeOpenAPIAnalyzers` is set to `true`, the build emits warning `ASPDEPR007`. Migrate to the <xref:Microsoft.AspNetCore.Http.TypedResults> pattern, which provides compile-time response-type guarantees without separate analyzers. For more information, see [IncludeOpenAPIAnalyzers property and MVC API analyzers are deprecated](/aspnet/core/breaking-changes/10/openapi-analyzers-deprecated?view=aspnetcore-10.0&preserve-view=true).
+> The `IncludeOpenAPIAnalyzers` MSBuild property and its associated MVC API analyzers are deprecated as of .NET 10 and will be removed in a future release. When `IncludeOpenAPIAnalyzers` is set to `true`, the build emits warning `ASPDEPR007`. Migrate to the <xref:Microsoft.AspNetCore.Http.TypedResults> pattern, which provides compile-time response-type guarantees without separate analyzers. For more information, see [IncludeOpenAPIAnalyzers property and MVC API analyzers are deprecated](../../breaking-changes/10/openapi-analyzers-deprecated.md?view=aspnetcore-10.0&preserve-view=true).
 
-:::moniker-end
 
 ASP.NET Core provides an MVC analyzers package intended for use with web API projects. The analyzers work with controllers annotated with <xref:Microsoft.AspNetCore.Mvc.ApiControllerAttribute>, while building on [web API conventions](conventions.md).
 
@@ -35,7 +33,7 @@ The analyzers are included in the .NET SDK. To enable the analyzer in your proje
 
 ## Analyzers for web API conventions
 
-OpenAPI documents contain status codes and response types that an action may return. In ASP.NET Core MVC, attributes such as <xref:Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute> and <xref:Microsoft.AspNetCore.Mvc.ProducesAttribute> are used to document an action. [ASP.NET Core web API documentation with Swagger / OpenAPI](../../tutorials/web-api-help-pages-using-swagger.md) goes into further detail on documenting your web API.
+OpenAPI documents contain status codes and response types that an action may return. In ASP.NET Core MVC, attributes such as <xref:Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute> and <xref:Microsoft.AspNetCore.Mvc.ProducesAttribute> are used to document an action.
 
 One of the analyzers in the package inspects controllers annotated with <xref:Microsoft.AspNetCore.Mvc.ApiControllerAttribute> and identifies actions that don't entirely document their responses. Consider the following example:
 
@@ -52,5 +50,4 @@ Analyzers don't work with library projects or projects referencing `Sdk="Microso
 ## Related content
 
 * [Use web API conventions](conventions.md)
-* [ASP.NET Core web API documentation with Swagger / OpenAPI](../../tutorials/web-api-help-pages-using-swagger.md)
 * [Create web APIs with ASP.NET Core](../index.md)

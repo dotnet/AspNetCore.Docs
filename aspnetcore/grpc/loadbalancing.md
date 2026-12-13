@@ -1,12 +1,12 @@
 ---
 title: gRPC client-side load balancing
 description: Learn how to make scalable, high-performance gRPC apps with client-side load balancing in .NET.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/11/2023
 ---
 # gRPC client-side load balancing
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 

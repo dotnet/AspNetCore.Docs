@@ -1,6 +1,7 @@
 ---
 title: Use Grunt in ASP.NET Core
 description: Use Grunt in ASP.NET Core
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 12/05/2019
 ---
 # Use Grunt in ASP.NET Core

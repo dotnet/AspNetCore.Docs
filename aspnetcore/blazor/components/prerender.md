@@ -1,7 +1,7 @@
 ---
 title: Prerender ASP.NET Core Razor components
 description: Learn about Razor component prerendering in ASP.NET Core Blazor apps.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Prerender ASP.NET Core Razor components
@@ -17,7 +17,6 @@ This article explains Razor component prerendering scenarios for server-rendered
 
 *Prerendering* is the process of statically rendering page content from the server to deliver HTML to the browser as quickly as possible. After the prerendered content is quickly displayed to the user, interactive content with active event handlers are rendered, replacing any content that was rendered previously. Prerendering can also improve [Search Engine Optimization (SEO)](https://developer.mozilla.org/docs/Glossary/SEO) by rendering content for the initial HTTP response that search engines use to calculate page rank.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Prerendering is enabled by default for interactive components.
 
@@ -66,13 +65,11 @@ Making a root component, such as the `App` component, interactive with the `@ren
 
 Disabling prerendering using the preceding techniques only takes effect for top-level render modes. If a parent component specifies a render mode, the prerendering settings of its children are ignored.
 
-:::moniker-end
 
 ## Persist prerendered state
 
 Without persisting prerendered state, state used during prerendering is lost and must be recreated when the app is fully loaded. If any state is created asynchronously, the UI may flicker as the prerendered UI is replaced when the component is rerendered. For guidance on how to persist state during prerendering, see [ASP.NET Core Blazor prerendered state persistence](../state-management/prerendered-state-persistence.md).
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Client-side services fail to resolve during prerendering
 
@@ -204,5 +201,3 @@ At this point, the <xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.IWe
 ### Disable prerendering for the component
 
 Disable prerendering for the component or for the entire app. For more information, see the [Disable prerendering](#disable-prerendering) section.
-
-:::moniker-end

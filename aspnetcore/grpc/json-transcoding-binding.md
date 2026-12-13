@@ -1,12 +1,12 @@
 ---
 title: Configure HTTP and JSON for gRPC JSON transcoding ASP.NET Core apps
 description: Learn how to configure HTTP and JSON for gRPC JSON transcoding apps.
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/20/2022
 ---
 # Configure HTTP and JSON for gRPC JSON transcoding
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk)
 

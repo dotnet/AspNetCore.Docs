@@ -1,11 +1,11 @@
 ---
 title: Troubleshoot and debug ASP.NET Core projects
 description: Understand and troubleshoot warnings and errors with ASP.NET Core projects.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 5/2/2025
 ---
 # Troubleshoot and debug ASP.NET Core projects
 
-:::moniker range=">= aspnetcore-6.0"
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT)
 
@@ -59,7 +59,7 @@ These warnings appear when the environment variable `PATH` doesn't point to any 
 
 ### Missing SDK after installing the .NET Core Hosting Bundle
 
-Installing the [.NET Core Hosting Bundle](../host-and-deploy/iis/index.md#install-the-net-hosting-bundle) modifies the `PATH` when it installs the .NET Core runtime to point to the 32-bit (x86) version of .NET Core (`C:\Program Files (x86)\dotnet\`). This can result in missing SDKs when the 32-bit (x86) .NET Core `dotnet` command is used ([No .NET Core SDKs were detected](#no-net-core-sdks-were-detected)). To resolve this problem, move `C:\Program Files\dotnet\` to a position before `C:\Program Files (x86)\dotnet\` on the `PATH`.
+Installing the [.NET Core Hosting Bundle](../host-and-deploy/iis/hosting-bundle.md#install-the-net-hosting-bundle) modifies the `PATH` when it installs the .NET Core runtime to point to the 32-bit (x86) version of .NET Core (`C:\Program Files (x86)\dotnet\`). This can result in missing SDKs when the 32-bit (x86) .NET Core `dotnet` command is used ([No .NET Core SDKs were detected](#no-net-core-sdks-were-detected)). To resolve this problem, move `C:\Program Files\dotnet\` to a position before `C:\Program Files (x86)\dotnet\` on the `PATH`.
 
 ## Obtain data from an app
 
@@ -71,7 +71,7 @@ If an app is capable of responding to requests, you can obtain the following dat
 * Configuration settings
 * Environment variables
 
-Place the following [middleware](../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-iapplicationbuilder) code at the beginning of the `Startup.Configure` method's request processing pipeline. The environment is checked before the middleware is run to ensure that the code is only executed in the `Development` environment.
+Place the following [middleware](../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-webapplication) code at the beginning of the `Startup.Configure` method's request processing pipeline. The environment is checked before the middleware is run to ensure that the code is only executed in the `Development` environment.
 
 Get the environment from the `Environment` property of `WebApplication`. For example, `if (app.Environment.IsDevelopment())` as in the following sample code.
 
@@ -85,7 +85,3 @@ The following links provide information on debugging ASP.NET Core apps.
 * [Debugging .NET Core on Unix over SSH](https://devblogs.microsoft.com/devops/debugging-net-core-on-unix-over-ssh/)
 * [Quickstart: Debug ASP.NET with the Visual Studio debugger](/visualstudio/debugger/quickstart-debug-aspnet)
 * See [this GitHub issue](https://github.com/dotnet/AspNetCore.Docs/issues/2960) for more debugging information.
-
-:::moniker-end
-
-[!INCLUDE[](~/test/troubleshoot/includes/troubleshoot5.md)]

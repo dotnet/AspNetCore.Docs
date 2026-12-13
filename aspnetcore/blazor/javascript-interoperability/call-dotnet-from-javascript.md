@@ -1,13 +1,13 @@
 ---
 title: Call .NET methods from JavaScript functions in ASP.NET Core Blazor
 description: Learn how to invoke .NET methods from JavaScript functions in Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-ropc-nochange
 ms.date: 07/14/2026
 ---
 # Call .NET methods from JavaScript functions in ASP.NET Core Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 <!--
 
@@ -75,7 +75,6 @@ In the following example:
 
 In the following component, the `ReturnArrayAsync` C# method returns an `int` array. The [`[JSInvokable]` attribute](xref:Microsoft.JSInterop.JSInvokableAttribute) is applied to the method, which makes the method invokable by JS.
 
-:::moniker range=">= aspnetcore-9.0"
 
 `CallDotnet1.razor`:
 
@@ -89,74 +88,12 @@ The `addHandlers` JS function adds a [`click`](https://developer.mozilla.org/doc
 
 The `returnArrayAsync` JS function calls the `ReturnArrayAsync` .NET method of the component, which logs the result to the browser's web developer tools console. `BlazorSample` is the app's assembly name.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-`CallDotnet1.razor`:
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet1.razor":::
 
-`CallDotnet1.razor.js`:
 
-:::code language="javascript" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet1.razor.js":::
 
-The `addHandlers` JS function adds a [`click`](https://developer.mozilla.org/docs/Web/API/Element/click_event) event to the button. The `returnArrayAsync` JS function is assigned as the handler.
-
-The `returnArrayAsync` JS function calls the `ReturnArrayAsync` .NET method of the component, which logs the result to the browser's web developer tools console. `BlazorSample` is the app's assembly name.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-`CallDotNetExample1.razor`:
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample1.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-`CallDotNetExample1.razor`:
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample1.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-`CallDotNetExample1.razor`:
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample1.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-`CallDotNetExample1.razor`:
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample1.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-The `<button>` element's `onclick` HTML attribute is JavaScript's `onclick` event handler assignment for processing [`click`](https://developer.mozilla.org/docs/Web/API/Element/click_event) events, not Blazor's `@onclick` directive attribute. The `returnArrayAsync` JS function is assigned as the handler.
-
-The following `returnArrayAsync` JS function, calls the `ReturnArrayAsync` .NET method of the component, which logs the result to the browser's web developer tools console. `BlazorSample` is the app's assembly name.
-
-```html
-<script>
-  window.returnArrayAsync = () => {
-    DotNet.invokeMethodAsync('BlazorSample', 'ReturnArrayAsync')
-      .then(data => {
-        console.log(data);
-      });
-    };
-</script>
-```
-
-:::moniker-end
 
 > [!NOTE]
 > For general guidance on JS location and our recommendations for production apps, see [JavaScript location in ASP.NET Core Blazor apps](location-of-javascript.md).
@@ -171,7 +108,6 @@ Pass data to a .NET method when calling the `invokeMethodAsync` function by pass
 
 To demonstrate passing data to .NET, pass a starting position to the `ReturnArrayAsync` method where the method is invoked in JS:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```javascript
 export function returnArrayAsync() {
@@ -182,22 +118,7 @@ export function returnArrayAsync() {
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```html
-<script>
-  window.returnArrayAsync = () => {
-    DotNet.invokeMethodAsync('BlazorSample', 'ReturnArrayAsync', 14)
-      .then(data => {
-        console.log(data);
-      });
-    };
-</script>
-```
-
-:::moniker-end
 
 The component's invokable `ReturnArrayAsync` method receives the starting position and constructs the array from it. The array is returned for logging to the console:
 
@@ -213,7 +134,6 @@ After the app is recompiled and the browser is refreshed, the following output a
 Array(3) [ 14, 15, 16 ]
 ```
 
-:::moniker range=">= aspnetcore-5.0"
 
 The .NET method identifier for the JS call is the .NET method name, but you can specify a different identifier using the [`[JSInvokable]` attribute](xref:Microsoft.JSInterop.JSInvokableAttribute) constructor. In the following example, `DifferentMethodName` is the assigned method identifier for the `ReturnArrayAsync` method:
 
@@ -221,7 +141,6 @@ The .NET method identifier for the JS call is the .NET method name, but you can 
 [JSInvokable("DifferentMethodName")]
 ```
 
-:::moniker-end
 
 In the call to `DotNet.invokeMethodAsync` (server-side or client-side components) or `DotNet.invokeMethod` (client-side components only), call `DifferentMethodName` to execute the `ReturnArrayAsync` .NET method:
 
@@ -306,7 +225,6 @@ To invoke an instance .NET method from JavaScript (JS):
 
 The following sections of this article demonstrate various approaches for invoking an instance .NET method:
 
-:::moniker range=">= aspnetcore-6.0"
 
 * [Pass a `DotNetObjectReference` to an individual JavaScript function](#pass-a-dotnetobjectreference-to-an-individual-javascript-function)
 * [Pass a `DotNetObjectReference` to a class with multiple JavaScript functions](#pass-a-dotnetobjectreference-to-a-class-with-multiple-javascript-functions)
@@ -314,18 +232,8 @@ The following sections of this article demonstrate various approaches for invoki
 * [Class instance examples](#class-instance-examples)
 * [Component instance .NET method helper class](#component-instance-net-method-helper-class)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-* [Pass a `DotNetObjectReference` to an individual JavaScript function](#pass-a-dotnetobjectreference-to-an-individual-javascript-function)
-* [Pass a `DotNetObjectReference` to a class with multiple JavaScript functions](#pass-a-dotnetobjectreference-to-a-class-with-multiple-javascript-functions)
-* [Class instance examples](#class-instance-examples)
-* [Component instance .NET method helper class](#component-instance-net-method-helper-class)
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 ## Avoid trimming JavaScript-invokable .NET methods
 
@@ -354,7 +262,6 @@ public class ExampleClass {
 
 For more information, see [Prepare .NET libraries for trimming: DynamicDependency](/dotnet/core/deploying/trimming/prepare-libraries-for-trimming#dynamicdependency).
 
-:::moniker-end
 
 ## Pass a `DotNetObjectReference` to an individual JavaScript function
 
@@ -385,53 +292,16 @@ For the following component:
 * The returned message from `sayHello1` in `result` is displayed to the user.
 * To avoid a memory leak and allow garbage collection, the .NET object reference created by <xref:Microsoft.JSInterop.DotNetObjectReference> is disposed in the `Dispose` method.
 
-:::moniker range=">= aspnetcore-9.0"
 
 `CallDotnet2.razor`:
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-`CallDotnet2.razor`:
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-`CallDotNetExample2.razor`:
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample2.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-`CallDotNetExample2.razor`:
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample2.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-`CallDotNetExample2.razor`:
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample2.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-`CallDotNetExample2.razor`:
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample2.razor":::
-
-:::moniker-end
 
 In the preceding example, the variable name `dotNetHelper` is arbitrary and can be changed to any preferred name.
 
@@ -451,53 +321,16 @@ In the preceding example, the variable name `dotNetHelper` is arbitrary and can 
 
 Provide the parameter list to the .NET method.
 
-:::moniker range=">= aspnetcore-9.0"
 
 `CallDotnet3.razor`:
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet3.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-`CallDotnet3.razor`:
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet3.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-`CallDotNetExample3.razor`:
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample3.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-`CallDotNetExample3.razor`:
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample3.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-`CallDotNetExample3.razor`:
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample3.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-`CallDotNetExample3.razor`:
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample3.razor":::
-
-:::moniker-end
 
 In the preceding example, the variable name `dotNetHelper` is arbitrary and can be changed to any preferred name.
 
@@ -511,7 +344,6 @@ In the following component, the `Trigger JS function` buttons call JS functions 
 
 `CallDotNetExampleOneHelper.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/call-dotnet-example-one-helper"
@@ -625,105 +457,11 @@ export function addHandlers() {
 
 In the preceding example, the variable name `dotNetHelper` is arbitrary and can be changed to any preferred name.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```csharp
-@page "/call-dotnet-example-one-helper"
-@implements IDisposable
-@inject IJSRuntime JS
-
-<h1>Pass <code>DotNetObjectReference</code> to a JavaScript class</h1>
-
-<p>
-    <label>
-        Message: <input @bind="name" />
-    </label>
-</p>
-
-<p>
-    <button onclick="GreetingHelpers.sayHello()">
-        Trigger JS function <code>sayHello</code>
-    </button>
-</p>
-
-<p>
-    <button onclick="GreetingHelpers.welcomeVisitor()">
-        Trigger JS function <code>welcomeVisitor</code>
-    </button>
-</p>
-
-@code {
-    private string? name;
-    private DotNetObjectReference<CallDotNetExampleOneHelper>? dotNetHelper;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            dotNetHelper = DotNetObjectReference.Create(this);
-            await JS.InvokeVoidAsync("GreetingHelpers.setDotNetHelper", 
-                dotNetHelper);
-        }
-    }
-
-    [JSInvokable]
-    public string GetHelloMessage() => $"Hello, {name}!";
-
-    [JSInvokable]
-    public string GetWelcomeMessage() => $"Welcome, {name}!";
-
-    public void Dispose()
-    {
-        dotNetHelper?.Dispose();
-    }
-}
-```
-
-In the preceding example:
-
-* `JS` is an injected <xref:Microsoft.JSInterop.IJSRuntime> instance. <xref:Microsoft.JSInterop.IJSRuntime> is registered by the Blazor framework.
-* The variable name `dotNetHelper` is arbitrary and can be changed to any preferred name.
-* The component must explicitly dispose of the <xref:Microsoft.JSInterop.DotNetObjectReference> to permit garbage collection and prevent a memory leak.
-
-```html
-<script>
-  class GreetingHelpers {
-    static dotNetHelper;
-
-    static setDotNetHelper(value) {
-      GreetingHelpers.dotNetHelper = value;
-    }
-
-    static async sayHello() {
-      const msg = 
-        await GreetingHelpers.dotNetHelper.invokeMethodAsync('GetHelloMessage');
-      alert(`Message from .NET: "${msg}"`);
-    }
-
-    static async welcomeVisitor() {
-      const msg = 
-        await GreetingHelpers.dotNetHelper.invokeMethodAsync('GetWelcomeMessage');
-      alert(`Message from .NET: "${msg}"`);
-    }
-  }
-    
-  window.GreetingHelpers = GreetingHelpers;
-</script>
-```
-
-In the preceding example:
-
-* The `GreetingHelpers` class is added to the `window` object to globally define the class, which permits Blazor to locate the class for JS interop.
-* The variable name `dotNetHelper` is arbitrary and can be changed to any preferred name.
-
-:::moniker-end
 
 > [!NOTE]
 > For general guidance on JS location and our recommendations for production apps, see [JavaScript location in ASP.NET Core Blazor apps](location-of-javascript.md).
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Call .NET generic class methods
 
@@ -826,9 +564,7 @@ In the following `GenericsExample` component:
 
 `GenericsExample.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/generics-example"
@@ -872,55 +608,8 @@ In the following `GenericsExample` component:
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-```razor
-@page "/generics-example"
-@implements IDisposable
-@inject IJSRuntime JS
-
-<p>
-    <button @onclick="InvokeInterop">Invoke Interop</button>
-</p>
-
-<ul>
-    <li>genericType1: @genericType1?.Value</li>
-    <li>genericType2: @genericType2?.Value</li>
-</ul>
-
-@code {
-    private GenericType<string> genericType1 = new() { Value = "string 0" };
-    private GenericType<int> genericType2 = new() { Value = 0 };
-    private DotNetObjectReference<GenericType<string>>? objRef1;
-    private DotNetObjectReference<GenericType<int>>? objRef2;
-
-    protected override void OnInitialized()
-    {
-        objRef1 = DotNetObjectReference.Create(genericType1);
-        objRef2 = DotNetObjectReference.Create(genericType2);
-    }
-
-    public async Task InvokeInterop()
-    {
-        var syncInterop = OperatingSystem.IsBrowser();
-
-        await JS.InvokeVoidAsync(
-            "invokeMethodsAsync", syncInterop, objRef1, objRef2);
-    }
-
-    public void Dispose()
-    {
-        objRef1?.Dispose();
-        objRef2?.Dispose();
-    }
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 In the preceding example, `JS` is an injected <xref:Microsoft.JSInterop.IJSRuntime> instance. <xref:Microsoft.JSInterop.IJSRuntime> is registered by the Blazor framework.
 
@@ -954,7 +643,6 @@ Typical output of a server-side component:
 
 The preceding output examples demonstrate that asynchronous methods execute and complete in an *arbitrary order* depending on several factors, including thread scheduling and the speed of method execution. It isn't possible to reliably predict the order of completion for asynchronous method calls.
 
-:::moniker-end
 
 ## Class instance examples
 
@@ -980,133 +668,42 @@ The following `HelloHelper` class has a JS-invokable .NET method named `GetHello
 
 `HelloHelper.cs`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="csharp" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/HelloHelper.cs":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="csharp" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/HelloHelper.cs":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="csharp" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/HelloHelper.cs":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="csharp" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/HelloHelper.cs":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="csharp" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/HelloHelper.cs":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="csharp" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/HelloHelper.cs":::
-
-:::moniker-end
 
 The `CallHelloHelperGetHelloMessage` method in the following `JsInteropClasses3` class invokes the JS function `sayHello1` with a new instance of `HelloHelper`.
 
 `JsInteropClasses3.cs`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="csharp" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/JsInteropClasses3.cs":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="csharp" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/JsInteropClasses3.cs":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="csharp" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/JsInteropClasses3.cs":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="csharp" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/JsInteropClasses3.cs":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="csharp" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/JsInteropClasses3.cs":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="csharp" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/JsInteropClasses3.cs":::
-
-:::moniker-end
 
 To avoid a memory leak and allow garbage collection, the .NET object reference created by <xref:Microsoft.JSInterop.DotNetObjectReference> is disposed when the object reference goes out of scope with [`using var` syntax](/dotnet/csharp/language-reference/keywords/using-statement).
 
 When the **`Trigger .NET instance method`** button is selected in the following component, `JsInteropClasses3.CallHelloHelperGetHelloMessage` is called with the value of `name`.
 
-:::moniker range=">= aspnetcore-9.0"
 
 `CallDotnet4.razor`:
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet4.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-`CallDotnet4.razor`:
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet4.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-`CallDotNetExample4.razor`:
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample4.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-`CallDotNetExample4.razor`:
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample4.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-`CallDotNetExample4.razor`:
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample4.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-`CallDotNetExample4.razor`:
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample4.razor":::
-
-:::moniker-end
 
 The following image shows the rendered component with the name `Amy Pond` in the `Name` field. After the button is selected, `Hello, Amy Pond!` is displayed in the UI:
 
@@ -1114,53 +711,16 @@ The following image shows the rendered component with the name `Amy Pond` in the
 
 The preceding pattern shown in the `JsInteropClasses3` class can also be implemented entirely in a component.
 
-:::moniker range=">= aspnetcore-9.0"
 
 `CallDotnet5.razor`:
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet5.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-`CallDotnet5.razor`:
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet5.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-`CallDotNetExample5.razor`:
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample5.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-`CallDotNetExample5.razor`:
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample5.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-`CallDotNetExample5.razor`:
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample5.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-`CallDotNetExample5.razor`:
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample5.razor":::
-
-:::moniker-end
 
 To avoid a memory leak and allow garbage collection, the .NET object reference created by <xref:Microsoft.JSInterop.DotNetObjectReference> is disposed when the object reference goes out of scope with [`using var` syntax](/dotnet/csharp/language-reference/keywords/using-statement).
 
@@ -1198,41 +758,14 @@ The following `MessageUpdateInvokeHelper` class maintains a JS-invokable .NET me
 
 `MessageUpdateInvokeHelper.cs`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="csharp" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/MessageUpdateInvokeHelper.cs":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="csharp" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/MessageUpdateInvokeHelper.cs":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="csharp" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/MessageUpdateInvokeHelper.cs":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="csharp" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/MessageUpdateInvokeHelper.cs":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="csharp" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/MessageUpdateInvokeHelper.cs":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="csharp" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/MessageUpdateInvokeHelper.cs":::
-
-:::moniker-end
 
 The following `updateMessageCaller` JS function invokes the `UpdateMessageCaller` .NET method.
 
@@ -1256,93 +789,29 @@ When a `ListItem1` component's **`InteropCall`** button is selected, `updateMess
 
 `ListItem1.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ListItem1.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/ListItem1.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Shared/call-dotnet-from-js/ListItem1.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Shared/call-dotnet-from-js/ListItem1.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Shared/call-dotnet-from-js/ListItem1.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Shared/call-dotnet-from-js/ListItem1.razor":::
-
-:::moniker-end
 
 [`StateHasChanged`](../components/lifecycle.md#state-changes-statehaschanged) is called to update the UI when `message` is set in `UpdateMessage`. If `StateHasChanged` isn't called, Blazor has no way of knowing that the UI should be updated when the <xref:System.Action> is invoked.
 
 The following parent component includes four list items, each an instance of the `ListItem1` component.
 
-:::moniker range=">= aspnetcore-9.0"
 
 `CallDotnet6.razor`:
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet6.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-`CallDotnet6.razor`:
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet6.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-`CallDotNetExample6.razor`:
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample6.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-`CallDotNetExample6.razor`:
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample6.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-`CallDotNetExample6.razor`:
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample6.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-`CallDotNetExample6.razor`:
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample6.razor":::
-
-:::moniker-end
 
 The following image shows the rendered parent component after the second **`InteropCall`** button is selected:
 
@@ -1373,37 +842,13 @@ In the following example:
 
 The following `assignDotNetHelper` JS function assigns the <xref:Microsoft.JSInterop.DotNetObjectReference> to an element in a property named `dotNetHelper`. The following `interopCall` JS function uses the <xref:Microsoft.JSInterop.DotNetObjectReference> for the passed element to invoke a .NET method named `UpdateMessage`.
 
-:::moniker range=">= aspnetcore-9.0"
 
 `ListItem2.razor.js`:
 
 :::code language="javascript" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ListItem2.razor.js":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-`ListItem2.razor.js`:
-
-:::code language="javascript" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/ListItem2.razor.js":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-```html
-<script>
-  window.assignDotNetHelper = (element, dotNetHelper) => {
-    element.dotNetHelper = dotNetHelper;
-  }
-
-  window.interopCall = async (element) => {
-    await element.dotNetHelper.invokeMethodAsync('UpdateMessage');
-  }
-</script>
-```
-
-:::moniker-end
 
 > [!NOTE]
 > For general guidance on JS location and our recommendations for production apps, see [JavaScript location in ASP.NET Core Blazor apps](location-of-javascript.md).
@@ -1420,105 +865,38 @@ The <xref:Microsoft.JSInterop.DotNetObjectReference> is disposed when the compon
 
 `ListItem2.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/ListItem2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/ListItem2.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Shared/call-dotnet-from-js/ListItem2.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Shared/call-dotnet-from-js/ListItem2.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Shared/call-dotnet-from-js/ListItem2.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Shared/call-dotnet-from-js/ListItem2.razor":::
-
-:::moniker-end
 
 The following parent component includes four list items, each an instance of the `ListItem2` component.
 
-:::moniker range=">= aspnetcore-9.0"
 
 `CallDotnet7.razor`:
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet7.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-`CallDotnet7.razor`:
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet7.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-`CallDotNetExample7.razor`:
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample7.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-`CallDotNetExample7.razor`:
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample7.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-`CallDotNetExample7.razor`:
-
-:::code language="razor" source="~/../blazor-samples/5.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample7.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-`CallDotNetExample7.razor`:
-
-:::code language="razor" source="~/../blazor-samples/3.1/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotNetExample7.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 ## Synchronous JS interop in client-side components
 
 [!INCLUDE[](~/blazor/includes/js-interop/synchronous-js-interop-call-dotnet.md)]
 
-:::moniker-end
 
 ## JavaScript location
 
 Load JavaScript (JS) code using any of approaches described by the [article on JavaScript location](location-of-javascript.md):
 
-:::moniker range=">= aspnetcore-6.0"
 
 * [Load a script in `<head>` markup](location-of-javascript.md#load-a-script-in-head-markup) (*Not generally recommended*)
 * [Load a script in `<body>` markup](location-of-javascript.md#load-a-script-in-body-markup)
@@ -1526,38 +904,18 @@ Load JavaScript (JS) code using any of approaches described by the [article on J
 * [Load a script from an external JavaScript file (`.js`)](location-of-javascript.md#load-a-script-from-an-external-javascript-file-js)
 * [Inject a script before or after Blazor starts](location-of-javascript.md#inject-a-script-before-or-after-blazor-starts)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-* [Load a script in `<head>` markup](location-of-javascript.md#load-a-script-in-head-markup) (*Not generally recommended*)
-* [Load a script in `<body>` markup](location-of-javascript.md#load-a-script-in-body-markup)
-* [Load a script from an external JavaScript file (`.js`)](location-of-javascript.md#load-a-script-from-an-external-javascript-file-js)
-* [Inject a script before or after Blazor starts](location-of-javascript.md#inject-a-script-before-or-after-blazor-starts)
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0"
 
 Using JS modules to load JS is described in this article in the [JavaScript isolation in JavaScript modules](#javascript-isolation-in-javascript-modules) section.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 > [!WARNING]
 > Only place a `<script>` tag in a component file (`.razor`) if the component is guaranteed to adopt [static server-side rendering (static SSR)](../fundamentals/index.md#client-and-server-rendering-concepts) because the `<script>` tag can't be updated dynamically.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-> [!WARNING]
-> Don't place a `<script>` tag in a component file (`.razor`) because the `<script>` tag can't be updated dynamically.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0"
 
 ## JavaScript isolation in JavaScript modules
 
@@ -1580,7 +938,6 @@ In the preceding example, the `{CONDITION}` placeholder represents a conditional
 
 For browser compatibility, see [Can I use: JavaScript modules: dynamic import](https://caniuse.com/es6-module-dynamic-import).
 
-:::moniker-end
 
 ## Avoid circular object references
 
@@ -1589,7 +946,6 @@ Objects that contain circular references can't be serialized on the client for e
 * .NET method calls.
 * JavaScript method calls from C# when the return type has circular references.
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Byte array support
 
@@ -1597,81 +953,32 @@ Blazor supports optimized byte array JavaScript (JS) interop that avoids encodin
 
 Provide a `sendByteArray` JS function. The function is called statically, which includes the assembly name parameter in the `invokeMethodAsync` call, by a button in the component and doesn't return a value:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 `CallDotnet8.razor.js`:
 
 :::code language="javascript" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet8.razor.js":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-```html
-<script>
-  window.sendByteArray = () => {
-    const data = new Uint8Array([0x45,0x76,0x65,0x72,0x79,0x74,0x68,0x69,
-      0x6e,0x67,0x27,0x73,0x20,0x73,0x68,0x69,0x6e,0x79,0x2c,
-      0x20,0x43,0x61,0x70,0x74,0x61,0x69,0x6e,0x2e,0x20,0x4e,
-      0x6f,0x74,0x20,0x74,0x6f,0x20,0x66,0x72,0x65,0x74,0x2e]);
-    DotNet.invokeMethodAsync('BlazorSample', 'ReceiveByteArray', data)
-      .then(str => {
-        alert(str);
-      });
-  };
-</script>
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 > [!NOTE]
 > For general guidance on JS location and our recommendations for production apps, see [JavaScript location in ASP.NET Core Blazor apps](location-of-javascript.md).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 `CallDotnet8.razor`:
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet8.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-`CallDotnet8.razor`:
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/CallDotnet8.razor":::
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-`CallDotNetExample8.razor`:
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotnetExample8.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-`CallDotNetExample8.razor`:
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/call-dotnet-from-js/CallDotnetExample8.razor":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 For information on using a byte array when calling JavaScript from .NET, see [Call JavaScript functions from .NET methods in ASP.NET Core Blazor](call-javascript-from-dotnet.md#byte-array-support).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Stream from JavaScript to .NET
 
@@ -1712,9 +1019,7 @@ In the preceding example:
 
 [ASP.NET Core Blazor file uploads](../file-uploads.md) covers how to upload a file in Blazor. For a forms example that streams `<textarea>` data in a server-side component, see [Troubleshoot ASP.NET Core Blazor forms](../forms/troubleshoot.md#large-form-payloads-and-the-signalr-message-size-limit).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0"
 
 ## JavaScript `[JSImport]`/`[JSExport]` interop
 
@@ -1724,7 +1029,6 @@ As an alternative to interacting with JavaScript (JS) in client-side components 
 
 For more information, see [JavaScript JSImport/JSExport interop with ASP.NET Core Blazor](import-export-interop.md).
 
-:::moniker-end
 
 ## Disposal of JavaScript interop object references
 

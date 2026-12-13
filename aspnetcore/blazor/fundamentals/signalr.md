@@ -1,12 +1,13 @@
 ---
 title: ASP.NET Core Blazor SignalR guidance
+ai-usage: ai-assisted
 description: Learn how to configure and manage Blazor SignalR connections.
-monikerRange: '>= aspnetcore-3.1'
-ms.date: 11/11/2025
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/13/2026
 ---
 # ASP.NET Core Blazor SignalR guidance
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to configure and manage SignalR connections in Blazor apps.
 
@@ -16,15 +17,12 @@ Server-side apps use ASP.NET Core SignalR to communicate with the browser. [Sign
 
 Blazor works best when using WebSockets as the SignalR transport due to lower latency, reliability, and [security](../../signalr/security.md). Long Polling is used by SignalR when WebSockets isn't available or when the app is explicitly configured to use Long Polling.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Azure SignalR Service with stateful reconnect
 
 The Azure SignalR Service with SDK [v1.26.1](https://github.com/Azure/azure-signalr/releases/tag/v1.26.1) or later supports [SignalR stateful reconnect](../../signalr/configuration.md#configure-stateful-reconnect) (<xref:Microsoft.AspNetCore.SignalR.Client.HubConnectionBuilderHttpExtensions.WithStatefulReconnect*>).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## WebSocket compression for Interactive Server components
 
@@ -74,15 +72,12 @@ builder.MapRazorComponents<App>()
 
 For security implications, see [Threat mitigation guidance for ASP.NET Core Blazor interactive server-side rendering](../security/interactive-server-side-rendering.md#interactive-server-components-with-websocket-compression-enabled). For more information, see [Enforce a Content Security Policy for ASP.NET Core Blazor](../security/content-security-policy.md) and [CSP: `frame-ancestors` (MDN documentation)](https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy/frame-ancestors).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
 ### SignalR `ConfigureConnection` for Interactive Server components
 
-<!-- UPDATE 11.0 - API Browser cross-links -->
-
-Blazor provides access to configure the underlying SignalR connection options when using Interactive Server components through the `ConfigureConnection` property on `ServerComponentsEndpointOptions`. This enables configuration of `HttpConnectionDispatcherOptions` properties.
+Blazor provides access to configure the underlying SignalR connection options when using Interactive Server components through the <xref:Microsoft.AspNetCore.Components.Server.ServerComponentsEndpointOptions.ConfigureConnection?displayProperty=nameWithType> property. This enables configuration of <xref:Microsoft.AspNetCore.Http.Connections.HttpConnectionDispatcherOptions> properties.
 
 ```csharp
 app.MapRazorComponents<App>()
@@ -101,7 +96,6 @@ This provides a clean, type-safe API for configuring SignalR connection settings
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Disable response compression for Hot Reload
 
@@ -116,7 +110,6 @@ if (!app.Environment.IsDevelopment())
 }
 ```
 
-:::moniker-end
 
 ## Client-side SignalR cross-origin negotiation for authentication
 
@@ -164,20 +157,10 @@ For more information, see [ASP.NET Core SignalR configuration](../../signalr/con
 
 ## Client-side rendering
 
-:::moniker range=">= aspnetcore-8.0"
 
 If prerendering is configured, prerendering occurs before the client connection to the server is established. For more information, see [ASP.NET Core Blazor prerendered state persistence](../state-management/prerendered-state-persistence.md).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-8.0"
-
-If prerendering is configured, prerendering occurs before the client connection to the server is established. For more information, see the following articles:
-
-* [Component Tag Helper in ASP.NET Core](../../mvc/views/tag-helpers/built-in/component-tag-helper.md)
-* [Integrate ASP.NET Core Razor components with MVC or Razor Pages](../components/integration.md)
-
-:::moniker-end
 
 ## Prerendered state size and SignalR message size limit
 
@@ -225,7 +208,6 @@ Configure the circuit with <xref:Microsoft.AspNetCore.Components.Server.CircuitO
 
 [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 Read or set the options in the `Program` file with an options delegate to <xref:Microsoft.Extensions.DependencyInjection.ServerRazorComponentsBuilderExtensions.AddInteractiveServerComponents*>. The `{OPTION}` placeholder represents the option, and the `{VALUE}` placeholder is the value.
 
@@ -238,43 +220,13 @@ builder.Services.AddRazorComponents().AddInteractiveServerComponents(options =>
 });
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Read or set the options in the `Program` file with an options delegate to <xref:Microsoft.Extensions.DependencyInjection.ComponentServiceCollectionExtensions.AddServerSideBlazor*>. The `{OPTION}` placeholder represents the option, and the `{VALUE}` placeholder is the value.
-
-In the `Program` file:
-
-```csharp
-builder.Services.AddServerSideBlazor(options =>
-{
-    options.{OPTION} = {VALUE};
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Read or set the options in `Startup.ConfigureServices` with an options delegate to <xref:Microsoft.Extensions.DependencyInjection.ComponentServiceCollectionExtensions.AddServerSideBlazor*>. The `{OPTION}` placeholder represents the option, and the `{VALUE}` placeholder is the value.
-
-In `Startup.ConfigureServices` of `Startup.cs`:
-
-```csharp
-services.AddServerSideBlazor(options =>
-{
-    options.{OPTION} = {VALUE};
-});
-```
-
-:::moniker-end
 
 To configure the <xref:Microsoft.AspNetCore.SignalR.HubConnectionContext>, use <xref:Microsoft.AspNetCore.SignalR.HubConnectionContextOptions> with <xref:Microsoft.Extensions.DependencyInjection.ServerSideBlazorBuilderExtensions.AddHubOptions*>. View the defaults for the hub connection context options in [reference source](https://github.com/dotnet/aspnetcore/blob/main/src/SignalR/server/Core/src/HubConnectionContextOptions.cs). For option descriptions in the SignalR documentation, see [ASP.NET Core SignalR configuration](../../signalr/configuration.md#configure-server-options). The `{OPTION}` placeholder represents the option, and the `{VALUE}` placeholder is the value.
 
 [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 In the `Program` file:
 
@@ -285,33 +237,8 @@ builder.Services.AddRazorComponents().AddInteractiveServerComponents().AddHubOpt
 });
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-In the `Program` file:
-
-```csharp
-builder.Services.AddServerSideBlazor().AddHubOptions(options =>
-{
-    options.{OPTION} = {VALUE};
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-In `Startup.ConfigureServices` of `Startup.cs`:
-
-```csharp
-services.AddServerSideBlazor().AddHubOptions(options =>
-{
-    options.{OPTION} = {VALUE};
-});
-```
-
-:::moniker-end
 
 > [!WARNING]
 > The default value of <xref:Microsoft.AspNetCore.SignalR.HubOptions.MaximumReceiveMessageSize> is 32 KB. Increasing the value may increase the risk of [Denial of Service (DoS) attacks](../security/interactive-server-side-rendering.md#denial-of-service-dos-attacks).
@@ -326,7 +253,6 @@ Configure <xref:Microsoft.AspNetCore.Builder.ComponentEndpointRouteBuilderExtens
 
 [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 Place the call to `app.MapBlazorHub` after the call to `app.MapRazorComponents` in the app's `Program` file:
 
@@ -337,7 +263,6 @@ app.MapBlazorHub(options =>
 });
 ```
 
-:::moniker-end
 
 :::moniker range="< aspnetcore-11.0"
 
@@ -378,34 +303,7 @@ For more information, see the following resources:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Supply the options to `app.MapBlazorHub` in the app's `Program` file:
-
-```csharp
-app.MapBlazorHub(options =>
-{
-    options.{OPTION} = {VALUE};
-});
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Supply the options to `app.MapBlazorHub` in endpoint routing configuration:
-
-```csharp
-app.UseEndpoints(endpoints =>
-{
-    endpoints.MapBlazorHub(options =>
-    {
-        options.{OPTION} = {VALUE};
-    });
-    ...
-});
-
-:::moniker-end
 
 ## Maximum receive message size
 
@@ -437,7 +335,6 @@ Error:
 
 > System.IO.InvalidDataException: The maximum message size of 32768B was exceeded. The message size can be configured in AddHubOptions.
 
-:::moniker range=">= aspnetcore-8.0"
 
 One approach involves increasing the limit by setting <xref:Microsoft.AspNetCore.SignalR.HubOptions.MaximumReceiveMessageSize> in the `Program` file. The following example sets the maximum receive message size to 64 KB:
 
@@ -454,43 +351,11 @@ A better option for reading large payloads is to send the content in smaller chu
 
 Forms that process large payloads over SignalR can also use streaming JS interop directly. For more information, see [Call .NET methods from JavaScript functions in ASP.NET Core Blazor](../javascript-interoperability/call-dotnet-from-javascript.md#stream-from-javascript-to-net). For a forms example that streams `<textarea>` data to the server, see [Troubleshoot ASP.NET Core Blazor forms](../forms/troubleshoot.md#large-form-payloads-and-the-signalr-message-size-limit).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-One approach involves increasing the limit by setting <xref:Microsoft.AspNetCore.SignalR.HubOptions.MaximumReceiveMessageSize> in the `Program` file. The following example sets the maximum receive message size to 64 KB:
-
-```csharp
-builder.Services.AddServerSideBlazor()
-    .AddHubOptions(options => options.MaximumReceiveMessageSize = 64 * 1024);
-```
-
-Increasing the SignalR incoming message size limit comes at the cost of requiring more server resources, and it increases the risk of [Denial of Service (DoS) attacks](../security/interactive-server-side-rendering.md#denial-of-service-dos-attacks). Additionally, reading a large amount of content in to memory as strings or byte arrays can also result in allocations that work poorly with the garbage collector, resulting in additional performance penalties.
-
-A better option for reading large payloads is to send the content in smaller chunks and process the payload as a <xref:System.IO.Stream>. This can be used when reading large JavaScript (JS) interop JSON payloads or if JS interop data is available as raw bytes. For an example that demonstrates sending large binary payloads in Blazor Server that uses techniques similar to the [`InputFile` component](../file-uploads.md), see the [Binary Submit sample app](https://github.com/aspnet/samples/tree/main/samples/aspnetcore/blazor/BinarySubmit) and the [Blazor `InputLargeTextArea` Component Sample](https://github.com/aspnet/samples/tree/main/samples/aspnetcore/blazor/InputLargeTextArea).
-
-[!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
-
-Forms that process large payloads over SignalR can also use streaming JS interop directly. For more information, see [Call .NET methods from JavaScript functions in ASP.NET Core Blazor](../javascript-interoperability/call-dotnet-from-javascript.md#stream-from-javascript-to-net). For a forms example that streams `<textarea>` data in a Blazor Server app, see [Troubleshoot ASP.NET Core Blazor forms](../forms/troubleshoot.md#large-form-payloads-and-the-signalr-message-size-limit).
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Increase the limit by setting <xref:Microsoft.AspNetCore.SignalR.HubOptions.MaximumReceiveMessageSize> in `Startup.ConfigureServices`:
-
-```csharp
-services.AddServerSideBlazor()
-    .AddHubOptions(options => options.MaximumReceiveMessageSize = 64 * 1024);
-```
-
-Increasing the SignalR incoming message size limit comes at the cost of requiring more server resources, and it increases the risk of [Denial of Service (DoS) attacks](../security/interactive-server-side-rendering.md#denial-of-service-dos-attacks). Additionally, reading a large amount of content in to memory as strings or byte arrays can also result in allocations that work poorly with the garbage collector, resulting in additional performance penalties.
-
-:::moniker-end
 
 Consider the following guidance when developing code that transfers a large amount of data:
 
-:::moniker range=">= aspnetcore-6.0"
 
 * Leverage the native streaming JS interop support to transfer data larger than the SignalR incoming message size limit:
   * [Call JavaScript functions from .NET methods in ASP.NET Core Blazor](../javascript-interoperability/call-javascript-from-dotnet.md#stream-from-net-to-javascript)
@@ -506,22 +371,7 @@ Consider the following guidance when developing code that transfers a large amou
     * Temporarily stored in a memory buffer until all of the segments are collected.
     * Consumed immediately. For example, the data can be stored immediately in a database or written to disk as each segment is received.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-* Slice the data into smaller pieces, and send the data segments sequentially until all of the data is received by the server.
-* Don't allocate large objects in JS and C# code.
-* Don't block the main UI thread for long periods when sending or receiving data.
-* Free consumed memory when the process is completed or cancelled.
-* Enforce the following additional requirements for security purposes:
-  * Declare the maximum file or data size that can be passed.
-  * Declare the minimum upload rate from the client to the server.
-* After the data is received by the server, the data can be:
-  * Temporarily stored in a memory buffer until all of the segments are collected.
-  * Consumed immediately. For example, the data can be stored immediately in a database or written to disk as each segment is received.
-
-:::moniker-end
 
 ## Blazor server-side Hub endpoint route configuration
 
@@ -531,35 +381,20 @@ In the `Program` file, call <xref:Microsoft.AspNetCore.Builder.ComponentEndpoint
 
 If the client detects a lost connection (circuit) to the server, a default UI is displayed to the user while the client attempts to reconnect:
 
-:::moniker range=">= aspnetcore-9.0"
 
 ![The default reconnection UI.](signalr/_static/reconnection-ui-90-or-later.png)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-![The default reconnection UI.](signalr/_static/reconnection-ui-80-or-earlier.png)
-
-:::moniker-end
 
 If reconnection fails, the user is instructed to retry or reload the page:
 
-:::moniker range=">= aspnetcore-9.0"
 
 ![The default retry UI.](signalr/_static/retry-ui-90-or-later.png)
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-![The default retry UI.](signalr/_static/retry-ui-80-or-earlier.png)
-
-:::moniker-end
 
 If reconnection succeeds, user state is often lost. Custom code can be added to any component to save and reload user state across connection failures. For more information, see [ASP.NET Core Blazor state management overview](../state-management/index.md) and [ASP.NET Core Blazor server-side state management](../state-management/server.md).
 
-:::moniker range=">= aspnetcore-10.0"
 
 To create UI elements that track reconnection state, the following table describes:
 
@@ -625,159 +460,26 @@ The [Blazor Web App project template](https://github.com/dotnet/aspnetcore/tree/
 
 [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
 
-To customize the UI, define a single element with an `id` of `components-reconnect-modal` in the `<body>` element content. The following example places the element in the `App` component.
 
-`App.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-To customize the UI, define a single element with an `id` of `components-reconnect-modal` in the `<body>` element content. The following example places the element in the host page.
 
-`Pages/_Host.cshtml`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
 
-To customize the UI, define a single element with an `id` of `components-reconnect-modal` in the `<body>` element content. The following example places the element in the layout page.
 
-`Pages/_Layout.cshtml`:
 
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-To customize the UI, define a single element with an `id` of `components-reconnect-modal` in the `<body>` element content. The following example places the element in the host page.
-
-`Pages/_Host.cshtml`:
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-10.0"
-
-```cshtml
-<div id="components-reconnect-modal">
-    Connection lost.<br>Attempting to reconnect...
-</div>
-```
-
-> [!NOTE]
-> If more than one element with an `id` of `components-reconnect-modal` are rendered by the app, only the first rendered element receives CSS class changes to display or hide the element. 
-
-Add the following CSS styles to the site's stylesheet.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
-
-`wwwroot/app.css`:
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-`wwwroot/css/site.css`:
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-10.0"
-
-```css
-#components-reconnect-modal {
-    display: none;
-}
-
-#components-reconnect-modal.components-reconnect-show, 
-#components-reconnect-modal.components-reconnect-failed, 
-#components-reconnect-modal.components-reconnect-rejected {
-    display: block;
-    background-color: white;
-    padding: 2rem;
-    border-radius: 0.5rem;
-    text-align: center;
-    box-shadow: 0 3px 6px 2px rgba(0, 0, 0, 0.3);
-    margin: 50px 50px;
-    position: fixed;
-    top: 0;
-    z-index: 10001;
-}
-```
-
-The following table describes the CSS classes applied to the `components-reconnect-modal` element by the Blazor framework.
-
-| CSS class                       | Indicates&hellip; |
-| ------------------------------- | ----------------- |
-| `components-reconnect-show`     | A lost connection. The client is attempting to reconnect. Show the modal. |
-| `components-reconnect-hide`     | An active connection is re-established to the server. Hide the modal. |
-| `components-reconnect-failed`   | Reconnection failed, probably due to a network failure. To attempt reconnection, call `window.Blazor.reconnect()` in JavaScript. |
-| `components-reconnect-rejected` | Reconnection rejected. The server was reached but refused the connection, and the user's state on the server is lost. To reload the app, call `location.reload()` in JavaScript. This connection state may result when:<ul><li>A crash in the server-side circuit occurs.</li><li>The client is disconnected long enough for the server to drop the user's state. Instances of the user's components are disposed.</li><li>The server is restarted, or the app's worker process is recycled.</li></ul> |
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-10.0"
-
-Customize the delay before the reconnection UI appears by setting the `transition-delay` property in the site's CSS for the modal element. The following example sets the transition delay from 500 ms (default) to 1,000 ms (1 second).
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
-
-`wwwroot/app.css`:
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-8.0"
-
-`wwwroot/css/site.css`:
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-10.0"
-
-```css
-#components-reconnect-modal {
-    transition: visibility 0s linear 1000ms;
-}
-```
-
-To display the current reconnect attempt, define an element with an `id` of `components-reconnect-current-attempt`. To display the maximum number of reconnect retries, define an element with an `id` of `components-reconnect-max-retries`. The following example places these elements inside a reconnect attempt modal element following the previous example.
-
-```cshtml
-<div id="components-reconnect-modal">
-    There was a problem with the connection!
-    (Current reconnect attempt: 
-    <span id="components-reconnect-current-attempt"></span> /
-    <span id="components-reconnect-max-retries"></span>)
-</div>
-```
-
-When the custom reconnect modal appears, it renders the following content with a reconnection attempt counter:
-
-> :::no-loc text="There was a problem with the connection! (Current reconnect attempt: 1 / 8)":::
-
-:::moniker-end
 
 ## Server-side rendering
 
-:::moniker range=">= aspnetcore-8.0"
 
 By default, components are prerendered on the server before the client connection to the server is established. For more information, see [ASP.NET Core Blazor prerendered state persistence](../state-management/prerendered-state-persistence.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-By default, components are prerendered on the server before the client connection to the server is established. For more information, see [Component Tag Helper in ASP.NET Core](../../mvc/views/tag-helpers/built-in/component-tag-helper.md).
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 ## Monitor server-side circuit activity
 
@@ -876,33 +578,15 @@ Circuit activity handlers also provide an approach for accessing scoped Blazor s
 * [ASP.NET Core Blazor dependency injection](dependency-injection.md#access-server-side-blazor-services-from-a-different-di-scope)
 * [ASP.NET Core Blazor additional server-side security scenarios](../security/additional-scenarios.md#access-authenticationstateprovider-in-outgoing-request-middleware)
 
-:::moniker-end
 
 ## Blazor startup
 
-:::moniker range=">= aspnetcore-8.0"
 
 Configure the manual start of Blazor's SignalR circuit in the `App.razor` file of a Blazor Web App:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-Configure the manual start of Blazor's SignalR circuit in the `Pages/_Host.cshtml` file (Blazor Server):
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-Configure the manual start of Blazor's SignalR circuit in the `Pages/_Layout.cshtml` file (Blazor Server):
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Configure the manual start of Blazor's SignalR circuit in the `Pages/_Host.cshtml` file (Blazor Server):
-
-:::moniker-end
 
 * Add an `autostart="false"` attribute to the `<script>` tag for the `blazor.*.js` script.
 * Place a script that calls `Blazor.start()` after the Blazor script is loaded and inside the closing `</body>` tag.
@@ -913,7 +597,6 @@ For more information, including how to initialize Blazor when the document is re
 
 ## Configure SignalR timeouts and Keep-Alive on the client
 
-:::moniker range=">= aspnetcore-8.0"
 
 Configure the following values for the client:
 
@@ -922,7 +605,6 @@ Configure the following values for the client:
 
 The following example for the `App.razor` file (Blazor Web App) shows the assignment of default values.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -930,7 +612,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```html
 <script src="{BLAZOR SCRIPT}" autostart="false"></script>
@@ -949,7 +630,6 @@ Blazor Web App:
 
 The following example for the `Pages/_Host.cshtml` file (Blazor Server, all versions except ASP.NET Core in .NET 6) or `Pages/_Layout.cshtml` file (Blazor Server, ASP.NET Core in .NET 6).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -970,7 +650,6 @@ Blazor Server:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 When creating a hub connection in a component, set the <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.ServerTimeout> (default: 30 seconds) and <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.KeepAliveInterval> (default: 15 seconds) on the <xref:Microsoft.AspNetCore.SignalR.Client.HubConnectionBuilder>. Set the <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.HandshakeTimeout> (default: 15 seconds) on the built <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection>. The following example shows the assignment of default values:
 
@@ -991,55 +670,7 @@ protected override async Task OnInitializedAsync()
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Configure the following values for the client:
-
-* `serverTimeoutInMilliseconds`: The server timeout in milliseconds. If this timeout elapses without receiving any messages from the server, the connection is terminated with an error. The default timeout value is 30 seconds. The server timeout should be at least double the value assigned to the Keep-Alive interval (`keepAliveIntervalInMilliseconds`).
-* `keepAliveIntervalInMilliseconds`: Default interval at which to ping the server. This setting allows the server to detect hard disconnects, such as when a client unplugs their computer from the network. The ping occurs at most as often as the server pings. If the server pings every five seconds, assigning a value lower than `5000` (5 seconds) pings every five seconds. The default value is 15 seconds. The Keep-Alive interval should be less than or equal to half the value assigned to the server timeout (`serverTimeoutInMilliseconds`).
-
-The following example for the `Pages/_Host.cshtml` file (Blazor Server, all versions except ASP.NET Core in .NET 6) or `Pages/_Layout.cshtml` file (Blazor Server, ASP.NET Core in .NET 6):
-
-```html
-<script src="{BLAZOR SCRIPT}" autostart="false"></script>
-<script>
-  Blazor.start({
-    configureSignalR: function (builder) {
-      let c = builder.build();
-      c.serverTimeoutInMilliseconds = 30000;
-      c.keepAliveIntervalInMilliseconds = 15000;
-      builder.build = () => {
-        return c;
-      };
-    }
-  });
-</script>
-```
-
-**In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
-
-When creating a hub connection in a component, set the <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.ServerTimeout> (default: 30 seconds), <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.HandshakeTimeout> (default: 15 seconds), and <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.KeepAliveInterval> (default: 15 seconds) on the built <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection>. The following example shows the assignment of default values:
-
-```csharp
-protected override async Task OnInitializedAsync()
-{
-    hubConnection = new HubConnectionBuilder()
-        .WithUrl(Navigation.ToAbsoluteUri("/chathub"))
-        .Build();
-
-    hubConnection.ServerTimeout = TimeSpan.FromSeconds(30);
-    hubConnection.HandshakeTimeout = TimeSpan.FromSeconds(15);
-    hubConnection.KeepAliveInterval = TimeSpan.FromSeconds(15);
-
-    hubConnection.On<string, string>("ReceiveMessage", (user, message) => ...
-
-    await hubConnection.StartAsync();
-}
-```
-
-:::moniker-end
 
 When changing the values of the server timeout (<xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.ServerTimeout>) or the Keep-Alive interval (<xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.KeepAliveInterval>):
 
@@ -1058,7 +689,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```html
 <script src="{BLAZOR SCRIPT}" autostart="false"></script>
@@ -1076,7 +706,6 @@ Blazor Web App:
 
 **In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -1102,7 +731,6 @@ Blazor Server:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 When the user navigates back to an app with a disconnected circuit, reconnection is attempted immediately rather than waiting for the duration of the next reconnect interval. This behavior seeks to resume the connection as quickly as possible for the user.
 
@@ -1112,7 +740,6 @@ The default reconnect timing uses a computed backoff strategy. The first several
 
 Customize the retry interval behavior by specifying a function to compute the retry interval. In the following exponential backoff example, the number of previous reconnection attempts is multiplied by 1,000 ms to calculate the retry interval. When the count of previous attempts to reconnect (`previousAttempts`) is greater than the maximum retry limit (`maxRetries`), `null` is assigned to the retry interval (`retryIntervalMilliseconds`) to cease further reconnection attempts:
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-9.0 < aspnetcore-11.0"
 
@@ -1120,7 +747,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 ```javascript
 Blazor.start({
@@ -1133,7 +759,6 @@ Blazor.start({
 });
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-9.0 < aspnetcore-11.0"
 
@@ -1150,11 +775,9 @@ Blazor.start({
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 An alternative is to specify the exact sequence of retry intervals. After the last specified retry interval, retries stop because the `retryIntervalMilliseconds` function returns `undefined`:
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-9.0 < aspnetcore-11.0"
 
@@ -1162,7 +785,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 ```javascript
 Blazor.start({
@@ -1175,7 +797,6 @@ Blazor.start({
 });
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-9.0 < aspnetcore-11.0"
 
@@ -1192,13 +813,10 @@ Blazor.start({
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 For more information on Blazor startup, see [ASP.NET Core Blazor startup](startup.md).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Control when the reconnection UI appears
 
@@ -1256,9 +874,7 @@ For more information, see the [Server-side circuit handler options](#server-side
 
 ### Client configuration
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 Set the following:
 
@@ -1269,7 +885,6 @@ The server timeout can be increased, and the Keep-Alive interval can remain the 
 
 In the following [startup configuration](startup.md) example ([location of the Blazor script](../project-structure.md#location-of-the-blazor-script)), a custom value of 60 seconds is used for the server timeout. The Keep-Alive interval (`withKeepAliveInterval`) isn't set and uses its default value of 15 seconds.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -1277,7 +892,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```html
 <script src="{BLAZOR SCRIPT}" autostart="false"></script>
@@ -1292,7 +906,6 @@ Blazor Web App:
 </script>
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -1311,7 +924,6 @@ Blazor Server:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 When creating a hub connection in a component, set the server timeout (<xref:Microsoft.AspNetCore.SignalR.Client.HubConnectionBuilderExtensions.WithServerTimeout*>, default: 30 seconds) on the <xref:Microsoft.AspNetCore.SignalR.Client.HubConnectionBuilder>. Set the <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.HandshakeTimeout> (default: 15 seconds) on the built <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection>. Confirm that the timeouts are at least double the Keep-Alive interval (<xref:Microsoft.AspNetCore.SignalR.Client.HubConnectionBuilderExtensions.WithKeepAliveInterval*>/<xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.KeepAliveInterval>) and that the Keep-Alive value matches between server and client.
 
@@ -1333,57 +945,7 @@ protected override async Task OnInitializedAsync()
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
-
-Set the following:
-
-* `serverTimeoutInMilliseconds` (default: 30 seconds): Configures the server timeout, specified in milliseconds, for the circuit's hub connection.
-* `keepAliveIntervalInMilliseconds` (default: 15 seconds): The interval, specified in milliseconds, at which the connection sends Keep-Alive messages.
-
-The server timeout can be increased, and the Keep-Alive interval can remain the same. The important consideration is that if you change the values, make sure that the server timeout is at least double the value of the Keep-Alive interval and that the Keep-Alive interval values match between server and client. For more information, see the [Configure SignalR timeouts and Keep-Alive on the client](#configure-signalr-timeouts-and-keep-alive-on-the-client) section.
-
-In the following [startup configuration](startup.md) example ([location of the Blazor script](../project-structure.md#location-of-the-blazor-script)), a custom value of 60 seconds is used for the server timeout. The Keep-Alive interval (`keepAliveIntervalInMilliseconds`) isn't set and uses its default value of 15 seconds.
-
-In `Pages/_Host.cshtml`:
-
-```html
-<script src="_framework/blazor.server.js" autostart="false"></script>
-<script>
-  Blazor.start({
-    configureSignalR: function (builder) {
-      let c = builder.build();
-      c.serverTimeoutInMilliseconds = 60000;
-      builder.build = () => {
-        return c;
-      };
-    }
-  });
-</script>
-```
-
-When creating a hub connection in a component, set the <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.ServerTimeout> (default: 30 seconds) and <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.HandshakeTimeout> (default: 15 seconds) on the built <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection>. Confirm that the timeouts are at least double the Keep-Alive interval. Confirm that the Keep-Alive interval matches between server and client.
-
-The following example is based on the `Index` component in the [SignalR with Blazor tutorial](../tutorials/signalr-blazor.md). The <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.ServerTimeout> is increased to 60 seconds, and the <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.HandshakeTimeout> is increased to 30 seconds. The Keep-Alive interval (<xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.KeepAliveInterval>) isn't set and uses its default value of 15 seconds.
-
-```csharp
-protected override async Task OnInitializedAsync()
-{
-    hubConnection = new HubConnectionBuilder()
-        .WithUrl(Navigation.ToAbsoluteUri("/chathub"))
-        .Build();
-
-    hubConnection.ServerTimeout = TimeSpan.FromSeconds(60);
-    hubConnection.HandshakeTimeout = TimeSpan.FromSeconds(30);
-
-    hubConnection.On<string, string>("ReceiveMessage", (user, message) => ...
-
-    await hubConnection.StartAsync();
-}
-```
-
-:::moniker-end
 
 ## Modify the server-side reconnection handler
 
@@ -1405,7 +967,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```html
 <script src="{BLAZOR SCRIPT}" autostart="false"></script>
@@ -1423,7 +984,6 @@ Blazor Web App:
 
 **In the preceding example, the `{BLAZOR SCRIPT}` placeholder is the Blazor script path and file name.** For the location of the script, see [ASP.NET Core Blazor project structure](../project-structure.md#location-of-the-blazor-script).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -1449,37 +1009,20 @@ Blazor Server:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-7.0"
 
 ## Programmatic control of reconnection and reload behavior
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 Blazor automatically attempts reconnection and refreshes the browser when reconnection fails. For more information, see the [Adjust the server-side reconnection retry count and interval](#adjust-the-server-side-reconnection-retry-count-and-interval) section. However, developer code can implement a custom reconnection handler to take full control of reconnection behavior.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-9.0"
 
-The default reconnection behavior requires the user to take manual action to refresh the page after reconnection fails. However, developer code can implement a custom reconnection handler to take full control of reconnection behavior, including implementing automatic page refresh after reconnection attempts fail.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 `App.razor`:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-`Pages/_Host.cshtml`:
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0"
 
 ```html
 <div id="reconnect-modal" style="display: none;"></div>
@@ -1491,7 +1034,6 @@ The default reconnection behavior requires the user to take manual action to ref
 
 Create the following `wwwroot/boot.js` file.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -1499,7 +1041,6 @@ Blazor Web App:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```javascript
 (() => {
@@ -1565,7 +1106,6 @@ Blazor Web App:
 })();
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-7.0 < aspnetcore-11.0"
 
@@ -1637,7 +1177,6 @@ For more information on Blazor startup, see [ASP.NET Core Blazor startup](startu
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-5.0"
 
 ## Disconnect Blazor's SignalR circuit from the client
 
@@ -1651,7 +1190,6 @@ window.addEventListener('pagehide', () => {
 
 For more information on Blazor startup, see [ASP.NET Core Blazor startup](startup.md).
 
-:::moniker-end
 
 ## Server-side circuit handler
 
@@ -1663,7 +1201,6 @@ You can define a *circuit handler*, which allows running code on changes to the 
 
 Circuit handlers are registered using DI. Scoped instances are created per instance of a circuit. Using the `TrackingCircuitHandler` in the preceding example, a singleton service is created because the state of all circuits must be tracked.
 
-:::moniker range=">= aspnetcore-6.0"
 
 In the `Program` file:
 
@@ -1671,17 +1208,7 @@ In the `Program` file:
 builder.Services.AddSingleton<CircuitHandler, TrackingCircuitHandler>();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-In `Startup.ConfigureServices` of `Startup.cs`:
-
-```csharp
-services.AddSingleton<CircuitHandler, TrackingCircuitHandler>();
-```
-
-:::moniker-end
 
 If a custom circuit handler's methods throw an unhandled exception, the exception is fatal to the circuit. To tolerate exceptions in a handler's code or called methods, wrap the code in one or more [`try-catch`](/dotnet/csharp/language-reference/keywords/try-catch) statements with error handling and logging.
 
@@ -1691,13 +1218,11 @@ When a circuit ends because a user has disconnected and the framework is cleanin
 
 Use a <xref:Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler> to capture a user from the <xref:Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider> and set that user in a service. For more information and example code, see [ASP.NET Core Blazor additional server-side security scenarios](../security/additional-scenarios.md#circuit-handler-to-capture-users-for-custom-services).
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Closure of circuits when there are no remaining Interactive Server components
 
 [!INCLUDE[](~/blazor/includes/closure-of-circuits.md)]
 
-:::moniker-end
 
 ## Start the SignalR circuit at a different URL
 
@@ -1709,7 +1234,6 @@ Blazor Web Apps:
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```diff
 - <script src="_framework/blazor.web.js"></script>
@@ -1723,7 +1247,6 @@ Blazor Web Apps:
 + </script>
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-8.0 < aspnetcore-11.0"
 
@@ -1747,7 +1270,6 @@ Blazor Server:
 
 Add the following <xref:Microsoft.AspNetCore.Builder.ComponentEndpointRouteBuilderExtensions.MapBlazorHub*> call with the hub path to the middleware processing pipeline in the server app's `Program` file.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Blazor Web Apps:
 
@@ -1757,7 +1279,6 @@ app.MapBlazorHub("/signalr");
 
 Blazor Server:
 
-:::moniker-end
 
 Leave the existing call to <xref:Microsoft.AspNetCore.Builder.ComponentEndpointRouteBuilderExtensions.MapBlazorHub*> in the file and add a new call to <xref:Microsoft.AspNetCore.Builder.ComponentEndpointRouteBuilderExtensions.MapBlazorHub*> with the path:
 

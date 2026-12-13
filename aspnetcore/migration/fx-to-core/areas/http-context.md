@@ -2,6 +2,7 @@
 title: Migrate ASP.NET Framework HttpContext to ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to migrate from System.Web.HttpContext to Microsoft.AspNetCore.Http.HttpContext
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/17/2025
 ms.reviewer: tasou
 ---

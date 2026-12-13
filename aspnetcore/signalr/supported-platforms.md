@@ -1,7 +1,7 @@
 ---
 title: ASP.NET Core SignalR supported platforms
 description: Learn about the supported platforms for ASP.NET Core SignalR.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: devx-track-js
 ms.date: 04/01/2025
 ---

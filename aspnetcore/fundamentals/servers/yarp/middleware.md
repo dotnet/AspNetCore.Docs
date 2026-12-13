@@ -1,6 +1,7 @@
 ---
 title: YARP middleware
 description: YARP middleware
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/04/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution

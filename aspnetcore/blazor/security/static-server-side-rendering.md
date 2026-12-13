@@ -1,7 +1,7 @@
 ---
 title: Threat mitigation guidance for ASP.NET Core Blazor static server-side rendering
 description: Learn how to mitigate security threats in static server-side Blazor.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Threat mitigation guidance for ASP.NET Core Blazor static server-side rendering

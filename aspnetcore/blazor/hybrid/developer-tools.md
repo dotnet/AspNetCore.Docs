@@ -1,13 +1,13 @@
 ---
 title: Use browser developer tools with ASP.NET Core Blazor Hybrid
 description: Learn how to use browser developer tools with ASP.NET Core Blazor Hybrid apps.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 zone_pivot_groups: blazor-hybrid-operating-systems
 ---
 # Use browser developer tools with ASP.NET Core Blazor Hybrid
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 <!-- This topic drops loc for "Mac Catalyst" -->
 
@@ -86,34 +86,6 @@ To use Safari developer tools with an iOS app:
 
 <!-- On macOS, XML files use 4-space indents. Also, the PU uses 4-space indents in the .NET MAUI template file. -->
 
-:::moniker range="< aspnetcore-8.0"
-
-Add the `com.apple.security.get-task-allow` key, of type `Boolean`, to the [entitlements file](/dotnet/maui/ios/entitlements) of the app for its debug build.
-
-To add an entitlements file with the `com.apple.security.get-task-allow` key, add the following XML file named `Entitlements.Debug.plist` to the `Platforms/MacCatalyst` folder of the project.
-
-`Platforms/MacCatalyst/Entitlements.Debug.plist`:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>com.apple.security.get-task-allow</key>
-    <true/>
-</dict>
-</plist>
-```
-
-To consume the entitlements file for debug builds on :::no-loc text="Mac Catalyst":::, add the following `<PropertyGroup>` node to the app's project file as a child of the `<Project>` node:
-
-```xml
-<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst' and '$(Configuration)' == 'Debug'">
-    <CodeSignEntitlements>Platforms/MacCatalyst/Entitlements.Debug.plist</CodeSignEntitlements>
-</PropertyGroup>
-```
-
-:::moniker-end
 
 To use Safari developer tools with a macOS app:
 

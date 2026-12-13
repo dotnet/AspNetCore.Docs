@@ -1,12 +1,12 @@
 ---
 title: Secure an ASP.NET Core Blazor WebAssembly standalone app with the Authentication library
 description: Learn how to secure an ASP.NET Core Blazor WebAssembly standalone app with the Blazor WebAssembly Authentication library.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Secure an ASP.NET Core Blazor WebAssembly standalone app with the Authentication library
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to secure an ASP.NET Core Blazor WebAssembly standalone app with the Blazor WebAssembly Authentication library.
 
@@ -45,17 +45,10 @@ To create a [standalone Blazor WebAssembly app](../../hosting-models.md#blazor-w
 
 To create a new Blazor WebAssembly project with an authentication mechanism:
 
-:::moniker range=">= aspnetcore-8.0"
 
 After choosing the **Blazor WebAssembly App** template, set the **Authentication type** to **Individual Accounts**.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-After choosing the **Blazor WebAssembly App** template, set the **Authentication type** to **Individual Accounts**. Confirm that the **ASP.NET Core Hosted** checkbox isn't selected.
-
-:::moniker-end
 
 The **Individual Accounts** selection uses ASP.NET Core's [Identity](../../../security/authentication/identity.md) system. This selection adds authentication support and doesn't result in storing users in a database. The following sections of this article provide further details.
 

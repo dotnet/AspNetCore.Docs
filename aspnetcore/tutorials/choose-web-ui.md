@@ -1,12 +1,12 @@
 ---
 title: Choose an ASP.NET Core UI
 description: Learn when to use which ASP.NET Core web UI technologies. Understand the server, client and hybrid options.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/26/2025
 ---
 
 # Choose an ASP.NET Core web UI
 
-:::moniker range=">= aspnetcore-8.0"
 
 ASP.NET Core is a complete UI framework. Choose which functionalities to combine that fit the app's web UI needs.
 
@@ -97,7 +97,3 @@ For more information, see:
 * [ASP.NET Core Blazor hosting models](../blazor/hosting-models.md)
 * [Integrate ASP.NET Core Razor components with MVC or Razor Pages](../blazor/components/integration.md)
 * [Compare gRPC services with HTTP APIs](../grpc/comparison.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/tutorials/choose-web-ui/includes/choose-web-ui3-7.md)]

@@ -1,6 +1,7 @@
 ---
 title: YARP HTTP header guidelines
 description: Learn about YARP HTTP header guidelines.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/18/2026
 ms.topic: concept-article
 content_well_notification: AI-contribution

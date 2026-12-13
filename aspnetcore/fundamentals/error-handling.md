@@ -9,7 +9,6 @@ ms.date: 10/27/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 This article covers common approaches to handling errors in ASP.NET Core web apps. See also [Handle errors in ASP.NET Core APIs](error-handling-api.md).
 
@@ -413,7 +412,6 @@ An alternative to a [custom exception handler page](error-handling.md#exception-
 
 An alternative approach to generate problem details is to use the third-party NuGet package [Hellang.Middleware.ProblemDetails](https://www.nuget.org/packages/Hellang.Middleware.ProblemDetails/) that can be used to map exceptions and client errors to problem details.
 
-:::moniker-end
 
 ## Related content
 

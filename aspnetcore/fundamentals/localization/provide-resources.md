@@ -1,14 +1,13 @@
 ---
 title: Provide localized resources for languages and cultures in an ASP.NET Core app
 description: Learn how to provide localized resources for localizing content of an ASP.NET Core app into different languages and cultures.
-monikerRange: '>= aspnetcore-5.0'
-ms.date: 06/20/2025
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/18/2026
 ---
 # Provide localized resources for languages and cultures in an ASP.NET Core app
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range="> aspnetcore-5.0"
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT), [Damien Bowden](https://github.com/damienbod), [Bart Calixto](https://twitter.com/bartmax), [Nadeem Afana](https://afana.me/), and [Hisham Bin Ateya](https://twitter.com/hishambinateya)
 
@@ -122,7 +121,3 @@ Localizing an app also involves the following tasks:
 * [Localization.StarterWeb project](https://github.com/aspnet/Entropy/tree/master/samples/Localization.StarterWeb) used in the article.
 * [Resources in .resx Files](/dotnet/framework/resources/working-with-resx-files-programmatically)
 * [Localization & Generics](http://hishambinateya.com/localization-and-generics)
-
-:::moniker-end
-
-[!INCLUDE [provide-resources5](~/fundamentals/localization/includes/provide-resources5.md)]

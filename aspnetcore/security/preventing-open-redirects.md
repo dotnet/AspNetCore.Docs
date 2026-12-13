@@ -2,7 +2,8 @@
 title: Prevent open redirect attacks in ASP.NET Core
 ai-usage: ai-assisted
 description: Shows how to prevent open redirect attacks against an ASP.NET Core app
-ms.date: 08/26/2026
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/24/2026
 ---
 # Prevent open redirect attacks in ASP.NET Core
 
@@ -37,7 +38,6 @@ When developing web applications, treat all user-provided data as untrustworthy.
 
 ### LocalRedirect
 
-:::moniker range=">= aspnetcore-6.0"
 
 Use the <xref:Microsoft.AspNetCore.Http.Results.LocalRedirect*> result in a Minimal API endpoint:
 
@@ -50,7 +50,6 @@ app.MapGet("/SomeEndpoint", (string redirectUri) =>
 });
 ```
 
-:::moniker-end
 
 Use the <xref:Microsoft.AspNetCore.Mvc.ControllerBase.LocalRedirect*> helper method in MVC actions:
 
@@ -85,7 +84,6 @@ private IActionResult RedirectToLocal(string returnUrl)
 
 The `IUrlHelper.IsLocalUrl` method protects users from being inadvertently redirected to a malicious site. You can log the details of the URL that was provided when a non-local URL is supplied in a situation where you expected a local URL. Logging redirect URLs may help in diagnosing redirection attacks.
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Detect if URL is local using `RedirectHttpResult.IsLocalUrl`
 
@@ -103,5 +101,29 @@ if (RedirectHttpResult.IsLocalUrl(url))
 {
     return Results.LocalRedirect(url);
 }
+```
 
-:::moniker-end
+
+### Validate return URLs in Blazor apps
+
+<xref:Microsoft.AspNetCore.Components.NavigationManager.NavigateTo*?displayProperty=nameWithType> doesn't check where it navigates. During static server-side rendering (static SSR), it results in a redirect to whatever URL it's given. During interactive rendering, it also follows `javascript:` URLs. Validate return URLs from the query string or form data before navigating to them or rendering them as links because Blazor doesn't block `javascript:` URLs in `href` attributes either.
+
+Blazor apps usually pass return URLs as absolute URLs, such as <xref:Microsoft.AspNetCore.Components.NavigationManager.Uri?displayProperty=nameWithType>, or as paths relative to the app's base URI. `IsLocalUrl` rejects these URLs. Instead, resolve the return URL against the app's base URI and only use the result if it stays within the app. In the following example, `Navigation` is an injected <xref:Microsoft.AspNetCore.Components.NavigationManager> and `ReturnUrl` is the return URL from the query string:
+
+```csharp
+// The return URL comes from the query string, which anyone can set in a link to the app.
+// To prevent open redirects, resolve it to an absolute URI and only use it if it's within the app.
+// Appending "/" to the path also accepts the app's root URI without a trailing slash, such as "/app?page=2".
+var baseUri = new Uri(Navigation.BaseUri);
+if (!Uri.TryCreate(baseUri, ReturnUrl, out var redirectUri)
+    || !(redirectUri.GetLeftPart(UriPartial.Path) + "/").StartsWith(baseUri.AbsoluteUri, StringComparison.Ordinal))
+{
+    redirectUri = baseUri;
+}
+
+Navigation.NavigateTo(redirectUri.AbsoluteUri);
+```
+
+The same check works for links. To render the return URL as a link, use `redirectUri.AbsoluteUri` as the `href` value instead of calling `NavigateTo`.
+
+Check the resolved URI rather than the original string because string checks are easy to bypass. For example, `\/evil.example` resolves to `https://evil.example/`. Use the validated absolute URI rather than its path because the path of a URL such as `https://app.example//evil.example` is `//evil.example`, which browsers treat as a link to another host.

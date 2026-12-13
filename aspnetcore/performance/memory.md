@@ -1,6 +1,7 @@
 ---
 title: Memory management and patterns in ASP.NET Core
 description: Learn how memory is managed in ASP.NET Core and how the garbage collector (GC) works.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/06/2026
 
 # customer intent: As an ASP.NET developer, I want to understand memory management and garbage collection in ASP.NET Core, so I can manage memory in my apps.

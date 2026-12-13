@@ -2,12 +2,12 @@
 title: ASP.NET Core runtime environments
 ai-usage: ai-assisted
 description: Learn how to set and control app behavior across runtime environments in ASP.NET Core apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/04/2026
 ---
 # ASP.NET Core runtime environments
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 ASP.NET Core configures app behavior based on the runtime *environment*, which usually reflects where the app is running.
 
@@ -47,7 +47,6 @@ info: Microsoft.Hosting.Lifetime[0]
 
 To determine the runtime environment, ASP.NET Core reads from the following environment variables:
 
-:::moniker range=">= aspnetcore-7.0"
 
 * [`DOTNET_ENVIRONMENT`](configuration/index.md#default-host-configuration-sources)
 * `ASPNETCORE_ENVIRONMENT`
@@ -59,21 +58,8 @@ To determine the runtime environment, ASP.NET Core reads from the following envi
 
 For containerized apps and CI/CD pipelines, which environment variable to set depends on the app's host builder. Deployment doesn't change variable support or precedence for web apps. You can set both environment variables to the same value in your pipeline or container configuration to ensure stable environment behavior.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
 
-* [`DOTNET_ENVIRONMENT`](configuration/index.md#default-host-configuration-sources)
-* `ASPNETCORE_ENVIRONMENT` when the <xref:Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder*?displayProperty=nameWithType> method is called. The ASP.NET Core web app project templates call `WebApplication.CreateBuilder`. The `ASPNETCORE_ENVIRONMENT` value overrides `DOTNET_ENVIRONMENT`.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-* [`DOTNET_ENVIRONMENT`](configuration/index.md#default-host-configuration-sources)
-* `ASPNETCORE_ENVIRONMENT` when <xref:Microsoft.Extensions.Hosting.GenericHostBuilderExtensions.ConfigureWebHostDefaults*> is called. The ASP.NET Core web app project templates call `ConfigureWebHostDefaults`. The `ASPNETCORE_ENVIRONMENT` value overrides `DOTNET_ENVIRONMENT`.
-
-:::moniker-end
 
 If the `DOTNET_ENVIRONMENT` and `ASPNETCORE_ENVIRONMENT` environment variables aren't set, the `Production` environment is the default environment.
 
@@ -81,7 +67,6 @@ On Windows and macOS, environment variable names aren't case-sensitive. Linux en
 
 ## Control code execution by environment
 
-:::moniker range=">= aspnetcore-6.0"
 
 Use <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder.Environment?displayProperty=nameWithType> or <xref:Microsoft.AspNetCore.Builder.WebApplication.Environment?displayProperty=nameWithType> to conditionally add services or middleware depending on the current environment.
 
@@ -101,38 +86,7 @@ if (!app.Environment.IsDevelopment())
 
 The preceding example checks the current environment for the request processing pipeline. To check the current environment while configuring services, use [`builder.Environment`](xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder.Environment) instead of [`app.Environment`](xref:Microsoft.AspNetCore.Builder.WebApplication.Environment).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Use <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment> or <xref:Microsoft.AspNetCore.Builder.WebApplication.Environment?displayProperty=nameWithType> to conditionally add services or middleware depending on the current environment.
-
-The following code in `Startup.Configure`:
-
-* Injects <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment> into `Startup.Configure` to tailor the code to the environment. This approach is useful when the app only requires adjusting `Startup.Configure` for a few environments with minimal code differences per environment. When many code differences exist per environment, consider using [accessing the environment from a `Startup` class](#access-the-environment-from-a-startup-class), which is covered later in this article.
-* Calls <xref:Microsoft.AspNetCore.Builder.DeveloperExceptionPageExtensions.UseDeveloperExceptionPage*> when `ASPNETCORE_ENVIRONMENT` is set to `Development`. The call adds middleware that captures exceptions and generates HTML error responses.
-* Calls <xref:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler*> when the value of `ASPNETCORE_ENVIRONMENT` is set to `Production`, `Staging`, or `Testing`. The call adds [exception handler middleware](error-handling.md) to the pipeline to handle exceptions.
-
-```csharp
-public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-{
-    if (env.IsDevelopment())
-    {
-        app.UseDeveloperExceptionPage();
-    }
-
-    if (env.IsProduction() || env.IsStaging() || env.IsEnvironment("Testing"))
-    {
-        app.UseExceptionHandler("/Error");
-    }
-
-    ...
-}
-```
-
-The preceding example checks the current environment while building the request pipeline. To check the current environment in `Startup.ConfigureServices` while configuring services, inject <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment> into the `Startup` class instead of injecting it into `Startup.Configure` and use the injected service to determine the environment in `Startup.ConfigureServices` and `Startup.Configure`.
-
-:::moniker-end
 
 Within the app, the <xref:Microsoft.Extensions.Hosting.IHostEnvironment> provides general information about the app's hosting environment, and the <xref:Microsoft.Extensions.Hosting.IHostEnvironment.EnvironmentName?displayProperty=nameWithType> property indicates the app's current environment.
 
@@ -347,7 +301,6 @@ An environment set at runtime with `docker run` overrides an environment set by 
 
 ## Set the environment in the app's startup code
 
-:::moniker range=">= aspnetcore-6.0"
 
 To set the environment in code, use <xref:Microsoft.AspNetCore.Builder.WebApplicationOptions.EnvironmentName?displayProperty=nameWithType> when creating <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder>, as shown in the following example:
 
@@ -358,13 +311,7 @@ var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 }); 
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Call <xref:Microsoft.Extensions.Hosting.HostingHostBuilderExtensions.UseEnvironment*> when building the host. For more information, see [.NET Generic Host in ASP.NET Core](host/generic-host.md#environment-name).
-
-:::moniker-end
 
 ## Load configuration by environment
 

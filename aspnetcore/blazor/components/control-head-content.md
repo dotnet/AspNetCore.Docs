@@ -1,12 +1,12 @@
 ---
 title: Control head content in ASP.NET Core Blazor apps
 description: Learn how to control head content in Blazor apps, including how to set the page title from a component.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Control `<head>` content in ASP.NET Core Blazor apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Razor components can modify the HTML `<head>` element content of a page, including setting the page's title (`<title>` element) and modifying metadata (`<meta>` elements).
 
@@ -20,53 +20,13 @@ The following example sets the page's title and description using Razor.
 
 `ControlHeadContent.razor`:
 
-:::moniker range=">= aspnetcore-9.0"
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/ControlHeadContent.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-9.0"
 
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/ControlHeadContent.razor":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/control-head-content/ControlHeadContent.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-7.0"
-
-:::code language="razor" source="~/../blazor-samples/6.0/BlazorSample_WebAssembly/Pages/control-head-content/ControlHeadContent.razor":::
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-7.0"
-
-## Control `<head>` content during prerendering
-
-*This section applies to prerendered Blazor WebAssembly apps and Blazor Server apps.*
-
-When Razor components are prerendered, the use of a layout page (`_Layout.cshtml`) is required to control `<head>` content with the <xref:Microsoft.AspNetCore.Components.Web.PageTitle> and <xref:Microsoft.AspNetCore.Components.Web.HeadContent> components. The reason for this requirement is that components that control `<head>` content must be rendered before the layout with the <xref:Microsoft.AspNetCore.Components.Web.HeadOutlet> component. **This order of rendering is required to control head content.**
-
-If the shared `_Layout.cshtml` file doesn't have a [Component Tag Helper](../../mvc/views/tag-helpers/built-in/component-tag-helper.md) for a <xref:Microsoft.AspNetCore.Components.Web.HeadOutlet> component, add it to the `<head>` elements.
-
-In a **required**, shared `_Layout.cshtml` file of a Blazor Server app or Razor Pages/MVC app that embeds components into pages or views:
-
-```cshtml
-<component type="typeof(HeadOutlet)" render-mode="ServerPrerendered" />
-```
-
-In a **required**, shared `_Layout.cshtml` file of a prerendered hosted Blazor WebAssembly app:
-
-```cshtml
-<component type="typeof(HeadOutlet)" render-mode="WebAssemblyPrerendered" />
-```
-
-:::moniker-end
 
 ## Set a page title for components via a layout
 
@@ -86,7 +46,6 @@ Set the page title in a [layout component](layouts.md):
 
 The <xref:Microsoft.AspNetCore.Components.Web.HeadOutlet> component renders content provided by <xref:Microsoft.AspNetCore.Components.Web.PageTitle> and <xref:Microsoft.AspNetCore.Components.Web.HeadContent> components.
 
-:::moniker range=">= aspnetcore-8.0"
 
 In a Blazor Web App created from the project template, the <xref:Microsoft.AspNetCore.Components.Web.HeadOutlet> component in `App.razor` renders `<head>` content:
 
@@ -97,33 +56,8 @@ In a Blazor Web App created from the project template, the <xref:Microsoft.AspNe
 </head>
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-In Blazor Server apps created from the Blazor Server project template, a [Component Tag Helper](../../mvc/views/tag-helpers/built-in/component-tag-helper.md) renders `<head>` content for the <xref:Microsoft.AspNetCore.Components.Web.HeadOutlet> component in `Pages/_Host.cshtml`:
-
-```cshtml
-<head>
-    ...
-    <component type="typeof(HeadOutlet)" render-mode="ServerPrerendered" />
-</head>
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-7.0"
-
-In Blazor Server apps created from the Blazor Server project template, a [Component Tag Helper](../../mvc/views/tag-helpers/built-in/component-tag-helper.md) renders `<head>` content for the <xref:Microsoft.AspNetCore.Components.Web.HeadOutlet> component in `Pages/_Layout.cshtml`:
-
-```cshtml
-<head>
-    ...
-    <component type="typeof(HeadOutlet)" render-mode="ServerPrerendered" />
-</head>
-```
-
-:::moniker-end
 
 In an app created from the Blazor WebAssembly project template, the <xref:Microsoft.AspNetCore.Components.Web.HeadOutlet> component is added to the <xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.WebAssemblyHostBuilder.RootComponents> collection of the <xref:Microsoft.AspNetCore.Components.WebAssembly.Hosting.WebAssemblyHostBuilder> in the client-side `Program` file:
 
@@ -133,7 +67,6 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 
 When the [`::after` pseudo-selector](https://developer.mozilla.org/docs/Web/CSS/::after) is specified, the contents of the root component are appended to the existing head contents instead of replacing the content. This allows the app to retain static head content in `wwwroot/index.html` without having to repeat the content in the app's Razor components.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Set a default page title in a Blazor Web App
 
@@ -147,21 +80,13 @@ Set the page title in the `App` component (`App.razor`):
 </head>
 ```
 
-:::moniker-end
 
 ## Not found page title in a Blazor WebAssembly app
 
-:::moniker range=">= aspnetcore-8.0"
 
 In Blazor apps created from the Blazor WebAssembly Standalone App project template, the `NotFound` component template in the `App` component (`App.razor`) sets the page title to `Not found`.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-In Blazor apps created from a Blazor project template, the `NotFound` component template in the `App` component (`App.razor`) sets the page title to `Not found`.
-
-:::moniker-end
 
 `App.razor`:
 

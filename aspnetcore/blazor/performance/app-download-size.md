@@ -1,20 +1,18 @@
 ---
 title: ASP.NET Core Blazor app download size performance best practices
 description: Tips for reducing app download size in ASP.NET Core Blazor apps and avoiding common performance problems.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor app download size performance best practices
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-6.0"
 
 ## Runtime relinking
 
 For information on how runtime relinking minimizes an app's download size, see [ASP.NET Core Blazor WebAssembly runtime performance](webassembly-runtime-performance.md#runtime-relinking).
 
-:::moniker-end
 
 ## Use `System.Text.Json`
 
@@ -26,21 +24,10 @@ For migration guidance, see [How to migrate from `Newtonsoft.Json` to `System.Te
 
 *This section only applies to client-side Blazor scenarios.*
 
-:::moniker range=">= aspnetcore-5.0"
 
 Trimming unused assemblies from a Blazor WebAssembly app reduces the app's size by removing unused code in the app's binaries. For more information, see [Configure the Trimmer for ASP.NET Core Blazor](../host-and-deploy/configure-trimmer.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-5.0"
-
-[Linking a Blazor WebAssembly app](../host-and-deploy/configure-linker.md) reduces the app's size by trimming unused code in the app's binaries. The Intermediate Language (IL) Linker is only enabled when building in `Release` configuration. To benefit from this, publish the app for deployment using the [`dotnet publish`](/dotnet/core/tools/dotnet-publish) command with the [-c|--configuration](/dotnet/core/tools/dotnet-publish#options) option set to `Release`:
-
-```dotnetcli
-dotnet publish -c Release
-```
-
-:::moniker-end
 
 ## Lazy load assemblies
 
@@ -70,7 +57,6 @@ Blazor WebAssembly carries globalization resources required to display values, s
 </PropertyGroup>
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 Adopting [invariant globalization](../globalization-localization.md#invariant-globalization) only results in using non-localized timezone names. To trim timezone code and data from the app, apply the `<InvariantTimezone>` MSBuild property with a value of `true` in the app's project file (`.csproj`):
 
@@ -83,31 +69,8 @@ Adopting [invariant globalization](../globalization-localization.md#invariant-gl
 > [!NOTE]
 > [`<BlazorEnableTimeZoneSupport>`](app-download-size.md#disable-unused-features) overrides an earlier `<InvariantTimezone>` setting. We recommend removing the `<BlazorEnableTimeZoneSupport>` setting.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-A data file is included to make timezone information correct. If the app doesn't require this feature, consider disabling it by setting the `<BlazorEnableTimeZoneSupport>` MSBuild property to `false` in the app's project file:
-
-```xml
-<PropertyGroup>
-  <BlazorEnableTimeZoneSupport>false</BlazorEnableTimeZoneSupport>
-</PropertyGroup>
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-Collation information is included to make APIs such as <xref:System.StringComparison.InvariantCultureIgnoreCase?displayProperty=nameWithType> work correctly. If you're certain that the app doesn't require the collation data, consider disabling it by setting the `BlazorWebAssemblyPreserveCollationData` MSBuild property in the app's project file to `false`:
-
-```xml
-<PropertyGroup>
-  <BlazorWebAssemblyPreserveCollationData>false</BlazorWebAssemblyPreserveCollationData>
-</PropertyGroup>
-```
-
-:::moniker-end
 
 ## Related content
 

@@ -1,7 +1,7 @@
 ---
 title: Tag Helper Components in ASP.NET Core
 description: Learn what Tag Helper Components are and how to use them in ASP.NET Core.
-monikerRange: '>= aspnetcore-2.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 06/12/2019
 ---
 # Tag Helper Components in ASP.NET Core

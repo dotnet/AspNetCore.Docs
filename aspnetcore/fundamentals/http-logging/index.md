@@ -2,14 +2,13 @@
 title: HTTP logging in .NET and ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to log HTTP requests and responses.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/25/2025
 ---
 # HTTP logging in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 HTTP logging is a middleware that logs information about incoming HTTP requests and HTTP responses. HTTP logging provides logs of:
 
@@ -201,11 +200,9 @@ The following list shows the order of precedence for logging configuration:
 1. Endpoint-specific configuration from the [`[HttpLogging]` attribute](xref:Microsoft.AspNetCore.HttpLogging.HttpLoggingAttribute) or the <xref:Microsoft.AspNetCore.Builder.HttpLoggingEndpointConventionBuilderExtensions.WithHttpLogging*> extension method overrides global configuration.
 1. [`IHttpLoggingInterceptor`](#ihttplogginginterceptor) is called with the results and can further modify the configuration per request.
 
-:::moniker-end
 
 [!INCLUDE[](~/fundamentals/http-logging/includes/index-6-7.md)]
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Redacting sensitive data
 
@@ -293,5 +290,3 @@ specifies how route parameters in the request path should be redacted, whether `
 <xref:Microsoft.AspNetCore.Diagnostics.Logging.LoggingRedactionOptions.IncludeUnmatchedRoutes> allows reporting unmatched routes. If set to `true`, logs whole path of routes not identified by [Routing](../routing.md) instead of logging `Unknown` value for path attribute:
 
 [!code-csharp[](~/fundamentals/http-logging/samples/9.x/Program.cs?name=snippet_redactionOptions&highlight=18)]
-
-:::moniker-end

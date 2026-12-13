@@ -1,16 +1,15 @@
 ---
 title: ASP.NET Core Blazor project structure
 description: Learn about ASP.NET Core Blazor app project structure.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor project structure
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article describes the files and folders that make up a Blazor app generated from a Blazor project template.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Blazor Web App
 
@@ -28,9 +27,7 @@ More information on components and render modes is found in the [ASP.NET Core Ra
 
 Based on the interactive render mode selected at app creation, the `Layout` folder is either in the server project in the `Components` folder or at the root of the `.Client` project. The folder contains the following layout components and stylesheets:
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 * The `MainLayout` component (`MainLayout.razor`) is the app's [layout component](components/layouts.md).
 * The `MainLayout.razor.css` is the collocated (next to the component) stylesheet for the app's main layout.
@@ -40,18 +37,8 @@ Based on the interactive render mode selected at app creation, the `Layout` fold
 * The `ReconnectModal.razor.css` is the collocated stylesheet for the `ReconnectModal` component.
 * The `ReconnectModal.razor.js` is the collocated JavaScript file for the `ReconnectModal` component.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
 
-* The `MainLayout` component (`MainLayout.razor`) is the app's [layout component](components/layouts.md).
-* The `MainLayout.razor.css` is the collocated (next to the component) stylesheet for the app's main layout.
-* The `NavMenu` component (`NavMenu.razor`) implements sidebar navigation. The component includes [`NavLink` components](fundamentals/navigation.md#navlink-component) (<xref:Microsoft.AspNetCore.Components.Routing.NavLink>), which render navigation links to other Razor components. The <xref:Microsoft.AspNetCore.Components.Routing.NavLink> component indicates to the user which component is currently displayed.
-* The `NavMenu.razor.css` is the collocated stylesheet for the app's navigation menu.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 The `Routes` component (`Routes.razor`) is either in the server project or the `.Client` project and sets up routing using the <xref:Microsoft.AspNetCore.Components.Routing.Router> component. For client-side interactive components, the <xref:Microsoft.AspNetCore.Components.Routing.Router> component intercepts browser navigation and renders the page that matches the requested address.
 
@@ -59,15 +46,11 @@ The `Components` folder of the server project holds the app's server-side Razor 
 
 The `Components/Pages` folder of the server project contains the app's routable server-side Razor components. The route for each page is specified using the [`@page`](../mvc/views/razor.md#page) directive.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 The `NotFound` component (`NotFound.razor`) implements a Not Found page to display when content isn't found for a request path. For more information, see [ASP.NET Core Blazor navigation](fundamentals/navigation.md#not-found-responses).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 The `App` component (`App.razor`) is the root component of the app with HTML `<head>` markup, the `Routes` component, and the Blazor `<script>` tag. The root component is the first component that the app loads.
 
@@ -96,213 +79,12 @@ In the `.Client` project:
 
 Additional files and folders may appear in an app produced from a Blazor Web App project template when additional options are configured. For example, generating an app with ASP.NET Core Identity includes additional assets for authentication and authorization features.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-## Blazor Server
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-Blazor Server project templates: `blazorserver`, `blazorserver-empty`
 
-The Blazor Server templates create the initial files and directory structure for a Blazor Server app:
-
-* If the `blazorserver` template is used, the app is populated with the following:
-  * Demonstration code for a `FetchData` component that loads data from a weather forecast service (`WeatherForecastService`) and user interaction with a `Counter` component.
-  * [Bootstrap](https://getbootstrap.com/) frontend toolkit.
-* If the `blazorserver-empty` template is used, the app is created without demonstration code and Bootstrap.
-
-Project structure:
-
-* `Data` folder: Contains the `WeatherForecast` class and implementation of the `WeatherForecastService` that provides example weather data to the app's `FetchData` component.
-
-* `Pages` folder: Contains the Blazor app's routable Razor components (`.razor`) and the root Razor page of a Blazor Server app. The route for each page is specified using the [`@page`](../mvc/views/razor.md#page) directive. The template includes the following:
-  * `_Host.cshtml`: The root page of the app implemented as a Razor Page:
-    * When any page of the app is initially requested, this page is rendered and returned in the response.
-    * The Host page specifies where the root `App` component (`App.razor`) is rendered.
-  * `Counter` component (`Counter.razor`): Implements the Counter page.
-  * `Error` component (`Error.razor`): Rendered when an unhandled exception occurs in the app.
-  * `FetchData` component (`FetchData.razor`): Implements the Fetch data page.
-  * `Index` component (`Index.razor`): Implements the Home page.
-
-* `Properties` folder: Holds [development environment configuration](../fundamentals/environments.md#set-the-environment-with-the-launch-settings-file-launchsettingsjson) in the `launchSettings.json` file.
-
-  [!INCLUDE[](~/includes/default-launch-profile-for-dotnet-cli.md)]
-
-* `Shared` folder: Contains the following shared components and stylesheets:
-  * `MainLayout` component (`MainLayout.razor`): The app's [layout component](components/layouts.md).
-  * `MainLayout.razor.css`: Stylesheet for the app's main layout.
-  * `NavMenu` component (`NavMenu.razor`): Implements sidebar navigation. Includes the [`NavLink` component](fundamentals/navigation.md#navlink-component) (<xref:Microsoft.AspNetCore.Components.Routing.NavLink>), which renders navigation links to other Razor components. The <xref:Microsoft.AspNetCore.Components.Routing.NavLink> component automatically indicates a selected state when its component is loaded, which helps the user understand which component is currently displayed.
-  * `NavMenu.razor.css`: Stylesheet for the app's navigation menu.
-  * `SurveyPrompt` component (`SurveyPrompt.razor`): Blazor survey component.
-
-* `wwwroot` folder: The [Web Root](../fundamentals/index.md#web-root) folder for the app containing the app's public static assets.
-
-* `_Imports.razor`: Includes common Razor directives to include in the app's components (`.razor`), such as [`@using`](../mvc/views/razor.md#using) directives for namespaces.
-
-* `App.razor`: The root component of the app that sets up client-side routing using the <xref:Microsoft.AspNetCore.Components.Routing.Router> component. The <xref:Microsoft.AspNetCore.Components.Routing.Router> component intercepts browser navigation and renders the page that matches the requested address.
-
-* `appsettings.json` and environmental app settings files: Provide [configuration settings](fundamentals/configuration.md) for the app.
-
-* `Program.cs`: The app's entry point that sets up the ASP.NET Core [host](../fundamentals/host/generic-host.md) and contains the app's startup logic, including service registrations and request processing pipeline configuration:
-
-  * Specifies the app's [dependency injection (DI)](../fundamentals/dependency-injection.md) services. Services are added by calling <xref:Microsoft.Extensions.DependencyInjection.ComponentServiceCollectionExtensions.AddServerSideBlazor*>, and the `WeatherForecastService` is added to the service container for use by the example `FetchData` component.
-  * Configures the app's request handling pipeline:
-    * <xref:Microsoft.AspNetCore.Builder.ComponentEndpointRouteBuilderExtensions.MapBlazorHub*> is called to set up an endpoint for the real-time connection with the browser. The connection is created with [SignalR](../signalr/introduction.md), which is a framework for adding real-time web functionality to apps.
-    * [`MapFallbackToPage("/_Host")`](xref:Microsoft.AspNetCore.Builder.RazorPagesEndpointRouteBuilderExtensions.MapFallbackToPage*) is called to set up the root page of the app (`Pages/_Host.cshtml`) and enable navigation.
-
-Additional files and folders may appear in an app produced from a Blazor Server project template when additional options are configured. For example, generating an app with ASP.NET Core Identity includes additional assets for authentication and authorization features.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-Blazor Server project template: `blazorserver`
-
-The Blazor Server template creates the initial files and directory structure for a Blazor Server app. The app is populated with demonstration code for a `FetchData` component that loads data from a registered service, `WeatherForecastService`, and user interaction with a `Counter` component.
-
-* `Data` folder: Contains the `WeatherForecast` class and implementation of the `WeatherForecastService` that provides example weather data to the app's `FetchData` component.
-
-* `Pages` folder: Contains the Blazor app's routable Razor components (`.razor`) and the root Razor page of a Blazor Server app. The route for each page is specified using the [`@page`](../mvc/views/razor.md#page) directive. The template includes the following:
-  * `_Host.cshtml`: The root page of the app implemented as a Razor Page:
-    * When any page of the app is initially requested, this page is rendered and returned in the response.
-    * The Host page specifies where the root `App` component (`App.razor`) is rendered.
-  * `_Layout.cshtml`: The layout page for the `_Host.cshtml` root page of the app.
-  * `Counter` component (`Counter.razor`): Implements the Counter page.
-  * `Error` component (`Error.razor`): Rendered when an unhandled exception occurs in the app.
-  * `FetchData` component (`FetchData.razor`): Implements the Fetch data page.
-  * `Index` component (`Index.razor`): Implements the Home page.
-
-* `Properties` folder: Holds [development environment configuration](../fundamentals/environments.md#set-the-environment-with-the-launch-settings-file-launchsettingsjson) in the `launchSettings.json` file.
-
-  [!INCLUDE[](~/includes/default-launch-profile-for-dotnet-cli.md)]
-
-* `Shared` folder: Contains the following shared components and stylesheets:
-  * `MainLayout` component (`MainLayout.razor`): The app's [layout component](components/layouts.md).
-  * `MainLayout.razor.css`: Stylesheet for the app's main layout.
-  * `NavMenu` component (`NavMenu.razor`): Implements sidebar navigation. Includes the [`NavLink` component](fundamentals/navigation.md#navlink-component) (<xref:Microsoft.AspNetCore.Components.Routing.NavLink>), which renders navigation links to other Razor components. The <xref:Microsoft.AspNetCore.Components.Routing.NavLink> component automatically indicates a selected state when its component is loaded, which helps the user understand which component is currently displayed.
-  * `NavMenu.razor.css`: Stylesheet for the app's navigation menu.
-  * `SurveyPrompt` component (`SurveyPrompt.razor`): Blazor survey component.
-
-* `wwwroot` folder: The [Web Root](../fundamentals/index.md#web-root) folder for the app containing the app's public static assets.
-
-* `_Imports.razor`: Includes common Razor directives to include in the app's components (`.razor`), such as [`@using`](../mvc/views/razor.md#using) directives for namespaces.
-
-* `App.razor`: The root component of the app that sets up client-side routing using the <xref:Microsoft.AspNetCore.Components.Routing.Router> component. The <xref:Microsoft.AspNetCore.Components.Routing.Router> component intercepts browser navigation and renders the page that matches the requested address.
-
-* `appsettings.json` and environmental app settings files: Provide [configuration settings](fundamentals/configuration.md) for the app.
-
-* `Program.cs`: The app's entry point that sets up the ASP.NET Core [host](../fundamentals/host/generic-host.md) and contains the app's startup logic, including service registrations and request processing pipeline configuration:
-
-  * Specifies the app's [dependency injection (DI)](../fundamentals/dependency-injection.md) services. Services are added by calling <xref:Microsoft.Extensions.DependencyInjection.ComponentServiceCollectionExtensions.AddServerSideBlazor*>, and the `WeatherForecastService` is added to the service container for use by the example `FetchData` component.
-  * Configures the app's request handling pipeline:
-    * <xref:Microsoft.AspNetCore.Builder.ComponentEndpointRouteBuilderExtensions.MapBlazorHub*> is called to set up an endpoint for the real-time connection with the browser. The connection is created with [SignalR](../signalr/introduction.md), which is a framework for adding real-time web functionality to apps.
-    * [`MapFallbackToPage("/_Host")`](xref:Microsoft.AspNetCore.Builder.RazorPagesEndpointRouteBuilderExtensions.MapFallbackToPage*) is called to set up the root page of the app (`Pages/_Host.cshtml`) and enable navigation.
-
-Additional files and folders may appear in an app produced from a Blazor Server project template when additional options are configured. For example, generating an app with ASP.NET Core Identity includes additional assets for authentication and authorization features.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-Blazor Server project template: `blazorserver`
-
-The Blazor Server template creates the initial files and directory structure for a Blazor Server app. The app is populated with demonstration code for a `FetchData` component that loads data from a registered service, `WeatherForecastService`, and user interaction with a `Counter` component.
-
-* `Data` folder: Contains the `WeatherForecast` class and implementation of the `WeatherForecastService` that provides example weather data to the app's `FetchData` component.
-
-* `Pages` folder: Contains the Blazor app's routable Razor components (`.razor`) and the root Razor page of a Blazor Server app. The route for each page is specified using the [`@page`](../mvc/views/razor.md#page) directive. The template includes the following:
-  * `_Host.cshtml`: The root page of the app implemented as a Razor Page:
-    * When any page of the app is initially requested, this page is rendered and returned in the response.
-    * The Host page specifies where the root `App` component (`App.razor`) is rendered.
-  * `Counter` component (`Counter.razor`): Implements the Counter page.
-  * `Error` component (`Error.razor`): Rendered when an unhandled exception occurs in the app.
-  * `FetchData` component (`FetchData.razor`): Implements the Fetch data page.
-  * `Index` component (`Index.razor`): Implements the Home page.
-
-* `Properties` folder: Holds [development environment configuration](../fundamentals/environments.md#set-the-environment-with-the-launch-settings-file-launchsettingsjson) in the `launchSettings.json` file.
-
-  [!INCLUDE[](~/includes/default-launch-profile-for-dotnet-cli.md)]
-
-* `Shared` folder: Contains the following shared components and stylesheets:
-  * `MainLayout` component (`MainLayout.razor`): The app's [layout component](components/layouts.md).
-  * `MainLayout.razor.css`: Stylesheet for the app's main layout.
-  * `NavMenu` component (`NavMenu.razor`): Implements sidebar navigation. Includes the [`NavLink` component](fundamentals/navigation.md#navlink-component) (<xref:Microsoft.AspNetCore.Components.Routing.NavLink>), which renders navigation links to other Razor components. The <xref:Microsoft.AspNetCore.Components.Routing.NavLink> component automatically indicates a selected state when its component is loaded, which helps the user understand which component is currently displayed.
-  * `NavMenu.razor.css`: Stylesheet for the app's navigation menu.
-  * `SurveyPrompt` component (`SurveyPrompt.razor`): Blazor survey component.
-
-* `wwwroot` folder: The [Web Root](../fundamentals/index.md#web-root) folder for the app containing the app's public static assets.
-
-* `_Imports.razor`: Includes common Razor directives to include in the app's components (`.razor`), such as [`@using`](../mvc/views/razor.md#using) directives for namespaces.
-
-* `App.razor`: The root component of the app that sets up client-side routing using the <xref:Microsoft.AspNetCore.Components.Routing.Router> component. The <xref:Microsoft.AspNetCore.Components.Routing.Router> component intercepts browser navigation and renders the page that matches the requested address.
-
-* `appsettings.json` and environmental app settings files: Provide [configuration settings](fundamentals/configuration.md) for the app.
-
-* `Program.cs`: The app's entry point that sets up the ASP.NET Core [host](../fundamentals/host/generic-host.md).
-
-* `Startup.cs`: Contains the app's startup logic. The `Startup` class defines two methods:
-
-  * `ConfigureServices`: Configures the app's [dependency injection (DI)](../fundamentals/dependency-injection.md) services. Services are added by calling <xref:Microsoft.Extensions.DependencyInjection.ComponentServiceCollectionExtensions.AddServerSideBlazor*>, and the `WeatherForecastService` is added to the service container for use by the example `FetchData` component.
-  * `Configure`: Configures the app's request handling pipeline:
-    * <xref:Microsoft.AspNetCore.Builder.ComponentEndpointRouteBuilderExtensions.MapBlazorHub*> is called to set up an endpoint for the real-time connection with the browser. The connection is created with [SignalR](../signalr/introduction.md), which is a framework for adding real-time web functionality to apps.
-    * [`MapFallbackToPage("/_Host")`](xref:Microsoft.AspNetCore.Builder.RazorPagesEndpointRouteBuilderExtensions.MapFallbackToPage*) is called to set up the root page of the app (`Pages/_Host.cshtml`) and enable navigation.
-
-Additional files and folders may appear in an app produced from a Blazor Server project template when additional options are configured. For example, generating an app with ASP.NET Core Identity includes additional assets for authentication and authorization features.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-Blazor Server project template: `blazorserver`
-
-The Blazor Server template creates the initial files and directory structure for a Blazor Server app. The app is populated with demonstration code for a `FetchData` component that loads data from a registered service, `WeatherForecastService`, and user interaction with a `Counter` component.
-
-* `Data` folder: Contains the `WeatherForecast` class and implementation of the `WeatherForecastService` that provides example weather data to the app's `FetchData` component.
-
-* `Pages` folder: Contains the Blazor app's routable Razor components (`.razor`) and the root Razor page of a Blazor Server app. The route for each page is specified using the [`@page`](../mvc/views/razor.md#page) directive. The template includes the following:
-  * `_Host.cshtml`: The root page of the app implemented as a Razor Page:
-    * When any page of the app is initially requested, this page is rendered and returned in the response.
-    * The Host page specifies where the root `App` component (`App.razor`) is rendered.
-  * `Counter` component (`Counter.razor`): Implements the Counter page.
-  * `Error` component (`Error.razor`): Rendered when an unhandled exception occurs in the app.
-  * `FetchData` component (`FetchData.razor`): Implements the Fetch data page.
-  * `Index` component (`Index.razor`): Implements the Home page.
-
-* `Properties` folder: Holds [development environment configuration](../fundamentals/environments.md#set-the-environment-with-the-launch-settings-file-launchsettingsjson) in the `launchSettings.json` file.
-
-  [!INCLUDE[](~/includes/default-launch-profile-for-dotnet-cli.md)]
-
-* `Shared` folder: Contains the following shared components:
-  * `MainLayout` component (`MainLayout.razor`): The app's [layout component](components/layouts.md).
-  * `NavMenu` component (`NavMenu.razor`): Implements sidebar navigation. Includes the [`NavLink` component](fundamentals/navigation.md#navlink-component) (<xref:Microsoft.AspNetCore.Components.Routing.NavLink>), which renders navigation links to other Razor components. The <xref:Microsoft.AspNetCore.Components.Routing.NavLink> component automatically indicates a selected state when its component is loaded, which helps the user understand which component is currently displayed.
-  * `SurveyPrompt` component (`SurveyPrompt.razor`): Blazor survey component.
-
-* `wwwroot` folder: The [Web Root](../fundamentals/index.md#web-root) folder for the app containing the app's public static assets.
-
-* `_Imports.razor`: Includes common Razor directives to include in the app's components (`.razor`), such as [`@using`](../mvc/views/razor.md#using) directives for namespaces.
-
-* `App.razor`: The root component of the app that sets up client-side routing using the <xref:Microsoft.AspNetCore.Components.Routing.Router> component. The <xref:Microsoft.AspNetCore.Components.Routing.Router> component intercepts browser navigation and renders the page that matches the requested address.
-
-* `appsettings.json` and environmental app settings files: Provide [configuration settings](fundamentals/configuration.md) for the app.
-
-* `Program.cs`: The app's entry point that sets up the ASP.NET Core [host](../fundamentals/host/generic-host.md).
-
-* `Startup.cs`: Contains the app's startup logic. The `Startup` class defines two methods:
-
-  * `ConfigureServices`: Configures the app's [dependency injection (DI)](../fundamentals/dependency-injection.md) services. Services are added by calling <xref:Microsoft.Extensions.DependencyInjection.ComponentServiceCollectionExtensions.AddServerSideBlazor*>, and the `WeatherForecastService` is added to the service container for use by the example `FetchData` component.
-  * `Configure`: Configures the app's request handling pipeline:
-    * <xref:Microsoft.AspNetCore.Builder.ComponentEndpointRouteBuilderExtensions.MapBlazorHub*> is called to set up an endpoint for the real-time connection with the browser. The connection is created with [SignalR](../signalr/introduction.md), which is a framework for adding real-time web functionality to apps.
-    * [`MapFallbackToPage("/_Host")`](xref:Microsoft.AspNetCore.Builder.RazorPagesEndpointRouteBuilderExtensions.MapFallbackToPage*) is called to set up the root page of the app (`Pages/_Host.cshtml`) and enable navigation.
-
-Additional files and folders may appear in an app produced from a Blazor Server project template when additional options are configured. For example, generating an app with ASP.NET Core Identity includes additional assets for authentication and authorization features.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 ## Standalone Blazor WebAssembly
 
@@ -323,9 +105,7 @@ Project structure:
   * `NavMenu` component (`NavMenu.razor`): Implements sidebar navigation. Includes the [`NavLink` component](fundamentals/navigation.md#navlink-component) (<xref:Microsoft.AspNetCore.Components.Routing.NavLink>), which renders navigation links to other Razor components. The <xref:Microsoft.AspNetCore.Components.Routing.NavLink> component automatically indicates a selected state when its component is loaded, which helps the user understand which component is currently displayed.
   * `NavMenu.razor.css`: Stylesheet for the app's navigation menu.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 * `Pages` folder: Contains the Blazor app's routable Razor components (`.razor`). The route for each page is specified using the [`@page`](../mvc/views/razor.md#page) directive. The template includes the following components:
   * `Counter` component (`Counter.razor`): Implements the Counter page.
@@ -333,18 +113,8 @@ Project structure:
   * `Weather` component (`Weather.razor`): Implements the Weather page.
   * `NotFound` component (`NotFound.razor`): Implements a Not Found page to display when content isn't found for a request path. For more information, see [ASP.NET Core Blazor navigation](fundamentals/navigation.md#not-found-responses).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
 
-* `Pages` folder: Contains the Blazor app's routable Razor components (`.razor`). The route for each page is specified using the [`@page`](../mvc/views/razor.md#page) directive. The template includes the following components:
-  * `Counter` component (`Counter.razor`): Implements the Counter page.
-  * `Index` component (`Index.razor`): Implements the Home page.
-  * `Weather` component (`Weather.razor`): Implements the Weather page.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 * `_Imports.razor`: Includes common Razor directives to include in the app's components (`.razor`), such as [`@using`](../mvc/views/razor.md#using) directives for namespaces.
 
@@ -365,236 +135,14 @@ Project structure:
 
 Additional files and folders may appear in an app produced from a Blazor WebAssembly project template when additional options are configured. For example, generating an app with ASP.NET Core Identity includes additional assets for authentication and authorization features.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-## Blazor WebAssembly
 
-Blazor WebAssembly project templates: `blazorwasm`, `blazorwasm-empty`
 
-The Blazor WebAssembly templates create the initial files and directory structure for a Blazor WebAssembly app:
 
-* If the `blazorwasm` template is used, the app is populated with the following:
-  * Demonstration code for a `FetchData` component that loads data from a static asset (`weather.json`) and user interaction with a `Counter` component.
-  * [Bootstrap](https://getbootstrap.com/) frontend toolkit.
-* If the `blazorwasm-empty` template is used, the app is created without demonstration code and Bootstrap.
-
-Project structure:
-
-* `Pages` folder: Contains the Blazor app's routable Razor components (`.razor`). The route for each page is specified using the [`@page`](../mvc/views/razor.md#page) directive. The template includes the following components:
-  * `Counter` component (`Counter.razor`): Implements the Counter page.
-  * `FetchData` component (`FetchData.razor`): Implements the Fetch data page.
-  * `Index` component (`Index.razor`): Implements the Home page.
-  
-* `Properties` folder: Holds [development environment configuration](../fundamentals/environments.md#set-the-environment-with-the-launch-settings-file-launchsettingsjson) in the `launchSettings.json` file.
-
-  [!INCLUDE[](~/includes/default-launch-profile-for-dotnet-cli.md)]
-
-* `Shared` folder: Contains the following shared components and stylesheets:
-  * `MainLayout` component (`MainLayout.razor`): The app's [layout component](components/layouts.md).
-  * `MainLayout.razor.css`: Stylesheet for the app's main layout.
-  * `NavMenu` component (`NavMenu.razor`): Implements sidebar navigation. Includes the [`NavLink` component](fundamentals/navigation.md#navlink-component) (<xref:Microsoft.AspNetCore.Components.Routing.NavLink>), which renders navigation links to other Razor components. The <xref:Microsoft.AspNetCore.Components.Routing.NavLink> component automatically indicates a selected state when its component is loaded, which helps the user understand which component is currently displayed.
-  * `NavMenu.razor.css`: Stylesheet for the app's navigation menu.
-  * `SurveyPrompt` component (`SurveyPrompt.razor`) (*ASP.NET Core in .NET 7 or earlier*): Blazor survey component.
-
-* `wwwroot` folder: The [Web Root](../fundamentals/index.md#web-root) folder for the app containing the app's public static assets, including `appsettings.json` and environmental app settings files for [configuration settings](fundamentals/configuration.md). The `index.html` webpage is the root page of the app implemented as an HTML page:
-  * When any page of the app is initially requested, this page is rendered and returned in the response.
-  * The page specifies where the root `App` component is rendered. The component is rendered at the location of the `div` DOM element with an `id` of `app` (`<div id="app">Loading...</div>`).
-
-* `_Imports.razor`: Includes common Razor directives to include in the app's components (`.razor`), such as [`@using`](../mvc/views/razor.md#using) directives for namespaces.
-
-* `App.razor`: The root component of the app that sets up client-side routing using the <xref:Microsoft.AspNetCore.Components.Routing.Router> component. The <xref:Microsoft.AspNetCore.Components.Routing.Router> component intercepts browser navigation and renders the page that matches the requested address.
-
-* `Program.cs`: The app's entry point that sets up the WebAssembly host:
-  
-  * The `App` component is the root component of the app. The `App` component is specified as the `div` DOM element with an `id` of `app` (`<div id="app">Loading...</div>` in `wwwroot/index.html`) to the root component collection (`builder.RootComponents.Add<App>("#app")`).
-  * [Services](fundamentals/dependency-injection.md) are added and configured (for example, `builder.Services.AddSingleton<IMyDependency, MyDependency>()`).
-
-Additional files and folders may appear in an app produced from a Blazor WebAssembly project template when additional options are configured. For example, generating an app with ASP.NET Core Identity includes additional assets for authentication and authorization features.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-A *hosted Blazor WebAssembly solution* includes the following ASP.NET Core projects:
-
-* ":::no-loc text="Client":::": The Blazor WebAssembly app.
-* ":::no-loc text="Server":::": An app that serves the Blazor WebAssembly app and weather data to clients.
-* ":::no-loc text="Shared":::": A project that maintains common classes, methods, and resources.
-
-The solution is generated from the Blazor WebAssembly project template in Visual Studio with the **ASP.NET Core Hosted** checkbox selected or with the `-ho|--hosted` option using the .NET CLI's `dotnet new blazorwasm` command. For more information, see [Tooling for ASP.NET Core Blazor](tooling.md).
-
-The project structure of the client-side app in a hosted Blazor Webassembly solution (":::no-loc text="Client":::" project) is the same as the project structure for a standalone Blazor WebAssembly app. Additional files in a hosted Blazor WebAssembly solution:
-
-* The ":::no-loc text="Server":::" project includes a weather forecast controller at `Controllers/WeatherForecastController.cs` that returns weather data to the ":::no-loc text="Client":::" project's `FetchData` component.
-* The ":::no-loc text="Shared":::" project includes a weather forecast class at `WeatherForecast.cs` that represents weather data for the ":::no-loc text="Client":::" and ":::no-loc text="Server":::" projects.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-## Blazor WebAssembly
-
-Blazor WebAssembly project template: `blazorwasm`
-
-The Blazor WebAssembly template creates the initial files and directory structure for a Blazor WebAssembly app. The app is populated with demonstration code for a `FetchData` component that loads data from a static asset, `weather.json`, and user interaction with a `Counter` component.
-
-* `Pages` folder: Contains the Blazor app's routable Razor components (`.razor`). The route for each page is specified using the [`@page`](../mvc/views/razor.md#page) directive. The template includes the following components:
-  * `Counter` component (`Counter.razor`): Implements the Counter page.
-  * `FetchData` component (`FetchData.razor`): Implements the Fetch data page.
-  * `Index` component (`Index.razor`): Implements the Home page.
-  
-* `Properties` folder: Holds [development environment configuration](../fundamentals/environments.md#set-the-environment-with-the-launch-settings-file-launchsettingsjson) in the `launchSettings.json` file.
-
-  [!INCLUDE[](~/includes/default-launch-profile-for-dotnet-cli.md)]
-
-* `Shared` folder: Contains the following shared components and stylesheets:
-  * `MainLayout` component (`MainLayout.razor`): The app's [layout component](components/layouts.md).
-  * `MainLayout.razor.css`: Stylesheet for the app's main layout.
-  * `NavMenu` component (`NavMenu.razor`): Implements sidebar navigation. Includes the [`NavLink` component](fundamentals/navigation.md#navlink-component) (<xref:Microsoft.AspNetCore.Components.Routing.NavLink>), which renders navigation links to other Razor components. The <xref:Microsoft.AspNetCore.Components.Routing.NavLink> component automatically indicates a selected state when its component is loaded, which helps the user understand which component is currently displayed.
-  * `NavMenu.razor.css`: Stylesheet for the app's navigation menu.
-  * `SurveyPrompt` component (`SurveyPrompt.razor`): Blazor survey component.
-
-* `wwwroot` folder: The [Web Root](../fundamentals/index.md#web-root) folder for the app containing the app's public static assets, including `appsettings.json` and environmental app settings files for [configuration settings](fundamentals/configuration.md). The `index.html` webpage is the root page of the app implemented as an HTML page:
-  * When any page of the app is initially requested, this page is rendered and returned in the response.
-  * The page specifies where the root `App` component is rendered. The component is rendered at the location of the `div` DOM element with an `id` of `app` (`<div id="app">Loading...</div>`).
-
-* `_Imports.razor`: Includes common Razor directives to include in the app's components (`.razor`), such as [`@using`](../mvc/views/razor.md#using) directives for namespaces.
-
-* `App.razor`: The root component of the app that sets up client-side routing using the <xref:Microsoft.AspNetCore.Components.Routing.Router> component. The <xref:Microsoft.AspNetCore.Components.Routing.Router> component intercepts browser navigation and renders the page that matches the requested address.
-
-* `Program.cs`: The app's entry point that sets up the WebAssembly host:
-  
-  * The `App` component is the root component of the app. The `App` component is specified as the `div` DOM element with an `id` of `app` (`<div id="app">Loading...</div>` in `wwwroot/index.html`) to the root component collection (`builder.RootComponents.Add<App>("#app")`).
-  * [Services](fundamentals/dependency-injection.md) are added and configured (for example, `builder.Services.AddSingleton<IMyDependency, MyDependency>()`).
-
-Additional files and folders may appear in an app produced from a Blazor WebAssembly project template when additional options are configured. For example, generating an app with ASP.NET Core Identity includes additional assets for authentication and authorization features.
-
-A *hosted Blazor WebAssembly solution* includes the following ASP.NET Core projects:
-
-* ":::no-loc text="Client":::": The Blazor WebAssembly app.
-* ":::no-loc text="Server":::": An app that serves the Blazor WebAssembly app and weather data to clients.
-* ":::no-loc text="Shared":::": A project that maintains common classes, methods, and resources.
-
-The solution is generated from the Blazor WebAssembly project template in Visual Studio with the **ASP.NET Core Hosted** checkbox selected or with the `-ho|--hosted` option using the .NET CLI's `dotnet new blazorwasm` command. For more information, see [Tooling for ASP.NET Core Blazor](tooling.md).
-
-The project structure of the client-side app in a hosted Blazor Webassembly solution (":::no-loc text="Client":::" project) is the same as the project structure for a standalone Blazor WebAssembly app. Additional files in a hosted Blazor WebAssembly solution:
-
-* The ":::no-loc text="Server":::" project includes a weather forecast controller at `Controllers/WeatherForecastController.cs` that returns weather data to the ":::no-loc text="Client":::" project's `FetchData` component.
-* The ":::no-loc text="Shared":::" project includes a weather forecast class at `WeatherForecast.cs` that represents weather data for the ":::no-loc text="Client":::" and ":::no-loc text="Server":::" projects.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-6.0"
-
-## Blazor WebAssembly
-
-Blazor WebAssembly project template: `blazorwasm`
-
-The Blazor WebAssembly template creates the initial files and directory structure for a Blazor WebAssembly app. The app is populated with demonstration code for a `FetchData` component that loads data from a static asset, `weather.json`, and user interaction with a `Counter` component.
-
-* `Pages` folder: Contains the Blazor app's routable Razor components (`.razor`). The route for each page is specified using the [`@page`](../mvc/views/razor.md#page) directive. The template includes the following components:
-  * `Counter` component (`Counter.razor`): Implements the Counter page.
-  * `FetchData` component (`FetchData.razor`): Implements the Fetch data page.
-  * `Index` component (`Index.razor`): Implements the Home page.
-  
-* `Properties` folder: Holds [development environment configuration](../fundamentals/environments.md#set-the-environment-with-the-launch-settings-file-launchsettingsjson) in the `launchSettings.json` file.
-
-  [!INCLUDE[](~/includes/default-launch-profile-for-dotnet-cli.md)]
-
-* `Shared` folder: Contains the following shared components and stylesheets:
-  * `MainLayout` component (`MainLayout.razor`): The app's [layout component](components/layouts.md).
-  * `MainLayout.razor.css`: Stylesheet for the app's main layout.
-  * `NavMenu` component (`NavMenu.razor`): Implements sidebar navigation. Includes the [`NavLink` component](fundamentals/navigation.md#navlink-component) (<xref:Microsoft.AspNetCore.Components.Routing.NavLink>), which renders navigation links to other Razor components. The <xref:Microsoft.AspNetCore.Components.Routing.NavLink> component automatically indicates a selected state when its component is loaded, which helps the user understand which component is currently displayed.
-  * `NavMenu.razor.css`: Stylesheet for the app's navigation menu.
-  * `SurveyPrompt` component (`SurveyPrompt.razor`): Blazor survey component.
-
-* `wwwroot` folder: The [Web Root](../fundamentals/index.md#web-root) folder for the app containing the app's public static assets, including `appsettings.json` and environmental app settings files for [configuration settings](fundamentals/configuration.md). The `index.html` webpage is the root page of the app implemented as an HTML page:
-  * When any page of the app is initially requested, this page is rendered and returned in the response.
-  * The page specifies where the root `App` component is rendered. The component is rendered at the location of the `div` DOM element with an `id` of `app` (`<div id="app">Loading...</div>`).
-
-* `_Imports.razor`: Includes common Razor directives to include in the app's components (`.razor`), such as [`@using`](../mvc/views/razor.md#using) directives for namespaces.
-
-* `App.razor`: The root component of the app that sets up client-side routing using the <xref:Microsoft.AspNetCore.Components.Routing.Router> component. The <xref:Microsoft.AspNetCore.Components.Routing.Router> component intercepts browser navigation and renders the page that matches the requested address.
-
-* `Program.cs`: The app's entry point that sets up the WebAssembly host:
-  
-  * The `App` component is the root component of the app. The `App` component is specified as the `div` DOM element with an `id` of `app` (`<div id="app">Loading...</div>` in `wwwroot/index.html`) to the root component collection (`builder.RootComponents.Add<App>("#app")`).
-  * [Services](fundamentals/dependency-injection.md) are added and configured (for example, `builder.Services.AddSingleton<IMyDependency, MyDependency>()`).
-
-Additional files and folders may appear in an app produced from a Blazor WebAssembly project template when additional options are configured. For example, generating an app with ASP.NET Core Identity includes additional assets for authentication and authorization features.
-
-A *hosted Blazor WebAssembly solution* includes the following ASP.NET Core projects:
-
-* ":::no-loc text="Client":::": The Blazor WebAssembly app.
-* ":::no-loc text="Server":::": An app that serves the Blazor WebAssembly app and weather data to clients.
-* ":::no-loc text="Shared":::": A project that maintains common classes, methods, and resources.
-
-The solution is generated from the Blazor WebAssembly project template in Visual Studio with the **ASP.NET Core Hosted** checkbox selected or with the `-ho|--hosted` option using the .NET CLI's `dotnet new blazorwasm` command. For more information, see [Tooling for ASP.NET Core Blazor](tooling.md).
-
-The project structure of the client-side app in a hosted Blazor Webassembly solution (":::no-loc text="Client":::" project) is the same as the project structure for a standalone Blazor WebAssembly app. Additional files in a hosted Blazor WebAssembly solution:
-
-* The ":::no-loc text="Server":::" project includes a weather forecast controller at `Controllers/WeatherForecastController.cs` that returns weather data to the ":::no-loc text="Client":::" project's `FetchData` component.
-* The ":::no-loc text="Shared":::" project includes a weather forecast class at `WeatherForecast.cs` that represents weather data for the ":::no-loc text="Client":::" and ":::no-loc text="Server":::" projects.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-5.0"
-
-## Blazor WebAssembly
-
-Blazor WebAssembly project template: `blazorwasm`
-
-The Blazor WebAssembly template creates the initial files and directory structure for a Blazor WebAssembly app. The app is populated with demonstration code for a `FetchData` component that loads data from a static asset, `weather.json`, and user interaction with a `Counter` component.
-
-* `Pages` folder: Contains the Blazor app's routable Razor components (`.razor`). The route for each page is specified using the [`@page`](../mvc/views/razor.md#page) directive. The template includes the following components:
-  * `Counter` component (`Counter.razor`): Implements the Counter page.
-  * `FetchData` component (`FetchData.razor`): Implements the Fetch data page.
-  * `Index` component (`Index.razor`): Implements the Home page.
-  
-* `Properties` folder: Holds [development environment configuration](../fundamentals/environments.md#set-the-environment-with-the-launch-settings-file-launchsettingsjson) in the `launchSettings.json` file.
-
-  [!INCLUDE[](~/includes/default-launch-profile-for-dotnet-cli.md)]
-
-* `Shared` folder: Contains the following shared components:
-  * `MainLayout` component (`MainLayout.razor`): The app's [layout component](components/layouts.md).
-  * `NavMenu` component (`NavMenu.razor`): Implements sidebar navigation. Includes the [`NavLink` component](fundamentals/navigation.md#navlink-component) (<xref:Microsoft.AspNetCore.Components.Routing.NavLink>), which renders navigation links to other Razor components. The <xref:Microsoft.AspNetCore.Components.Routing.NavLink> component automatically indicates a selected state when its component is loaded, which helps the user understand which component is currently displayed.
-  * `SurveyPrompt` component (`SurveyPrompt.razor`): Blazor survey component.
-
-* `wwwroot` folder: The [Web Root](../fundamentals/index.md#web-root) folder for the app containing the app's public static assets, including `appsettings.json` and environmental app settings files for [configuration settings](fundamentals/configuration.md). The `index.html` webpage is the root page of the app implemented as an HTML page:
-  * When any page of the app is initially requested, this page is rendered and returned in the response.
-  * The page specifies where the root `App` component is rendered. The component is rendered at the location of the `app` DOM element (`<app>Loading...</app>`).
-
-* `_Imports.razor`: Includes common Razor directives to include in the app's components (`.razor`), such as [`@using`](../mvc/views/razor.md#using) directives for namespaces.
-
-* `App.razor`: The root component of the app that sets up client-side routing using the <xref:Microsoft.AspNetCore.Components.Routing.Router> component. The <xref:Microsoft.AspNetCore.Components.Routing.Router> component intercepts browser navigation and renders the page that matches the requested address.
-
-* `Program.cs`: The app's entry point that sets up the WebAssembly host:
-
-  * The `App` component is the root component of the app. The `App` component is specified as the `app` DOM element (`<app>Loading...</app>` in `wwwroot/index.html`) to the root component collection (`builder.RootComponents.Add<App>("app")`).
-  * [Services](fundamentals/dependency-injection.md) are added and configured (for example, `builder.Services.AddSingleton<IMyDependency, MyDependency>()`).
-
-Additional files and folders may appear in an app produced from a Blazor WebAssembly project template when additional options are configured. For example, generating an app with ASP.NET Core Identity includes additional assets for authentication and authorization features.
-
-A *hosted Blazor WebAssembly solution* includes the following ASP.NET Core projects:
-
-* ":::no-loc text="Client":::": The Blazor WebAssembly app.
-* ":::no-loc text="Server":::": An app that serves the Blazor WebAssembly app and weather data to clients.
-* ":::no-loc text="Shared":::": A project that maintains common classes, methods, and resources.
-
-The solution is generated from the Blazor WebAssembly project template in Visual Studio with the **ASP.NET Core Hosted** checkbox selected or with the `-ho|--hosted` option using the .NET CLI's `dotnet new blazorwasm` command. For more information, see [Tooling for ASP.NET Core Blazor](tooling.md).
-
-The project structure of the client-side app in a hosted Blazor Webassembly solution (":::no-loc text="Client":::" project) is the same as the project structure for a standalone Blazor WebAssembly app. Additional files in a hosted Blazor WebAssembly solution:
-
-* The ":::no-loc text="Server":::" project includes a weather forecast controller at `Controllers/WeatherForecastController.cs` that returns weather data to the ":::no-loc text="Client":::" project's `FetchData` component.
-* The ":::no-loc text="Shared":::" project includes a weather forecast class at `WeatherForecast.cs` that represents weather data for the ":::no-loc text="Client":::" and ":::no-loc text="Server":::" projects.
-
-:::moniker-end
 
 ## Location of the Blazor script
 
-:::moniker range=">= aspnetcore-10.0"
 
 The Blazor script is served as a static web asset with automatic compression and fingerprinting. For more information, see [ASP.NET Core Blazor static files](fundamentals/static-files.md).
 
@@ -610,61 +158,10 @@ In a Blazor Server app, the Blazor script is located in the `Pages/_Host.cshtml`
 <script src="_framework/blazor.server.js"></script>
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0 < aspnetcore-10.0"
 
-The Blazor script is served from an embedded resource in the ASP.NET Core shared framework.
 
-In a Blazor Web App, the Blazor script is located in the `Components/App.razor` file:
 
-```razor
-<script src="_framework/blazor.web.js"></script>
-```
-
-In a Blazor Server app, the Blazor script is located in the `Pages/_Host.cshtml` file:
-
-```html
-<script src="_framework/blazor.server.js"></script>
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
-
-The Blazor script is served from an embedded resource in the ASP.NET Core shared framework.
-
-In a Blazor Server app, the Blazor script is located in the `Pages/_Host.cshtml` file:
-
-```html
-<script src="_framework/blazor.server.js"></script>
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-The Blazor script is served from an embedded resource in the ASP.NET Core shared framework.
-
-In a Blazor Server app, the Blazor script is located in the `Pages/_Layout.cshtml` file:
-
-```html
-<script src="_framework/blazor.server.js"></script>
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-The Blazor script is served from an embedded resource in the ASP.NET Core shared framework.
-
-In a Blazor Server app, the Blazor script is located in the `Pages/_Host.cshtml` file:
-
-```html
-<script src="_framework/blazor.server.js"></script>
-```
-
-:::moniker-end
 
 For a Blazor Web App or a Blazor Server app, the project must contain at least one Razor component file (`.razor`) in order to automatically include the Blazor script when the app is published. If the project doesn't contain at least one Razor component, set the `RequiresAspNetWebAssets` MSBuild property to `true` in the app's project file to include the Blazor script:
 
@@ -674,7 +171,6 @@ For a Blazor Web App or a Blazor Server app, the project must contain at least o
 
 In a Blazor WebAssembly app, the Blazor script content is located in the `wwwroot/index.html` file:
 
-:::moniker range=">= aspnetcore-10.0"
 
 ```html
 <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
@@ -682,67 +178,24 @@ In a Blazor WebAssembly app, the Blazor script content is located in the `wwwroo
 
 When the app is published, the `{fingerprint}` placeholder is automatically replaced with a unique hash for cache busting.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
-
-```html
-<script src="_framework/blazor.webassembly.js"></script>
-```
-
-:::moniker-end
 
 ## Location of `<head>` and `<body>` content
 
-:::moniker range=">= aspnetcore-8.0"
 
 In a Blazor Web App, `<head>` and `<body>` content is located in the `Components/App.razor` file.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-8.0"
 
-In a Blazor Server app, `<head>` and `<body>` content is located in the `Pages/_Host.cshtml` file.
 
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-7.0"
-
-In a Blazor Server app, `<head>` and `<body>` content is located in the `Pages/_Layout.cshtml` file.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-In a Blazor Server app, `<head>` and `<body>` content is located in the `Pages/_Host.cshtml` file.
-
-:::moniker-end
 
 In a Blazor WebAssembly app, `<head>` and `<body>` content is located in the `wwwroot/index.html` file.
 
-:::moniker range="< aspnetcore-8.0"
-
-## Dual Blazor Server/Blazor WebAssembly app
-
-To create an app that can run as either a Blazor Server app or a Blazor WebAssembly app, one approach is to place all of the app logic and components into a [Razor class library (RCL)](components/class-libraries.md) and reference the RCL from separate Blazor Server and Blazor WebAssembly projects. For common services whose implementations differ based on the hosting model, define the service interfaces in the RCL and implement the services in the Blazor Server and Blazor WebAssembly projects.
-
-:::moniker-end
 
 ## Related content
 
-:::moniker range=">= aspnetcore-7.0"
 
 * [Tooling for ASP.NET Core Blazor](tooling.md)
 * [ASP.NET Core Blazor hosting models](hosting-models.md)
 * [APIs overview](../fundamentals/apis.md)
 * [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples) ([how to download](fundamentals/index.md#sample-apps))
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-7.0"
-
-* [Tooling for ASP.NET Core Blazor](tooling.md)
-* [ASP.NET Core Blazor hosting models](hosting-models.md)
-* [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples) ([how to download](fundamentals/index.md#sample-apps))
-
-:::moniker-end

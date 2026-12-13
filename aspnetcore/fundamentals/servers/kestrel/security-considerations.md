@@ -2,7 +2,7 @@
 title: Security considerations for the ASP.NET Core Kestrel web server
 ai-usage: ai-assisted
 description: Learn about the security considerations, configurable limits, and behavioral decisions in Kestrel, the cross-platform web server for ASP.NET Core.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/04/2026
 ---
 # Security considerations for the ASP.NET Core Kestrel web server

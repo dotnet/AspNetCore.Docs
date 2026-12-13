@@ -1,7 +1,7 @@
 ---
 title: Publish an ASP.NET Core SignalR app to Azure App Service
 description: Learn how to publish an ASP.NET Core SignalR app to Azure App Service.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/02/2020
 ---
 # Publish an ASP.NET Core SignalR app to Azure App Service

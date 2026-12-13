@@ -2,12 +2,12 @@
 title: Test gRPC services in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to test gRPC services in ASP.NET Core apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/01/2022
 ---
 # Test gRPC services in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By: [James Newton-King](https://twitter.com/jamesnk)
 

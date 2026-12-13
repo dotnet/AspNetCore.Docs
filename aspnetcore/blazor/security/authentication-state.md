@@ -1,13 +1,13 @@
 ---
 title: ASP.NET Core Blazor authentication state
 description: Learn how to create a custom authentication state provider and receive notifications of user authentication state changes.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 zone_pivot_groups: blazor-app-models
 ---
 # ASP.NET Core Blazor authentication state
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to create a custom [authentication state provider](index.md#authenticationstateprovider-service) and receive user authentication state change notifications in code.
 
@@ -32,7 +32,6 @@ The app must reference the [`Microsoft.AspNetCore.Components.Authorization` NuGe
 
 :::zone pivot="server"
 
-:::moniker range=">= aspnetcore-8.0"
 
 Configure the following authentication, authorization, and cascading authentication state services in the `Program` file.
 
@@ -47,39 +46,8 @@ builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Configure authentication and authorization services in the `Program` file.
-
-When you create a Blazor app from one of the Blazor project templates with authentication enabled, the app includes the following service registration.
-
-```csharp
-using Microsoft.AspNetCore.Components.Authorization;
-
-...
-
-builder.Services.AddAuthorization();
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Configure authentication and authorization services in `Startup.ConfigureServices` of `Startup.cs`.
-
-When you create a Blazor app from one of the Blazor project templates with authentication enabled, the app includes the following service registration.
-
-```csharp
-using Microsoft.AspNetCore.Components.Authorization;
-
-...
-
-services.AddAuthorization();
-```
-
-:::moniker-end
 
 :::zone-end
 
@@ -89,7 +57,6 @@ In Blazor WebAssembly apps (all .NET versions) or the `.Client` project of a Bla
 
 When you create a Blazor app from one of the Blazor project templates with authentication enabled, the app is preconfigured with the following service registrations, which includes exposing the authentication state as a cascading parameter. For more information, see [ASP.NET Core Blazor authentication and authorization](index.md#expose-the-authentication-state-as-a-cascading-parameter) with additional information presented in the article's [Customize unauthorized content with the `Router` component](index.md#customize-unauthorized-content-with-the-router-component) section.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 using Microsoft.AspNetCore.Components.Authorization;
@@ -100,23 +67,7 @@ builder.Services.AddAuthorizationCore();
 builder.Services.AddCascadingAuthenticationState();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Configure authentication and authorization services in the `Program` file.
-
-When you create a Blazor app from one of the Blazor project templates with authentication enabled, the app includes the following service registration.
-
-```csharp
-using Microsoft.AspNetCore.Components.Authorization;
-
-...
-
-builder.Services.AddAuthorizationCore();
-```
-
-:::moniker-end
 
 :::zone-end
 
@@ -149,7 +100,6 @@ public class CustomAuthStateProvider : AuthenticationStateProvider
 
 :::zone pivot="server"
 
-:::moniker range=">= aspnetcore-8.0"
 
 The `CustomAuthStateProvider` service is registered in the `Program` file. Register the service *scoped* with <xref:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped*>:
 
@@ -157,31 +107,8 @@ The `CustomAuthStateProvider` service is registered in the `Program` file. Regis
 builder.Services.AddScoped<AuthenticationStateProvider, CustomAuthStateProvider>();
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-In a Blazor Server app, register the service *scoped* with <xref:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped*> ***after*** the call to <xref:Microsoft.Extensions.DependencyInjection.ComponentServiceCollectionExtensions.AddServerSideBlazor*>:
-
-```csharp
-builder.Services.AddServerSideBlazor();
-
-builder.Services.AddScoped<AuthenticationStateProvider, CustomAuthStateProvider>();
-```
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-In a Blazor Server app, register the service *scoped* with <xref:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped*> ***after*** the call to <xref:Microsoft.Extensions.DependencyInjection.ComponentServiceCollectionExtensions.AddServerSideBlazor*>:
-
-```csharp
-services.AddServerSideBlazor();
-
-services.AddScoped<AuthenticationStateProvider, CustomAuthStateProvider>();
-```
-
-:::moniker-end
 
 :::zone-end
 
@@ -201,7 +128,6 @@ If it isn't present, add an [`@using`](../../mvc/views/razor.md#using) statement
 @using Microsoft.AspNetCore.Components.Authorization;
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 Confirm or change the route view component to an <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView> in the <xref:Microsoft.AspNetCore.Components.Routing.Router> component definition. The location of the `Router` component differs depending on the type of app. Use search to locate the component if you're unaware of its location in the project.
 
@@ -218,33 +144,7 @@ Confirm or change the route view component to an <xref:Microsoft.AspNetCore.Comp
 > [!NOTE]
 > When you create a Blazor app from one of the Blazor project templates with authentication enabled, the app includes the <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView> component. For more information, see [ASP.NET Core Blazor authentication and authorization](index.md#expose-the-authentication-state-as-a-cascading-parameter) with additional information presented in the article's [Customize unauthorized content with the `Router` component](index.md#customize-unauthorized-content-with-the-router-component) section.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Where the <xref:Microsoft.AspNetCore.Components.Routing.Router> component is located:
-
-* Confirm or change the route view component to an <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView>.
-* Confirm or add a <xref:Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState> component around the <xref:Microsoft.AspNetCore.Components.Routing.Router> component.
-
-The location of the `Router` component differs depending on the type of app. Use search to locate the component if you're unaware of its location in the project.
-
-```razor
-<CascadingAuthenticationState>
-    <Router ...>
-        <Found ...>
-            <AuthorizeRouteView RouteData="routeData" 
-                DefaultLayout="typeof(MainLayout)" />
-            ...
-        </Found>
-    </Router>
-</CascadingAuthenticationState>
-```
-
-> [!NOTE]
-> When you create a Blazor app from one of the Blazor project templates with authentication enabled, the app includes the <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView> and <xref:Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState> components. For more information, see [ASP.NET Core Blazor authentication and authorization](index.md#expose-the-authentication-state-as-a-cascading-parameter) with additional information presented in the article's [Customize unauthorized content with the `Router` component](index.md#customize-unauthorized-content-with-the-router-component) section.
-
-:::moniker-end
 
 The following example <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeView> component demonstrates the authenticated user's name:
 
@@ -365,7 +265,6 @@ public class CustomAuthenticationService
 
 :::zone pivot="server"
 
-:::moniker range=">= aspnetcore-6.0"
 
 In the `Program` file, register the `CustomAuthenticationService` in the dependency injection container:
 
@@ -373,17 +272,7 @@ In the `Program` file, register the `CustomAuthenticationService` in the depende
 builder.Services.AddScoped<CustomAuthenticationService>();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-In `Startup.ConfigureServices` of `Startup.cs`, register the `CustomAuthenticationService` in the dependency injection container:
-
-```csharp
-services.AddScoped<CustomAuthenticationService>();
-```
-
-:::moniker-end
 
 :::zone-end
 
@@ -465,21 +354,8 @@ The following component's `SignIn` method creates a claims principal for the use
 
 ## Related content
 
-:::moniker range=">= aspnetcore-8.0"
 
 * [Server-side unauthorized content display while prerendering with a custom `AuthenticationStateProvider`](index.md#unauthorized-content-display-while-prerendering-with-a-custom-authenticationstateprovider)
 * [How to access an `AuthenticationStateProvider` from a `DelegatingHandler` set up using an `IHttpClientFactory`](additional-scenarios.md#access-authenticationstateprovider-in-outgoing-request-middleware)
 * [Secure an ASP.NET Core Blazor Web App with OpenID Connect (OIDC)](blazor-web-app-with-oidc.md)
 * [Secure ASP.NET Core Blazor WebAssembly with ASP.NET Core Identity](webassembly/standalone-with-identity/index.md)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-8.0"
-
-* [Server-side unauthorized content display while prerendering with a custom `AuthenticationStateProvider`](index.md#unauthorized-content-display-while-prerendering-with-a-custom-authenticationstateprovider)
-* [How to access an `AuthenticationStateProvider` from a `DelegatingHandler` set up using an `IHttpClientFactory`](additional-scenarios.md#access-authenticationstateprovider-in-outgoing-request-middleware)
-* [Secure an ASP.NET Core Blazor Web App with OpenID Connect (OIDC)](blazor-web-app-with-oidc.md)
-* [Secure ASP.NET Core Blazor WebAssembly with ASP.NET Core Identity](webassembly/standalone-with-identity/index.md)
-[Prerendering with authentication in hosted Blazor WebAssembly apps](webassembly/additional-scenarios.md#prerendering-with-authentication)
-
-:::moniker-end

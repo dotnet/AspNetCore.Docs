@@ -1,6 +1,7 @@
 ---
 title: ASP.NET Core Data Protection implementation
 description: Discover the various ASP.NET Core Data Protection implementation topics.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 # ASP.NET Core Data Protection implementation

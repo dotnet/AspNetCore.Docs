@@ -2,14 +2,14 @@
 title: ASP.NET Core Blazor with .NET on Web Workers
 ai-usage: ai-assisted
 description: Learn how to use Web Workers to enable JavaScript to run on separate threads that don't block the main UI thread for improved app performance in a Blazor WebAssembly app.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/07/2026
 ---
 # ASP.NET Core Blazor with .NET on Web Workers
 
-<!-- UPDATE 11.0 - Activate
+<!-- UPDATE 11.0 - Activate ...
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 -->
 

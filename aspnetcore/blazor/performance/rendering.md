@@ -2,12 +2,12 @@
 title: ASP.NET Core Blazor rendering performance best practices
 ai-usage: ai-assisted
 description: Tips for improving the rendering performance of ASP.NET Core Blazor apps and avoiding common performance problems.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/28/2026
 ---
 # ASP.NET Core Blazor rendering performance best practices
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 Optimize rendering speed to minimize rendering workload and improve UI responsiveness, which can yield a *ten-fold or higher improvement* in UI rendering speed.
 
@@ -69,7 +69,6 @@ For more information, see the following resources:
 * <xref:Microsoft.AspNetCore.Components.ComponentBase.ShouldRender*>
 * [ASP.NET Core Razor component rendering](../components/rendering.md#suppress-ui-refreshing-shouldrender)
 
-:::moniker range=">= aspnetcore-5.0"
 
 ## Virtualization
 
@@ -79,7 +78,6 @@ Blazor provides the <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Vir
 
 For more information, see [ASP.NET Core Razor component virtualization](../components/virtualization.md).
 
-:::moniker-end
 
 ## Create lightweight, optimized components
 
@@ -330,17 +328,10 @@ In extreme cases, you can override the component's virtual <xref:Microsoft.AspNe
 
 In the preceding code, returning the base class <xref:Microsoft.AspNetCore.Components.ComponentBase.SetParametersAsync*> runs the normal lifecycle method without assigning parameters again.
 
-:::moniker range=">= aspnetcore-8.0"
 
 As you can see in the preceding code, overriding <xref:Microsoft.AspNetCore.Components.ComponentBase.SetParametersAsync*> and supplying custom logic is complicated and laborious, so we don't generally recommend adopting this approach. In extreme cases, the approach can yield a small rendering improvement, typically under ~10% even at 10,000+ component instances when targeting .NET 10. The potential gains are smaller in later releases because reflection-based parameter assignment is optimized. Only consider this approach in the extreme scenarios listed earlier in this section and benchmark first&mdash;the savings are usually dwarfed by other costs, for example, the SignalR [diff (DOM edits)](../components/lifecycle.md#lifecycle-events) transport for Interactive Server.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-As you can see in the preceding code, overriding <xref:Microsoft.AspNetCore.Components.ComponentBase.SetParametersAsync*> and supplying custom logic is complicated and laborious, so we don't generally recommend adopting this approach. In extreme cases, the approach can improve rendering performance by 20-25%, but you should only consider this approach in the extreme scenarios listed earlier in this section.
-
-:::moniker-end
 
 ## Don't trigger events too rapidly
 
@@ -552,7 +543,6 @@ The following component shown in the [event handling article](../components/even
 
 `EventHandlerExample5.razor`:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @page "/event-handler-example-5"
@@ -580,13 +570,7 @@ The following component shown in the [event handling article](../components/even
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-:::code language="razor" source="~/../blazor-samples/7.0/BlazorSample_WebAssembly/Pages/event-handling/EventHandlerExample5.razor":::
-
-:::moniker-end
 
 If a large number of buttons are rendered using the preceding approach, rendering speed is adversely impacted leading to a poor user experience. To render a large number of buttons with a callback for click events, the following example uses a collection of button objects that assign each button's `@onclick` delegate to an <xref:System.Action>. The following approach doesn't require Blazor to rebuild all of the button delegates each time the buttons are rendered:
 

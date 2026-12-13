@@ -1,6 +1,7 @@
 ---
 title: Troubleshoot ASP.NET Core localization
 description: Learn how to diagnose problems with localization in ASP.NET Core apps.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/03/2024
 ---
 # Troubleshoot ASP.NET Core localization
@@ -31,7 +32,7 @@ public void ConfigureServices(IServiceCollection services)
 
 ## Resource file naming issues
 
-ASP.NET Core has predefined rules and guidelines for localization resources file naming, which are described in [Globalization and localization in ASP.NET Core](localization.md#resource-file-naming).
+ASP.NET Core has predefined rules and guidelines for localization resources file naming, which are described in [Resource file naming](localization/provide-resources.md#resource-file-naming).
 
 ## Missing resources
 
@@ -66,7 +67,6 @@ The <xref:Microsoft.AspNetCore.Localization.CustomRequestCultureProvider> allows
 
 A common reason for a custom provider not working properly is that it isn't the first provider in the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.RequestCultureProviders> list. To resolve this issue:
 
-:::moniker range=">= aspnetcore-3.0"
 
 * Insert the custom provider at position zero in the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.RequestCultureProviders> list:
 
@@ -79,28 +79,13 @@ A common reason for a custom provider not working properly is that it isn't the 
       }));
   ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-3.0"
-
-* Insert the custom provider at position zero in the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.RequestCultureProviders> list:
-
-  ```csharp
-  options.RequestCultureProviders.Insert(0, 
-      new CustomRequestCultureProvider(async context =>
-      {
-          // My custom request culture logic
-          return new ProviderCultureResult("en");
-      }));
-  ```
-
-:::moniker-end
 
 * Use the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptionsExtensions.AddInitialRequestCultureProvider*> extension method to set the custom provider as the initial provider.
 
 ## Root namespace issues
 
-When the root namespace of an assembly is different than the assembly name, localization doesn't work by default. To avoid this issue use the [`RootNamespace` attribute](xref:Microsoft.Extensions.Localization.RootNamespaceAttribute), which is described in [Globalization and localization in ASP.NET Core](localization.md#resource-file-naming).
+When the root namespace of an assembly is different than the assembly name, localization doesn't work by default. To avoid this issue use the [`RootNamespace` attribute](xref:Microsoft.Extensions.Localization.RootNamespaceAttribute), which is described in the [`RootNamespaceAttribute` section](localization/provide-resources.md#rootnamespaceattribute).
 
 > [!WARNING]
 > A root namespace issue can occur when a project's name isn't a valid .NET identifier. For instance, `my-project-name.csproj` uses the root namespace `my_project_name` and the assembly name `my-project-name`, which results in this error. 

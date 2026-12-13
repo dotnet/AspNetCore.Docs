@@ -1,12 +1,12 @@
 ---
 title: Test Razor components in ASP.NET Core Blazor
 description: Learn how to test Razor components in Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Test Razor components in ASP.NET Core Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Egil Hansen](https://egilhansen.com/)
 

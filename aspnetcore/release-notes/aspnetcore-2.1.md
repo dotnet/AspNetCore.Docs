@@ -123,7 +123,7 @@ For more information, see [Initiate HTTP Requests](../fundamentals/http-requests
 
 ## Kestrel libuv transport configuration
 
-With the release of ASP.NET Core 2.1, Kestrel's default transport is no longer based on Libuv but instead based on managed sockets. For more information, see [Kestrel web server implementation: Libuv transport configuration](../fundamentals/servers/kestrel.md#libuv-transport-configuration).
+With the release of ASP.NET Core 2.1, Kestrel's default transport is no longer based on Libuv but instead based on managed sockets. For more information, see [Kestrel web server in ASP.NET Core](../fundamentals/servers/kestrel.md).
 
 ## Generic host builder
 
@@ -162,7 +162,7 @@ For more information, see [Compatibility version for ASP.NET Core MVC](../mvc/co
 
 ## Migrate from 2.0 to 2.1
 
-See [Migrate from ASP.NET Core 2.0 to 2.1](../migration/20-to-21.md).
+See [Migrate from ASP.NET Core 2.0 to 2.1](/previous-versions/aspnet/core/migration/20-to-21).
 
 ## Breaking changes
 
