@@ -1,6 +1,7 @@
 ---
 title: ASP.NET Core SignalR clients
 description: Learn which features are supported by the various ASP.NET Core SignalR clients.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/25/2026
 ---
 # ASP.NET Core SignalR clients

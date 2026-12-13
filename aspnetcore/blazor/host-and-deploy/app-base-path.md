@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor app base path
 description: Learn about the app base path in ASP.NET Core Blazor apps, including configuration guidance.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor app base path
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains the *app base path* in ASP.NET Core Blazor apps, including configuration guidance.
 
@@ -39,20 +39,11 @@ The presence of a trailing slash (`/`) in a configured app base path is signific
 
 For the sources of links that pertain to Blazor in ASP.NET Core apps:
 
-:::moniker range=">= aspnetcore-8.0"
 
 * URLs in Razor components (`.razor`) are typically relative.
 * URLs in scripts, such as the Blazor scripts (`blazor.*.js`), are relative to the document.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* URLs manually written in the `_Host.cshtml` file (Blazor Server), which if you are rendering inside different documents should always be absolute.
-* URLs in Razor components (`.razor`) are typically relative.
-* URLs in scripts, such as the Blazor scripts (`blazor.*.js`), are relative to the document.
-
-:::moniker-end
 
 If you're rendering a Blazor app from different documents (for example, `/Admin/B/C/` and `/Admin/D/E/`), you must take the app base path into account, or the base path is different when the app renders in each document and the resources are fetched from the wrong URLs.
 
@@ -105,23 +96,6 @@ app.Map("/base/path", subapp => {
 
 Configure the `<base>` tag, per the guidance in the [Configure the app base path](#configure-the-app-base-path) section.
 
-:::moniker range="< aspnetcore-8.0"
-
-## Hosted Blazor WebAssembly
-
-If the app is a hosted Blazor WebAssembly app:
-
-* In the in the **:::no-loc text="Server":::** project (`Program.cs`):
-  * Adjust the path of <xref:Microsoft.AspNetCore.Builder.ComponentsWebAssemblyApplicationBuilderExtensions.UseBlazorFrameworkFiles*> (for example, `app.UseBlazorFrameworkFiles("/base/path");`).
-  * Configure calls to <xref:Microsoft.AspNetCore.Builder.StaticFileExtensions.UseStaticFiles*> (for example, `app.UseStaticFiles("/base/path");`).
-* In the **:::no-loc text="Client":::** project:
-  * Configure [`<StaticWebAssetBasePath>`](../fundamentals/static-files.md#static-web-asset-base-path) in the project file to match the path for serving static web assets (for example, `<StaticWebAssetBasePath>base/path</StaticWebAssetBasePath>
-`).
-  * Configure the `<base>` tag, per the guidance in the [Configure the app base path](#configure-the-app-base-path) section.
-
-For an example of hosting multiple Blazor WebAssembly apps in a hosted Blazor WebAssembly solution, see [Multiple hosted ASP.NET Core Blazor WebAssembly apps](webassembly/multiple-hosted-webassembly.md), where approaches are explained for domain/port hosting and subpath hosting of multiple Blazor WebAssembly client apps.
-
-:::moniker-end
 
 ## Standalone Blazor WebAssembly
 
@@ -147,14 +121,6 @@ In many hosting scenarios, the relative URL path to the app is the root of the a
 
 :::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-In many hosting scenarios, the relative URL path to the app is the root of the app. In these default cases, the app's relative URL base path is the following in [`<head>` content](../project-structure.md#location-of-head-and-body-content):
-
-* Blazor Server: `~/` configured as `<base href="~/" />`.
-* Blazor WebAssembly: `/` configured as `<base href="/" />`.
-
-:::moniker-end
 
 > [!NOTE]
 > In some hosting scenarios, such as GitHub Pages and IIS sub-apps, the app base path must be set to the server's relative URL path of the app.
@@ -223,26 +189,9 @@ In many hosting scenarios, the relative URL path to the app is the root of the a
 
   **The trailing slash is required.**
 
-:::moniker range="< aspnetcore-8.0"
-
-* Hosted Blazor WebAssembly (**:::no-loc text="Client":::** project, `wwwroot/index.html`):
-
-  ```html
-  <base href="/CoolApp/">
-  ```
-
-  **The trailing slash is required.**
-
-  In the **:::no-loc text="Server":::** project, call <xref:Microsoft.AspNetCore.Builder.UsePathBaseExtensions.UsePathBase*> ***first*** in the app's request processing pipeline (`Program.cs`) immediately after the <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder> is built (`builder.Build()`) to configure the base path for any following middleware that interacts with the request path:
-
-  ```csharp
-  app.UsePathBase("/CoolApp");
-  ```
-
-:::moniker-end
 
 > [!NOTE]
-> When using <xref:Microsoft.AspNetCore.Builder.WebApplication> (see [Migrate from ASP.NET Core in .NET 5 to .NET 6](../../migration/50-to-60.md#new-hosting-model)), [`app.UseRouting`](xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting*) must be called after <xref:Microsoft.AspNetCore.Builder.UsePathBaseExtensions.UsePathBase*> so that the routing middleware can observe the modified path before matching routes. Otherwise, routes are matched before the path is rewritten by <xref:Microsoft.AspNetCore.Builder.UsePathBaseExtensions.UsePathBase*> as described in the [ASP.NET Core middleware](../../fundamentals/middleware/index.md#middleware-order) and [Routing in ASP.NET Core](../../fundamentals/routing.md).
+> When using <xref:Microsoft.AspNetCore.Builder.WebApplication>, [`app.UseRouting`](xref:Microsoft.AspNetCore.Builder.EndpointRoutingApplicationBuilderExtensions.UseRouting*) must be called after <xref:Microsoft.AspNetCore.Builder.UsePathBaseExtensions.UsePathBase*> so that the routing middleware can observe the modified path before matching routes. Otherwise, routes are matched before the path is rewritten by <xref:Microsoft.AspNetCore.Builder.UsePathBaseExtensions.UsePathBase*> as described in the [ASP.NET Core middleware](../../fundamentals/middleware/index.md#middleware-order) and [Routing in ASP.NET Core](../../fundamentals/routing.md).
 
 Don't prefix links throughout the app with a forward slash. Either avoid the use of a path segment separator or use dot-slash (`./`) relative path notation:
 
@@ -322,7 +271,6 @@ In a server-side Blazor app, load the base path from configuration in [`<head>` 
 </head>
 ```
 
-:::moniker range=">= aspnetcore-6.0"
 
 Alternatively, a server-side app can obtain the value from configuration for <xref:Microsoft.AspNetCore.Builder.UsePathBaseExtensions.UsePathBase*>. Place the following code ***first*** in the app's request processing pipeline (`Program.cs`) immediately after the <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder> is built (`builder.Build()`). The following example uses the configuration key `AppBasePath`:
 
@@ -350,7 +298,6 @@ In a client-side Blazor WebAssembly app:
   </HeadContent>
   ```
 
-:::moniker-end
 
 If there's no configuration value to load, for example in non-staging environments, the preceding `href` resolves to the root path `/`.
 

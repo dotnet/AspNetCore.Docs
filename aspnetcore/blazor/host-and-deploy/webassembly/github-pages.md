@@ -1,12 +1,12 @@
 ---
 title: Host and deploy ASP.NET Core standalone Blazor WebAssembly with GitHub Pages
 description: Learn how to host and deploy standalone Blazor WebAssembly using GitHub Pages.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Host and deploy ASP.NET Core standalone Blazor WebAssembly with GitHub Pages
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to host and deploy standalone Blazor WebAssembly using [GitHub Pages](https://pages.github.com/).
 

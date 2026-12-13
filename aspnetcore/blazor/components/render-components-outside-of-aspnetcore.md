@@ -1,7 +1,7 @@
 ---
 title: Render Razor components outside of ASP.NET Core
 description: Render Razor components outside of the context of an HTTP request.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Render Razor components outside of ASP.NET Core

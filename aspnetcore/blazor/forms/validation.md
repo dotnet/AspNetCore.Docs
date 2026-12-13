@@ -2,12 +2,14 @@
 title: ASP.NET Core Blazor forms validation
 ai-usage: ai-assisted
 description: Learn how to use validation in Blazor forms.
-monikerRange: '>= aspnetcore-3.1'
-ms.date: 11/06/2026
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/13/2026
 ---
 # ASP.NET Core Blazor forms validation
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+<!-- UPDATE 11.0 - API Browser cross-links -->
+
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to validate user input in Blazor forms.
 
@@ -30,11 +32,6 @@ Related articles provide more detail:
 
 :::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
-
-* For complete validator-component and remote-validation implementations, see [ASP.NET Core Blazor advanced form validation](validation-advanced.md).
-
-:::moniker-end
 
 <a id="data-annotations-validator-component-and-custom-validation"></a>
 
@@ -93,7 +90,6 @@ Add the model to an `EditForm`, include `DataAnnotationsValidator`, and display 
 }
 ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 For a static SSR form post, assign a unique `FormName` and receive the posted model with `[SupplyParameterFromForm]`:
 
@@ -112,7 +108,6 @@ For a static SSR form post, assign a unique `FormName` and receive the posted mo
 
 For more information about form submission and model binding across render modes, see [ASP.NET Core Blazor forms overview](index.md) and [ASP.NET Core Blazor forms binding](binding.md).
 
-:::moniker-end
 
 Without a `DataAnnotationsValidator` component, validation attributes on the model don't participate in the form's validation.
 
@@ -137,7 +132,6 @@ A static SSR form is validated on the server when posted and doesn't provide liv
 
 Validation results that identify a member are associated with that field. Results without a member name are associated with the model and appear in a validation summary rather than a field's `ValidationMessage` component.
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Configure data annotations validation
 
@@ -149,7 +143,6 @@ builder.Services.AddValidation();
 
 The `AddValidation` call registers the package's validation services and activates a source generator that creates validation metadata for discovered model types. The available behavior depends on whether that metadata includes the form's model:
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -171,75 +164,23 @@ The `ValidatableTypeAttribute` and `SkipValidationAttribute` APIs are experiment
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 When using `Microsoft.Extensions.Validation`, declare model types in C# files (`.cs`) rather than Razor component files (`.razor`). The source generator creates validation metadata from C# source and can't include model types declared in Razor components.
 
 For configuration requirements, validation order, custom rules, nested object graphs, and generated metadata, see [Validation in ASP.NET Core](../../fundamentals/validation.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
 
-### Validate nested object graphs
-
-In .NET 9 or earlier, `DataAnnotationsValidator` validates top-level model properties but doesn't recursively validate collection or complex-type properties. For recursive validation, use `ObjectGraphDataAnnotationsValidator` and `[ValidateComplexType]` from the experimental [`Microsoft.AspNetCore.Components.DataAnnotations.Validation` package](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.DataAnnotations.Validation):
-
-```razor
-<EditForm Model="Model" OnValidSubmit="Submit">
-    <ObjectGraphDataAnnotationsValidator />
-    ...
-</EditForm>
-```
-
-```csharp
-public class Starship
-{
-    [ValidateComplexType]
-    public ShipDescription Description { get; set; } =
-        new ShipDescription();
-}
-```
-
-The package remains experimental in these framework versions.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-### `[CompareProperty]` attribute
-
-For .NET 5 or earlier, use the experimental package's `ComparePropertyAttribute` instead of <xref:System.ComponentModel.DataAnnotations.CompareAttribute>. `ComparePropertyAttribute` associates the validation result with the field consistently during field and full-form validation.
-
-:::moniker-end
 
 <a id="custom-validation-rules"></a>
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Write model-based custom rules
 
 When built-in attributes can't express a rule, use a custom <xref:System.ComponentModel.DataAnnotations.ValidationAttribute> or <xref:System.ComponentModel.DataAnnotations.IValidatableObject>. For detailed guidance, see [Validation in ASP.NET Core](../../fundamentals/validation.md#write-custom-validation-rules).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
 
-### Write model-based custom rules
-
-When built-in attributes can't express a rule, use a [custom validation attribute](../../mvc/models/validation.md#custom-attributes) or implement [`IValidatableObject`](../../mvc/models/validation.md#ivalidatableobject). Both run through `DataAnnotationsValidator`.
-
-When returning a <xref:System.ComponentModel.DataAnnotations.ValidationResult> from a custom attribute, include the validated member name so the result can appear in that field's `ValidationMessage` component.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-7.0 < aspnetcore-10.0"
-
-<a id="inject-services-into-a-custom-validation-attribute"></a>
-
-Custom attributes can resolve registered services through <xref:System.ComponentModel.DataAnnotations.ValidationContext.GetService*>.
-
-:::moniker-end
 
 ## Add validation through `EditContext`
 
@@ -326,20 +267,13 @@ The following interactive-form pattern adds a form-level business rule alongside
 
 An `OnFieldChanged` handler receives the changed field in `e.FieldIdentifier`. Clear or replace the affected messages and call `NotifyValidationStateChanged`, as the preceding example demonstrates.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Static SSR doesn't provide live .NET field validation between requests.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
-<!-- UPDATE 11.0 - API Browser cross-ref
-
-                   <xref:Microsoft.AspNetCore.Components.Forms.EditContext.RegisterAsyncFieldValidator*>
--->
-
-For asynchronous full-form validation, call `e.AddAsyncValidator` from an `OnValidationRequested` handler. For asynchronous field validation in an interactive form, call `EditContext.RegisterAsyncFieldValidator` from an `OnFieldChanged` handler. A new asynchronous validation for the same field supersedes and cancels the previous one.
+For asynchronous full-form validation, call <xref:Microsoft.AspNetCore.Components.Forms.ValidationRequestedEventArgs.AddAsyncValidator*?displayProperty=nameWithType> from an <xref:Microsoft.AspNetCore.Components.Forms.EditContext.OnValidationRequested> handler. For asynchronous field validation in an interactive form, call <xref:Microsoft.AspNetCore.Components.Forms.EditContext.RegisterAsyncFieldValidator*?displayProperty=nameWithType> from an <xref:Microsoft.AspNetCore.Components.Forms.EditContext.OnFieldChanged?displayProperty=nameWithType> handler. A new asynchronous validation for the same field supersedes and cancels the previous one.
 
 For model-based asynchronous validation attributes, see [Validation in ASP.NET Core](../../fundamentals/validation.md#asynchronous-validation-support). For a complete reusable validator component, see [ASP.NET Core Blazor advanced form validation](validation-advanced.md).
 
@@ -409,13 +343,10 @@ Inputs with asynchronous field validation use `pending` or `faulted`, optionally
 
 The Blazor project templates include styles for the common valid and invalid classes. Add styles for other classes as needed. `ValidationMessage` and `ValidationSummary` also accept arbitrary HTML attributes. Supplying a `class` attribute replaces the component's default class.
 
-:::moniker range=">= aspnetcore-5.0"
 
 To change the classes applied to input components, derive from <xref:Microsoft.AspNetCore.Components.Forms.FieldCssClassProvider>.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```csharp
 using Microsoft.AspNetCore.Components.Forms;
@@ -438,33 +369,7 @@ public sealed class BootstrapFieldCssClassProvider : FieldCssClassProvider
 }
 ```
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-8.0"
-
-```csharp
-using System.Linq;
-using Microsoft.AspNetCore.Components.Forms;
-
-public sealed class BootstrapFieldCssClassProvider : FieldCssClassProvider
-{
-    public override string GetFieldCssClass(
-        EditContext editContext,
-        in FieldIdentifier fieldIdentifier)
-    {
-        if (!editContext.IsModified(fieldIdentifier))
-        {
-            return string.Empty;
-        }
-
-        return editContext.GetValidationMessages(fieldIdentifier).Any()
-            ? "is-invalid"
-            : "is-valid";
-    }
-}
-```
-
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -472,7 +377,6 @@ A custom `FieldCssClassProvider` determines the complete class value for each fi
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-5.0"
 
 Assign the provider to the form's `EditContext`:
 
@@ -497,7 +401,6 @@ When an `EditForm` is assigned a model, its child content receives the generated
 </EditForm>
 ```
 
-:::moniker-end
 
 <a id="display-pending-and-faulted-validation-state"></a>
 
@@ -508,21 +411,13 @@ When an `EditForm` is assigned a model, its child content receives the generated
 * Use `IsModified(field)` or `IsModified()` to determine whether a field or any field in the form has changed.
 * Use `GetValidationMessages(field)` or `GetValidationMessages()` to inspect current field or form messages.
 
-:::moniker range=">= aspnetcore-8.0"
 
 Use `IsValid(field)` to determine whether a field currently has validation messages.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-For a field, the absence of messages can be checked with `!editContext.GetValidationMessages(field).Any()`.
-
-:::moniker-end
 
 The following example displays custom UI only after a field is modified and invalid:
 
-:::moniker range=">= aspnetcore-8.0"
 
 ```razor
 @{
@@ -536,23 +431,7 @@ The following example displays custom UI only after a field is modified and inva
 }
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-```razor
-@{
-    var identifier = editContext.Field(nameof(Starship.Identifier));
-}
-
-@if (editContext.IsModified(identifier) &&
-    editContext.GetValidationMessages(identifier).Any())
-{
-    <p>Correct the identifier before continuing.</p>
-}
-```
-
-:::moniker-end
 
 Input components, `ValidationMessage`, and `ValidationSummary` update themselves when validation state changes. A component that renders other conditional validation UI should subscribe to <xref:Microsoft.AspNetCore.Components.Forms.EditContext.OnValidationStateChanged*> and call `StateHasChanged`:
 
@@ -606,7 +485,7 @@ Live pending indicators require an interactive render mode. During a static SSR 
 }
 ```
 
-The synchronous <xref:Microsoft.AspNetCore.Components.Forms.EditContext.Validate*> method is obsolete in .NET 11. It doesn't await asynchronous validation and throws if a handler attempts to register asynchronous work.
+The synchronous <xref:Microsoft.AspNetCore.Components.Forms.EditContext.Validate*> method is obsolete in apps that target .NET 11 or later. It doesn't await asynchronous validation and throws if a handler attempts to register asynchronous work.
 
 For interactive forms, the form-level pending state can be used to disable submission while `ValidateAsync` is running:
 
@@ -640,21 +519,7 @@ When handling `OnSubmit`, call <xref:Microsoft.AspNetCore.Components.Forms.EditC
 
 :::moniker-end
 
+
 ## Related content
 
-* [ASP.NET Core Blazor forms overview](index.md)
-* [ASP.NET Core Blazor forms binding](binding.md)
-* [ASP.NET Core Blazor input components](input-components.md)
-* [ASP.NET Core Blazor advanced form validation](validation-advanced.md)
-
-:::moniker range=">= aspnetcore-10.0"
-
-* [Validation in ASP.NET Core](../../fundamentals/validation.md)
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-11.0"
-
-* [ASP.NET Core Blazor client-side form validation in static SSR](validation-client-side.md)
-
-:::moniker-end
+[Validation in ASP.NET Core](../../fundamentals/validation.md)

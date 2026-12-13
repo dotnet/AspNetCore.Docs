@@ -1,6 +1,7 @@
 ---
 title: Use LibMan with ASP.NET Core in Visual Studio
 description: Learn how to use LibMan in an ASP.NET Core project with Visual Studio.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 12/03/2025
 ---
 # Use LibMan with ASP.NET Core in Visual Studio

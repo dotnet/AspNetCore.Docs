@@ -2,16 +2,15 @@
 title: Part 4, add a model to an ASP.NET Core MVC app
 ai-usage: ai-assisted
 description: Part 4 of tutorial series on ASP.NET Core MVC.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-ropc-nochange
 ms.date: 01/22/2026
 ---
 
 # Part 4, add a model to an ASP.NET Core MVC app
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 In this tutorial, classes are added for managing movies in a database. These classes are the "**M**odel" part of the **M**VC app.
 
@@ -177,7 +176,7 @@ The following highlighted code in `Program.cs` shows how to use SQLite in develo
 
 ## Initial migration
 
-Use the EF Core [Migrations](../../data/ef-mvc/migrations.md) feature to create the database. *Migrations* is a set of tools that create and update a database to match the data model.
+Use the EF Core [Migrations](/ef/core/managing-schemas/migrations/) feature to create the database. *Migrations* is a set of tools that create and update a database to match the data model.
 
 # [Visual Studio](#tab/visual-studio)
 
@@ -415,17 +414,3 @@ Because the `Model` object is strongly typed as an `IEnumerable<Movie>` object, 
 > [!div class="step-by-step"]
 > [Previous: Adding a View](~/tutorials/first-mvc-app/adding-view.md)
 > [Next: Working with SQL](~/tutorials/first-mvc-app/working-with-sql.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/tutorials/first-mvc-app/adding-model/includes/adding-model9.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/adding-model/includes/adding-model8.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/adding-model/includes/adding-model7.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/adding-model/includes/adding-model6.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/adding-model/includes/adding-model5.md)]
-
-[!INCLUDE[](~/tutorials/first-mvc-app/adding-model/includes/adding-model3.md)]

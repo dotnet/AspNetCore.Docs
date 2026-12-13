@@ -2,12 +2,11 @@
 title: Customize OpenAPI documents
 ai-usage: ai-assisted
 description: Learn how to customize OpenAPI documents in an ASP.NET Core app
-monikerRange: '>= aspnetcore-9.0'
-ms.date: 10/21/2026
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 11/23/2026
 ---
 # Customize OpenAPI documents
 
-:::moniker range=">= aspnetcore-10.0"
 
 <a name="transformers"></a>
 
@@ -103,7 +102,6 @@ Operation transformers can also be added to specific endpoint with the <xref:Mic
 
 [!code-csharp[](~/fundamentals/openapi/samples/10.x/WebMinOpenApi/Program.cs?name=snippet_operationtransformer2)]
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -112,7 +110,6 @@ Operation transformers can also be added to specific endpoint with the <xref:Mic
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Conditionally applying security requirements
 
@@ -159,6 +156,31 @@ internal sealed class AuthOperationTransformer : IOpenApiOperationTransformer
 ```
 
 Use this approach instead of document transformers when conditional logic based on endpoint metadata is required. This transformer adds security *requirements* per operation and assumes the security *scheme* is already registered at the document level. For an example of registering the Bearer security scheme, see the `BearerSecuritySchemeTransformer` in the [Use document transformers](#use-document-transformers) section.
+
+### Modify interface-typed properties
+
+Many OpenAPI.NET objects supplied to transformers are exposed through interfaces that have get-only properties, such as <xref:Microsoft.OpenApi.IOpenApiParameter> or <xref:Microsoft.OpenApi.IOpenApiSchema>. To mutate these properties, pattern match or cast the interface to its concrete implementation type, such as <xref:Microsoft.OpenApi.OpenApiParameter>, which exposes property setters:
+
+```csharp
+// using Microsoft.OpenApi;
+// using System.Text.Json.Nodes;
+
+builder.Services.AddOpenApi(options =>
+{
+    options.AddOperationTransformer((operation, context, cancellationToken) =>
+    {
+        foreach (var parameter in operation.Parameters ?? [])
+        {
+            if (parameter.Name == "sort" && parameter is OpenApiParameter concreteParam)
+            {
+                concreteParam.Example = JsonValue.Create("asc");
+            }
+        }
+
+        return Task.CompletedTask;
+    });
+});
+```
 
 ## Use schema transformers
 
@@ -209,7 +231,6 @@ The details of this processing are complicated and might change in future versio
 Typically the name of the schema in `components.schemas` is the name of the class/record/struct type,
 but in some circumstances a different name must be used.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -225,7 +246,6 @@ For example, generic result types apply this composition to produce schema refer
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ASP.NET Core lets you customize which schemas are replaced with a `$ref` to a schema in `components.schemas`
 using the <xref:Microsoft.AspNetCore.OpenApi.OpenApiOptions.CreateSchemaReferenceId> property of <xref:Microsoft.AspNetCore.OpenApi.OpenApiOptions>.
@@ -257,7 +277,3 @@ builder.Services.AddOpenApi(options =>
 * [OpenAPI 3.x upgrade migration guidance](../../migration/100-to-110.md#microsoftopenapi-upgraded-to-3x)
 * [Use the generated OpenAPI documents](using-openapi-documents.md)
 * [OpenAPI specification](https://spec.openapis.org/oas/v3.0.3)
-
-:::moniker-end
-
-[!INCLUDE[](~/fundamentals/openapi/includes/customize-openapi9.md)]

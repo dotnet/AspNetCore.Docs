@@ -1,7 +1,7 @@
 ---
 title: System.Web adapters
 description: System.Web adapters
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/17/2025
 ms.topic: concept-article
 ---

@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor Hybrid
 description: Explore ASP.NET Core Blazor Hybrid, a way to build interactive client-side web UI with .NET in an ASP.NET Core app.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor Hybrid
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains ASP.NET Core Blazor Hybrid, a way to build interactive client-side web UI with .NET in an ASP.NET Core app.
 
@@ -81,7 +81,6 @@ For more information, see the following resources:
 * [Localization (.NET MAUI documentation)](/dotnet/maui/fundamentals/localization)
 * [Blazor Image component to display images that are not accessible through HTTP endpoints (dotnet/aspnetcore #25274)](https://github.com/dotnet/aspnetcore/issues/25274)
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Access scoped services from native UI
 
@@ -105,7 +104,6 @@ private async void MyMauiButtonHandler(object sender, EventArgs e)
 
 When `wasDispatchCalled` is `false`, consider what to do if the call wasn't dispatched. Generally, the dispatch shouldn't fail. If it fails, OS resources might be exhausted. If resources are exhausted, consider logging a message, throwing an exception, and perhaps alerting the user.
 
-:::moniker-end
 
 ## Related content
 

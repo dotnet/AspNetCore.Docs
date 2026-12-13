@@ -1,6 +1,7 @@
 ---
 title: Layout in ASP.NET Core
 description: Learn how to use common layouts, share directives, and run common code before rendering views in an ASP.NET Core app.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/29/2026
 ---
 # Layout in ASP.NET Core

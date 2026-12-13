@@ -1,7 +1,7 @@
 ---
 title: Scaffold a data model with dotnet scaffold in a Razor Pages project
 description: Scaffold a data model with dotnet scaffold in a Razor Pages project
-monikerRange: '>= aspnetcore-9.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/24/2025
 ms.topic: concept-article
 content_well_notification: AI-contribution

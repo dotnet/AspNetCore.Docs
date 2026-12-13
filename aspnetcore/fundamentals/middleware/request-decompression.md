@@ -1,13 +1,13 @@
 ---
 title: Request decompression in ASP.NET Core
 description: Learn how to use the request decompression middleware in ASP.NET Core
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 06/30/2026
 ai-usage: ai-assisted
 ---
 # Request decompression in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [David Acker](https://github.com/david-acker)
 

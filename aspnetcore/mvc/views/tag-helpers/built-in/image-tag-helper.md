@@ -1,6 +1,7 @@
 ---
 title: Image Tag Helper in ASP.NET Core
 description: Shows how to work with Image Tag Helper.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/06/2019
 ---
 # Image Tag Helper in ASP.NET Core

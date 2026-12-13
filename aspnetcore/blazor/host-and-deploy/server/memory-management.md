@@ -1,7 +1,7 @@
 ---
 title: Manage memory in deployed ASP.NET Core server-side Blazor apps
 description: Learn how to manage memory use in deployed ASP.NET Core server-side Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Manage memory in deployed ASP.NET Core server-side Blazor apps

@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor hosting models
 description: Learn about Blazor hosting models and how to pick which one to use.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor hosting models
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 <!-- 
 
@@ -14,29 +14,15 @@ NOTE: Daggered lines under the table (&dagger;, &Dagger;) use a double-space at 
 
 -->
 
-:::moniker range=">= aspnetcore-8.0"
 
 This article explains Blazor hosting models, primarily focused on Blazor Server and Blazor WebAssembly apps in versions of .NET earlier than .NET 8. The guidance in this article is relevant under all .NET releases for Blazor Hybrid apps that run on native mobile and desktop platforms. Blazor Web Apps in .NET 8 or later are better conceptualized by how Razor components are rendered, which is described as their *render mode*. Render modes are briefly touched on in the *Fundamentals* overview article and covered in detail in [ASP.NET Core Blazor render modes](components/render-modes.md) of the *Components* node.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-This article explains Blazor hosting models and how to choose which one to use.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 Blazor is a web framework for building web UI components ([Razor components](components/index.md)) that can be hosted in different ways. Razor components can run server-side in ASP.NET Core (*Blazor Server*) versus client-side in the browser on a [WebAssembly](https://webassembly.org/)-based .NET runtime (*Blazor WebAssembly*, *Blazor Wasm*). You can also host Razor components in native mobile and desktop apps that render to an embedded Web View control (*Blazor Hybrid*). Regardless of the hosting model, the way you build Razor components *is the same*. The same Razor components can be used with any of the hosting models unchanged.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Blazor is a web framework for building web UI components ([Razor components](components/index.md)) that can be hosted in different ways. Razor components can run server-side in ASP.NET Core (*Blazor Server*) versus client-side in the browser on a [WebAssembly](https://webassembly.org/)-based .NET runtime (*Blazor WebAssembly*, *Blazor Wasm*). Regardless of the hosting model, the way you build Razor components *is the same*. The same Razor components can be used with any of the hosting models unchanged.
-
-:::moniker-end
 
 ## Blazor Server
 
@@ -46,17 +32,10 @@ In a traditional server-rendered app, opening the same app in multiple browser s
 
 ![The browser interacts with Blazor (hosted inside of an ASP.NET Core app) on the server over a SignalR connection.](~/blazor/hosting-models/_static/blazor-server.png)
 
-:::moniker range=">= aspnetcore-10.0"
 
 On the client, the Blazor script establishes the SignalR connection with the server. The script is served as a static web asset with automatic compression and [fingerprinting](https://developer.mozilla.org/docs/Glossary/Fingerprinting).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
-
-On the client, the Blazor script establishes the SignalR connection with the server. The script is served from an embedded resource in the ASP.NET Core shared framework.
-
-:::moniker-end
 
 The Blazor Server hosting model offers several benefits:
 
@@ -81,25 +60,14 @@ The Blazor WebAssembly hosting model runs components client-side in the browser 
 
 ![Blazor WebAssembly: Blazor runs on a UI thread inside the browser.](~/blazor/hosting-models/_static/blazor-webassembly.png)
 
-:::moniker range=">= aspnetcore-8.0"
 
 Blazor Web Apps can use the Blazor WebAssembly hosting model to enable client-side interactivity. When an app is created that exclusively runs on the Blazor WebAssembly hosting model without server-side rendering and interactivity, the app is called a *standalone* Blazor WebAssembly app.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-When the Blazor WebAssembly app is created for deployment without a backend ASP.NET Core app to serve its files, the app is called a *standalone* Blazor WebAssembly app.
-
-When a standalone Blazor WebAssembly app uses a backend ASP.NET Core app to serve its files, the app is called a *hosted* Blazor WebAssembly app. Using hosted Blazor WebAssembly, you get a full-stack web development experience with .NET, including the ability to share code between the client and server apps, support for prerendering, and integration with MVC and Razor Pages. A hosted client app can interact with its backend server app over the network using a variety of messaging frameworks and protocols, such as [web API](../web-api/index.md), [gRPC-web](../grpc/index.md), and [SignalR](../signalr/introduction.md) ([Use ASP.NET Core SignalR with Blazor](tutorials/signalr-blazor.md)).
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 A Blazor WebAssembly app built as a [Progressive Web App (PWA)](progressive-web-app/index.md) uses modern browser APIs to enable many of the capabilities of a native client app, such as working offline, running in its own app window, launching from the host's operating system, receiving push notifications, and automatically updating in the background.
 
-:::moniker-end
 
 The Blazor script handles:
 
@@ -126,13 +94,10 @@ The Blazor WebAssembly hosting model has the following limitations:
 * Download size is larger, and components take longer to load.
 * Code sent to the client can't be protected from inspection and tampering by users.
 
-:::moniker range=">= aspnetcore-8.0"
 
 The .NET [Intermediate Language (IL)](/dotnet/standard/glossary#il) interpreter includes partial [just-in-time (JIT)](/dotnet/standard/glossary#jit) runtime support to achieve improved runtime performance. The JIT interpreter optimizes execution of interpreter bytecodes by replacing them with tiny blobs of WebAssembly code. The JIT interpreter is automatically enabled for Blazor WebAssembly apps except when debugging.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0"
 
 Blazor supports ahead-of-time (AOT) compilation, where you can compile your .NET code directly into WebAssembly. AOT compilation results in runtime performance improvements at the expense of a larger app size. For more information, see [ASP.NET Core Blazor WebAssembly build tools and ahead-of-time (AOT) compilation](webassembly-build-tools-and-aot.md#ahead-of-time-aot-compilation). 
 
@@ -140,15 +105,8 @@ The same [.NET WebAssembly build tools](webassembly-build-tools-and-aot.md) used
 
 WebAssembly-rendered Razor components can use [native dependencies](webassembly-native-dependencies.md) built to run on WebAssembly.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-Blazor WebAssembly includes support for trimming unused code from .NET libraries. For more information, see [ASP.NET Core Blazor globalization and localization](globalization-localization.md).
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 ## Blazor Hybrid
 
@@ -179,23 +137,14 @@ For more information on Microsoft native client frameworks, see the following re
 * [Windows Presentation Foundation (WPF)](/dotnet/desktop/wpf/overview/)
 * [Windows Forms](/dotnet/desktop/winforms/overview/)
 
-:::moniker-end
 
 ## Which Blazor hosting model should I choose?
 
-:::moniker range=">= aspnetcore-8.0"
 
 A component's hosting model is set by its *render mode*, either at compile time or runtime, which is described with examples in [ASP.NET Core Blazor render modes](components/render-modes.md). The following table shows the primary considerations for setting the render mode to determine a component's hosting model. For standalone Blazor WebAssembly apps, all of the app's components are rendered on the client with the Blazor WebAssembly hosting model.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
 
-Select the Blazor hosting model based on the app's feature requirements. The following table shows the primary considerations for selecting the hosting model.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0" 
 
 Blazor Hybrid apps include .NET MAUI, WPF, and Windows Forms framework apps.
 
@@ -215,55 +164,24 @@ Feature | Blazor Server | Blazor WebAssembly (Wasm) | Blazor Hybrid
 &dagger;Blazor WebAssembly and Blazor Hybrid apps can use server-based APIs to access server/network resources and access private and secure app code.  
 &Dagger;Blazor WebAssembly only reaches near-native performance with [ahead-of-time (AOT) compilation](webassembly-build-tools-and-aot.md#ahead-of-time-aot-compilation).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Feature | Blazor Server | Blazor WebAssembly (Wasm)
---- | :---: | :---:
-[Complete .NET API compatibility](#complete-net-api-compatibility) | <span aria-hidden="true">✔️</span><span class="visually-hidden">Supported</span> | <span aria-hidden="true">❌</span><span class="visually-hidden">Not supported</span>
-[Direct access to server and network resources](#direct-access-to-server-and-network-resources) | <span aria-hidden="true">✔️</span><span class="visually-hidden">Supported</span> | <span aria-hidden="true">❌</span><span class="visually-hidden">Not supported</span>&dagger;
-[Small payload size with fast initial load time](#small-payload-size-with-fast-initial-load-time) | <span aria-hidden="true">✔️</span><span class="visually-hidden">Supported</span> | <span aria-hidden="true">❌</span><span class="visually-hidden">Not supported</span>
-[App code secure and private on the server](#app-code-secure-and-private-on-the-server) | <span aria-hidden="true">✔️</span><span class="visually-hidden">Supported</span> | <span aria-hidden="true">❌</span><span class="visually-hidden">Not supported</span>&dagger;
-[Run apps offline once downloaded](#run-apps-offline-once-downloaded) | <span aria-hidden="true">❌</span><span class="visually-hidden">Not supported</span> | <span aria-hidden="true">✔️</span><span class="visually-hidden">Supported</span>
-[Static site hosting](#static-site-hosting) | <span aria-hidden="true">❌</span><span class="visually-hidden">Not supported</span> | <span aria-hidden="true">✔️</span><span class="visually-hidden">Supported</span>
-[Offloads processing to clients](#offloads-processing-to-clients) | <span aria-hidden="true">❌</span><span class="visually-hidden">Not supported</span> | <span aria-hidden="true">✔️</span><span class="visually-hidden">Supported</span>
-
-&dagger;Blazor WebAssembly apps can use server-based APIs to access server/network resources and access private and secure app code.
-
-:::moniker-end
 
 After you choose the app's hosting model, you can generate a Blazor Server or Blazor WebAssembly app from a Blazor project template. For more information, see [Tooling for ASP.NET Core Blazor](tooling.md#blazor-project-templates-and-template-options).
 
-:::moniker range=">= aspnetcore-6.0"
 
 To create a Blazor Hybrid app, see the articles under [ASP.NET Core Blazor Hybrid tutorials](hybrid/tutorials/index.md).
 
-:::moniker-end
 
 ### Complete .NET API compatibility
 
-:::moniker range=">= aspnetcore-8.0"
 
 Components rendered for the Blazor Server hosting model and Blazor Hybrid apps have complete .NET API compatibility, while components rendered for Blazor WebAssembly are limited to a [subset of .NET APIs](fundamentals/index.md#subset-of-net-apis-for-blazor-webassembly-apps). When an app's specification requires one or more .NET APIs that are unavailable to WebAssembly-rendered components, then choose to render components for Blazor Server or use Blazor Hybrid.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Blazor Server and Blazor Hybrid apps have complete .NET API compatibility, while Blazor WebAssembly apps are limited to a subset of .NET APIs. When an app's specification requires one or more .NET APIs that are unavailable to Blazor WebAssembly apps, then choose Blazor Server or Blazor Hybrid.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Blazor Server apps have complete .NET API compatibility, while Blazor WebAssembly apps are limited to a subset of .NET APIs. When an app's specification requires one or more .NET APIs that are unavailable to Blazor WebAssembly apps, then choose Blazor Server.
-
-:::moniker-end
 
 ### Direct access to server and network resources
 
-:::moniker range=">= aspnetcore-8.0"
 
 Components rendered for the Blazor Server hosting model have direct access to server and network resources where the app is executing. Because components hosted using Blazor WebAssembly or Blazor Hybrid execute on a client, they don't have direct access to server and network resources. Components can access server and network resources *indirectly* via protected server-based APIs. Server-based APIs might be available via third-party libraries, packages, and services. Take into account the following considerations:
 
@@ -272,162 +190,73 @@ Components rendered for the Blazor Server hosting model have direct access to se
 
 Use the Blazor Server hosting model to avoid the need to expose APIs from the server environment.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Blazor Server apps have direct access to server and network resources where the app is executing. Because Blazor WebAssembly and Blazor Hybrid apps execute on a client, they don't have direct access to server and network resources. Blazor WebAssembly and Blazor Hybrid apps can access server and network resources *indirectly* via protected server-based APIs. Server-based APIs might be available via third-party libraries, packages, and services. Take into account the following considerations:
-
-* Third-party libraries, packages, and services might be costly to implement and maintain, weakly supported, or introduce security risks.
-* If one or more server-based APIs are developed internally by your organization, additional resources are required to build and maintain them.
-
-To avoid server-based APIs for Blazor WebAssembly or Blazor Hybrid apps, adopt Blazor Server, which can access server and network resources directly.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Blazor Server apps have direct access to server and network resources where the app is executing. Because Blazor WebAssembly apps execute on a client, they don't have direct access to server and network resources. Blazor WebAssembly apps can access server and network resources *indirectly* via protected server-based APIs. Server-based APIs might be available via third-party libraries, packages, and services. Take into account the following considerations:
-
-* Third-party libraries, packages, and services might be costly to implement and maintain, weakly supported, or introduce security risks.
-* If one or more server-based APIs are developed internally by your organization, additional resources are required to build and maintain them.
-
-To avoid server-based APIs for Blazor WebAssembly apps, adopt Blazor Server, which can access server and network resources directly.
-
-:::moniker-end
 
 ### Small payload size with fast initial load time
 
-:::moniker range=">= aspnetcore-8.0"
 
 Rendering components from the server reduces the app payload size and improves initial load times. When a fast initial load time is desired, use the Blazor Server hosting model or consider static server-side rendering.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Blazor Server apps have relatively small payload sizes with faster initial load times. When a fast initial load time is desired, adopt Blazor Server.
-
-:::moniker-end
 
 ### Near native execution speed
 
-:::moniker range=">= aspnetcore-8.0"
 
 Blazor Hybrid apps run using the .NET runtime natively on the target platform, which offers the best possible speed.
 
 Components rendered for the Blazor WebAssembly hosting model, including Progressive Web Apps (PWAs), and standalone Blazor WebAssembly apps run using the .NET runtime for WebAssembly, which is slower than running directly on the platform. Consider using [ahead-of-time (AOT) compiled](webassembly-build-tools-and-aot.md#ahead-of-time-aot-compilation) to improve runtime performance when using Blazor WebAssembly.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Blazor Hybrid apps run using the .NET runtime natively on the target platform, which offers the best possible speed.
-
-Blazor WebAssembly, including Progressive Web Apps (PWAs), apps run using the .NET runtime for WebAssembly, which is slower than running directly on the platform, even for apps that are [ahead-of-time (AOT) compiled](webassembly-build-tools-and-aot.md#ahead-of-time-aot-compilation) for WebAssembly in the browser.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Blazor Server apps generally execute on the server quickly.
-
-Blazor WebAssembly apps run using the .NET runtime for WebAssembly, which is slower than running directly on the platform.
-
-:::moniker-end
 
 ### App code secure and private on the server
 
-:::moniker range=">= aspnetcore-8.0"
 
 Maintaining app code securely and privately on the server is a built-in feature of components rendered for the Blazor Server hosting model. Components rendered using the Blazor WebAssembly or Blazor Hybrid hosting models can use server-based APIs to access functionality that must be kept private and secure. The considerations for developing and maintaining server-based APIs described in the [Direct access to server and network resources](#direct-access-to-server-and-network-resources) section apply. If the development and maintenance of server-based APIs isn't desirable for maintaining secure and private app code, render components for the Blazor Server hosting model.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Maintaining app code securely and privately on the server is a built-in feature of Blazor Server. Blazor WebAssembly and Blazor Hybrid apps can use server-based APIs to access functionality that must be kept private and secure. The considerations for developing and maintaining server-based APIs described in the [Direct access to server and network resources](#direct-access-to-server-and-network-resources) section apply. If the development and maintenance of server-based APIs isn't desirable for maintaining secure and private app code, adopt the Blazor Server hosting model.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Maintaining app code securely and privately on the server is a built-in feature of Blazor Server. Blazor WebAssembly apps can use server-based APIs to access functionality that must be kept private and secure. The considerations for developing and maintaining server-based APIs described in the [Direct access to server and network resources](#direct-access-to-server-and-network-resources) section apply. If the development and maintenance of server-based APIs isn't desirable for maintaining secure and private app code, adopt the Blazor Server hosting model.
-
-:::moniker-end
 
 ### Run apps offline once downloaded
 
-:::moniker range=">= aspnetcore-8.0"
 
 Standalone Blazor WebAssembly apps built as Progressive Web Apps (PWAs) and Blazor Hybrid apps can run offline, which is particularly useful when clients aren't able to connect to the Internet. Components rendered for the Blazor Server hosting model fail to run when the connection to the server is lost. If an app must run offline, standalone Blazor WebAssembly and Blazor Hybrid are the best choices.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Blazor WebAssembly apps built as Progressive Web Apps (PWAs) and Blazor Hybrid apps can run offline, which is particularly useful when clients aren't able to connect to the Internet. Blazor Server apps fail to run when the connection to the server is lost. If an app must run offline, Blazor WebAssembly and Blazor Hybrid are the best choices.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-6.0"
-
-Blazor WebAssembly apps can run offline, which is particularly useful when clients aren't able to connect to the Internet. Blazor Server apps fail to run when the connection to the server is lost. If an app must run offline, Blazor WebAssembly is the best choice.
-
-:::moniker-end
 
 ### Static site hosting
 
 Static site hosting is possible with standalone Blazor WebAssembly apps because they're downloaded to clients as a set of static files. Standalone Blazor WebAssembly apps don't require a server to execute server-side code in order to download and run and can be delivered via a [Content Delivery Network (CDN)](https://developer.mozilla.org/docs/Glossary/CDN) (for example, [Azure CDN](https://azure.microsoft.com/services/cdn/)).
 
-:::moniker range=">= aspnetcore-6.0"
 
 Although Blazor Hybrid apps are compiled into one or more self-contained deployment assets, the assets are usually provided to clients through a third-party app store. If static hosting is an app requirement, select standalone Blazor WebAssembly.
 
-:::moniker-end
 
 ### Offloads processing to clients
 
-:::moniker range=">= aspnetcore-6.0 < aspnetcore-8.0"
 
-Components rendered using the Blazor WebAssembly or Blazor Hybrid hosting models execute on clients and thus offload processing to clients. Components rendered for the Blazor Server hosting model execute on a server, so server resource demand typically increases with the number of users and the amount of processing required per user. When it's possible to offload most or all of an app's processing to clients and the app processes a significant amount of data, Blazor WebAssembly or Blazor Hybrid is the best choice.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 Blazor WebAssembly and Blazor Hybrid apps execute on clients and thus offload processing to clients. Blazor Server apps execute on a server, so server resource demand typically increases with the number of users and the amount of processing required per user. When it's possible to offload most or all of an app's processing to clients and the app processes a significant amount of data, Blazor WebAssembly or Blazor Hybrid is the best choice.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
 
-Blazor WebAssembly apps execute on clients and thus offload processing to clients. Blazor Server apps execute on a server, so server resource demand typically increases with the number of users and the amount of processing required per user. When it's possible to offload most or all of an app's processing to clients and the app processes a significant amount of data, Blazor WebAssembly is the best choice.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 ### Full access to native client capabilities
 
 Blazor Hybrid apps have full access to native client API capabilities via .NET native app frameworks. In Blazor Hybrid apps, Razor components run directly in the native app, not on [WebAssembly](https://developer.mozilla.org/docs/WebAssembly). When full client capabilities are a requirement, Blazor Hybrid is the best choice.
 
-:::moniker-end
 
 ### Web-based deployment
 
 Blazor Web Apps are updated on the next app refresh from the browser.
 
-:::moniker range=">= aspnetcore-6.0"
 
 Blazor Hybrid apps are native client apps that typically require an installer and platform-specific deployment mechanism.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Setting a component's hosting model
 
 To set a component's hosting model to Blazor Server or Blazor WebAssembly at compile-time or dynamically at runtime, you set its *render mode*. Render modes are fully explained and demonstrated in the [ASP.NET Core Blazor render modes](components/render-modes.md) article. We don't recommend that you jump from this article directly to the *Render modes* article without reading the content in the articles between these two articles. For example, render modes are more easily understood by looking at Razor component examples, but basic Razor component structure and function isn't covered until the [ASP.NET Core Blazor fundamentals](fundamentals/index.md) article is reached. It's also helpful to learn about Blazor's project templates and tooling before working with the component examples in the *Render modes* article.
-
-:::moniker-end

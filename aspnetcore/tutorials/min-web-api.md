@@ -3,16 +3,13 @@ title: "Tutorial: Create a Minimal API with ASP.NET Core"
 description: Create a Minimal API with ASP.NET Core using Visual Studio or Visual Studio Code. This tutorial covers GET, POST, PUT, PATCH, and DELETE endpoints for a to-do app.
 ai-usage: ai-assisted
 ms.date: 06/28/2026
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ---
 
 # Tutorial: Create a Minimal API with ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
-
 By [Wade Pickett](https://github.com/wadepickett) and [Tom Dykstra](https://github.com/tdykstra)
 
-:::moniker range=">= aspnetcore-10.0"
 
 Minimal APIs are designed to create HTTP APIs with minimal dependencies. They're ideal for microservices and apps that want to include only the minimum files, features, and dependencies in ASP.NET Core.
 
@@ -820,9 +817,3 @@ If you run into a problem you can't resolve, compare your code to the completed 
 ### Learn more
 
 See [Minimal APIs quick reference](../fundamentals/minimal-apis.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/tutorials/min-web-api/includes/min-web-api-6-7.md)]
-[!INCLUDE[](~/tutorials/min-web-api/includes/min-web-api-8.md)]
-[!INCLUDE[](~/tutorials/min-web-api/includes/min-web-api-9.md)]

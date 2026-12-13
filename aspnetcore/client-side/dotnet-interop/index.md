@@ -1,12 +1,12 @@
 ---
 title: JavaScript `[JSImport]`/`[JSExport]` interop in .NET WebAssembly
 description: Learn how to run .NET from JavaScript with [JSImport]/[JSExport] interop.
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 12/19/2025
 ---
 # JavaScript `[JSImport]`/`[JSExport]` interop in .NET WebAssembly
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Aaron Shumaker](https://github.com/SerratedSharp)
 
@@ -28,13 +28,11 @@ Any of the following project types:
 * A Blazor client-side project created according to [JavaScript JSImport/JSExport interop with ASP.NET Core Blazor](../../blazor/javascript-interoperability/import-export-interop.md).
 * A project created for a commercial or open-source platform that supports `[JSImport]`/`[JSExport]` interop (<xref:System.Runtime.InteropServices.JavaScript?displayProperty=fullName> API).
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Sample app
 
 [View or download sample code](https://github.com/dotnet/blazor-samples) ([how to download](../../blazor/fundamentals/index.md#sample-apps)): Select an 8.0 or later version folder that matches the version of .NET that you're adopting. Within the version folder, access the sample named `WASMBrowserAppImportExportInterop`.
 
-:::moniker-end
 
 ## JS interop using `[JSImport]`/`[JSExport]` attributes
 
@@ -119,20 +117,16 @@ Depending on the platform that's loading WebAssembly, a dot-prefixed URL, such a
 > [!IMPORTANT]
 > If JS is loaded from a JavaScript module, then `[JSImport]` attributes must include the module name as the second parameter. For example, `[JSImport("globalThis.callAlert", "ExampleShim")]` indicates the imported method was declared in a JavaScript module named "`ExampleShim`."
 
-:::moniker range=">= aspnetcore-10.0"
 
 <xref:System.Runtime.InteropServices.JavaScript.JSHost.ImportAsync*?displayProperty=nameWithType> can take advantage of the following features:
 
 * [Import map for module scripts (Blazor Web Apps)](../../blazor/fundamentals/static-files.md#importmap-component)
 * [Fingerprinting client-side static assets (standalone Blazor WebAssembly apps)](../../blazor/fundamentals/static-files.md#fingerprint-client-side-static-assets-in-standalone-blazor-webassembly-apps)
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 <xref:System.Runtime.InteropServices.JavaScript.JSHost.ImportAsync*?displayProperty=nameWithType> can take advantage of an [import map for module scripts](../../blazor/fundamentals/static-files.md#importmap-component) in a Blazor Web App.
 
-:::moniker-end
 
 ## Type mappings
 

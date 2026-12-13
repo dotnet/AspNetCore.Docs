@@ -1,12 +1,12 @@
 ---
 title: Create Protobuf messages for .NET apps
 description: Learn how to create Protobuf messages for .NET apps.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/07/2026
 ---
 # Create Protobuf messages for .NET apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [James Newton-King](https://twitter.com/jamesnk) and [Mark Rendle](https://twitter.com/markrendle)
 

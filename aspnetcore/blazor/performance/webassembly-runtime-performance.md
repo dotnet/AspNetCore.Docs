@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor WebAssembly runtime performance
 description: Learn about ASP.NET Core Blazor WebAssembly runtime performance.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor WebAssembly runtime performance
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article provides guidance on Blazor WebAssembly runtime performance.
 
@@ -14,7 +14,6 @@ This article provides guidance on Blazor WebAssembly runtime performance.
 
 The Microsoft Edge browser's WebAssembly (Wasm) interpreter running in [enhanced security mode](/DeployEdge/microsoft-edge-security-browse-safer) might not yield the same performance as when Blazor is running without enhanced security. If enhanced security mode is enabled and an app's performance is degraded, we recommend adding the site as an [exception](/DeployEdge/microsoft-edge-security-browse-safer#enhanced-security-sites) to opt out of enhanced security mode.
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Trim .NET IL after ahead-of-time (AOT) compilation
 
@@ -39,7 +38,6 @@ Disable the trimming property if it prevents your app from running normally:
 <WasmStripILAfterAOT>false</WasmStripILAfterAOT>
 ```
 
-:::moniker-end
 
 ## Heap size for some mobile device browsers
 
@@ -58,7 +56,6 @@ With the .NET WebAssembly build tools installed, runtime relinking is performed 
 
 ## Single Instruction, Multiple Data (SIMD)
 
-:::moniker range=">= aspnetcore-8.0"
 
 Blazor uses [WebAssembly Single Instruction, Multiple Data (SIMD)](https://wikipedia.org/wiki/Single_instruction,_multiple_data) to improve the throughput of vectorized computations by performing an operation on multiple pieces of data in parallel using a single instruction.
 
@@ -72,23 +69,7 @@ To disable SIMD, for example when targeting old browsers or browsers on mobile d
 
 For more information, see [Configuring and hosting .NET WebAssembly applications: SIMD - Single instruction, multiple data](https://aka.ms/dotnet-wasm-features#simd---single-instruction-multiple-data) and note that the guidance isn't versioned and applies to the latest public release.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-Blazor uses [WebAssembly Single Instruction, Multiple Data (SIMD)](https://wikipedia.org/wiki/Single_instruction,_multiple_data) to improve the throughput of vectorized computations by performing an operation on multiple pieces of data in parallel using a single instruction.
-
-To enable SIMD, add the `<WasmEnableSIMD>` property set to `true` in the app's project file (`.csproj`):
-
-```xml
-<PropertyGroup>
-  <WasmEnableSIMD>true</WasmEnableSIMD>
-</PropertyGroup>
-```
-
-For more information, see [Configuring and hosting .NET WebAssembly applications: SIMD - Single instruction, multiple data](https://aka.ms/dotnet-wasm-features#simd---single-instruction-multiple-data) and note that the guidance isn't versioned and applies to the latest public release.
-
-:::moniker-end
 
 ## Related content
 

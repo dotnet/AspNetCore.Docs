@@ -2,7 +2,7 @@
 title: ASP.NET Core Blazor render modes
 ai-usage: ai-assisted
 description: Learn about Blazor render modes and how to apply them in Blazor Web Apps.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor render modes
@@ -214,7 +214,6 @@ When using a Blazor Web App, most of the Blazor documentation example components
 
 Interactive render modes (Interactive Server, Interactive WebAssembly, Interactive Auto) support prerendering by default, which initially renders the page content statically from the server to improve the initial load experience. For more information, see [Prerender ASP.NET Core Razor components](prerender.md).
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Detect rendering location, interactivity, and assigned render mode at runtime
 
@@ -309,7 +308,6 @@ In the preceding example:
 * When the value of <xref:Microsoft.AspNetCore.Components.ComponentBase.AssignedRenderMode> is `null`, the component adopts static SSR. Blazor event handling isn't functional in a browser with static SSR, so the component submits a form (GET request) with a `titleFilter` query string set to the user's `<input>` value. The `Movie` component (`/movie`) can read the query string and process the value of `titleFilter` to render the component with the filtered results.
 * Otherwise, the render mode is any of `InteractiveServer`, `InteractiveWebAssembly`, or `InteractiveAuto`. The component is capable of using an event handler delegate (`FilterMovies`) and the value bound to the `<input>` element (`titleFilter`) to filter movies interactively over the background SignalR connection.
 
-:::moniker-end
 
 ## Static server-side rendering (static SSR)
 
@@ -336,21 +334,10 @@ In the following example, there's no designation for the component's render mode
 
 If using the preceding component locally in a Blazor Web App, place the component in the server project's `Components/Pages` folder. The server project is the solution's project with a name that doesn't end in `.Client`. When the app is running, navigate to `/render-mode-1` in the browser's address bar.
 
-:::moniker range=">= aspnetcore-10.0"
 
 During static SSR, Razor component page requests are processed by server-side ASP.NET Core middleware pipeline request processing for authorization. Dedicated Blazor features for authorization aren't operational because Razor components aren't rendered during server-side request processing. Blazor router features in the `Routes` component that aren't available during static SSR include displaying [Not Authorized content (`<NotAuthorized>...</NotAuthorized>`)](../security/index.md#authorizeview-component) (<xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView.NotAuthorized>). Blazor Web Apps typically process unauthorized requests on the server by [customizing the behavior of authorization middleware](../../security/authorization/customizingauthorizationmiddlewareresponse.md).
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-10.0"
-
-During static SSR, Razor component page requests are processed by server-side ASP.NET Core middleware pipeline request processing for routing and authorization. Dedicated Blazor features for routing and authorization aren't operational because Razor components aren't rendered during server-side request processing. Blazor router features in the `Routes` component that aren't available during static SSR include displaying:
-
-* [Not Authorized content (`<NotAuthorized>...</NotAuthorized>`)](../security/index.md#authorizeview-component) (<xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView.NotAuthorized>): Blazor Web Apps typically process unauthorized requests on the server by [customizing the behavior of authorization middleware](../../security/authorization/customizingauthorizationmiddlewareresponse.md).
-
-* [Not Found content (`<NotFound>...</NotFound>`)](../fundamentals/routing.md#provide-custom-content-when-content-isnt-found) (<xref:Microsoft.AspNetCore.Components.Routing.Router.NotFound>): Blazor Web Apps typically process bad URL requests on the server by either displaying the browser's built-in 404 UI or returning a custom 404 page (or other response) via ASP.NET Core middleware (for example, [`UseStatusCodePagesWithRedirects`](../../fundamentals/error-handling.md#usestatuscodepageswithredirects) / [API documentation](xref:Microsoft.AspNetCore.Builder.StatusCodePagesExtensions.UseStatusCodePagesWithRedirects*)).
-
-:::moniker-end
 
 If the app exhibits root-level interactivity, server-side ASP.NET Core request processing isn't involved after the initial static SSR, which means that the preceding Blazor features work as expected.
 
@@ -605,7 +592,6 @@ There are cases where the app's specification calls for components to adopt stat
 
 This approach is only useful when the app has specific pages that can't work with interactive Server or WebAssembly rendering. For example, adopt this approach for pages that depend on reading/writing HTTP cookies and can only work in a request/response cycle instead of interactive rendering. For pages that work with interactive rendering, you shouldn't force them to use static SSR, as it's less efficient and less responsive for the end user.
 
-:::moniker range=">= aspnetcore-9.0"
 
 Mark any Razor component page with the [`[ExcludeFromInteractiveRouting]` attribute](xref:Microsoft.AspNetCore.Components.ExcludeFromInteractiveRoutingAttribute) assigned with the `@attribute` Razor directive:
 
@@ -646,180 +632,7 @@ In the `App` component, use the pattern in the following example:
 
 An alternative to using the <xref:Microsoft.AspNetCore.Components.Routing.RazorComponentsEndpointHttpContextExtensions.AcceptsInteractiveRouting*?displayProperty=nameWithType> extension method is to read endpoint metadata manually using `HttpContext.GetEndpoint()?.Metadata`.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-9.0"
-
-There are two approaches that can be taken for fine control of render modes, each of which is described in the following subsections:
-
-* [Area (folder) of static SSR components](#area-folder-of-static-ssr-components): You have an area (folder) of the app with components that must adopt static SSR and share the same route path prefix. The app controls the render mode globally by setting the render mode on the `Routes` component in the `App` component based on the path to the folder.
-
-* [Static SSR components spread out across the app](#static-ssr-components-spread-out-across-the-app): You have components spread around the app in various locations that must adopt static SSR and only run on the server. The static SSR-only components aren't in a single folder and don't share a common route path prefix. The app controls the render mode on a per-component basis by setting the render mode with the `@rendermode` directive in component instances. Reflection is used in the `App` component to set the render mode on the `Routes` component.
-
-In both cases, the component that must adopt static SSR must also force a full-page reload.
-
-The following examples use the <xref:Microsoft.AspNetCore.Http.HttpContext> cascading parameter to determine if the page is statically-rendered. A `null` <xref:Microsoft.AspNetCore.Http.HttpContext> indicates that the component is rendering interactively, which is useful as a signal in app code to trigger a full-page reload.
-
-### Area (folder) of static SSR components
-
-*For an example of the approach in this section, see the [`BlazorWebAppAreaOfStaticSsrComponents` sample app](https://github.com/dotnet/blazor-samples/tree/main/9.0/BlazorWebAppAreaOfStaticSsrComponents). The technique described in this section is most appropriate for .NET 8 Blazor Web Apps, but the sample is implemented in .NET 9 using Blazor features that simplify demonstrating how the approach works.*
-
-The approach described in this subsection is used by the Blazor Web App project template with global interactivity.
-
-An area (folder) of the app contains the components that must adopt static SSR and only run on the server. The components in the folder share the same route path prefix. For example, the Identity Razor components of the Blazor Web App project template are in the `Components/Account/Pages` folder and share the root path prefix `/account`.
-
-The app also contains an imports file (`_Imports.razor`) automatically applied to static SSR components in the `Components` folder, which applies a custom layout.
-
-`Components/Account/_Imports.razor`:
-
-```razor
-@using BlazorSample.Components.Account.Shared
-@layout AccountLayout
-```
-
-The `Shared` folder maintains the `AccountLayout` layout component. The component makes use of <xref:Microsoft.AspNetCore.Http.HttpContext> to determine if the component has adopted static SSR. For example, Identity components must render on the server with static SSR because they set Identity cookies. If the value of <xref:Microsoft.AspNetCore.Http.HttpContext> is `null`, the component is rendering interactively, and a full-page reload is performed by calling <xref:Microsoft.AspNetCore.Components.NavigationManager.Refresh*?displayProperty=nameWithType> with `forceLoad` set to `true`. This forces a full rerender of the page using static SSR.
-
-`Components/Account/Shared/AccountLayout.razor`:
-
-```razor
-@inherits LayoutComponentBase
-@layout BlazorSample.Components.Layout.MainLayout
-@inject NavigationManager Navigation
-
-@if (HttpContext is null)
-{
-    <p>Loading...</p>
-}
-else
-{
-    @Body
-}
-
-@code {
-    [CascadingParameter]
-    private HttpContext? HttpContext { get; set; }
-
-    protected override void OnParametersSet()
-    {
-        if (HttpContext is null)
-        {
-            Navigation.Refresh(forceReload: true);
-        }
-    }
-}
-```
-
-> [!NOTE]
-> In the Blazor Web App project template for authentication scenarios, there's a second layout file (`ManageLayout.razor` in the `Components/Account/Shared` folder) for Identity components in the `Components/Account/Pages/Manage` folder. The `Manage` folder has its own imports file to apply to the `ManageLayout` to components in the folder. In your own apps, using nested imports files is a useful approach for applying custom layouts to groups of pages.
-
-In the `App` component, any request for a component in the `Account` folder applies a `null` render mode, which enforces static SSR. Other component requests receive a global application of the interactive SSR render mode (`InteractiveServer`).
-
-> [!IMPORTANT]
-> Applying a `null` render mode doesn't always enforce static SSR. It just happens to behave that way using the approach shown in this section.
->
-> A `null` render mode is effectively the same as not specifying a render mode, which results in the component inheriting its parent's render mode. In this case, the `App` component is rendered using static SSR, so a `null` render mode results in the `Routes` component inheriting static SSR from the `App` component. If a null render mode is specified for a child component whose parent uses an interactive render mode, the child inherits the same interactive render mode.
-
-`Components/App.razor`:
-
-```razor
-<Routes @rendermode="RenderModeForPage" />
-
-...
-
-@code {
-    [CascadingParameter]
-    private HttpContext HttpContext { get; set; } = default!;
-
-    private IComponentRenderMode? RenderModeForPage => 
-        HttpContext.Request.Path.StartsWithSegments("/account")
-            ? null
-            : {INTERACTIVE RENDER MODE};
-}
-```
-
-In the preceding code, change the `{INTERACTIVE RENDER MODE}` placeholder to the appropriate value, depending on if the rest of the application should adopt global <xref:Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer>, <xref:Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveWebAssembly>, or <xref:Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveAuto> rendering.
-
-The components that must adopt static SSR in the `Account` folder aren't required to set the layout, which is applied via the imports file (`_Imports.razor`). The components don't set a render mode because they should render with static SSR. Nothing further must be done for the components in the `Account` folder to enforce static SSR.
-
-### Static SSR components spread out across the app
-
-*For an example of the approach in this section, see the [`BlazorWebAppSpreadOutStaticSsrComponents` sample app](https://github.com/dotnet/blazor-samples/tree/main/9.0/BlazorWebAppSpreadOutStaticSsrComponents). The technique described in this section is most appropriate for .NET 8 Blazor Web Apps, but the sample is implemented in .NET 9 using Blazor features that simplify demonstrating how the approach works.*
-
-In the [preceding subsection](#area-folder-of-static-ssr-components), the app controls the render mode of the components by setting the render mode globally in the `App` component. Alternatively, the `App` component can also adopt ***per-component*** render modes for setting the render mode, which permits components spread around the app to enforce adoption of static SSR. This subsection describes the approach.
-
-The app has a custom layout that can be applied to components around the app. Usually, a shared component for the app is placed in the `Components/Layout` folder. The component makes use of <xref:Microsoft.AspNetCore.Http.HttpContext> to determine if the component has adopted static SSR. If the value of <xref:Microsoft.AspNetCore.Http.HttpContext> is `null`, the component is rendering interactively, and a full-page reload is performed by calling <xref:Microsoft.AspNetCore.Components.NavigationManager.Refresh*?displayProperty=nameWithType> with `forceLoad` set to `true`. This triggers a request to the server for the component.
-
-`Components/Layout/StaticSsrLayout.razor`:
-
-```razor
-@inherits LayoutComponentBase
-@layout MainLayout
-@inject NavigationManager Navigation
-
-@if (HttpContext is null)
-{
-    <p>Loading...</p>
-}
-else
-{
-    @Body
-}
-
-@code {
-    [CascadingParameter]
-    private HttpContext? HttpContext { get; set; }
-
-    protected override void OnParametersSet()
-    {
-        if (HttpContext is null)
-        {
-            Navigation.Refresh(forceReload: true);
-        }
-    }
-}
-```
-
-In the `App` component, reflection is used to set the render mode. Whatever render mode is assigned to the individual component definition file is applied to the `Routes` component.
-
-`Components/App.razor`:
-
-```razor
-<Routes @rendermode="RenderModeForPage" />
-
-...
-
-@code {
-    [CascadingParameter]
-    private HttpContext HttpContext { get; set; } = default!;
-
-    private IComponentRenderMode? RenderModeForPage =>
-        HttpContext.GetEndpoint()?.Metadata.GetMetadata<RenderModeAttribute>()?
-            .Mode;
-}
-```
-
-Each component that must adopt static SSR sets the custom layout and doesn't specify a render mode. Not specifying a render mode results in a `null` value of <xref:Microsoft.AspNetCore.Components.RenderModeAttribute.Mode?displayProperty=nameWithType> in the `App` component, which results in no render mode assigned to the `Routes` component instance and enforcement of static SSR.
-
-> [!IMPORTANT]
-> Applying a `null` render mode doesn't always enforce static SSR. It just happens to behave that way using the approach shown in this section.
->
-> A `null` render mode is effectively the same as not specifying a render mode, which results in the component inheriting its parent's render mode. In this case, the `App` component is rendered using static SSR, so a `null` render mode results in the `Routes` component inheriting static SSR from the `App` component. If a null render mode is specified for a child component whose parent uses an interactive render mode, the child inherits the same interactive render mode.
-
-Nothing further must be done for the components to enforce static SSR than applying the custom layout ***without setting an interactive render mode***:
-
-```razor
-@layout BlazorSample.Components.Layout.StaticSsrLayout
-```
-
-Interactive components around the app ***avoid*** applying the custom static SSR layout and ***only set an appropriate interactive render mode***, which upon reflection in the `App` component is applied to the `Routes` component:
-
-```razor
-@rendermode {INTERACTIVE RENDER MODE}
-```
-
-In the preceding code, change the `{INTERACTIVE RENDER MODE}` placeholder to the appropriate value, depending on if the component should adopt <xref:Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer>, <xref:Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveWebAssembly>, or <xref:Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveAuto> rendering.
-
-:::moniker-end
 
 ## Custom shorthand render modes
 
@@ -863,7 +676,6 @@ At the moment, the shorthand render mode approach is probably only useful for re
 
 ## Related content
 
-:::moniker range=">= aspnetcore-9.0"
 
 * WebSocket compression
   * [ASP.NET Core Blazor SignalR guidance](../fundamentals/signalr.md#websocket-compression-for-interactive-server-components)
@@ -872,14 +684,3 @@ At the moment, the shorthand render mode approach is probably only useful for re
 * [Cascading values/parameters and render mode boundaries](cascading-values-and-parameters.md#cascading-valuesparameters-and-render-mode-boundaries): Also see the [Root-level cascading values](cascading-values-and-parameters.md#root-level-cascading-values) and [Root-level cascading values with notifications](cascading-values-and-parameters.md#root-level-cascading-values-with-notifications) sections earlier in the article.
 * [ASP.NET Core Razor class libraries (RCLs) with static server-side rendering (static SSR)](class-libraries-and-static-server-side-rendering.md)
 * [Secure data in Blazor Web Apps with Interactive Auto rendering](../security/index.md#secure-data-in-blazor-web-apps-with-interactive-auto-rendering)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-9.0"
-
-* [ASP.NET Core Blazor JavaScript with static server-side rendering (static SSR)](../javascript-interoperability/static-server-rendering.md)
-* [Cascading values/parameters and render mode boundaries](cascading-values-and-parameters.md#cascading-valuesparameters-and-render-mode-boundaries): Also see the [Root-level cascading values](cascading-values-and-parameters.md#root-level-cascading-values) and [Root-level cascading values with notifications](cascading-values-and-parameters.md#root-level-cascading-values-with-notifications) sections earlier in the article.
-* [ASP.NET Core Razor class libraries (RCLs) with static server-side rendering (static SSR)](class-libraries-and-static-server-side-rendering.md)
-* [Secure data in Blazor Web Apps with Interactive Auto rendering](../security/index.md#secure-data-in-blazor-web-apps-with-interactive-auto-rendering)
-
-:::moniker-end

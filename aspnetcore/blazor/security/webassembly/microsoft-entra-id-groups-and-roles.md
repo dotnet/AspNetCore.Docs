@@ -1,7 +1,7 @@
 ---
 title: ASP.NET Core Blazor WebAssembly with Microsoft Entra ID groups and roles
 description: Learn how to configure Blazor WebAssembly to use Microsoft Entra ID groups and roles.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: devx-track-csharp
 ms.date: 11/11/2025
 ---

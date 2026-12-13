@@ -1,6 +1,7 @@
 ---
 title: ASP.NET Core built-in Tag Helpers
 description: Find out how ASP.NET Core built-in Tag Helpers boost your productivity.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/10/2018
 ---
 # ASP.NET Core built-in Tag Helpers

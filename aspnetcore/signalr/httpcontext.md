@@ -1,7 +1,7 @@
 ---
 title: IHttpContextAccessor/HttpContext in ASP.NET Core SignalR
 description: Learn about IHttpContextAccessor and HttpContext in ASP.NET Core SignalR.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/30/2025
 ---
 # `IHttpContextAccessor`/`HttpContext` in ASP.NET Core SignalR

@@ -1,12 +1,12 @@
 ---
 title: ASP.NET Core Blazor Progressive Web Application (PWA)
 description: Learn how to build a Blazor Progressive Web Application (PWA) that use modern browser features to behave like a desktop app.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor Progressive Web Application (PWA)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 A Blazor Progressive Web Application (PWA) is a single-page application (SPA) that uses modern browser APIs and capabilities to behave like a desktop app.
 
@@ -41,11 +41,6 @@ In the preceding command, the `-o|--output` option creates a new folder for the 
 
 ---
 
-:::moniker range="< aspnetcore-8.0"
-
-Optionally, PWA can be configured for an app created from the **ASP.NET Core Hosted** Blazor WebAssembly project template. The PWA scenario is independent of the hosting model.
-
-:::moniker-end
 
 ## Convert an existing Blazor WebAssembly app into a PWA
 
@@ -86,7 +81,6 @@ To obtain static assets, use **one** of the following approaches:
   dotnet new blazorwasm -o MyBlazorPwa --pwa -f net5.0
   ```
 
-:::moniker range=">= aspnetcore-8.0"
 
 * Navigate to the ASP.NET Core GitHub repository at the following URL, which links to `main` branch reference source and assets. Select the release that you're working with from the **Switch branches or tags** dropdown list that applies to your app.
 
@@ -112,36 +106,7 @@ In the app's `wwwroot/index.html` file:
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
   ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* Navigate to the ASP.NET Core GitHub repository at the following URL, which links to the `v7.0.0` tag reference source and assets. If you're using .NET 8 or later, change the document version selector at the top of this article to see the updated guidance for this section. Select the release that you're working with from the **Switch branches or tags** dropdown list that applies to your app.
-
-  [Blazor WebAssembly project template `wwwroot` folder (`v7.0.0` tag)](https://github.com/dotnet/aspnetcore/tree/v7.0.0/src/ProjectTemplates/Web.ProjectTemplates/content/ComponentsWebAssembly-CSharp/Client/wwwroot)
-
-  [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
-
-  From the source `wwwroot` folder either in the app that you created or from the reference assets in the `dotnet/aspnetcore` GitHub repository, copy the following files into the app's `wwwroot` folder:
-
-  * `favicon.png`
-  * `icon-192.png`
-  * `icon-512.png`
-  * `manifest.json`
-  * `service-worker.js`
-  * `service-worker.published.js`
-
-In the app's `wwwroot/index.html` file:
-
-* Add `<link>` elements for the manifest and app icon:
-
-  ```html
-  <link href="manifest.json" rel="manifest" />
-  <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-  ```
-
-:::moniker-end
 
 * Add the following JavaScript inside the closing `</body>` tag immediately after the `blazor.webassembly.js` script tag:
 
@@ -413,15 +378,5 @@ The [`CarChecker`](https://github.com/SteveSandersonMS/CarChecker) sample app de
 
 ## Related content
 
-:::moniker range=">= aspnetcore-10.0"
 
 [Client-side SignalR cross-origin negotiation for authentication](../fundamentals/signalr.md#client-side-signalr-cross-origin-negotiation-for-authentication)
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-10.0"
-
-* [Troubleshoot integrity PowerShell script](../host-and-deploy/webassembly/bundle-caching-and-integrity-check-failures.md#troubleshoot-integrity-powershell-script)
-* [Client-side SignalR cross-origin negotiation for authentication](../fundamentals/signalr.md#client-side-signalr-cross-origin-negotiation-for-authentication)
-
-:::moniker-end

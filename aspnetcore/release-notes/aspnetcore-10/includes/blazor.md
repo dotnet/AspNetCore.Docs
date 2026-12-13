@@ -261,7 +261,7 @@ For more information, see [ASP.NET Core Blazor environments](../../../blazor/fun
 
 Blazor's boot configuration, which prior to the release of .NET 10 existed in a file named `blazor.boot.json`, has been inlined into the `dotnet.js` script. This only affects developers who are interacting directly with the `blazor.boot.json` file, such as when developers are:
 
-* Checking file integrity for published assets with the troubleshoot integrity PowerShell script per the guidance in [ASP.NET Core Blazor WebAssembly caching and integrity check failures](../../../blazor/host-and-deploy/webassembly/bundle-caching-and-integrity-check-failures.md?view=aspnetcore-9.0&preserve-view=true#troubleshoot-integrity-powershell-script).
+* Checking file integrity for published assets with the troubleshoot integrity PowerShell script per the guidance in [ASP.NET Core Blazor WebAssembly caching and integrity check failures (.NET 9 documentation snapshot)](https://github.com/dotnet/AspNetCore.Docs/blob/47437f6a2dfc68ba87c1f95505c9e866eae6a472/aspnetcore/blazor/host-and-deploy/webassembly/bundle-caching-and-integrity-check-failures.md#troubleshoot-integrity-powershell-script).
 * Changing the file name extension of DLL files when not using the default Webcil file format per the guidance in [Host and deploy ASP.NET Core Blazor WebAssembly](../../../blazor/host-and-deploy/webassembly/index.md?view=aspnetcore-9.0&preserve-view=true#customize-how-boot-resources-are-loaded).
 
 Currently, there's no documented replacement strategy for the preceding approaches. If you require either of the preceding strategies, open a new documentation issue describing your scenario using the **Open a documentation issue** link at the bottom of either article.

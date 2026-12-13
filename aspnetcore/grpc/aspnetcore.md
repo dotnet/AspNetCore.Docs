@@ -2,14 +2,13 @@
 title: gRPC services with ASP.NET Core
 ai-usage: ai-assisted
 description: Learn the basic concepts when writing gRPC services with ASP.NET Core.
-monikerRange: '>= aspnetcore-3.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 09/21/2023
 ---
 # gRPC services with ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 This document shows how to get started with gRPC services using ASP.NET Core.
 
 ## Prerequisites
@@ -95,18 +94,18 @@ Alternatively, Kestrel endpoints can be configured in `Program.cs`:
 
 [!code-csharp[](~/grpc/aspnetcore/samples/6/Program.cs?highlight=5&name=snippet)]
 
-For more information on enabling TLS with Kestrel, see [Kestrel HTTPS endpoint configuration](../fundamentals/servers/kestrel/endpoints.md#listenoptionsusehttps).
+For more information on enabling TLS with Kestrel, see [Kestrel HTTPS endpoint configuration](../fundamentals/servers/kestrel/endpoints.md#configure-https-in-code).
 
 ### Protocol negotiation
 
 TLS is used for more than securing communication. The TLS [Application-Layer Protocol Negotiation (ALPN)](https://tools.ietf.org/html/rfc7301#section-3) handshake is used to negotiate the connection protocol between the client and the server when an endpoint supports multiple protocols. This negotiation determines whether the connection uses HTTP/1.1 or HTTP/2.
 
-If an HTTP/2 endpoint is configured without TLS, the endpoint's [ListenOptions.Protocols](../fundamentals/servers/kestrel/endpoints.md#listenoptionsprotocols) must be set to `HttpProtocols.Http2`. An endpoint with multiple protocols, such as `HttpProtocols.Http1AndHttp2` for example, can't be used without TLS because there's no negotiation. All connections to the unsecured endpoint default to HTTP/1.1, and gRPC calls fail.
+If an HTTP/2 endpoint is configured without TLS, the endpoint's [ListenOptions.Protocols](../fundamentals/servers/kestrel/endpoints.md#configure-http-protocols-in-code) must be set to `HttpProtocols.Http2`. An endpoint with multiple protocols, such as `HttpProtocols.Http1AndHttp2` for example, can't be used without TLS because there's no negotiation. All connections to the unsecured endpoint default to HTTP/1.1, and gRPC calls fail.
 
 For more information on enabling HTTP/2 and TLS with Kestrel, see [Kestrel endpoint configuration](../fundamentals/servers/kestrel/endpoints.md).
 
 > [!NOTE]
-> macOS doesn't support ASP.NET Core gRPC with TLS before .NET 8. Additional configuration is required to successfully run gRPC services on macOS when using .NET 7 or earlier. For more information, see [Unable to start ASP.NET Core gRPC app on macOS](troubleshoot.md#unable-to-start-aspnet-core-grpc-app-on-macos).
+> macOS doesn't support ASP.NET Core gRPC with TLS before .NET 8. Additional configuration is required to successfully run gRPC services on macOS when using .NET 7 or earlier.
 
 ## IIS
 
@@ -189,15 +188,3 @@ The gRPC API provides access to some HTTP/2 message data, such as the method, ho
 * [Overview for gRPC on .NET](index.md)
 * [gRPC Services with C#](basics.md)
 * [Kestrel web server in ASP.NET Core](../fundamentals/servers/kestrel.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/grpc/aspnetcore/includes/aspnetcore7.md)]
-
-[!INCLUDE[](~/grpc/aspnetcore/includes/aspnetcore6.md)]
-
-[!INCLUDE[](~/grpc/aspnetcore/includes/aspnetcore5.md)]
-
-[!INCLUDE[](~/grpc/aspnetcore/includes/aspnetcore3_1.md)]
-
-[!INCLUDE[](~/grpc/aspnetcore/includes/aspnetcore3.md)]

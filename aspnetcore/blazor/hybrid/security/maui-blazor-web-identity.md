@@ -2,14 +2,14 @@
 title: .NET MAUI Blazor Hybrid and Web App with ASP.NET Core Identity
 ai-usage: ai-assisted
 description: Learn how to build a .NET MAUI Blazor Hybrid app with a Blazor Web App that manages authentication with ASP.NET Core Identity.
-monikerRange: '>= aspnetcore-9.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/31/2026
 ---
 # .NET MAUI Blazor Hybrid and Web App with ASP.NET Core Identity
 
 <!-- UPDATE 11.0 - Activate ...
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 -->
 

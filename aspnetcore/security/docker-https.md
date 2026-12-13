@@ -2,12 +2,12 @@
 title: Hosting ASP.NET Core Images with Docker over HTTPS
 ai-usage: ai-assisted
 description: Learn how to host ASP.NET Core Images with Docker over HTTPS
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-ropc-nochange
 ms.date: 07/29/2026
 ---
 # Hosting ASP.NET Core images with Docker over HTTPS
 
-:::moniker range=">= aspnetcore-8.0"
 
 By [Rick Anderson](https://twitter.com/RickAndMSFT)
 
@@ -126,7 +126,3 @@ See [Developing ASP.NET Core Applications with Docker over HTTPS](https://github
 
 * [Developing ASP.NET Core Applications with Docker over HTTPS](https://github.com/dotnet/dotnet-docker/blob/main/samples/run-aspnetcore-https-development.md)
 * [`dotnet dev-certs`](/dotnet/core/tools/dotnet-dev-certs)
-
-:::moniker-end
-
-[!INCLUDE[](~/security/includes/docker-https6.md)]

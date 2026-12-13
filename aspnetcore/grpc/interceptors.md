@@ -1,12 +1,12 @@
 ---
 title: gRPC interceptors on .NET
 description: Learn how to use gRPC interceptors on .NET.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 02/26/2022
 ---
 # gRPC interceptors on .NET
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Ernest Nguyen](https://github.com/erni27)
 

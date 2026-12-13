@@ -1,12 +1,12 @@
 ---
 title: Host and deploy ASP.NET Core Blazor
 description: Discover how to host and deploy Blazor apps.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # Host and deploy ASP.NET Core Blazor
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 This article explains how to host and deploy Blazor apps.
 
@@ -14,12 +14,6 @@ This article explains how to host and deploy Blazor apps.
 
 Apps are published for deployment in Release configuration.
 
-:::moniker range="< aspnetcore-8.0"
-
-> [!NOTE]
-> Publish a hosted Blazor WebAssembly [solution](../tooling.md#visual-studio-solution-file-sln) from the **:::no-loc text="Server":::** project.
-
-:::moniker-end
 
 # [Visual Studio](#tab/visual-studio)
 
@@ -63,21 +57,11 @@ To empty the target folder automatically before the app is published, add the fo
 
 ## Default publish locations
 
-:::moniker range=">= aspnetcore-8.0"
 
 * Blazor Web App: The app is published into the `/bin/Release/{TARGET FRAMEWORK}/publish` folder, where the `{TARGET FRAMEWORK}` placeholder is the target framework. Deploy the contents of the `publish` folder to the host.
 * Standalone Blazor WebAssembly: The app is published into the `bin/Release/{TARGET FRAMEWORK}/publish` or `bin/Release/{TARGET FRAMEWORK}/browser-wasm/publish` folder. To deploy the app as a static site, copy the contents of the `wwwroot` folder to the static site host.
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-8.0"
-
-* Blazor Server: The app is published into the `/bin/Release/{TARGET FRAMEWORK}/publish` folder, where the `{TARGET FRAMEWORK}` placeholder is the target framework.. Deploy the contents of the `publish` folder to the host.
-* Blazor WebAssembly
-  * Standalone: The app is published into the `/bin/Release/{TARGET FRAMEWORK}/publish` or `bin/Release/{TARGET FRAMEWORK}/browser-wasm/publish` folder. To deploy the app as a static site, copy the contents of the `wwwroot` folder to the static site host.
-  * Hosted: The server ASP.NET Core app and client Blazor WebAssembly app are published into the `/bin/Release/{TARGET FRAMEWORK}/publish` folder of the server app, along with any static web assets of the client app. Deploy the contents of the `publish` folder to the host.
-
-:::moniker-end
 
 ## IIS
 
@@ -94,15 +78,7 @@ To host a Blazor app in IIS, see the following resources:
 
 Sharing an app pool among ASP.NET Core apps isn't supported, including for Blazor apps. Use one app pool per app when hosting with IIS, and avoid the use of IIS's [virtual directories](/iis/get-started/planning-your-iis-architecture/understanding-sites-applications-and-virtual-directories-on-iis#virtual-directories) for hosting multiple apps.
 
-:::moniker range="< aspnetcore-8.0"
 
-One or more Blazor WebAssembly apps hosted by an ASP.NET Core app, known as a [hosted Blazor WebAssembly solution](../hosting-models.md#blazor-webassembly), are supported for ***one*** app pool. However, we don't recommend or support assigning a single app pool to multiple hosted Blazor WebAssembly solutions or in sub-app hosting scenarios.
-
-For more information on *solutions*, see [Tooling for ASP.NET Core Blazor](../tooling.md#visual-studio-solution-file-sln).
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-10.0"
 
 ## JavaScript bundler support
 
@@ -131,9 +107,7 @@ The following sample apps are based on [Rollup](https://rollupjs.org/). Similar 
 
 Demonstration sample apps for Blazor WebAssembly in a React app (`BlazorWebAssemblyReact`) and .NET on WebAssembly in a React app (`DotNetWebAssemblyReact`) for .NET 10 or later are available in the [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples).
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Aspects of Blazor WebAssembly caching apply to Blazor Web Apps
 
@@ -142,7 +116,6 @@ Blazor bundle caching and HTTP caching guidance in the *Blazor WebAssembly* node
 * [ASP.NET Core Blazor WebAssembly caching and integrity check failures](webassembly/bundle-caching-and-integrity-check-failures.md)
 * [Avoid HTTP caching issues when upgrading ASP.NET Core Blazor apps](webassembly/http-caching-issues.md)
 
-:::moniker-end
 
 ## Blazor Server `MapFallbackToPage` configuration
 

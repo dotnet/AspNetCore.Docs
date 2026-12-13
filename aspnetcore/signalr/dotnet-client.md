@@ -2,10 +2,8 @@
 title: ASP.NET Core SignalR .NET client
 ai-usage: ai-assisted
 description: Work with the ASP.NET Core SignalR .NET client, including package installation, connecting to a hub, calling hub and client methods, and error handling.
-monikerRange: '>= aspnetcore-2.1'
-ms.date: 10/27/2026
-
-# customer intent: As an ASP.NET developer, I want to configure the ASP.NET Core SignalR .NET client, so I can connect to a SignalR hub and use hub and client methods.
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 12/13/2026
 ---
 # ASP.NET Core SignalR .NET client
 
@@ -41,10 +39,30 @@ To establish a connection, create a `HubConnectionBuilder` and call `Build`. The
 
 [!code-csharp[Build hub connection](dotnet-client/samples/SignalRChatClient/MainWindow.xaml.cs?name=snippet_MainWindowClass&highlight=15-17,39)]
 
+## Stop and dispose a connection
+
+<xref:Microsoft.AspNetCore.SignalR.Client.HubConnection> implements <xref:System.IAsyncDisposable>. To gracefully stop and dispose a connection and release its underlying resources, timers, and active transport, adopt ***either*** of the following approaches:
+
+* Call <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.DisposeAsync*>:
+
+  ```csharp
+  await connection.DisposeAsync();
+  ```
+
+* Scope the connection with [`await using`](/dotnet/csharp/language-reference/operators/await#asynchronous-streams-and-disposables):
+
+  ```csharp
+  await using var connection = new HubConnectionBuilder()
+      .WithUrl("https://example.com/chathub")
+      .Build();
+
+  await connection.StartAsync();
+  ```
+
+Calling <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.DisposeAsync*> stops the connection if it's currently running, cancels pending hub invocations, stops any active reconnection timers, and cleans up socket or HTTP resources. It isn't necessary to call <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.StopAsync*> separately before calling <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.DisposeAsync*>.
 
 ## Handle lost connection
 
-:::moniker range=">= aspnetcore-3.0"
 
 To reconnect with clients, you can set up automatic reconnection or configure the reconnection manually.
 
@@ -193,16 +211,9 @@ HubConnection connection = new HubConnectionBuilder()
 
 Alternatively, you can write code to reconnect your client manually, as demonstrated in the next section.
 
-:::moniker-end
 
 ### Manually reconnect
 
-:::moniker range="< aspnetcore-3.0"
-
-> [!WARNING]
-> In versions earlier than 3.0, the .NET client for SignalR doesn't automatically reconnect. You must write code to reconnect your client manually.
-
-:::moniker-end
 
 Use the <xref:Microsoft.AspNetCore.SignalR.Client.HubConnection.Closed> event to respond to a lost connection. For example, you might want to automate reconnection.
 

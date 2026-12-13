@@ -2,6 +2,7 @@
 title: Resource-based authorization in ASP.NET Core MVC
 ai-usage: ai-assisted
 description: Learn how to implement resource-based authorization in an ASP.NET Core MVC app when an [Authorize] attribute doesn't suffice.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/21/2026
 ---
 # Resource-based authorization in ASP.NET Core MVC
@@ -16,7 +17,7 @@ Resource-based authorization requires special attention in ASP.NET Core apps. At
 
 [Create an ASP.NET Core app with user data protected by authorization](../../../security/authorization/secure-data.md) contains a sample app that uses resource-based authorization.
 
-Examples in this article use *primary constructors*, available in C# 12 (.NET 8) or later. For more information, see [Declare primary constructors for classes and structs (C# documentation tutorial)](/dotnet/csharp/whats-new/tutorials/primary-constructors) and [Primary constructors (C# Guide)](/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors). Sample apps that accompany the article that target versions of .NET earlier than .NET 8 use constructor injection.
+Examples in this article use *primary constructors*, available in C# 12 (.NET 8) or later. For more information, see [primary constructors](../../../fundamentals/index.md#primary-constructors). Sample apps that accompany the article that target versions of .NET earlier than .NET 8 use constructor injection.
 
 ## Use imperative authorization
 
@@ -88,7 +89,6 @@ The handler class specifies the requirement and resource type. The following exa
 
 In the preceding example, imagine that `SameAuthorRequirement` is a special case of a more generic `SpecificAuthorRequirement` class. The `SpecificAuthorRequirement` class (not shown) contains a `Name` property representing the name of the author. The `Name` property could be set to the current user.
 
-:::moniker range=">= aspnetcore-6.0"
 
 Register the requirement and handler in `Program.cs`:
 
@@ -100,23 +100,7 @@ builder.Services.AddAuthorizationBuilder()
 builder.Services.AddSingleton<IAuthorizationHandler, DocumentAuthorizationHandler>();
 ```
 
-:::moniker-end
 
-:::moniker range="< aspnetcore-6.0"
-
-Register the requirement and handler in `Startup.ConfigureServices`:
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.AddPolicy("EditPolicy", policy =>
-        policy.Requirements.Add(new SameAuthorRequirement()));
-});
-
-services.AddSingleton<IAuthorizationHandler, DocumentAuthorizationHandler>();
-```
-
-:::moniker-end
 
 For more information on creating authorization policies, see [Policy-based authorization in ASP.NET Core](../../../security/authorization/policies.md).
 

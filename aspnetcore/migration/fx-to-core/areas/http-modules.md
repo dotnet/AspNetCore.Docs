@@ -2,6 +2,7 @@
 title: Migrate HTTP modules to ASP.NET Core middleware
 ai-usage: ai-assisted
 description: Migrate HTTP modules to ASP.NET Core middleware
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/17/2025
 ms.reviewer: tasou
 ---
@@ -45,16 +46,9 @@ In addition to modules, you can add handlers for the life cycle events to your `
 
 * Middleware are configured using code rather than in *Web.config*
 
-:::moniker range=">= aspnetcore-3.0"
 
 * [Pipeline branching](../../../fundamentals/middleware/index.md#branch-the-middleware-pipeline) lets you send requests to specific middleware, based on not only the URL but also on request headers, query strings, etc.
 
-:::moniker-end
-:::moniker range="< aspnetcore-3.0"
-
-* [Pipeline branching](../../../fundamentals/middleware/index.md#branch-the-middleware-pipeline) lets you send requests to specific middleware, based on not only the URL but also on request headers, query strings, etc.
-
-:::moniker-end
 
 **Middleware are very similar to modules:**
 
@@ -70,7 +64,7 @@ In addition to modules, you can add handlers for the life cycle events to your `
 
 * Order of middleware for responses is the reverse from that for requests, while order of modules is the same for requests and responses
 
-* See [Create a middleware pipeline with IApplicationBuilder](../../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-iapplicationbuilder)
+* See [Create a middleware pipeline with `WebApplication`](../../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-webapplication)
 
 ![Authorization middleware short-circuits a request for a user who isn't authorized. A request for the Index page is permitted and processed by MVC middleware. A request for a sales report is permitted and processed by a custom report middleware.](_static/middleware.png)
 
@@ -110,7 +104,7 @@ HTTP modules are typically added to the request pipeline using *Web.config*:
 
 [!code-xml[](./samples/Asp.Net4/Asp.Net4/Web.config?highlight=6&range=1-3,32-33,36,43,50,101)]
 
-Convert this by [adding your new middleware](../../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-iapplicationbuilder) to the request pipeline in your `Startup` class:
+Convert this by [adding your new middleware](../../../fundamentals/middleware/index.md#create-a-middleware-pipeline-with-webapplication) to the request pipeline in your `Startup` class:
 
 [!code-csharp[](./samples/Asp.Net.Core/Startup.cs?name=snippet_Configure&highlight=16)]
 

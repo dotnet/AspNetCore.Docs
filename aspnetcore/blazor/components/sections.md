@@ -1,7 +1,7 @@
 ---
 title: ASP.NET Core Blazor sections
 description: Learn how to control the content in a Razor component from a child Razor component.
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/11/2025
 ---
 # ASP.NET Core Blazor sections

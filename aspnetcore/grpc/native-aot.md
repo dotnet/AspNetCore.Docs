@@ -1,14 +1,14 @@
 ---
 title: gRPC and Native AOT
 description: Learn about support for gRPC with .NET native ahead-of-time (AOT).
-monikerRange: '>= aspnetcore-8.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/06/2023
 ---
 # gRPC and Native AOT
 
 <!-- UPDATE 9.0 Activate after release and INCLUDE is updated
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 -->
 
@@ -17,7 +17,7 @@ By [James Newton-King](https://twitter.com/jamesnk)
 gRPC supports [.NET native ahead-of-time (AOT)](/dotnet/core/deploying/native-aot/) in .NET 8. Native AOT enables publishing gRPC client and server apps as small, fast native executables.
 
 > [!WARNING]
-> In .NET 8, not all ASP.NET Core features are compatible with Native AOT. For more information, see [ASP.NET Core and Native AOT compatibility](../fundamentals/native-aot.md#aspnet-core-and-native-aot-compatibility).
+> In .NET 8, not all ASP.NET Core features are compatible with Native AOT. For more information, see [ASP.NET Core and Native AOT compatibility](../fundamentals/native-aot.md#review-aspnet-core-and-native-aot-compatibility).
 
 ## Get started
 
