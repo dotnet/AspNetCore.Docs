@@ -70,9 +70,8 @@ In this section, you scaffold the movie model. The scaffolding tool generates pa
 
 # [Visual Studio](#tab/visual-studio)
 
-1. Right-click on the **Pages** folder. Select **Add** > **New Scaffolded Item**.
-
-  :::image type="content" source="~/tutorials/razor-pages/model/media/new-scaffolded-item-vs2026.png" alt-text="New Scaffolded Item.":::
+1. In **Solution Explorer**, right-click the `Pages` folder. Select **Add** > **New Folder** and name the folder `MoviePages`.
+1. Right-click the `Pages/MoviePages` folder. Select **Add** > **New Scaffolded Item**.
 
 1. In the **Add New Scaffold** dialog, select **Razor Pages using Entity Framework (CRUD)** > **Add**.
 
@@ -86,6 +85,8 @@ In this section, you scaffold the movie model. The scaffolding tool generates pa
    1. Select **Add**.
 
    :::image type="content" source="~/tutorials/razor-pages/model/media/add-razor-pages-vs2026.png" alt-text="Add Razor Pages.":::
+
+If prompted to replace the existing `Index` files in `Pages`, select **No** and start scaffolding again from the `Pages/MoviePages` folder.
 
 The `appsettings.json` file is updated with the connection string used to connect to a local database.
 
