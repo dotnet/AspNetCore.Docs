@@ -161,9 +161,6 @@ app.UseExceptionHandler(new ExceptionHandlerOptions
 });
 ```
 
-> [!NOTE]
-> In .NET 8 and 9, `SuppressDiagnosticsCallback` is not available. To suppress the middleware's unhandled exception log message when an `IExceptionHandler` handles an error, configure the logging level for `Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware` to `LogLevel.None` in logging configuration or `appsettings.json`.
-
 When an exception isn't handled by any `IExceptionHandler` implementation (all handlers return `false` from `TryHandleAsync`), control falls back to the default behavior and options from the middleware, and diagnostics are emitted according to the middleware's standard behavior.
 
 <!-- links to this in other docs require sestatuscodepages -->
