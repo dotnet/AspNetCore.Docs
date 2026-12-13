@@ -17,4 +17,4 @@ app.UseExceptionHandler(new ExceptionHandlerOptions
 
 For more information about this breaking change, see https://github.com/aspnet/Announcements/issues/524.
 
-In .NET 8 and 9, `SuppressDiagnosticsCallback` isn't available. To suppress the middleware's unhandled exception log message in those versions, configure the logging level for `Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware` to `LogLevel.None` in logging configuration or `appsettings.json` (which suppresses all logs in that category, including unexpected failures not logged elsewhere).
+In .NET 8 and 9, <xref:Microsoft.AspNetCore.Builder.ExceptionHandlerOptions.SuppressDiagnosticsCallback> isn't available. To suppress the middleware's unhandled exception log message in those versions, configure the logging level for `Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware` to <xref:Microsoft.Extensions.Logging.LogLevel.None?displayProperty=nameWithType> in logging configuration or `appsettings.json` (which suppresses all logs in that category, including unexpected failures not logged elsewhere).
