@@ -1,8 +1,9 @@
 ---
 title: Tag Helper Components in ASP.NET Core
+ai-usage: ai-assisted
 description: Learn what Tag Helper Components are and how to use them in ASP.NET Core.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 06/12/2019
+ms.date: 12/13/2026
 ---
 # Tag Helper Components in ASP.NET Core
 
@@ -145,6 +146,20 @@ The preceding `ProcessAsync` method injects the HTML provided to <xref:Microsoft
 For example, the `if` statement evaluates to true when processing the following `<address>` element:
 
 [!code-cshtml[](th-components/samples/RazorPagesSample/Pages/Contact.cshtml?name=snippet_AddressPrintable)]
+
+## Architecture and execution order
+
+To understand how Tag Helper Components work and interact with regular Tag Helpers, consider the underlying architecture:
+
+* <xref:Microsoft.AspNetCore.Mvc.Razor.TagHelpers.TagHelperComponentTagHelper>: An abstract <xref:Microsoft.AspNetCore.Razor.TagHelpers.TagHelper> base class for hosting Tag Helper Components on an HTML element. Built-in subclasses such as <xref:Microsoft.AspNetCore.Mvc.Razor.TagHelpers.HeadTagHelper> and <xref:Microsoft.AspNetCore.Mvc.Razor.TagHelpers.BodyTagHelper> derive from `TagHelperComponentTagHelper` to target `<head>` and `<body>` tags.
+* <xref:Microsoft.AspNetCore.Mvc.Razor.TagHelpers.ITagHelperComponentManager>: An injected service that manages the collection of registered <xref:Microsoft.AspNetCore.Razor.TagHelpers.ITagHelperComponent> instances.
+* <xref:Microsoft.AspNetCore.Razor.TagHelpers.TagHelperComponent>: Classes that implement <xref:Microsoft.AspNetCore.Razor.TagHelpers.ITagHelperComponent> or inherit from <xref:Microsoft.AspNetCore.Razor.TagHelpers.TagHelperComponent>. When a hosting <xref:Microsoft.AspNetCore.Mvc.Razor.TagHelpers.TagHelperComponentTagHelper> processes an element, it iterates through all registered components in <xref:Microsoft.AspNetCore.Mvc.Razor.TagHelpers.ITagHelperComponentManager> and invokes their `Init` and `ProcessAsync` methods.
+
+### Execution order
+
+* <xref:Microsoft.AspNetCore.Razor.TagHelpers.TagHelper> versus <xref:Microsoft.AspNetCore.Razor.TagHelpers.TagHelperComponent>: A <xref:Microsoft.AspNetCore.Mvc.Razor.TagHelpers.TagHelperComponentTagHelper> executes as a standard Tag Helper. Its position relative to other Tag Helpers targeting the same HTML element is determined by its <xref:Microsoft.AspNetCore.Razor.TagHelpers.TagHelper.Order?displayProperty=nameWithType> property.
+* Component Order: The <xref:Microsoft.AspNetCore.Razor.TagHelpers.TagHelperComponent.Order?displayProperty=nameWithType> property controls the relative execution order *among the components* managed by the hosting Tag Helper for a given element, not across different elements. Components with a lower `Order` value execute before components with a higher value.
+* Views, layouts, and nested elements: In Razor, a view's main content executes before the layout is rendered, so Tag Helpers on elements in the view (such as a `<form>`) run before layout-level `head` and `body` Tag Helper Components. Within a single Razor file where a hosting Tag Helper wraps child elements, those child elements execute during evaluation of the host's child content.
 
 ## Related content
 
