@@ -224,13 +224,13 @@ Following the `^rewrite-rule/` portion of the expression, there are two capture 
 
 There's no round trip to the server to return the resource. If the resource exists, it's fetched and returned to the client with a *200 - OK* status code. Because the client isn't redirected, the URL in the browser's address bar doesn't change. Clients can't detect that a URL rewrite operation occurred on the server.
 
-#### Rewrite rule safety
+### URL rewrite rule safety
 
 A rewrite normally changes the request path without changing the address shown to the client. However, if the evaluated replacement contains `://`, the middleware can interpret it as an absolute URL and change `Request.Scheme` and `Request.Host`. A fixed path prefix doesn't prevent this. For example, a request-derived value in `/archive/$1` can still contain `://host`.
 
 The following examples compare unsafe rules with constrained alternatives. Use the constrained rule instead of registering both versions.
 
-:::code language="csharp" source="url-rewriting/snippets/Program.cs" id="snippet_RewriteRuleSafety":::
+:::code language="csharp" source="url-rewriting/snippets/Program.cs" id="snippet_rewrite_rule_safety":::
 
 Constrain every request-derived value used in a rewrite so it can't introduce or complete `://`. For simple captures, excluding `:` is one option; review imported IIS URL Rewrite and Apache `mod_rewrite` rules for the same issue.
 
