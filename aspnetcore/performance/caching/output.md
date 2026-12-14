@@ -2,16 +2,15 @@
 title: Output caching middleware in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to configure and use output caching middleware in ASP.NET Core.
-monikerRange: '>= aspnetcore-7.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/13/2026
 ---
 # Output caching middleware in ASP.NET Core
 
 By [Tom Dykstra](https://github.com/tdykstra)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 This article explains how to configure output caching middleware in an ASP.NET Core app. For an introduction to output caching, see [Output caching](overview.md#output-caching).
 
@@ -72,7 +71,6 @@ For apps with controllers, apply the `[OutputCache]` attribute to the action met
 
 For Razor Pages apps, apply the attribute to the Razor page class.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -89,7 +87,6 @@ builder.Services.AddTransient<IOutputCachePolicyProvider, TenantOutputCachePolic
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Work with the default output caching policy
 
@@ -273,7 +270,3 @@ The recommended approach is to use the built-in support for Redis or create a cu
 * [ASP.NET Core middleware](../../fundamentals/middleware/index.md)
 * <xref:Microsoft.AspNetCore.OutputCaching.OutputCacheOptions>
 * <xref:Microsoft.AspNetCore.OutputCaching.OutputCachePolicyBuilder>
-
-:::moniker-end
-
-[!INCLUDE[](~/performance/caching/output/includes/output7.md)]

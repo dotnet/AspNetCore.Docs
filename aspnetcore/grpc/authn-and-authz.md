@@ -3,7 +3,7 @@ title: Authentication and authorization in gRPC for ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to configure authentication and authorization in gRPC for ASP.NET Core with bearer tokens, client certificates, and policies. Secure your services.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 09/15/2026
+ms.date: 12/07/2026
 ---
 # Authentication and authorization in gRPC for ASP.NET Core
 
@@ -11,7 +11,7 @@ ms.date: 09/15/2026
 
 By [James Newton-King](https://twitter.com/jamesnk)
 
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/grpc/authn-and-authz/samples/6.x/) [(how to download)](../fundamentals/index.md#how-to-download-a-sample)
+[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/grpc/authn-and-authz/samples/) [(how to download)](../fundamentals/index.md#how-to-download-a-sample)
 
 ## Authenticate users calling a gRPC service
 

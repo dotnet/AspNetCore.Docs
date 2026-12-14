@@ -9,7 +9,6 @@ ms.date: 07/06/2026
 
 By [Ashley Stanton-Nurse](https://github.com/analogrelay), [Brady Gaster](https://twitter.com/bradygaster), and [Tom Dykstra](https://github.com/tdykstra).
 
-
 This article explains SignalR-specific aspects of setting up a [Redis](https://redis.io/) server to use for scaling out an ASP.NET Core SignalR app.
 
 [!INCLUDE [managed-identities](~/includes/managed-identities-conn-strings.md)]
@@ -30,16 +29,16 @@ This article explains SignalR-specific aspects of setting up a [Redis](https://r
 * In the SignalR app, install the following NuGet package:
 
   * `Microsoft.AspNetCore.SignalR.StackExchangeRedis`
-  
+
 * Call <xref:Microsoft.Extensions.DependencyInjection.StackExchangeRedisDependencyInjectionExtensions.AddStackExchangeRedis*> by adding the following line before the line that calls `builder.Build()`) in the `Program.cs` file.
 
   ```csharp
   builder.Services.AddSignalR().AddStackExchangeRedis("<your_Redis_connection_string>");
   ```
-  
+
 * Configure options as needed:
 
-  Most options can be set in the connection string or in the [`ConfigurationOptions`](https://stackexchange.github.io/StackExchange.Redis/Configuration#configuration-options) object. Options specified in `ConfigurationOptions` override the ones set in the connection string.
+  Most options can be set in the connection string or in the [`ConfigurationOptions`](https://seredis.dev/Configuration) object. Options specified in `ConfigurationOptions` override the ones set in the connection string.
 
   The following example shows how to set options in the `ConfigurationOptions` object. This example adds a channel prefix so that multiple apps can share the same Redis instance, as explained in the following step.
 
@@ -52,7 +51,7 @@ This article explains SignalR-specific aspects of setting up a [Redis](https://r
 
   In the preceding code, `options.Configuration` is initialized with whatever was specified in the connection string.
 
-  For information about Redis options, see the [StackExchange Redis documentation](https://stackexchange.github.io/StackExchange.Redis/Configuration.html).
+  For information about Redis options, see the [StackExchange.Redis documentation](https://seredis.dev).
 
 * If you're using one Redis server for multiple SignalR apps, use a different channel prefix for each SignalR app.
 
@@ -118,7 +117,7 @@ There's a tradeoff between the number of nodes in the cluster and the throughput
 In the SignalR app, include all of the possible Redis nodes using either of the following approaches:
 
 * List the nodes in the connection string delimited with commas.
-* If using custom behavior for connection failures, add the nodes to [`ConfigurationOptions.Endpoints`](https://stackexchange.github.io/StackExchange.Redis/Configuration#configuration-options).
+* If using custom behavior for connection failures, add the nodes to [`ConfigurationOptions.Endpoints`](https://seredis.dev/Configuration).
 
 ## Next steps
 
@@ -126,5 +125,4 @@ For more information, see the following resources:
 
 * [ASP.NET Core SignalR production hosting and scaling](scale.md)
 * [Redis documentation](https://redis.io/documentation)
-* [StackExchange Redis documentation](https://stackexchange.github.io/StackExchange.Redis/)
 * [Azure Redis Cache documentation](/azure/azure-cache-for-redis/)

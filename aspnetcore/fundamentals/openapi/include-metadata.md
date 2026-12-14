@@ -2,7 +2,7 @@
 title: Include OpenAPI metadata in an ASP.NET Core app
 ai-usage: ai-assisted
 description: Learn how to add OpenAPI metadata in an ASP.NET Core app.
-monikerRange: '>= aspnetcore-9.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/22/2026
 ---
 # Include OpenAPI metadata in an ASP.NET Core app
@@ -885,4 +885,3 @@ The following table shows the key differences between the MVC JSON options and g
 :::moniker-end
 
 [!INCLUDE[](~/fundamentals/openapi/includes/include-metadata10.md)]
-[!INCLUDE[](~/fundamentals/openapi/includes/include-metadata9.md)]

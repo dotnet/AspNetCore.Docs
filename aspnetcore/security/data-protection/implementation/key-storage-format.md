@@ -1,6 +1,7 @@
 ---
 title: Key storage format in ASP.NET Core
 description: Learn implementation details of the ASP.NET Core Data Protection key storage format.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/08/2020
 ---
 # Key storage format in ASP.NET Core

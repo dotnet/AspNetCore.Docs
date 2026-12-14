@@ -12,7 +12,6 @@ By [Ryan Nowak](https://github.com/rynowak), [Kirk Larkin](https://twitter.com/s
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 Routing is responsible for matching incoming HTTP requests and dispatching those requests to the app's executable endpoints. [Endpoints](#endpoints) are the app's units of executable request-handling code. Endpoints are defined in the app and configured when the app starts. The endpoint matching process can extract values from the request's URL and provide those values for request processing. Using endpoint information from the app, routing is also able to generate URLs that map to endpoints.
 
@@ -978,7 +977,6 @@ info: Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware[5]
       The endpoint 'HTTP: GET /short-circuit' has been executed without running additional middleware.
 ```
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -1039,7 +1037,6 @@ When a status code isn't supplied, <xref:Microsoft.AspNetCore.Routing.ShortCircu
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Guidance for library authors
 
@@ -1129,7 +1126,6 @@ This behavior makes the authorization middleware useful outside of routing and f
 
 [!INCLUDE[](~/includes/dbg-route.md)]
 
-:::moniker-end
 
 ## Related content
 

@@ -179,7 +179,7 @@ An operation canceled because it was superseded or because the validation pass w
 
 For a complete component that combines form-level and per-field asynchronous validation, see the following sample:
 
-:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/UsernameUniquenessValidator.razor":::
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp2/Components/UsernameUniquenessValidator.razor":::
 
 For asynchronous validation attributes on the model, see [Validation in ASP.NET Core](../../fundamentals/validation.md#asynchronous-validation-support).
 

@@ -2,18 +2,17 @@
 title: Web server implementations in ASP.NET Core
 ai-usage: ai-assisted
 description: Discover the web servers Kestrel and HTTP.sys for ASP.NET Core. Learn how to choose a server and when to use a reverse proxy server.
-monikerRange: '>= aspnetcore-2.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/04/2026
 ---
 # Web server implementations in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Tom Dykstra](https://github.com/tdykstra), [Steve Smith](https://ardalis.com/), [Stephen Halter](https://twitter.com/halter73), and [Chris Ross](https://github.com/Tratcher)
 
 An ASP.NET Core app runs with an in-process HTTP server implementation. The server implementation listens for HTTP requests and surfaces them to the app as a set of [request features](../request-features.md) composed into an <xref:Microsoft.AspNetCore.Http.HttpContext>.
 
-:::moniker range=">= aspnetcore-2.2"
 
 # [Windows](#tab/windows)
 
@@ -79,7 +78,6 @@ ASP.NET Core ships with [Kestrel server](kestrel.md), which is the default, cros
 
 ---
 
-:::moniker-end
 
 ## Kestrel
 
@@ -99,48 +97,6 @@ Either hosting configuration&mdash;with or without a reverse proxy server&mdash;
 
 For Kestrel configuration guidance and information on when to use Kestrel in a reverse proxy configuration, see [Kestrel web server in ASP.NET Core](kestrel.md).
 
-:::moniker range="< aspnetcore-2.2"
-
-# [Windows](#tab/windows)
-
-ASP.NET Core ships with the following:
-
-* [Kestrel server](kestrel.md) is the default, cross-platform HTTP server.
-* [HTTP.sys server](httpsys.md) is a Windows-only HTTP server based on the [HTTP.sys kernel driver and HTTP Server API](/windows/desktop/Http/http-api-start-page).
-
-When using [IIS](/iis/get-started/introduction-to-iis/introduction-to-iis-architecture) or [IIS Express](/iis/extensions/introduction-to-iis-express/iis-express-overview), the app runs in a process separate from the IIS worker process (*out-of-process*) with the [Kestrel server](#kestrel).
-
-Because ASP.NET Core apps run in a process separate from the IIS worker process, the module handles process management. The module starts the process for the ASP.NET Core app when the first request arrives and restarts the app if it shuts down or crashes. This is essentially the same behavior as seen with apps that run in-process that are managed by the [Windows Process Activation Service (WAS)](/iis/manage/provisioning-and-managing-iis/features-of-the-windows-process-activation-service-was).
-
-The following diagram illustrates the relationship between IIS, the ASP.NET Core Module, and an app hosted out-of-process:
-
-![ASP.NET Core Module](_static/ancm-outofprocess.png)
-
-Requests arrive from the web to the kernel-mode HTTP.sys driver. The driver routes the requests to IIS on the website's configured port, usually 80 (HTTP) or 443 (HTTPS). The module forwards the requests to Kestrel on a random port for the app, which isn't port 80 or 443.
-
-The module specifies the port via an environment variable at startup, and the [IIS integration middleware](../../host-and-deploy/iis/index.md#enable-the-iisintegration-components) configures the server to listen on `http://localhost:{port}`. Additional checks are performed, and requests that don't originate from the module are rejected. The module doesn't support HTTPS forwarding, so requests are forwarded over HTTP even if received by IIS over HTTPS.
-
-After Kestrel picks up the request from the module, the request is pushed into the ASP.NET Core middleware pipeline. The middleware pipeline handles the request and passes it on as an `HttpContext` instance to the app's logic. Middleware added by IIS Integration updates the scheme, remote IP, and pathbase to account for forwarding the request to Kestrel. The app's response is passed back to IIS, which pushes it back out to the HTTP client that initiated the request.
-
-For IIS and ASP.NET Core Module configuration guidance, see the following topics:
-
-* [Host ASP.NET Core on Windows with IIS](../../host-and-deploy/iis/index.md)
-* [ASP.NET Core Module (ANCM) for IIS](../../host-and-deploy/aspnet-core-module.md)
-
-# [macOS](#tab/macos)
-
-ASP.NET Core ships with [Kestrel server](kestrel.md), which is the default, cross-platform HTTP server.
-
-> [!NOTE]
-> macOS is supported for ASP.NET Core development, testing, continuous integration (CI), and local services without external access, but not for production server workloads. There is no server edition of macOS, and [Apple discontinued macOS Server](https://support.apple.com/101601). For production hosting, use Windows or Linux server distributions.
-
-# [Linux](#tab/linux)
-
-ASP.NET Core ships with [Kestrel server](kestrel.md), which is the default, cross-platform HTTP server.
-
----
-
-:::moniker-end
 
 ### Nginx with Kestrel
 
@@ -183,7 +139,6 @@ A `launchSettings.json` file provides configuration when launching an app with `
 
 [HTTP/2](https://httpwg.org/specs/rfc7540.html) is supported with ASP.NET Core in the following deployment scenarios:
 
-:::moniker range=">= aspnetcore-8.0"
 
 * [Kestrel](kestrel/http2.md)
   * Operating system
@@ -194,75 +149,19 @@ A `launchSettings.json` file provides configuration when launching an app with `
 * [HTTP.sys](httpsys.md#http2-support)
   * Windows Server 2016/Windows 10 or later
   * Target framework: Not applicable to HTTP.sys deployments.
-* [IIS (in-process)](../../host-and-deploy/iis/index.md#http2-support)
+* [IIS (in-process)](../../host-and-deploy/iis/protocols.md)
   * Windows Server 2016/Windows 10 or later; IIS 10 or later
   * Target framework: .NET Core 2.2 or later
-* [IIS (out-of-process)](../../host-and-deploy/iis/index.md#http2-support)
+* [IIS (out-of-process)](../../host-and-deploy/iis/protocols.md)
   * Windows Server 2016/Windows 10 or later; IIS 10 or later
   * Public-facing edge server connections use HTTP/2, but the reverse proxy connection to Kestrel uses HTTP/1.1.
   * Target framework: Not applicable to IIS out-of-process deployments.
 
 &dagger;Kestrel has limited support for HTTP/2 on Windows Server 2012 R2 and Windows 8.1. Support is limited because the list of supported TLS cipher suites available on these operating systems is limited. A certificate generated using an Elliptic Curve Digital Signature Algorithm (ECDSA) may be required to secure TLS connections.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-5.0 < aspnetcore-8.0"
 
-* [Kestrel](kestrel/http2.md)
-  * Operating system
-    * Windows Server 2016/Windows 10 or later&dagger;
-    * Linux with OpenSSL 1.0.2 or later (for example, Ubuntu 16.04 or later)
-    * HTTP/2 will be supported on macOS in a future release.
-  * Target framework: .NET Core 2.2 or later
-* [HTTP.sys](httpsys.md#http2-support)
-  * Windows Server 2016/Windows 10 or later
-  * Target framework: Not applicable to HTTP.sys deployments.
-* [IIS (in-process)](../../host-and-deploy/iis/index.md#http2-support)
-  * Windows Server 2016/Windows 10 or later; IIS 10 or later
-  * Target framework: .NET Core 2.2 or later
-* [IIS (out-of-process)](../../host-and-deploy/iis/index.md#http2-support)
-  * Windows Server 2016/Windows 10 or later; IIS 10 or later
-  * Public-facing edge server connections use HTTP/2, but the reverse proxy connection to Kestrel uses HTTP/1.1.
-  * Target framework: Not applicable to IIS out-of-process deployments.
 
-&dagger;Kestrel has limited support for HTTP/2 on Windows Server 2012 R2 and Windows 8.1. Support is limited because the list of supported TLS cipher suites available on these operating systems is limited. A certificate generated using an Elliptic Curve Digital Signature Algorithm (ECDSA) may be required to secure TLS connections.
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-2.2 < aspnetcore-5.0"
-
-* [Kestrel](kestrel.md#http2-support)
-  * Operating system
-    * Windows Server 2016/Windows 10 or later&dagger;
-    * Linux with OpenSSL 1.0.2 or later (for example, Ubuntu 16.04 or later)
-    * HTTP/2 will be supported on macOS in a future release.
-  * Target framework: .NET Core 2.2 or later
-* [HTTP.sys](httpsys.md#http2-support)
-  * Windows Server 2016/Windows 10 or later
-  * Target framework: Not applicable to HTTP.sys deployments.
-* [IIS (in-process)](../../host-and-deploy/iis/index.md#http2-support)
-  * Windows Server 2016/Windows 10 or later; IIS 10 or later
-  * Target framework: .NET Core 2.2 or later
-* [IIS (out-of-process)](../../host-and-deploy/iis/index.md#http2-support)
-  * Windows Server 2016/Windows 10 or later; IIS 10 or later
-  * Public-facing edge server connections use HTTP/2, but the reverse proxy connection to Kestrel uses HTTP/1.1.
-  * Target framework: Not applicable to IIS out-of-process deployments.
-
-&dagger;Kestrel has limited support for HTTP/2 on Windows Server 2012 R2 and Windows 8.1. Support is limited because the list of supported TLS cipher suites available on these operating systems is limited. A certificate generated using an Elliptic Curve Digital Signature Algorithm (ECDSA) may be required to secure TLS connections.
-
-:::moniker-end
-
-:::moniker range="< aspnetcore-2.2"
-
-* [HTTP.sys](httpsys.md#http2-support)
-  * Windows Server 2016/Windows 10 or later
-  * Target framework: Not applicable to HTTP.sys deployments.
-* [IIS (out-of-process)](../../host-and-deploy/iis/index.md#http2-support)
-  * Windows Server 2016/Windows 10 or later; IIS 10 or later
-  * Public-facing edge server connections use HTTP/2, but the reverse proxy connection to Kestrel uses HTTP/1.1.
-  * Target framework: Not applicable to IIS out-of-process deployments.
-
-:::moniker-end
 
 An HTTP/2 connection must use [Application-Layer Protocol Negotiation (ALPN)](https://tools.ietf.org/html/rfc7301#section-3) and TLS 1.2 or later. For more information, see the topics that pertain to your server deployment scenarios.
 

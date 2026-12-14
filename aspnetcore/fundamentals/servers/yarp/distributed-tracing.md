@@ -1,6 +1,7 @@
 ---
 title: YARP Distributed tracing
 description: YARP Distributed tracing
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/15/2026
 ms.topic: concept-article
 content_well_notification: AI-contribution

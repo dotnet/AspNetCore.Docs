@@ -1,12 +1,12 @@
 ---
 title: Hosting ASP.NET Core image in container using docker compose with HTTPS
 description: Learn how to host ASP.NET Core Images with Docker Compose over HTTPS
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-ropc-nochange
 ms.date: 09/07/2024
 ---
 # Hosting ASP.NET Core images with Docker Compose over HTTPS
 
-:::moniker range=">= aspnetcore-8.0"
 
 ASP.NET Core uses [HTTPS by default](~/security/enforcing-ssl.md). [HTTPS](https://en.wikipedia.org/wiki/HTTPS) relies on [certificates](https://en.wikipedia.org/wiki/Public_key_certificate) for trust, identity, and encryption.
 
@@ -167,7 +167,3 @@ docker-compose -f "docker-compose.debug.yml" up -d
 ## See also
 
 * [`dotnet dev-certs`](/dotnet/core/tools/dotnet-dev-certs)
-
-:::moniker-end
-
-[!INCLUDE[](~/security/includes/docker-compose-https7.md)]

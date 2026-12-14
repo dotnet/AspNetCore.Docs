@@ -1,6 +1,7 @@
 ---
 title: Data Protection configuration in ASP.NET Core
 description: Discover topics that explain how to configure Data Protection in ASP.NET Core.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/28/2025
 ---
 # Data Protection configuration in ASP.NET Core

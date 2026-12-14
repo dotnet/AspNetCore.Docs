@@ -1,6 +1,7 @@
 ---
 title: Data Protection machine-wide policy support in ASP.NET Core
 description: Learn about support for setting a default machine-wide policy for all apps that consume ASP.NET Core Data Protection.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 # Data Protection machine-wide policy support in ASP.NET Core

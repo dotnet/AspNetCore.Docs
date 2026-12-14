@@ -1,6 +1,7 @@
 ---
 title: Ephemeral data protection providers in ASP.NET Core
 description: Learn implementation details of the ASP.NET Core ephemeral data protection providers.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/14/2016
 ---
 # Ephemeral data protection providers in ASP.NET Core

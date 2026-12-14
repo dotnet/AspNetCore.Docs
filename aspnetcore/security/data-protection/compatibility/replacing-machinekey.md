@@ -1,6 +1,7 @@
 ---
 title: Replace the ASP.NET machineKey in ASP.NET Core
 description: Discover how to replace machineKey in ASP.NET to allow the use of a new and more secure data protection system.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 04/06/2019
 ---
 # Replace the ASP.NET machineKey in ASP.NET Core

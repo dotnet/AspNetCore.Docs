@@ -9,7 +9,6 @@ ms.date: 10/27/2026
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 This article covers common approaches to handling errors in ASP.NET Core web apps. See also [Handle errors in ASP.NET Core APIs](error-handling-api.md).
 
@@ -95,7 +94,7 @@ Another way to use a lambda is to set the status code based on the exception typ
 
 Exception handling middleware iterates through registered exception handlers in order until one returns `true` from `TryHandleAsync`, indicating that the exception has been handled. If an exception handler handles an exception, it can return `true` to stop processing. If an exception isn't handled by any exception handler, then control falls back to the default behavior and options from the middleware.
 
-Starting in .NET 10, the default behavior is to suppress emission of diagnostics such as logs and metrics for handled exceptions (when `TryHandleAsync` returns `true`). This differs from earlier versions (.NET 8 and 9) where diagnostics were always emitted regardless of whether the exception was handled. The default behavior can be changed by setting [SuppressDiagnosticsCallback](#suppressdiagnosticscallback).
+The emission of diagnostics, such as logs and metrics for handled exceptions (when `TryHandleAsync` returns `true`), is suppressed by default. To change the default behavior, set [`SuppressDiagnosticsCallback`](#suppressdiagnosticscallback).
 
 The following example shows an `IExceptionHandler` implementation:
 
@@ -413,7 +412,6 @@ An alternative to a [custom exception handler page](error-handling.md#exception-
 
 An alternative approach to generate problem details is to use the third-party NuGet package [Hellang.Middleware.ProblemDetails](https://www.nuget.org/packages/Hellang.Middleware.ProblemDetails/) that can be used to map exceptions and client errors to problem details.
 
-:::moniker-end
 
 ## Related content
 

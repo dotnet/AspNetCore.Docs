@@ -2,6 +2,7 @@
 title: Custom storage providers for ASP.NET Core Identity
 ai-usage: ai-assisted
 description: Learn how to configure custom storage providers for ASP.NET Core Identity.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/29/2026
 ---
 <!-- ms.sfi.ropc: t -->
@@ -209,29 +210,7 @@ Once you have implemented a storage provider, you configure your app to use it. 
 
 Example:
 
-:::moniker range="< aspnetcore-6.0"
 
-```csharp
-public void ConfigureServices(IServiceCollection services)
-{
-    // Add identity types
-    services.AddIdentity<ApplicationUser, ApplicationRole>()
-        .AddDefaultTokenProviders();
-
-    // Identity Services
-    services.AddTransient<IUserStore<ApplicationUser>, CustomUserStore>();
-    services.AddTransient<IRoleStore<ApplicationRole>, CustomRoleStore>();
-    string connectionString = Configuration.GetConnectionString("DefaultConnection");
-    services.AddTransient<SqlConnection>(e => new SqlConnection(connectionString));
-    services.AddTransient<DapperUsersTable>();
-
-    // additional configuration
-}
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-6.0"
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -254,7 +233,6 @@ builder.Services.AddRazorPages();
 var app = builder.Build();
 ```
 
-:::moniker-end
 
 ## References
 

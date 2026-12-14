@@ -1,1 +1,1 @@
-For information on trusting the Firefox browser, see [Firefox SEC_ERROR_INADEQUATE_KEY_USAGE certificate error](../security/enforcing-ssl.md#trust-ff).
+For information on trusting the HTTPS development certificate in Firefox, see [Trust the ASP.NET Core HTTPS development certificate](../security/enforcing-ssl.md#trust-the-aspnet-core-https-development-certificate).
