@@ -3,7 +3,7 @@ title: Part 2, add a model
 ai-usage: ai-assisted
 description: Part 2 of tutorial series on Razor Pages. In this section, model classes are added.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/20/2026
+ms.date: 12/13/2026
 ---
 # Part 2, add a model to a Razor Pages app in ASP.NET Core
 
