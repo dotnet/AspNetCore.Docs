@@ -1,13 +1,13 @@
 ---
 title: Logging and diagnostics in Kestrel
 description: Learn how to gather diagnostics from Kestrel.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 01/26/2023
 ---
 
 # Diagnostics in Kestrel
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
 By [Sourabh Shirhatti](https://twitter.com/sshirhatti)
 

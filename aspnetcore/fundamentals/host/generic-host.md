@@ -2,25 +2,18 @@
 title: .NET Generic Host in ASP.NET Core
 ai-usage: ai-assisted
 description: Use .NET Generic Host in ASP.NET Core apps. Generic Host is responsible for app startup and lifetime management.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 07/29/2026
 
 # customer intent: As an ASP.NET developer, I want to explore the .NET Generic Host in ASP.NET Core, so I can configure startup and management for my web app.
 ---
 # .NET Generic Host in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-6.0"
 
-The ASP.NET Core templates create instances of <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder> and <xref:Microsoft.AspNetCore.Builder.WebApplication>. These objects provide a streamlined way to configure and run web applications without a `Startup` class. For more information on `WebApplicationBuilder` and `WebApplication`, see [Migrate from ASP.NET Core in .NET 5 to .NET 6](/previous-versions/aspnet/core/migration/50-to-60#new-hosting-model).
+The ASP.NET Core templates create instances of <xref:Microsoft.AspNetCore.Builder.WebApplicationBuilder> and <xref:Microsoft.AspNetCore.Builder.WebApplication>. These objects provide a streamlined way to configure and run web applications without a `Startup` class. For more information on `WebApplicationBuilder` and `WebApplication`, see [Migrate from ASP.NET Core in .NET 5 to .NET 6](../minimal-apis/webapplication.md).
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-The ASP.NET Core templates create a .NET Generic Host (<xref:Microsoft.Extensions.Hosting.HostBuilder>) instance.
-
-:::moniker-end
 
 This article provides information on using the .NET Generic Host in ASP.NET Core. For information on using the .NET Generic Host in console apps, see [.NET Generic Host](/dotnet/core/extensions/generic-host).
 
@@ -41,7 +34,6 @@ By including all of the app's interdependent resources in a single object, the h
 
 The host is typically configured, built, and run by code in the _Program.cs_ file. 
 
-:::moniker range=">= aspnetcore-6.0"
 
 The following code creates a host with an `IHostedService` implementation added to the DI container:
 
@@ -51,66 +43,6 @@ For an HTTP workload, call the <xref:Microsoft.Extensions.Hosting.GenericHostBui
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_HostConfigureWebHostDefaults":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-The `Main` method performs the following tasks:
-
-* Calls a `CreateHostBuilder` method to create and configure a builder object.
-* Calls the `Build` and `Run` methods on the builder object.
-
-The ASP.NET Core web templates generate the following code to create a .NET Generic Host instance:
-
-```csharp
-public class Program
-{
-    public static void Main(string[] args)
-    {
-        CreateHostBuilder(args).Build().Run();
-    }
-
-    public static IHostBuilder CreateHostBuilder(string[] args) =>
-        Host.CreateDefaultBuilder(args)
-            .ConfigureWebHostDefaults(webBuilder =>
-            {
-                webBuilder.UseStartup<Startup>();
-            });
-}
-```
-
-The following code creates a Generic Host by using non-HTTP workload. The `IHostedService` implementation is added to the DI container:
-
-```csharp
-public class Program
-{
-    public static void Main(string[] args)
-    {
-        CreateHostBuilder(args).Build().Run();
-    }
-
-    public static IHostBuilder CreateHostBuilder(string[] args) =>
-        Host.CreateDefaultBuilder(args)
-            .ConfigureServices((hostContext, services) =>
-            {
-               services.AddHostedService<Worker>();
-            });
-}
-```
-
-For an HTTP workload, the ASP.NET Core templates generate the same `Main` method, but the `CreateHostBuilder` method calls the `ConfigureWebHostDefaults` method:
-
-```csharp
-public static IHostBuilder CreateHostBuilder(string[] args) =>
-    Host.CreateDefaultBuilder(args)
-        .ConfigureWebHostDefaults(webBuilder =>
-        {
-            webBuilder.UseStartup<Startup>();
-        });
-```
-
-If the app uses Entity Framework Core, don't change the name or signature of the `CreateHostBuilder` method. The [Entity Framework Core tools](/ef/core/cli/) expect to find a `CreateHostBuilder` method that configures the host without running the app. For more information, see [Design-time DbContext Creation](/ef/core/cli/dbcontext-creation).
-
-:::moniker-end
 
 ## Configure default builder settings
 
@@ -147,7 +79,7 @@ The <xref:Microsoft.Extensions.Hosting.GenericHostBuilderExtensions.ConfigureWeb
 
 * Adds [Forwarded Headers middleware](../../host-and-deploy/proxy-load-balancer.md#forwarded-headers) if the `ASPNETCORE_FORWARDEDHEADERS_ENABLED` property is set to `true`.
 
-* Enables IIS integration. For the IIS default options, see [Host ASP.NET Core on Windows with IIS](../../host-and-deploy/iis/index.md#iis-options).
+* Enables IIS integration. For the IIS default options, see [Host ASP.NET Core on Windows with IIS](../../host-and-deploy/iis/out-of-process-hosting.md#enable-the-iisintegration-components).
 
 For information on how to override default builder settings, see [Configure settings for all app types](#configure-settings-for-all-app-types) and [Configure settings for web apps](#configure-settings-for-web-apps) later in this article.
 
@@ -175,16 +107,9 @@ When performing a graceful shutdown, the host:
 
 The following example is an `IHostedService` implementation that registers `IHostApplicationLifetime` event handlers:
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Services/HostApplicationLifetimeEventsHostedService.cs" id="snippet_Class":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-:::code language="csharp" source="generic-host/samples/snapshot/3.x/LifetimeEventsHostedService.cs" id="snippet_LifetimeEvents":::
-
-:::moniker-end
 
 ### IHostLifetime
 
@@ -220,16 +145,9 @@ To add host configuration, call the <xref:Microsoft.Extensions.Hosting.HostBuild
 
 The following example creates host configuration:
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_ConfigureHostConfiguration":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-:::code language="csharp" source="generic-host/samples/snapshot/3.x/Program.cs" id="snippet_HostConfig":::
-
-:::moniker-end
 
 ## Create the app configuration
 
@@ -273,20 +191,9 @@ Determines where the host begins the search for content files.
 
 The <xref:Microsoft.Extensions.Hosting.IHostEnvironment.ContentRootPath> property identifies where the host begins searching. If the path doesn't exist, the host fails to start.
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_UseContentRoot":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-Host.CreateDefaultBuilder(args)
-    .UseContentRoot("c:\\content-root")
-    //...
-```
-
-:::moniker-end
 
 For more information, see:
 
@@ -305,20 +212,9 @@ Provides a name for the environment.
 
 The <xref:Microsoft.Extensions.Hosting.IHostEnvironment.EnvironmentName> property can be set to any value. Framework-defined values include `Development`, `Staging`, and `Production`. Values aren't case-sensitive.
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_UseEnvironment":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-Host.CreateDefaultBuilder(args)
-    .UseEnvironment("Development")
-    //...
-```
-
-:::moniker-end
 
 ### Shutdown timeout
 
@@ -339,20 +235,12 @@ During the timeout period, the host:
 
 If the timeout period expires before all hosted services stop, any remaining active services stop when the app shuts down. The services stop even if they're still processing. If services require more time to stop, increase the timeout.
 
-:::moniker range=">= aspnetcore-6.0"
 
 The following example sets the timeout to 20 seconds:
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_ShutdownTimeout":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
 
-:::code language="csharp" source="generic-host/samples/snapshot/3.x/Program.cs" id="snippet_HostOptions":::
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-5.0"
 
 ### Reload config on change
 
@@ -369,7 +257,6 @@ In .NET 5 and later, you can disable the reload behavior by setting the `hostBui
 > [!WARNING]
 > The colon (`:`) separator doesn't work with environment variable hierarchical keys on all platforms. For more information, see [Environment variables](../configuration/index.md#environment-variables-configuration-provider).
 
-:::moniker-end
 
 ## Configure settings for web apps
 
@@ -377,24 +264,9 @@ Some host settings apply only to HTTP workloads. By default, environment variabl
 
 Extension methods on `IWebHostBuilder` are available for these settings. Code samples that show how to call the extension methods assume `webBuilder` is an instance of `IWebHostBuilder`, as in the following example:
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_ConfigureWebHostDefaults":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-public static IHostBuilder CreateHostBuilder(string[] args) =>
-    Host.CreateDefaultBuilder(args)
-        .ConfigureWebHostDefaults(webBuilder =>
-        {
-            webBuilder.CaptureStartupErrors(true);
-            webBuilder.UseStartup<Startup>();
-        });
-```
-
-:::moniker-end
 
 ### Capture startup errors
 
@@ -408,18 +280,9 @@ Controls the capture of startup errors.
 
 When `false`, errors during startup result in the host exiting. When `true`, the host captures exceptions during startup and attempts to start the server.
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_WebHostBuilderCaptureStartupErrors":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-webBuilder.CaptureStartupErrors(true);
-```
-
-:::moniker-end
 
 ### Detailed errors
 
@@ -433,18 +296,9 @@ Determines whether to capture detailed errors.
 
 When enabled, or when the environment is set to `Development`, the app captures detailed errors.
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_WebHostBuilderDetailedErrors":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-webBuilder.UseSetting(WebHostDefaults.DetailedErrorsKey, "true");
-```
-
-:::moniker-end
 
 ### Hosting startup assemblies
 
@@ -458,18 +312,9 @@ Provides a semicolon-delimited string of hosting startup assemblies to load on s
 
 Although the configuration value defaults to an empty string, the hosting startup assemblies always include the app's assembly. When hosting startup assemblies are provided, they're added to the app's assembly for loading when the app builds its common services during startup.
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_WebHostBuilderHostingStartupAssemblies":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-webBuilder.UseSetting(WebHostDefaults.HostingStartupAssembliesKey, "assembly1;assembly2");
-```
-
-:::moniker-end
 
 ### Hosting startup exclude assemblies
 
@@ -481,18 +326,9 @@ Provides a semicolon-delimited string of hosting startup assemblies to exclude o
 **Set using**: Configuration or `UseSetting`  
 **Environment variable**: `{PREFIX_}HOSTINGSTARTUPEXCLUDEASSEMBLIES`
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_WebHostBuilderHostingStartupExcludeAssemblies":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-webBuilder.UseSetting(WebHostDefaults.HostingStartupExcludeAssembliesKey, "assembly1;assembly2");
-```
-
-:::moniker-end
 
 ### HTTPS port
 
@@ -506,20 +342,10 @@ Sets the HTTPS port for redirection if you get a non-HTTPS connection.
 
 This setting is used in [enforcing HTTPS](../../security/enforcing-ssl.md). This setting doesn't cause the server to listen on the specified port. That is, it's possible to accidentally redirect requests to an unused port.
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_WebHostBuilderHttpsPort":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
 
-```csharp
-webBuilder.UseSetting("https_port", "8080");
-```
-
-:::moniker-end
-
-:::moniker range=">= aspnetcore-8.0"
 
 ### HTTPS ports
 
@@ -535,7 +361,6 @@ Specifies the possible ports to listen on for HTTPS connections.
 webBuilder.UseSetting("https_ports", "8080");
 ```
 
-:::moniker-end
 
 ### Prefer hosting URLs
 
@@ -547,18 +372,9 @@ Indicates whether the host should listen on the URLs configured with the `IWebHo
 **Set using**: Environment variable or `PreferHostingUrls`  
 **Environment variable**: `{PREFIX_}PREFERHOSTINGURLS`
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_WebHostBuilderPreferHostingUrls":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-webBuilder.PreferHostingUrls(true);
-```
-
-:::moniker-end
 
 ### Prevent hosting startup
 
@@ -570,18 +386,9 @@ Prevents the automatic loading of hosting startup assemblies, including hosting 
 **Set using**: Environment variable or `UseSetting`  
 **Environment variable**: `{PREFIX_}PREVENTHOSTINGSTARTUP`
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_WebHostBuilderPreventHostingStartup":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-webBuilder.UseSetting(WebHostDefaults.PreventHostingStartupKey, "true");
-```
-
-:::moniker-end
 
 ### Startup assembly
 
@@ -595,24 +402,11 @@ Specifies the assembly to search for the `Startup` class.
 
 You can reference the assembly by name (`string`) or type (`TStartup`). If multiple `UseStartup` methods are called, the last call takes precedence.
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_WebHostBuilderUseStartup":::
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_WebHostBuilderUseStartupGeneric":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-webBuilder.UseStartup("StartupAssemblyName");
-```
-
-```csharp
-webBuilder.UseStartup<Startup>();
-```
-
-:::moniker-end
 
 ### Suppress status messages
 
@@ -624,18 +418,9 @@ Indicates whether to suppress hosting startup status messages.
 **Set using**: Configuration or `UseSetting`  
 **Environment variable**: `{PREFIX_}SUPPRESSSTATUSMESSAGES`
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_WebHostBuilderSuppressStatusMessages":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-webBuilder.UseSetting(WebHostDefaults.SuppressStatusMessagesKey, "true");
-```
-
-:::moniker-end
 
 ### Server URLs
 
@@ -649,18 +434,9 @@ Indicates the IP addresses or host addresses with ports and protocols that the s
 
 Set to a semicolon-separated `;` list of URL prefixes to which the server should respond. For example, `http://localhost:123`. Use a wildcard asterisk `*` to indicate that the server should listen for requests on any IP address or hostname by using the specified port and protocol (for example, `http://*:5000`). The protocol (`http://` or `https://`) must be included with each URL. Supported formats vary among servers.
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_WebHostBuilderUseUrls":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-webBuilder.UseUrls("http://*:5000;http://localhost:5001;https://hostname:5002");
-```
-
-:::moniker-end
 
 Kestrel has its own endpoint configuration API. For more information, see [Configure endpoints for Kestrel web server](../servers/kestrel/endpoints.md).
 
@@ -678,18 +454,9 @@ The <xref:Microsoft.AspNetCore.Hosting.IWebHostEnvironment.WebRootPath> property
 
 The path to `{content root}/wwwroot` must exist. If the path doesn't exist, a no-op file provider is used.
 
-:::moniker range=">= aspnetcore-6.0"
 
 :::code language="csharp" source="generic-host/samples/GenericHostSample/Snippets/Program.cs" id="snippet_WebHostBuilderUseWebRoot":::
 
-:::moniker-end
-:::moniker range="< aspnetcore-6.0"
-
-```csharp
-webBuilder.UseWebRoot("public");
-```
-
-:::moniker-end
 
 For more information, see:
 
@@ -736,39 +503,6 @@ The <xref:Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.WaitFor
 
 The <xref:Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.WaitForShutdownAsync*> method returns a <xref:System.Threading.Tasks.Task> object that completes when shutdown is triggered via the given token, and then it calls the <xref:Microsoft.Extensions.Hosting.IHost.StopAsync*> method.
 
-:::moniker range="< aspnetcore-6.0"
-
-### Control host lifetime
-
-You can exercise direct control of the host lifetime by calling the following methods externally:
-
-```csharp
-public class Program
-{
-    private IHost _host;
-
-    public Program()
-    {
-        _host = new HostBuilder()
-            .Build();
-    }
-
-    public async Task StartAsync()
-    {
-        _host.StartAsync();
-    }
-
-    public async Task StopAsync()
-    {
-        using (_host)
-        {
-            await _host.StopAsync(TimeSpan.FromSeconds(5));
-        }
-    }
-}
-```
-
-:::moniker-end
 
 ## Related content
 

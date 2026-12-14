@@ -3,6 +3,7 @@ title: YARP Request and Response Transforms
 ai-usage: ai-assisted
 content_well_notification: AI-contribution
 description: Learn how to use YARP Request and Response Transforms to modify parts of the request or response to adapt to the destination server's requirements or to flow additional data such as the client's original IP address.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 10/06/2026
 ms.topic: concept-article
 ---

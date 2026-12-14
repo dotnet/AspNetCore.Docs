@@ -477,6 +477,10 @@
             "redirect_url": "/aspnet/core/fundamentals/static-files"
         },
         {
+            "source_path": "aspnetcore/fundamentals/metapackage.md",
+            "redirect_url": "/previous-versions/aspnet/core/fundamentals/metapackage"
+        },
+        {
             "source_path": "aspnetcore/fundamentals/middleware.md",
             "redirect_url": "/aspnet/core/fundamentals/middleware/"
         },
@@ -527,6 +531,10 @@
         {
             "source_path": "aspnetcore/fundamentals/servers/overview.md",
             "redirect_url": "/aspnet/core/fundamentals/servers/"
+        },
+        {
+            "source_path": "aspnetcore/fundamentals/servers/yarp/lets-encrypt.md",
+            "redirect_url": "/previous-versions/aspnet/core/fundamentals/servers/yarp/lets-encrypt"
         },
         {
             "source_path": "aspnetcore/getting-started-1.1.md",
@@ -1248,6 +1256,18 @@
         {
             "source_path": "aspnetcore/security/open-redirect.md",
             "redirect_url": "/aspnet/core/security/"
+        },
+        {
+            "source_path": "aspnetcore/security/samesite/mvc21.md",
+            "redirect_url": "/previous-versions/aspnet/core/security/samesite/mvc21"
+        },
+        {
+            "source_path": "aspnetcore/security/samesite/rp21.md",
+            "redirect_url": "/previous-versions/aspnet/core/security/samesite/rp21"
+        },
+        {
+            "source_path": "aspnetcore/security/samesite/rp31.md",
+            "redirect_url": "/previous-versions/aspnet/core/security/samesite/rp31"
         },
         {
             "source_path": "aspnetcore/signalr/clients.md",

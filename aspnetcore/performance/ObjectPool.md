@@ -1,16 +1,15 @@
 ---
 title: Object reuse with ObjectPool in ASP.NET Core
 description: Tips for increasing performance in ASP.NET Core apps using ObjectPool.
-monikerRange: '>= aspnetcore-1.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 4/21/2023
 ---
 # Object reuse with ObjectPool in ASP.NET Core
 
 By [Günther Foidl](https://github.com/gfoidl), [Steve Gordon](https://twitter.com/stevejgordon), and [Samson Amaugo](https://github.com/sammychinedu2ky)
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 <xref:Microsoft.Extensions.ObjectPool> is part of the ASP.NET Core infrastructure that supports keeping a group of objects in memory for reuse rather than allowing the objects to be garbage collected. All the static and instance methods in `Microsoft.Extensions.ObjectPool` are thread-safe.
 
@@ -69,9 +68,3 @@ The following code:
 [!code-csharp[](~/performance/ObjectPool/ObjectPoolSample8/Program.cs)]
 
 **NOTE:** When the pooled type `T` doesn't implement `IResettable`, then a custom `PooledObjectPolicy<T>` can be used to reset the state of the objects before they are returned to the pool.
-
-:::moniker-end
-
-[!INCLUDE[](~/performance/ObjectPool/includes/ObjectPool6.md)]
-
-[!INCLUDE[](~/performance/ObjectPool/includes/ObjectPool1-5.md)]

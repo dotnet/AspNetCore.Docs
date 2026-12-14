@@ -2,15 +2,14 @@
 title: Multi-factor authentication in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to set up multi-factor authentication (MFA) in an ASP.NET Core app.
-monikerRange: '>= aspnetcore-3.1'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/07/2026
 ---
 <!-- ms.sfi.ropc: t -->
 # Multi-factor authentication in ASP.NET Core
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-9.0"
 
 By [Damien Bowden](https://github.com/damienbod)
 
@@ -519,7 +518,3 @@ The OAuth and OIDC authentication handlers <xref:Microsoft.AspNetCore.Authentica
 * [Authentication methods in Microsoft Entra ID - passkeys (FIDO2)](/entra/identity/authentication/concept-authentication-passkeys-fido2)
 * [FIDO2 .NET library for FIDO2 / WebAuthn attestation and assertion with .NET](https://github.com/passwordless-lib/fido2-net-lib) (GitHub)
 * [WebAuthn and Passkeys Awesome](https://github.com/yackermann/awesome-webauthn) (GitHub)
-
-:::moniker-end
-
-[!INCLUDE[](~/security/authentication/mfa/includes/mfa-5-8.md)]

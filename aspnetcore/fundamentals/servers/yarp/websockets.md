@@ -1,6 +1,7 @@
 ---
 title: YARP Proxying WebSockets and SPDY
 description: YARP Proxying WebSockets and SPDY
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 9/28/2026
 ms.topic: concept-article
 content_well_notification: AI-contribution

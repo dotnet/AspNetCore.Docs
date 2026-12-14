@@ -2,7 +2,7 @@
 title: HybridCache library in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to use HybridCache library in ASP.NET Core.
-monikerRange: '>= aspnetcore-9.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.custom: sfi-ropc-nochange
 ms.date: 10/06/2026
 ---

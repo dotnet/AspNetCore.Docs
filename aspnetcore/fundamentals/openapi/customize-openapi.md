@@ -2,12 +2,11 @@
 title: Customize OpenAPI documents
 ai-usage: ai-assisted
 description: Learn how to customize OpenAPI documents in an ASP.NET Core app
-monikerRange: '>= aspnetcore-9.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 11/23/2026
 ---
 # Customize OpenAPI documents
 
-:::moniker range=">= aspnetcore-10.0"
 
 <a name="transformers"></a>
 
@@ -103,7 +102,6 @@ Operation transformers can also be added to specific endpoint with the <xref:Mic
 
 [!code-csharp[](~/fundamentals/openapi/samples/10.x/WebMinOpenApi/Program.cs?name=snippet_operationtransformer2)]
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -112,7 +110,6 @@ Operation transformers can also be added to specific endpoint with the <xref:Mic
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Conditionally applying security requirements
 
@@ -234,7 +231,6 @@ The details of this processing are complicated and might change in future versio
 Typically the name of the schema in `components.schemas` is the name of the class/record/struct type,
 but in some circumstances a different name must be used.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -250,7 +246,6 @@ For example, generic result types apply this composition to produce schema refer
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ASP.NET Core lets you customize which schemas are replaced with a `$ref` to a schema in `components.schemas`
 using the <xref:Microsoft.AspNetCore.OpenApi.OpenApiOptions.CreateSchemaReferenceId> property of <xref:Microsoft.AspNetCore.OpenApi.OpenApiOptions>.
@@ -282,7 +277,3 @@ builder.Services.AddOpenApi(options =>
 * [OpenAPI 3.x upgrade migration guidance](../../migration/100-to-110.md#microsoftopenapi-upgraded-to-3x)
 * [Use the generated OpenAPI documents](using-openapi-documents.md)
 * [OpenAPI specification](https://spec.openapis.org/oas/v3.0.3)
-
-:::moniker-end
-
-[!INCLUDE[](~/fundamentals/openapi/includes/customize-openapi9.md)]

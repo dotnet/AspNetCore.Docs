@@ -2,14 +2,13 @@
 title: Overview of OpenAPI support in ASP.NET Core API apps
 ai-usage: ai-assisted
 description: Learn how to integrate OpenAPI in ASP.NET Core API apps. Discover features, tools, and packages for generating and customizing OpenAPI documents.
-monikerRange: '>= aspnetcore-6.0'
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 08/28/2026
 ---
 # OpenAPI support in ASP.NET Core API apps
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-10.0"
 
 ASP.NET Core supports the generation of OpenAPI documents in controller-based and Minimal API apps.
 The [OpenAPI specification](https://spec.openapis.org/oas/latest.html) is a programming language-agnostic standard for documenting HTTP APIs. ASP.NET Core apps support this standard through a combination of built-in APIs and open-source libraries. There are three key aspects to OpenAPI integration in an application:
@@ -67,8 +66,3 @@ the output directory by setting the `OpenApiDocumentsDirectory` property.
 ## Related content
 
 * [Authentication and authorization in Minimal APIs](../minimal-apis/security.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/fundamentals/openapi/includes/overview-6-8.md)]
-[!INCLUDE[](~/fundamentals/openapi/includes/overview-9.md)]

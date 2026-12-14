@@ -2,14 +2,13 @@
 title: Configure endpoints for Kestrel web server
 ai-usage: ai-assisted
 description: Learn about configuring endpoints with Kestrel, the cross-platform web server for ASP.NET Core.
-monikerRange: '>= aspnetcore-5.0'
-ms.date: 10/23/2026
+monikerRange: '>= aspnetcore-10.0'
+ms.date: 12/13/2026
 ---
 # Configure endpoints for the ASP.NET Core Kestrel web server
 
-[!INCLUDE[](~/includes/not-latest-version.md)]
+[!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-:::moniker range=">= aspnetcore-8.0"
 
 Kestrel endpoints provide the infrastructure for listening to incoming requests and routing them to the appropriate middleware. The combination of an address and a protocol defines an endpoint.
 
@@ -188,9 +187,12 @@ Listen on a Unix socket with <xref:Microsoft.AspNetCore.Server.Kestrel.Core.Kest
 
 ### Use dynamic port binding
 
-When port number `0` is specified, Kestrel dynamically binds to an available port. The following example shows how to determine the port bound by Kestrel at runtime:
+When port number `0` is specified, Kestrel dynamically binds to an available port. The following example shows how to determine the ports bound by Kestrel at runtime:
 
-:::code language="csharp" source="~/fundamentals/servers/kestrel/samples/6.x/KestrelSample/Snippets/Program.cs" id="snippet_IServerAddressesFeature":::
+:::code language="csharp" source="endpoints/snippets/Program.cs" id="snippet_IServerAddressesFeature":::
+
+> [!NOTE]
+> Dynamic port binding isn't supported when binding to `localhost`. Bind to an explicit IP address such as `127.0.0.1:0`, `[::1]:0`, or `0.0.0.0:0`.
 
 Dynamically binding a port isn't available in some scenarios:
 
@@ -574,9 +576,7 @@ The following example configures an endpoint for HTTP/1.1, HTTP/2, and HTTP/3 co
 
 :::code language="csharp" source="~/fundamentals/servers/kestrel/samples/6.x/KestrelSample/Snippets/Program.cs" id="snippet_ConfigureKestrelProtocols":::
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-9.0"
 
 ## Customize Kestrel named pipe endpoints
 
@@ -594,15 +594,9 @@ In the preceding example, only the account the server runs as is granted `Create
 > [!NOTE]
 > A pipe's security descriptor controls which accounts can connect to that pipe. It doesn't control which endpoints a connected caller can reach because every endpoint mapped in the app is served on every named pipe endpoint. Use authentication and authorization to restrict individual endpoints.
 
-:::moniker-end
 
-:::moniker range=">= aspnetcore-8.0"
 
 ## Related content
 
 * [Kestrel web server in ASP.NET Core](../kestrel.md)
 * [Configure options for the ASP.NET Core Kestrel web server](options.md)
-
-:::moniker-end
-
-[!INCLUDE [endpoints5-7](~/fundamentals/servers/kestrel/endpoints/includes/endpoints5-7.md)]

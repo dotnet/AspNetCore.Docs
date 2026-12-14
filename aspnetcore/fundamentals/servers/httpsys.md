@@ -11,7 +11,6 @@ ms.date: 11/14/2026
 
 By [Tom Dykstra](https://github.com/tdykstra) and [Chris Ross](https://github.com/Tratcher)
 
-:::moniker range=">= aspnetcore-10.0"
 
 [HTTP.sys](/iis/get-started/introduction-to-iis/introduction-to-iis-architecture#hypertext-transfer-protocol-stack-httpsys) is a [web server for ASP.NET Core](index.md) that only runs on Windows. HTTP.sys is an alternative to [Kestrel](kestrel.md) server and offers some features that Kestrel doesn't provide. This article explains when to use HTTP.sys, how to configure it, and how to inspect request and TLS information.
 
@@ -96,7 +95,6 @@ HTTP.sys delegates to kernel mode authentication with the Kerberos authenticatio
 
 Channel binding tokens (CBT) tie Windows authentication to the underlying TLS channel, which helps mitigate NTLM relay and man-in-the-middle attacks.
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -148,7 +146,6 @@ AppContext.SetSwitch("Microsoft.AspNetCore.Server.HttpSys.EnableCBTHardening", t
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ### Support for kernel-mode response buffering
 
@@ -348,7 +345,6 @@ In Visual Studio, the default launch profile is for IIS Express. To run the proj
 
 For apps hosted by HTTP.sys that interact with requests from the Internet or a corporate network, additional configuration might be required when hosting behind proxy servers and load balancers. For more information, see [Configure ASP.NET Core to work with proxy servers and load balancers](../../host-and-deploy/proxy-load-balancer.md).
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -356,7 +352,6 @@ When processing a request with both a `Content-Length` header and a `Transfer-En
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 ## Inspect TLS and request properties
 
@@ -376,7 +371,6 @@ First call the method with an empty span to obtain the required buffer size, the
 
 :::code language="csharp" source="httpsys/snippets/11.0/HttpSysFeatureExamples.cs" id="snippet_client_hello":::
 
-:::moniker-end
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -405,7 +399,6 @@ Retrieving CBT bytes doesn't by itself authenticate a request or enforce `Strict
 
 :::moniker-end
 
-:::moniker range=">= aspnetcore-10.0"
 
 <a name="ihsrtf8"></a>
 
@@ -452,7 +445,6 @@ For information about how to get traces from HTTP.sys, see [HTTP.sys Manageabili
 
 [!INCLUDE[](includes/memory-eviction2.md)]
 
-:::moniker-end
 
 ## Related content
 

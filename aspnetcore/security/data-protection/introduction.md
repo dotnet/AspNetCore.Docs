@@ -1,6 +1,7 @@
 ---
 title: ASP.NET Core Data Protection Overview
 description: Learn about the concept of data protection and the design principles of the ASP.NET Core Data Protection APIs.
+monikerRange: '>= aspnetcore-10.0'
 ms.date: 05/13/2026
 
 # customer intent: As a developer, I want to learn about data protection and design principles of the ASP.NET Core Data Protection APIs, so I can use the APIs in my apps.
@@ -8,7 +9,6 @@ ms.date: 05/13/2026
 
 # ASP.NET Core data protection overview
 
-:::moniker range=">= aspnetcore-8.0"
 
 ASP.NET Core provides a cryptographic API to protect data, including key management and rotation.
 
@@ -103,7 +103,3 @@ The data protection stack consists of five packages:
 
 * [Get started with the Data Protection APIs in ASP.NET Core](using-data-protection.md)
 * [Host ASP.NET Core in a web farm](../../host-and-deploy/web-farm.md)
-
-:::moniker-end
-
-[!INCLUDE[](~/security/data-protection/includes/introduction7.md)]

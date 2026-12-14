@@ -27,7 +27,7 @@ This article uses Razor component examples and focuses on [Blazor](../../blazor/
 * [Policy-based authorization in ASP.NET Core Razor Pages](../../razor-pages/security/authorization/policies.md)
 * [Policy-based authorization in ASP.NET Core MVC](../../mvc/security/authorization/policies.md)
 
-Some examples in this article use *primary constructors*. For more information, see [Declare primary constructors for classes and structs (C# documentation tutorial)](/dotnet/csharp/whats-new/tutorials/primary-constructors) and [Primary constructors (C# Guide)](/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors).
+Some examples in this article use *primary constructors*. For more information, see [primary constructors](../../fundamentals/index.md#primary-constructors).
 
 ## Require global user authentication
 
