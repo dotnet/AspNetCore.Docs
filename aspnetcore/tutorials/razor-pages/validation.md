@@ -266,7 +266,7 @@ Thanks for completing this introduction to Razor Pages. [Get started with Razor 
 ## Related content
 
 * [Tag Helpers in forms in ASP.NET Core](../../mvc/views/working-with-forms.md)
-* [Globalization and localization in ASP.NET Core](../../fundamentals/localization.md)
+* [Globalization and localization in ASP.NET Core](../../fundamentals/localization/overview.md)
 * [Tag Helpers in ASP.NET Core](../../mvc/views/tag-helpers/intro.md)
 * [Author Tag Helpers in ASP.NET Core](../../mvc/views/tag-helpers/authoring.md)
 

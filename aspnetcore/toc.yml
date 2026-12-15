@@ -2264,7 +2264,7 @@ items:
     items:
       - name: Overview
         displayName: globalization, localization
-        href: fundamentals/localization.md
+        href: fundamentals/localization/overview.md
       - name: Make an app's content localizable
         displayName: globalization, localization
         href: fundamentals/localization/make-content-localizable.md

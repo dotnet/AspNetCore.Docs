@@ -258,7 +258,7 @@ additionalContent:
       # Card
       - title: Globalization and localization
         links:
-          - url: fundamentals/localization.md
+          - url: fundamentals/localization/overview.md
             text: "Overview"
           - url: fundamentals/portable-object-localization.md
             text: "Portable object localization"

@@ -43,7 +43,7 @@ This article describes how to use Blazor's globalization and localization featur
 
 For additional general information, see the following resources:
 
-* [Globalization and localization in ASP.NET Core](../fundamentals/localization.md)
+* [Globalization and localization in ASP.NET Core](../fundamentals/localization/overview.md)
 * [.NET Fundamentals: Globalization](/dotnet/core/extensions/globalization)
 * [.NET Fundamentals: Localization](/dotnet/core/extensions/localization)
 
@@ -1516,7 +1516,7 @@ To create localization shared resources, adopt the following approach.
   @inject IStringLocalizer<Localization.SharedResource> Loc
   ```
 
-For additional guidance, see [Globalization and localization in ASP.NET Core](../fundamentals/localization.md).
+For additional guidance, see [Globalization and localization in ASP.NET Core](../fundamentals/localization/overview.md).
 
 ## Location override using "Sensors" pane in developer tools
 
@@ -1529,7 +1529,7 @@ For more information, see [Blazor Localization does not work with InteractiveSer
 :::moniker range=">= aspnetcore-11.0"
 
 * [ASP.NET Core Blazor app base path](host-and-deploy/app-base-path.md)
-* [Globalization and localization in ASP.NET Core](../fundamentals/localization.md)
+* [Globalization and localization in ASP.NET Core](../fundamentals/localization/overview.md)
 * [DataAnnotations localization in Minimal APIs and Blazor](../fundamentals/localization/make-content-localizable.md#dataannotations-localization-in-minimal-apis-and-blazor)
 * [Minimal APIs: Localizing validation messages](../fundamentals/minimal-apis.md#localizing-validation-messages)
 * [Globalizing and localizing .NET applications](/dotnet/core/extensions/globalization-and-localization)
@@ -1543,7 +1543,7 @@ For more information, see [Blazor Localization does not work with InteractiveSer
 :::moniker range="< aspnetcore-11.0"
 
 * [ASP.NET Core Blazor app base path](host-and-deploy/app-base-path.md)
-* [Globalization and localization in ASP.NET Core](../fundamentals/localization.md)
+* [Globalization and localization in ASP.NET Core](../fundamentals/localization/overview.md)
 * [Globalizing and localizing .NET applications](/dotnet/core/extensions/globalization-and-localization)
 * [Resources in .resx Files](/dotnet/framework/resources/working-with-resx-files-programmatically)
 * [Localization & Generics](http://hishambinateya.com/localization-and-generics)

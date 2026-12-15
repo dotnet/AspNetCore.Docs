@@ -3,56 +3,57 @@ title: Make an ASP.NET Core app's content localizable
 ai-usage: ai-assisted
 description: Learn how to make an ASP.NET Core app's content localizable to prepare the app for localizing content into different languages and cultures.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 09/22/2026
+ms.date: 12/15/2026
 ---
 # Make an ASP.NET Core app's content localizable
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-
 By [Hisham Bin Ateya](https://twitter.com/hishambinateya), [Damien Bowden](https://github.com/damienbod), [Bart Calixto](https://twitter.com/bartmax) and [Nadeem Afana](https://afana.me/)
 
-One task for localizing an app is to wrap localizable content with code that facilitates replacing that content for different cultures.
+This article explains how to wrap localizable content with code that facilitates replacing that content for different cultures.
 
 ## `IStringLocalizer`
 
 <xref:Microsoft.Extensions.Localization.IStringLocalizer> and <xref:Microsoft.Extensions.Localization.IStringLocalizer`1> were architected to improve productivity when developing localized apps. `IStringLocalizer` uses the <xref:System.Resources.ResourceManager> and <xref:System.Resources.ResourceReader> to provide culture-specific resources at run time. The interface has an indexer and an `IEnumerable` for returning localized strings. `IStringLocalizer` doesn't require storing the default language strings in a resource file. You can develop an app targeted for localization and not need to create resource files early in development.
 
-The following code example shows how to wrap the string "About Title" for localization.
+The following code example shows how to wrap the string ":::no-loc text="About Title":::" for localization.
 
 [!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Controllers/AboutController.cs)]
 
-In the preceding code, the `IStringLocalizer<T>` implementation comes from [Dependency Injection](~/fundamentals/dependency-injection.md). If the localized value of "About Title" isn't found, then the indexer key is returned, that is, the string "About Title".
+In the preceding code, the `IStringLocalizer<T>` implementation comes from [dependency injection (DI)](~/fundamentals/dependency-injection.md). If the localized value of "About Title" isn't found, then the indexer key is returned, that is, the string ":::no-loc text="About Title":::."
 
 You can leave the default language literal strings in the app and wrap them in the localizer, so that you can focus on developing the app. You develop an app with your default language and prepare it for the localization step without first creating a default resource file.
 
-Alternatively, you can use the traditional approach and provide a key to retrieve the default language string. For many developers, the new workflow of not having a default language *.resx* file and simply wrapping the string literals can reduce the overhead of localizing an app. Other developers prefer the traditional work flow as it can be easier to work with long string literals and easier to update localized strings.
+Alternatively, you can use the traditional approach and provide a key to retrieve the default language string. For many developers, the new workflow of not having a default language `.resx` file and simply wrapping the string literals can reduce the overhead of localizing an app. Other developers prefer the traditional work flow as it can be easier to work with long string literals and easier to update localized strings.
 
 ## `IHtmlLocalizer`
 
-Use the <xref:Microsoft.AspNetCore.Mvc.Localization.IHtmlLocalizer`1> implementation for resources that contain HTML. <xref:Microsoft.AspNetCore.Mvc.Localization.IHtmlLocalizer> HTML-encodes arguments that are formatted in the resource string, but doesn't HTML-encode the resource string itself. In the following highlighted code, only the value of the `name` parameter is HTML-encoded.
+<xref:Microsoft.AspNetCore.Mvc.Localization.IHtmlLocalizer> is the base non-generic interface that defines HTML-aware localization behavior, while <xref:Microsoft.AspNetCore.Mvc.Localization.IHtmlLocalizer`1> is a generic wrapper interface that inherits from `IHtmlLocalizer` and tells the DI container which `.resx` resource file to load.
+
+The framework HTML-encodes arguments that are formatted in the resource string but doesn't HTML-encode the resource string itself. In the following highlighted code, only the value of the `name` parameter is HTML-encoded:
 
 [!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Controllers/BookController.cs?highlight=3,5,20&start=1&end=24)]
 
-***NOTE:*** Generally, only localize text, not HTML.
+Generally, we recommend only localizing text, not HTML.
 
 ## `IStringLocalizerFactory`
 
-At the lowest level, <xref:Microsoft.Extensions.Localization.IStringLocalizerFactory> can be retrieved from of [Dependency Injection](~/fundamentals/dependency-injection.md):
+At the lowest level, <xref:Microsoft.Extensions.Localization.IStringLocalizerFactory> can be retrieved from of DI. The following code demonstrates both of the factory overload <xref:Microsoft.Extensions.Localization.IStringLocalizerFactory.Create*> methods:
 
 [!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Controllers/TestController.cs?highlight=6-12&name=snippet_1)]
 
-The preceding code demonstrates each of the two factory create methods.
-
 ## Shared resources
 
-You can partition your localized strings by controller or area, or have just one container. In the sample app, a marker class named `SharedResource` is used for shared resources. The marker class is never called:
+Partition localized strings by controller or area, or have just one container. In the sample app, a marker class named `SharedResource` is used for shared resources. The marker class is never called:
 
 [!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/SharedResource.cs)]
 
 In the following sample, the `InfoController` and the `SharedResource` localizers are used:
 
 [!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Controllers/InfoController.cs?name=snippet_1)]
+
+For Blazor guidance, see [ASP.NET Core Blazor globalization and localization: Shared resources](../../blazor/globalization-localization.md#shared-resources).
 
 ## View localization
 
@@ -72,45 +73,42 @@ A French resource file could contain the following values:
 | -------------------------- | ----------------------------- |
 | `<i>Hello</i> <b>{0}!</b>` | `<i>Bonjour</i> <b>{0} !</b>` |
 
-The rendered view would contain the HTML markup from the resource file.
+The rendered view contains the HTML markup from the resource file.
 
 Generally, ***only localize text***, not HTML.
 
-To use a shared resource file in a view, inject `IHtmlLocalizer<T>`:
+To use a shared resource file in a view, inject <xref:Microsoft.AspNetCore.Mvc.Localization.IHtmlLocalizer`1>:
 
 [!code-cshtml[](~/fundamentals/localization/samples/10.x/Localization/Views/Test/About.cshtml?highlight=5,12)]
 
-## DataAnnotations localization
+## Data annotations localization
 
-DataAnnotations error messages are localized with `IStringLocalizer<T>`. Using the option `ResourcesPath = "Resources"`, the error messages in `RegisterViewModel` can be stored in either of the following paths:
+Data annotations error messages are localized with <xref:Microsoft.Extensions.Localization.IStringLocalizer`1>. Using the option `ResourcesPath = "Resources"`, the error messages in `RegisterViewModel` can be stored in either of the following paths:
 
-* *Resources/ViewModels.Account.RegisterViewModel.fr.resx*
-* *Resources/ViewModels/Account/RegisterViewModel.fr.resx*
+* `Resources/ViewModels.Account.RegisterViewModel.fr.resx`
+* `Resources/ViewModels/Account/RegisterViewModel.fr.resx`
 
 [!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/ViewModels/Account/RegisterViewModel.cs)]
 
 Non-validation attributes are localized.
-
-<a name="one-resource-string-multiple-classes"></a>
 
 ### How to use one resource string for multiple classes
 
 The following code shows how to use one resource string for validation attributes with multiple classes:
 
 ```csharp
-    services.AddMvc()
-        .AddDataAnnotationsLocalization(options => {
-            options.DataAnnotationLocalizerProvider = (type, factory) =>
-                factory.Create(typeof(SharedResource));
-        });
+services.AddMvc()
+    .AddDataAnnotationsLocalization(options => {
+        options.DataAnnotationLocalizerProvider = (type, factory) =>
+            factory.Create(typeof(SharedResource));
+    });
 ```
 
-In the preceding code, `SharedResource` is the class corresponding to the *.resx* file where the validation messages are stored. With this approach, DataAnnotations only uses `SharedResource`, rather than the resource for each class.
-
+In the preceding code, `SharedResource` is the class corresponding to the `.resx` file where the validation messages are stored. With this approach, data annotations only use `SharedResource`, rather than the resource for each class.
 
 :::moniker range=">= aspnetcore-11.0"
 
-## DataAnnotations localization in Minimal APIs and Blazor
+## Data annotations localization in Minimal APIs and Blazor
 
 Validation error messages and the display names of validated members are localized by <xref:Microsoft.Extensions.Validation?displayProperty=fullName>, which is the validation pipeline used by Minimal APIs and Blazor forms.
 
@@ -127,37 +125,22 @@ The integration doesn't apply to MVC and Razor Pages apps. For those frameworks,
 
 :::moniker-end
 
-
 ## Configure localization services
 
 Localization services are configured in `Program.cs`:
 
 [!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Program.cs?name=snippet_LocalizationConfigurationServices)]
 
-* <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*> adds the localization services to the services container, including implementations for `IStringLocalizer<T>` and `IStringLocalizerFactory`. The preceding code also sets the resources path to "Resources".
+* <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*> adds the localization services to the services container, including implementations for <xref:Microsoft.Extensions.Localization.IStringLocalizer`1> and <xref:Microsoft.Extensions.Localization.IStringLocalizerFactory>. The preceding code also sets the resources path to "Resources".
 
-* <xref:Microsoft.Extensions.DependencyInjection.MvcLocalizationMvcBuilderExtensions.AddViewLocalization*> adds support for localized view files. In this sample, view localization is based on the view file suffix. For example "fr" in the `Index.fr.cshtml` file.
+* <xref:Microsoft.Extensions.DependencyInjection.MvcLocalizationMvcBuilderExtensions.AddViewLocalization*> adds support for localized view files. In this sample, view localization is based on the view file suffix. For example "`fr`" in the `Index.fr.cshtml` file.
 
-* <xref:Microsoft.Extensions.DependencyInjection.MvcDataAnnotationsMvcBuilderExtensions.AddDataAnnotationsLocalization*> adds support for localized `DataAnnotations` validation messages through `IStringLocalizer` abstractions.
+* <xref:Microsoft.Extensions.DependencyInjection.MvcDataAnnotationsMvcBuilderExtensions.AddDataAnnotationsLocalization*> adds support for localized <xref:Microsoft.AspNetCore.Mvc.DataAnnotations> validation messages through <xref:Microsoft.Extensions.Localization.IStringLocalizer> abstractions.
 
 [!INCLUDE[](~/includes/localization/currency.md)]
 
-## Next steps
-
-Localizing an app also involves the following tasks:
+## Related content
 
 * [Provide localized resources for the languages and cultures the app supports](provide-resources.md)
 * [Implement a strategy to select the language/culture for each request](select-language-culture.md)
-
-## Related content
-
-* [Url culture provider using middleware as filters in ASP.NET Core](https://andrewlock.net/url-culture-provider-using-middleware-as-mvc-filter-in-asp-net-core-1-1-0/)
-* [Applying the RouteDataRequest CultureProvider globally with middleware as filters](https://andrewlock.net/applying-the-routedatarequest-cultureprovider-globally-with-middleware-as-filters/)
-* [Globalization and localization in ASP.NET Core](../localization.md)
-* [Provide localized resources for languages and cultures in an ASP.NET Core app](provide-resources.md)
-* [Strategies for selecting language and culture in a localized ASP.NET Core app](select-language-culture.md)
-* [Troubleshoot ASP.NET Core localization](../troubleshoot-aspnet-core-localization.md)
-* [Globalizing and localizing .NET applications](/dotnet/standard/globalization-localization/index)
-* [Localization.StarterWeb project](https://github.com/aspnet/Entropy/tree/master/samples/Localization.StarterWeb) used in the article.
-* [Resources in .resx Files](/dotnet/framework/resources/working-with-resx-files-programmatically)
-* [Localization & Generics](http://hishambinateya.com/localization-and-generics)
+* [Globalization and localization in ASP.NET Core: Related content](overview.md#related-content)

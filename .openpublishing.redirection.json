@@ -465,6 +465,10 @@
             "redirect_url": "/aspnet/core/fundamentals/apis"
         },
         {
+            "source_path": "aspnetcore/fundamentals/localization.md",
+            "redirect_url": "/aspnet/core/fundamentals/localization/overview"
+        },
+        {
             "source_path": "aspnetcore/fundamentals/logging.md",
             "redirect_url": "/aspnet/core/fundamentals/logging/"
         },

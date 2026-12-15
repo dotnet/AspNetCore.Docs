@@ -167,7 +167,7 @@ For more information, see [Resetting all migrations](/ef/core/managing-schemas/m
 
 * [Part 8, Add a new field (EF Core migrations)](new-field.md)
 * [Working with Forms](../../mvc/views/working-with-forms.md)
-* [Globalization and localization](../../fundamentals/localization.md)
+* [Globalization and localization](../../fundamentals/localization/overview.md)
 * [Introduction to Tag Helpers](../../mvc/views/tag-helpers/intro.md)
 * [Author Tag Helpers](../../mvc/views/tag-helpers/authoring.md)
 
