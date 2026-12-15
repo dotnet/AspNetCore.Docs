@@ -2277,9 +2277,9 @@ items:
       - name: Portable Object localization
         href: fundamentals/portable-object-localization.md
       - name: Extensibility
-        href: fundamentals/localization-extensibility.md
+        href: fundamentals/localization/extensibility.md
       - name: Troubleshoot
-        href: fundamentals/troubleshoot-aspnet-core-localization.md
+        href: fundamentals/localization/troubleshoot.md
   - name: Advanced
     items:
       - name: Model binding

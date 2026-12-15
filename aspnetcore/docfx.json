@@ -73,7 +73,7 @@
         "fundamentals/portable-object-localization.{md,yml}": "sebastienros",
         "fundamentals/servers/kestrel/http3.{md,yml}": "wtgodbe",
         "fundamentals/servers/kestrel/security-considerations.{md,yml}": "BrennanConroy",
-        "fundamentals/troubleshoot-aspnet-core-localization.{md,yml}": "hishamco",
+        "fundamentals/localization/**/*.{md,yml}": "hishamco",
         "fundamentals/use-http-context.{md,yml}": "jamesnk",
         "fundamentals/validation.{md,yml}": "Youssef1313",
         "fundamentals/w3c-logger/index.{md,yml}": "wtgodbe",

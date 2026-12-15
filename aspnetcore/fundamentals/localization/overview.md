@@ -44,7 +44,6 @@ Globalizing and localizing an app involves the following tasks:
 * [ASP.NET Core Blazor globalization and localization](../../blazor/globalization-localization.md)
 * [Url culture provider using middleware as filters in ASP.NET Core](https://andrewlock.net/url-culture-provider-using-middleware-as-mvc-filter-in-asp-net-core-1-1-0/)
 * [Applying the RouteDataRequest CultureProvider globally with middleware as filters](https://andrewlock.net/applying-the-routedatarequest-cultureprovider-globally-with-middleware-as-filters/)
-* [Troubleshoot ASP.NET Core localization](troubleshoot-aspnet-core-localization.md)
 * [Globalizing and localizing .NET applications](/dotnet/standard/globalization-localization/index)
 * [Resources in .resx Files](/dotnet/framework/resources/working-with-resx-files-programmatically)
 * [Localization and Generics](https://hishambinateya.com/localization-and-generics)

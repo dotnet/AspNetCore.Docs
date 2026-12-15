@@ -262,9 +262,9 @@ additionalContent:
             text: "Overview"
           - url: fundamentals/portable-object-localization.md
             text: "Portable object localization"
-          - url: fundamentals/localization-extensibility.md
+          - url: fundamentals/localization/extensibility.md
             text: "Localization extensibility"
-          - url: fundamentals/troubleshoot-aspnet-core-localization.md
+          - url: fundamentals/localization/troubleshoot.md
             text: "Troubleshoot"
       # Card
       - title: Test, debug and troubleshoot

@@ -469,6 +469,14 @@
             "redirect_url": "/aspnet/core/fundamentals/localization/overview"
         },
         {
+            "source_path": "aspnetcore/fundamentals/localization-extensibility.md",
+            "redirect_url": "/aspnet/core/fundamentals/localization/extensibility"
+        },
+        {
+            "source_path": "aspnetcore/fundamentals/troubleshoot-aspnet-core-localization.md",
+            "redirect_url": "/aspnet/core/fundamentals/localization/troubleshoot"
+        },
+        {
             "source_path": "aspnetcore/fundamentals/logging.md",
             "redirect_url": "/aspnet/core/fundamentals/logging/"
         },
