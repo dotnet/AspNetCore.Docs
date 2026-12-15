@@ -34,4 +34,5 @@ If you're migrating an app to ASP.NET Core 11, the breaking changes listed here 
 | [QuickGrid sorting and pagination controls render as links](quickgrid-controls-render-as-links.md) | Behavioral change |
 | [Response compression always emits Vary: Accept-Encoding](response-compression-always-vary.md) | Behavioral change |
 | [SqlClient Active Directory authentication moved to a separate package](sqlclient-azure-extensions-required.md) | Behavioral change |
+| [`UpperInvariantLookupNormalizer` rejects long non-ASCII inputs](identity-normalization-length-limit.md) | Behavioral change |
 | [WebAssemblyHostBuilder loads environment variables into IConfiguration](wasm-env-vars-in-configuration.md) | Behavioral change |
