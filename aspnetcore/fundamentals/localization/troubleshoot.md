@@ -2,7 +2,7 @@
 title: Troubleshoot ASP.NET Core localization
 description: Learn how to diagnose problems with localization in ASP.NET Core apps.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 05/03/2024
+ms.date: 12/15/2026
 ---
 # Troubleshoot ASP.NET Core localization
 
