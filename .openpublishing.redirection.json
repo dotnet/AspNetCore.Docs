@@ -477,6 +477,10 @@
             "redirect_url": "/aspnet/core/fundamentals/localization/troubleshoot"
         },
         {
+            "source_path": "aspnetcore/fundamentals/portable-object-localization.md",
+            "redirect_url": "/aspnet/core/fundamentals/localization/portable-object-localization"
+        },
+        {
             "source_path": "aspnetcore/fundamentals/logging.md",
             "redirect_url": "/aspnet/core/fundamentals/logging/"
         },

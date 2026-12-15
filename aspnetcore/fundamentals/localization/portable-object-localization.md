@@ -3,7 +3,7 @@ title: Configure portable object localization in ASP.NET Core
 ai-usage: ai-assisted
 description: This article introduces Portable Object files and outlines steps for using them in an ASP.NET Core application with the Orchard Core framework.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 07/09/2025
+ms.date: 12/15/2026
 ---
 # Configure portable object localization in ASP.NET Core
 
@@ -66,17 +66,17 @@ Add a reference to the `OrchardCore.Localization.Core` NuGet package.
 
 The `.csproj` file now contains a line similar to the following (version number may vary):
 
-:::code language="xml" source="localization/samples/10.x/POLocalization/POLocalization.csproj" range="9":::
+:::code language="xml" source="samples/10.x/POLocalization/POLocalization.csproj" range="9":::
 
 ### Registering the service
 
 Add the required services to `Program.cs`:
 
-:::code language="csharp" source="localization/samples/10.x/POLocalization/Program.cs" id="snippet_localizationservices":::
+:::code language="csharp" source="samples/10.x/POLocalization/Program.cs" id="snippet_localizationservices":::
 
 Add the following code to your Razor page of choice. `Index.cshtml` is used in this example.
 
-:::code language="cshtml" source="localization/samples/10.x/POLocalization/Pages/Index.cshtml":::
+:::code language="cshtml" source="samples/10.x/POLocalization/Pages/Index.cshtml":::
 
 An `IViewLocalizer` instance is injected and used to translate the text "Hello world!".
 
@@ -84,7 +84,7 @@ An `IViewLocalizer` instance is injected and used to translate the text "Hello w
 
 Create a file named *\<culture code>.po* in your application root folder. In this example, the file name is *fr.po* because the French language is used:
 
-:::code language="text" source="localization/samples/10.x/POLocalization/fr.po":::
+:::code language="text" source="samples/10.x/POLocalization/fr.po":::
 
 This file stores both the string to translate and the French-translated string. Translations revert to their parent culture, if necessary. In this example, the *fr.po* file is used if the requested culture is `fr-FR` or `fr-CA`.
 
@@ -121,7 +121,7 @@ Not all languages share the same rules. This is illustrated with the Czech langu
 
 Create the `cs.po` file as follows, and note how the pluralization needs three different translations:
 
-:::code language="text" source="localization/samples/10.x/POLocalization/cs.po":::
+:::code language="text" source="samples/10.x/POLocalization/cs.po":::
 
 To accept Czech localizations, add `"cs"` to the list of supported cultures in the `Configure` method:
 
@@ -198,7 +198,7 @@ With the `msgctxt` set as such, text translation occurs when navigating to `/Ind
 
 When no specific entry is matched with a given file context, Orchard Core's fallback mechanism looks for an appropriate PO file without a context. Assuming there's no specific file context defined for `Pages/Privacy.cshtml`, navigating to `/Privacy?culture=fr-FR` loads a PO file such as:
 
-:::code language="text" source="localization/samples/10.x/POLocalization/fr.po":::
+:::code language="text" source="samples/10.x/POLocalization/fr.po":::
 
 ### Changing the location of PO files
 
