@@ -33,9 +33,9 @@ The [RFC 4646](https://www.ietf.org/rfc/rfc4646.txt) format for the culture name
 
 Globalizing and localizing an app involves the following tasks:
 
-* [Make an ASP.NET Core app's content localizable](localization/make-content-localizable.md)
-* [Provide localized resources for the cultures the app supports](localization/provide-resources.md)
-* [Implement a strategy to select the culture for each request](localization/select-language-culture.md)
+* [Make an ASP.NET Core app's content localizable](make-content-localizable.md)
+* [Provide localized resources for the cultures the app supports](provide-resources.md)
+* [Implement a strategy to select the culture for each request](select-language-culture.md)
 
 [View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/fundamentals/localization/samples) ([how to download](index.md#how-to-download-a-sample))
 
