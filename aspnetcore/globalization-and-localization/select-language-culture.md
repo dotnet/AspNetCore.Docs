@@ -15,7 +15,7 @@ This article explains how to implement a strategy for selecting the appropriate 
 
 ## Configure localization middleware
 
-The current culture on a request is set in the localization [middleware](fundamentals/middleware/index.md). The localization middleware is enabled in `Program.cs`. Localization middleware must be configured before any middleware that might check the request culture, such as <xref:Microsoft.AspNetCore.Builder.MvcApplicationBuilderExtensions.UseMvcWithDefaultRoute*> (`app.UseMvcWithDefaultRoute()`).
+The current culture on a request is set in the localization [middleware](../fundamentals/middleware/index.md). The localization middleware is enabled in `Program.cs`. Localization middleware must be configured before any middleware that might check the request culture, such as <xref:Microsoft.AspNetCore.Builder.MvcApplicationBuilderExtensions.UseMvcWithDefaultRoute*> (`app.UseMvcWithDefaultRoute()`).
 
 :::code language="csharp" source="samples/10.x/Localization/Program.cs" id="snippet_RequestLocalizationOptionsConfiguration":::
 

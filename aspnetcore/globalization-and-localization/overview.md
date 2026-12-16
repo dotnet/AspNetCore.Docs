@@ -37,7 +37,7 @@ Globalizing and localizing an app involves the following tasks:
 * [Provide localized resources for the cultures the app supports](provide-resources.md)
 * [Implement a strategy to select the culture for each request](select-language-culture.md)
 
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/globalization-and-localization/samples) ([how to download](fundamentals/index.md#how-to-download-a-sample))
+[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/globalization-and-localization/samples) ([how to download](../fundamentals/index.md#how-to-download-a-sample))
 
 ## Related content
 

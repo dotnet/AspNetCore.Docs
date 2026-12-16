@@ -481,7 +481,7 @@
             "redirect_url": "/aspnet/core/globalization-and-localization/make-content-localizable"
         },
         {
-            "source_path": "aspnetcore/fundamentals/localization/select-language-culture",
+            "source_path": "aspnetcore/fundamentals/localization/select-language-culture.md",
             "redirect_url": "/aspnet/core/globalization-and-localization/select-language-culture"
         },
         {
