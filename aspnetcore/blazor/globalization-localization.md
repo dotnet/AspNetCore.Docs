@@ -1530,7 +1530,7 @@ For more information, see [Blazor Localization does not work with InteractiveSer
 
 * [ASP.NET Core Blazor app base path](host-and-deploy/app-base-path.md)
 * [Globalization and localization in ASP.NET Core](../fundamentals/localization/overview.md)
-* [DataAnnotations localization in Minimal APIs and Blazor](../fundamentals/localization/make-content-localizable.md#dataannotations-localization-in-minimal-apis-and-blazor)
+* [DataAnnotations localization in Minimal APIs and Blazor](../fundamentals/localization/make-content-localizable.md#data-annotations-localization-in-minimal-apis-and-blazor)
 * [Minimal APIs: Localizing validation messages](../fundamentals/minimal-apis.md#localizing-validation-messages)
 * [Globalizing and localizing .NET applications](/dotnet/core/extensions/globalization-and-localization)
 * [Resources in .resx Files](/dotnet/framework/resources/working-with-resx-files-programmatically)
