@@ -473,6 +473,18 @@
             "redirect_url": "/aspnet/core/globalization-and-localization/extensibility"
         },
         {
+            "source_path": "aspnetcore/fundamentals/localization/provide-resources.md",
+            "redirect_url": "/aspnet/core/globalization-and-localization/provide-resources"
+        },
+        {
+            "source_path": "aspnetcore/fundamentals/localization/make-content-localizable.md",
+            "redirect_url": "/aspnet/core/globalization-and-localization/make-content-localizable"
+        },
+        {
+            "source_path": "aspnetcore/fundamentals/localization/select-language-culture",
+            "redirect_url": "/aspnet/core/globalization-and-localization/select-language-culture"
+        },
+        {
             "source_path": "aspnetcore/fundamentals/troubleshoot-aspnet-core-localization.md",
             "redirect_url": "/aspnet/core/globalization-and-localization/troubleshoot"
         },

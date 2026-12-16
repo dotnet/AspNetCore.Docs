@@ -12,7 +12,7 @@ By [Rick Anderson](https://twitter.com/RickAndMSFT), [Damien Bowden](https://git
 
 A multilingual website allows a website to reach a wider audience. ASP.NET Core provides services and middleware for localizing into different languages and cultures.
 
-For Blazor guidance, which adds to or supersedes the guidance in the *Globalization and localization* articles, see [ASP.NET Core Blazor globalization and localization](../../blazor/globalization-localization.md).
+For Blazor guidance, which adds to or supersedes the guidance in the *Globalization and localization* articles, see [ASP.NET Core Blazor globalization and localization](../blazor/globalization-localization.md).
 
 ## Terms
 
@@ -37,11 +37,11 @@ Globalizing and localizing an app involves the following tasks:
 * [Provide localized resources for the cultures the app supports](provide-resources.md)
 * [Implement a strategy to select the culture for each request](select-language-culture.md)
 
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/globalization-and-localization/samples) ([how to download](../index.md#how-to-download-a-sample))
+[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/globalization-and-localization/samples) ([how to download](fundamentals/index.md#how-to-download-a-sample))
 
 ## Related content
 
-* [ASP.NET Core Blazor globalization and localization](../../blazor/globalization-localization.md)
+* [ASP.NET Core Blazor globalization and localization](../blazor/globalization-localization.md)
 * [Url culture provider using middleware as filters in ASP.NET Core](https://andrewlock.net/url-culture-provider-using-middleware-as-mvc-filter-in-asp-net-core-1-1-0/)
 * [Applying the RouteDataRequest CultureProvider globally with middleware as filters](https://andrewlock.net/applying-the-routedatarequest-cultureprovider-globally-with-middleware-as-filters/)
 * [Globalizing and localizing .NET applications](/dotnet/standard/globalization-localization/index)

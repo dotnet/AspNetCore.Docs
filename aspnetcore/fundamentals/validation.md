@@ -380,7 +380,7 @@ builder.Services.AddValidation();
 There's no separate package or additional opt-in call.
 
 > [!IMPORTANT]
-> `AddLocalization` registers localization services but doesn't select the culture for a request or circuit. Validation resource lookup uses <xref:System.Globalization.CultureInfo.CurrentUICulture>. For request culture providers, including query string, cookie, and `Accept-Language` header selection, see [Strategies for selecting language and culture in a localized ASP.NET Core app](localization/select-language-culture.md). For configuring culture selection across Blazor render modes, see [ASP.NET Core Blazor globalization and localization](../blazor/globalization-localization.md).
+> `AddLocalization` registers localization services but doesn't select the culture for a request or circuit. Validation resource lookup uses <xref:System.Globalization.CultureInfo.CurrentUICulture>. For request culture providers, including query string, cookie, and `Accept-Language` header selection, see [Strategies for selecting language and culture in a localized ASP.NET Core app](../globalization-and-localization/select-language-culture.md). For configuring culture selection across Blazor render modes, see [ASP.NET Core Blazor globalization and localization](../blazor/globalization-localization.md).
 
 ```csharp
 using System.ComponentModel.DataAnnotations;
@@ -437,7 +437,7 @@ builder.Services.AddLocalization(options => options.ResourcesPath = "Resources")
 builder.Services.AddValidation();
 ```
 
-Under the configured `ResourcesPath`, the type's full name minus the project's root namespace is used as a dotted path. For a project root namespace of `Contoso`, French messages for `Contoso.Models.Customer` are read from `Resources/Models/Customer.fr.resx` (equivalently `Resources/Models.Customer.fr.resx`). For a full description of the conventions, see [Provide localized resources for languages and cultures in an ASP.NET Core app](localization/provide-resources.md).
+Under the configured `ResourcesPath`, the type's full name minus the project's root namespace is used as a dotted path. For a project root namespace of `Contoso`, French messages for `Contoso.Models.Customer` are read from `Resources/Models/Customer.fr.resx` (equivalently `Resources/Models.Customer.fr.resx`). For a full description of the conventions, see [Provide localized resources for languages and cultures in an ASP.NET Core app](../globalization-and-localization/provide-resources.md).
 
 For per-type lookup, place the resource files in the project that declares the validated type. For example, if a Blazor Web App's form models are declared in its `.Client` project, place their per-type resources in that project. The model assembly's root namespace and the configured `ResourcesPath` determine the resource name.
 
@@ -644,7 +644,7 @@ Whichever approach is adopted, denote the presence of the workaround for a futur
 * [Upgrade from the experimental `ValidatableTypeAttribute`/`SkipValidationAttribute` in .NET 10](../migration/100-to-110.md#upgrade-from-the-experimental-validatabletypeattribute-and-skipvalidationattribute-in-net-10)
 * [Minimal APIs quick reference](minimal-apis.md)
   * [Validation support in Minimal APIs](minimal-apis.md#validation-support-in-minimal-apis)
-* [Make an ASP.NET Core app's content localizable](localization/make-content-localizable.md)
+* [Make an ASP.NET Core app's content localizable](../globalization-and-localization/make-content-localizable.md)
 * [Model validation in ASP.NET Core MVC](../mvc/models/validation.md)
 
 :::moniker-end

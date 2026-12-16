@@ -33,7 +33,7 @@ Prefer using the later overload as it saves two internal per-request allocations
 
 Test the middleware by passing in the culture. For example, request `https://localhost:5001/?culture=es-es`.
 
-For ASP.NET Core's built-in localization support, see [Globalization and localization in ASP.NET Core](../localization/overview.md).
+For ASP.NET Core's built-in localization support, see [Globalization and localization in ASP.NET Core](../../globalization-and-localization/overview.md).
 
 <!--?culture=de-de ?culture=fr-fr /?culture=zh-hk -->
 

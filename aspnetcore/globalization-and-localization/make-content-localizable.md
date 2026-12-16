@@ -53,11 +53,11 @@ In the following sample, the `InfoController` and the `SharedResource` localizer
 
 :::code language="csharp" source="samples/10.x/Localization/Controllers/InfoController.cs" id="snippet_1":::
 
-For Blazor guidance, see [ASP.NET Core Blazor globalization and localization: Shared resources](../../blazor/globalization-localization.md#shared-resources).
+For Blazor guidance, see [ASP.NET Core Blazor globalization and localization: Shared resources](../blazor/globalization-localization.md#shared-resources).
 
 ## View localization
 
-The <xref:Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer> service provides localized strings for a [view](../../mvc/views/overview.md). The `ViewLocalizer` class implements this interface and finds the resource location from the view file path. The following code shows how to use the default implementation of `IViewLocalizer`:
+The <xref:Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer> service provides localized strings for a [view](../mvc/views/overview.md). The `ViewLocalizer` class implements this interface and finds the resource location from the view file path. The following code shows how to use the default implementation of `IViewLocalizer`:
 
 :::code language="cshtml" source="samples/10.x/Localization/Views/Home/About.cshtml":::
 
@@ -119,9 +119,9 @@ builder.Services.AddLocalization();
 builder.Services.AddValidation();
 ```
 
-For the message lookup key conventions, shared resource files, custom message formatting, and the full set of options, see [Validation in ASP.NET Core](../validation.md#localize-validation-messages).
+For the message lookup key conventions, shared resource files, custom message formatting, and the full set of options, see [Validation in ASP.NET Core](../fundamentals/validation.md#localize-validation-messages).
 
-The integration doesn't apply to MVC and Razor Pages apps. For those frameworks, see [Model validation in ASP.NET Core MVC](../../mvc/models/validation.md).
+The integration doesn't apply to MVC and Razor Pages apps. For those frameworks, see [Model validation in ASP.NET Core MVC](../mvc/models/validation.md).
 
 :::moniker-end
 

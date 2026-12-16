@@ -16,7 +16,7 @@ This article walks through the steps for using Portable Object (PO) files in an 
 > [!NOTE]
 > Orchard Core isn't owned or maintained by Microsoft and isn't covered by any Microsoft Support Agreement or license.
 
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/globalization-and-localization/samples/10.x/POLocalization) ([how to download](../index.md#how-to-download-a-sample))
+[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/globalization-and-localization/samples/10.x/POLocalization) ([how to download](fundamentals/index.md#how-to-download-a-sample))
 
 ## What is a PO file?
 
