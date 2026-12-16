@@ -3,11 +3,9 @@ title: SignalR authentication and authorization
 ai-usage: ai-assisted
 description: Learn how to use authentication and authorization in your ASP.NET Core apps with SignalR, and compare the process for using cookies versus bearer tokens.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/30/2026
+ms.date: 12/12/2026
 ---
-
 # Authentication and authorization in ASP.NET Core SignalR
-
 
 This article describes how to authenticate and authorize users in ASP.NET Core applications with SignalR.
 
@@ -17,7 +15,7 @@ SignalR can be used with [ASP.NET Core authentication](../security/authenticatio
 
 The following code is an example that uses SignalR and ASP.NET Core authentication:
 
-[!code-csharp[](authn-and-authz/samples/6.0/SignalRAuthenticationSample/Program.cs?name=snippet1)]
+:::code language="csharp" source="authn-and-authz/samples/10.0/SignalRAuthenticationSample/Program.cs" id="snippet1":::
 
 > [!NOTE]
 > If a token expires during the lifetime of a connection, by default the connection continues to work. `LongPolling` and `ServerSentEvents` connections fail on subsequent requests if they don't send new access tokens. For connections to close when the authentication token expires, set the [CloseOnAuthenticationExpiration](configuration.md#configure-advanced-http-options) option.
@@ -41,13 +39,11 @@ To enforce updated authorization on an active connection, take one of the follow
 * Close affected connections so that clients reconnect and reauthenticate. For bearer token authentication, the [CloseOnAuthenticationExpiration](configuration.md#configure-advanced-http-options) option closes connections when the authentication token expires.
 * Perform authorization checks in hub methods against current data, such as the user's current roles or claims from a data store, instead of relying only on the cached principal.
 
-
 :::moniker range=">= aspnetcore-11.0"
 
 In .NET 11 and later, a client can refresh the credentials for an active connection without reconnecting. When the client presents an updated token, the server re-authenticates it and replaces the cached `Context.User` in place, so later hub method invocations authorize against the refreshed roles and claims. The refreshed principal must map to the same SignalR user, so a refresh updates roles and claims but doesn't change the connection's user identity or routing. For more information, see [Authentication refresh](#authentication-refresh).
 
 :::moniker-end
-
 
 ### Cookie authentication
 
@@ -55,19 +51,19 @@ In a browser-based app, cookie authentication allows existing user credentials t
 
 Cookies are a browser-specific way to send access tokens, but nonbrowser clients can send them. When the [.NET client](dotnet-client.md) is used, the `Cookies` property can be configured in the `.WithUrl` call to provide a cookie. However, using cookie authentication from the .NET client requires the app to provide an API to exchange authentication data for a cookie.
 
-
-
 [!INCLUDE[](~/includes/api-endpoint-auth.md)]
-
-
 
 ### Bearer token authentication
 
 The client can provide an access token instead of using a cookie. The server validates the token and uses it to identify the user. For transports that make multiple HTTP requests (for example, `LongPolling` and `ServerSentEvents`), authentication runs on each request, but SignalR caches the resulting principal for the lifetime of the connection. As with cookie authentication, SignalR doesn't automatically revalidate the user during the life of the connection to check for token revocation or for changes to the user's roles or claims. For more information, see [User and role changes during the connection lifetime](#user-and-role-changes-during-the-connection-lifetime).
 
-In the JavaScript client, the token can be provided by using the [accessTokenFactory](configuration.md#configure-bearer-authentication) option.
+In the JavaScript client, the token can be provided by using the [accessTokenFactory](configuration.md#configure-bearer-authentication) option:
 
-[!code-typescript[Configure Access Token](authn-and-authz/samples/wwwroot/js/chat.ts?range=52-55)]
+```javascript
+this.connection = new signalR.HubConnectionBuilder()
+  .withUrl("/hubs/chat", { accessTokenFactory: () => this.loginToken })
+  .build();
+```
 
 In the .NET client, there's a similar [AccessTokenProvider](configuration.md#configure-bearer-authentication) property that can be used to configure the token:
 
@@ -91,7 +87,7 @@ The query string fallback is a browser API constraint, not a limitation of Signa
 
 On the server, bearer token authentication is configured by using the [JSON web token (JWT) Bearer middleware](xref:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions.AddJwtBearer*):
 
-[!code-csharp[](authn-and-authz/samples/6.0/SignalRAuthenticationSample/Program.cs?name=snippet2&highlight=25-60)]
+:::code language="csharp" source="authn-and-authz/samples/10.0/SignalRAuthenticationSample/Program.cs" id="snippet2" highlight="25-60":::
 
 > [!NOTE]
 > The query string is used on browsers when connecting with WebSockets and Server-Sent Events due to browser API limitations. When you use HTTPS, the TLS connection secures the query string values. However, many servers log query string values. For more information, see [Security considerations in ASP.NET Core SignalR](security.md). SignalR uses headers to transmit tokens in environments that support them, such as the .NET and Java clients.
@@ -100,12 +96,11 @@ On the server, bearer token authentication is configured by using the [JSON web 
 
 When using Duende IdentityServer, add a <xref:Microsoft.Extensions.Options.PostConfigureOptions`1> service to the project:
 
-[!code-csharp[](authn-and-authz/samples/6.0/SignalRAuthenticationSample/ConfigureJwtBearerOptions.cs)]
+:::code language="csharp" source="authn-and-authz/samples/10.0/SignalRAuthenticationSample/ConfigureJwtBearerOptions.cs":::
 
 Register the service after adding services for authentication (with the <xref:Microsoft.Extensions.DependencyInjection.AuthenticationServiceCollectionExtensions.AddAuthentication*> method) and the authentication handler for Identity Server (with the <xref:Microsoft.AspNetCore.Authentication.AuthenticationBuilderExtensions.AddIdentityServerJwt*> method):
 
-[!code-csharp[](authn-and-authz/samples/6.0/SignalRAuthenticationSample/Program.cs?name=snippet_i&highlight=7-11)]
-
+:::code language="csharp" source="authn-and-authz/samples/10.0/SignalRAuthenticationSample/Program.cs" id="snippet_i" highlight="7-11":::
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -310,7 +305,6 @@ Authentication refresh requires a connection that negotiated protocol version 1 
 
 :::moniker-end
 
-
 ### Cookies versus bearer tokens
 
 Cookies are specific to browsers. Sending them from other kinds of clients adds complexity compared to sending bearer tokens. Cookie authentication isn't recommended unless the app only needs to authenticate users from the browser client. Bearer token authentication is the recommended approach when using clients other than the browser client.
@@ -321,7 +315,7 @@ If [Windows authentication](../security/authentication/windowsauth.md) is config
 
 Add a new class that implements `IUserIdProvider` and retrieve one of the claims from the user for use as the identifier. For example, to use the "Name" claim (which is the Windows username in the form `[Domain]/[Username]`), create the following class:
 
-[!code-csharp[Name based provider](authn-and-authz/samples/NameUserIdProvider.cs?name=NameUserIdProvider)]
+:::code language="csharp" source="authn-and-authz/samples/10.0/SignalRAuthenticationSample/NameUserIdProvider.cs" id="NameUserIdProvider":::
 
 Rather than `ClaimTypes.Name`, use any value from the `User`, such as the Windows SID identifier, and so on.
 
@@ -330,7 +324,7 @@ Rather than `ClaimTypes.Name`, use any value from the `User`, such as the Window
 
 Register this component in the `Program.cs` file:
 
-[!code-csharp[](authn-and-authz/samples/6.0/SignalRAuthenticationSample/Program.cs?name=snippet_win&highlight=17-18)]
+:::code language="csharp" source="authn-and-authz/samples/10.0/SignalRAuthenticationSample/Program.cs" id="snippet_win" highlight="17-18":::
 
 In the .NET client, Windows authentication must be enabled by setting the <xref:Microsoft.AspNetCore.Http.Connections.Client.HttpConnectionOptions.UseDefaultCredentials> property:
 
@@ -354,11 +348,11 @@ The sample code demonstrates how to use claims to select the user's email addres
 > [!NOTE]
 > The specified value must be unique among all the users in the system. Otherwise, a message intended for one user might end up reaching a different user.
 
-[!code-csharp[Email provider](authn-and-authz/samples/6.0/SignalRAuthenticationSample/EmailBasedUserIdProvider.cs?name=EmailBasedUserIdProvider)]
+:::code language="csharp" source="authn-and-authz/samples/10.0/SignalRAuthenticationSample/EmailBasedUserIdProvider.cs" id="EmailBasedUserIdProvider":::
 
 The account registration adds a claim with type `ClaimTypes.Email` to the ASP.NET identity database.
 
-[!code-csharp[Adding the email to the ASP.NET identity claims](authn-and-authz/samples/6.0/SignalRAuthenticationSample/Areas/Identity/Pages/Account/Register.cshtml.cs?name=AddEmailClaim&highlight=14)]
+:::code language="csharp" source="authn-and-authz/samples/10.0/SignalRAuthenticationSample/Areas/Identity/Pages/Account/Register.cshtml.cs" id="AddEmailClaim" highlight="14":::
 
 Register this component in the `Program.cs` file:
 
@@ -370,13 +364,13 @@ builder.Services.AddSingleton<IUserIdProvider, EmailBasedUserIdProvider>();
 
 By default, an unauthenticated user can call all methods in a hub. To require authentication, apply the <xref:Microsoft.AspNetCore.Authorization.AuthorizeAttribute> attribute to the hub:
 
-[!code-csharp[Restrict a hub to only authorized users](authn-and-authz/samples/Hubs/ChatHub.cs?range=8-10,32)]
+:::code language="csharp" source="authn-and-authz/samples/10.0/SignalRAuthenticationSample/Hubs/ChatHub.cs" range="6-7":::
 
 Applying `[Authorize]` at the hub class level requires an authenticated user when connecting to the hub. If an unauthenticated client attempts to connect, the initial HTTP negotiate or WebSocket handshake request fails with an HTTP 401 Unauthorized status (or an HTTP 302 redirect if cookie authentication redirects to a login page), and the connection isn't established. To allow anonymous clients to connect while restricting specific hub methods to authenticated users, omit `[Authorize]` from the hub class and apply it only to the specific hub methods.
 
 The constructor arguments and properties of the `[Authorize]` attribute can be used to restrict access to only users matching specific [authorization policies](../security/authorization/policies.md). For example, with the custom authorization policy called `MyAuthorizationPolicy`, only users matching that policy can access the hub by using the following code:
 
-[!code-csharp[Restrict a hub to only authorized users](authn-and-authz/samples/6.0/SignalRAuthenticationSample/Hubs/ChatPolicyHub.cs?name=snippet&highlight=1)]
+:::code language="csharp" source="authn-and-authz/samples/10.0/SignalRAuthenticationSample/Hubs/ChatPolicyHub.cs" id="snippet" highlight="1":::
 
 The `[Authorize]` attribute can be applied to individual hub methods. If the current user doesn't match the policy applied to the method, an error is returned to the caller:
 
@@ -423,21 +417,19 @@ public class ChatHub : Hub
 }
 ```
 
-[!code-csharp[Restrict a hub only DomainRestrictedRequirement users](authn-and-authz/samples/6.0/SignalRAuthenticationSample/DomainRestrictedRequirement.cs)]
+:::code language="csharp" source="authn-and-authz/samples/10.0/SignalRAuthenticationSample/DomainRestrictedRequirement.cs":::
 
 In the `Program.cs` file, add the new policy, providing the custom `DomainRestrictedRequirement` requirement as a parameter to create the `DomainRestricted` policy:
 
-[!code-csharp[](authn-and-authz/samples/6.0/SignalRAuthenticationSample/Program.cs?name=snippet_drr&highlight=19-25)]
+:::code language="csharp" source="authn-and-authz/samples/10.0/SignalRAuthenticationSample/Program.cs" id="snippet_drr" highlight="19-25":::
 
 In the preceding example, the `DomainRestrictedRequirement` class is both an `IAuthorizationRequirement` and its own `AuthorizationHandler` for that requirement. It's acceptable to split these two components into separate classes to separate concerns. The approach in this example provides the benefit of not having to inject the `AuthorizationHandler` during startup because the requirement and the handler are the same thing.
-
 
 :::moniker range=">= aspnetcore-11.0"
 
 As an alternative to registering the `DomainRestricted` policy and referencing it with `[Authorize("DomainRestricted")]`, you can apply an <xref:Microsoft.AspNetCore.Authorization.IAuthorizationRequirementData> attribute directly to a hub or hub method. SignalR combines the attribute's requirements into the effective policy for the method invocation. For more information, see [Custom authorization policies with \`IAuthorizationRequirementData\`](../security/authorization/custom-authorization-policies-with-iauthorizationrequirementdata.md).
 
 :::moniker-end
-
 
 ## Additional resources
 

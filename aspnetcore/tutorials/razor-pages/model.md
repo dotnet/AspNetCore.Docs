@@ -3,7 +3,7 @@ title: Part 2, add a model
 ai-usage: ai-assisted
 description: Part 2 of tutorial series on Razor Pages. In this section, model classes are added.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/20/2026
+ms.date: 12/13/2026
 ---
 # Part 2, add a model to a Razor Pages app in ASP.NET Core
 
@@ -86,6 +86,10 @@ In this section, you scaffold the movie model. The scaffolding tool generates pa
    1. Select **Add**.
 
    :::image type="content" source="~/tutorials/razor-pages/model/media/add-razor-pages-vs2026.png" alt-text="Add Razor Pages.":::
+
+   When asked if you want to replace the files for the existing `Index` page, select **Yes**:
+
+   :::image type="content" source="~/tutorials/razor-pages/model/media/replace-razor-pages-vs2026.png" alt-text="Confirm replacement of existing pages.":::
 
 The `appsettings.json` file is updated with the connection string used to connect to a local database.
 
