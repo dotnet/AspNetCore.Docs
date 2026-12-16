@@ -2,7 +2,7 @@
 title: Globalization and localization in ASP.NET Core
 description: Learn how ASP.NET Core provides services and middleware for localizing content into different languages and cultures.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 12/15/2026
+ms.date: 12/16/2026
 ---
 # Globalization and localization in ASP.NET Core
 
@@ -12,7 +12,7 @@ By [Rick Anderson](https://twitter.com/RickAndMSFT), [Damien Bowden](https://git
 
 A multilingual website allows a website to reach a wider audience. ASP.NET Core provides services and middleware for localizing into different languages and cultures.
 
-For Blazor localization guidance, which adds to or supersedes the guidance in this article, see [ASP.NET Core Blazor globalization and localization](../../blazor/globalization-localization.md).
+For Blazor guidance, which adds to or supersedes the guidance in the *Globalization and localization* articles, see [ASP.NET Core Blazor globalization and localization](../../blazor/globalization-localization.md).
 
 ## Terms
 

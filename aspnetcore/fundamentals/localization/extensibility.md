@@ -2,7 +2,7 @@
 title: Localization Extensibility
 description: Learn how to extend the localization APIs in ASP.NET Core apps.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 12/15/2026
+ms.date: 12/16/2026
 ---
 # Localization Extensibility
 

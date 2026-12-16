@@ -2,7 +2,7 @@
 title: Provide localized resources for languages and cultures in an ASP.NET Core app
 description: Learn how to provide localized resources for localizing content of an ASP.NET Core app into different languages and cultures.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 12/15/2026
+ms.date: 12/16/2026
 ---
 # Provide localized resources for languages and cultures in an ASP.NET Core app
 
@@ -39,7 +39,7 @@ A resource file is a useful mechanism for separating localizable strings from co
 > [!NOTE]
 > [Tim Heuer's ResX Viewer and Editor](https://marketplace.visualstudio.com/items?itemName=TimHeuer.resx-editor) provides an alternate mechanism to work with resource files when using Visual Studio Code.
 
-## Resource file naming
+## Resource file names
 
 Resources are named for the full type name of their class minus the assembly name. For example, a French resource in a project whose main assembly is `LocalizationWebsite.Web.dll` for the class `LocalizationWebsite.Web.Startup` is named `Startup.fr.resx`. A resource for the class `LocalizationWebsite.Web.Controllers.HomeController` is named `Controllers.HomeController.fr.resx`. If the targeted class's namespace isn't the same as the assembly name, the full type name is required. In the sample project, a resource for the type `ExtraNamespace.Tools` is named `ExtraNamespace.Tools.fr.resx`.
 
@@ -57,7 +57,7 @@ Resource files using `@inject IViewLocalizer` in Razor views follow a similar pa
 
 If you don't use the `ResourcesPath` option, the `.resx` file for a view is located in the same folder as the view.
 
-## RootNamespaceAttribute 
+## `RootNamespaceAttribute`
 
 The <xref:Microsoft.Extensions.Localization.RootNamespaceAttribute> attribute provides the root namespace of an assembly when the root namespace of an assembly is different than the assembly name. 
 

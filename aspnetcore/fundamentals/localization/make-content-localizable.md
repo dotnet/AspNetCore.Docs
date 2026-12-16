@@ -3,13 +3,13 @@ title: Make an ASP.NET Core app's content localizable
 ai-usage: ai-assisted
 description: Learn how to make an ASP.NET Core app's content localizable to prepare the app for localizing content into different languages and cultures.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 12/15/2026
+ms.date: 12/16/2026
 ---
 # Make an ASP.NET Core app's content localizable
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-By [Hisham Bin Ateya](https://twitter.com/hishambinateya), [Damien Bowden](https://github.com/damienbod), [Bart Calixto](https://twitter.com/bartmax) and [Nadeem Afana](https://afana.me/)
+By [Hisham Bin Ateya](https://twitter.com/hishambinateya), [Damien Bowden](https://github.com/damienbod), [Bart Calixto](https://twitter.com/bartmax), and [Nadeem Afana](https://afana.me/)
 
 This article explains how to wrap localizable content with code that facilitates replacing that content for different cultures.
 
