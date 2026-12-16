@@ -135,7 +135,7 @@ Localization services are configured in `Program.cs`:
 
 * <xref:Microsoft.Extensions.DependencyInjection.MvcLocalizationMvcBuilderExtensions.AddViewLocalization*> adds support for localized view files. In this sample, view localization is based on the view file suffix. For example "`fr`" in the `Index.fr.cshtml` file.
 
-* <xref:Microsoft.Extensions.DependencyInjection.MvcDataAnnotationsMvcBuilderExtensions.AddDataAnnotationsLocalization*> adds support for localized <xref:Microsoft.AspNetCore.Mvc.DataAnnotations> validation messages through <xref:Microsoft.Extensions.Localization.IStringLocalizer> abstractions.
+* <xref:Microsoft.Extensions.DependencyInjection.MvcDataAnnotationsMvcBuilderExtensions.AddDataAnnotationsLocalization*> adds support for localized <xref:Microsoft.AspNetCore.Mvc.DataAnnotations?displayProperty=fullName> validation messages through <xref:Microsoft.Extensions.Localization.IStringLocalizer> abstractions.
 
 [!INCLUDE[](~/includes/localization/currency.md)]
 
