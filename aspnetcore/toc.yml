@@ -2264,22 +2264,22 @@ items:
     items:
       - name: Overview
         displayName: globalization, localization
-        href: fundamentals/localization/overview.md
+        href: globalization-and-localization/overview.md
       - name: Make an app's content localizable
         displayName: globalization, localization
-        href: fundamentals/localization/make-content-localizable.md
+        href: globalization-and-localization/make-content-localizable.md
       - name: Provide resources
         displayName: globalization, localization
-        href: fundamentals/localization/provide-resources.md
+        href: globalization-and-localization/provide-resources.md
       - name: Select language/culture
         displayName: globalization, localization
-        href: fundamentals/localization/select-language-culture.md
+        href: globalization-and-localization/select-language-culture.md
       - name: Portable Object localization
-        href: fundamentals/localization/portable-object-localization.md
+        href: globalization-and-localization/portable-object-localization.md
       - name: Extensibility
-        href: fundamentals/localization/extensibility.md
+        href: globalization-and-localization/extensibility.md
       - name: Troubleshoot
-        href: fundamentals/localization/troubleshoot.md
+        href: globalization-and-localization/troubleshoot.md
   - name: Advanced
     items:
       - name: Model binding

@@ -33,9 +33,9 @@ ASP.NET Core localization APIs have four default providers that can determine th
 * <xref:Microsoft.AspNetCore.Localization.AcceptLanguageHeaderRequestCultureProvider>
 * <xref:Microsoft.AspNetCore.Localization.CustomRequestCultureProvider>
 
-The preceding providers are described in detail in the [localization middleware](overview.md) documentation. If the default providers don't meet your needs, build a custom provider using one of the following approaches:
+The preceding providers are described in detail in [Strategies for selecting language and culture in a localized ASP.NET Core app](select-language-culture.md). If the default providers don't meet your needs, build a custom provider using an approach in one of the following subsections.
 
-### Use CustomRequestCultureProvider
+### Use `CustomRequestCultureProvider`
 
 <xref:Microsoft.AspNetCore.Localization.CustomRequestCultureProvider> provides a custom <xref:Microsoft.AspNetCore.Localization.RequestCultureProvider> that uses a simple delegate to determine the current localization culture:
 

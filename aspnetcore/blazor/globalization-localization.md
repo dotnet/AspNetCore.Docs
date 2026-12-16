@@ -43,7 +43,7 @@ This article describes how to use Blazor's globalization and localization featur
 
 For additional general information, see the following resources:
 
-* [Globalization and localization in ASP.NET Core](../fundamentals/localization/overview.md)
+* [Globalization and localization in ASP.NET Core](../globalization-and-localization/overview.md)
 * [.NET Fundamentals: Globalization](/dotnet/core/extensions/globalization)
 * [.NET Fundamentals: Localization](/dotnet/core/extensions/localization)
 
@@ -278,7 +278,7 @@ In ***client-side development***, set the `BlazorWebAssemblyLoadAllGlobalization
 > [!NOTE]
 > If the app's specification requires limiting the supported cultures to an explicit list, see the [Dynamically set the client-side culture by user preference](#dynamically-set-the-client-side-culture-by-user-preference) section of this article.
 
-Apps are localized using [localization middleware](../fundamentals/localization/select-language-culture.md#configure-localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
+Apps are localized using [localization middleware](../globalization-and-localization/select-language-culture.md#configure-localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
 
 Add the following line to the `Program` file where services are registered:
 
@@ -425,7 +425,7 @@ Use the `CultureExample1` component shown in the [Demonstration component](#demo
 
 
 
-Server-side apps are localized using [localization middleware](../fundamentals/localization/select-language-culture.md#configure-localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
+Server-side apps are localized using [localization middleware](../globalization-and-localization/select-language-culture.md#configure-localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
 
 In the `Program` file:
 
@@ -610,7 +610,7 @@ Add the [`Microsoft.Extensions.Localization` package](https://www.nuget.org/pack
 
 [!INCLUDE[](~/includes/package-reference.md)]
 
-Server-side apps are localized using [localization middleware](../fundamentals/localization/select-language-culture.md#configure-localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
+Server-side apps are localized using [localization middleware](../globalization-and-localization/select-language-culture.md#configure-localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
 
 In the `Program` file:
 
@@ -1078,7 +1078,7 @@ Add the [`Microsoft.Extensions.Localization` package](https://www.nuget.org/pack
 
 [!INCLUDE[](~/includes/package-reference.md)]
 
-Server-side apps are localized using [localization middleware](../fundamentals/localization/select-language-culture.md#configure-localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
+Server-side apps are localized using [localization middleware](../globalization-and-localization/select-language-culture.md#configure-localization-middleware). Add localization services to the app with <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*>.
 
 In the server project's `Program` file where services are registered:
 
@@ -1206,7 +1206,7 @@ builder.Services.AddLocalization();
 
 ### Server-side localization
 
-Use [localization middleware](../fundamentals/localization/select-language-culture.md#configure-localization-middleware) to set the app's culture.
+Use [localization middleware](../globalization-and-localization/select-language-culture.md#configure-localization-middleware) to set the app's culture.
 
 If the app doesn't already support dynamic culture selection:
 
@@ -1516,7 +1516,7 @@ To create localization shared resources, adopt the following approach.
   @inject IStringLocalizer<Localization.SharedResource> Loc
   ```
 
-For additional guidance, see [Globalization and localization in ASP.NET Core](../fundamentals/localization/overview.md).
+For additional guidance, see [Globalization and localization in ASP.NET Core](../globalization-and-localization/overview.md).
 
 ## Location override using "Sensors" pane in developer tools
 
@@ -1529,8 +1529,8 @@ For more information, see [Blazor Localization does not work with InteractiveSer
 :::moniker range=">= aspnetcore-11.0"
 
 * [ASP.NET Core Blazor app base path](host-and-deploy/app-base-path.md)
-* [Globalization and localization in ASP.NET Core](../fundamentals/localization/overview.md)
-* [DataAnnotations localization in Minimal APIs and Blazor](../fundamentals/localization/make-content-localizable.md#data-annotations-localization-in-minimal-apis-and-blazor)
+* [Globalization and localization in ASP.NET Core](../globalization-and-localization/overview.md)
+* [DataAnnotations localization in Minimal APIs and Blazor](../globalization-and-localization/make-content-localizable.md#data-annotations-localization-in-minimal-apis-and-blazor)
 * [Minimal APIs: Localizing validation messages](../fundamentals/minimal-apis.md#localizing-validation-messages)
 * [Globalizing and localizing .NET applications](/dotnet/core/extensions/globalization-and-localization)
 * [Resources in .resx Files](/dotnet/framework/resources/working-with-resx-files-programmatically)
@@ -1543,7 +1543,7 @@ For more information, see [Blazor Localization does not work with InteractiveSer
 :::moniker range="< aspnetcore-11.0"
 
 * [ASP.NET Core Blazor app base path](host-and-deploy/app-base-path.md)
-* [Globalization and localization in ASP.NET Core](../fundamentals/localization/overview.md)
+* [Globalization and localization in ASP.NET Core](../globalization-and-localization/overview.md)
 * [Globalizing and localizing .NET applications](/dotnet/core/extensions/globalization-and-localization)
 * [Resources in .resx Files](/dotnet/framework/resources/working-with-resx-files-programmatically)
 * [Localization & Generics](http://hishambinateya.com/localization-and-generics)

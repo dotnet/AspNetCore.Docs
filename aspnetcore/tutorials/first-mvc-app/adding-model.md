@@ -409,7 +409,7 @@ Because the `Model` object is strongly typed as an `IEnumerable<Movie>` object, 
 
 * [Entity Framework Core for Beginners](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oXCPdC3fTFA3Z79-eVH3K-s)
 * [Tag Helpers](../../mvc/views/tag-helpers/intro.md)
-* [Globalization and localization](../../fundamentals/localization/overview.md)
+* [Globalization and localization](../../globalization-and-localization/overview.md)
 
 > [!div class="step-by-step"]
 > [Previous: Adding a View](~/tutorials/first-mvc-app/adding-view.md)

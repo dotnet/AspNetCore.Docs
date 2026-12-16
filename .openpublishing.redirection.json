@@ -466,19 +466,19 @@
         },
         {
             "source_path": "aspnetcore/fundamentals/localization.md",
-            "redirect_url": "/aspnet/core/fundamentals/localization/overview"
+            "redirect_url": "/aspnet/core/globalization-and-localization/overview"
         },
         {
             "source_path": "aspnetcore/fundamentals/localization-extensibility.md",
-            "redirect_url": "/aspnet/core/fundamentals/localization/extensibility"
+            "redirect_url": "/aspnet/core/globalization-and-localization/extensibility"
         },
         {
             "source_path": "aspnetcore/fundamentals/troubleshoot-aspnet-core-localization.md",
-            "redirect_url": "/aspnet/core/fundamentals/localization/troubleshoot"
+            "redirect_url": "/aspnet/core/globalization-and-localization/troubleshoot"
         },
         {
             "source_path": "aspnetcore/fundamentals/portable-object-localization.md",
-            "redirect_url": "/aspnet/core/fundamentals/localization/portable-object-localization"
+            "redirect_url": "/aspnet/core/globalization-and-localization/portable-object-localization"
         },
         {
             "source_path": "aspnetcore/fundamentals/logging.md",

@@ -228,7 +228,7 @@ As previously mentioned, add a custom provider via <xref:Microsoft.AspNetCore.Bu
 
 ## User override culture
 
-The <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.CultureInfoUseUserOverride?displayProperty=nameWithType> property allows the app to decide whether or not to use non-default Windows settings for the <xref:System.Globalization.CultureInfo>, <xref:System.Globalization.CultureInfo.DateTimeFormat>, and <xref:System.Globalization.CultureInfo.NumberFormat> properties. This has ***no*** impact on Linux. This directly corresponds to <xref:System.Globalization.CultureInfo.UseUserOverride>.
+The <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.CultureInfoUseUserOverride?displayProperty=nameWithType> property allows the app to decide whether or not to use non-default Windows settings for a <xref:System.Globalization.CultureInfo> object's <xref:System.Globalization.CultureInfo.DateTimeFormat> and <xref:System.Globalization.CultureInfo.NumberFormat> properties. This has ***no*** impact on Linux. This directly corresponds to <xref:System.Globalization.CultureInfo.UseUserOverride>.
 
 ```csharp
 app.UseRequestLocalization(options =>
@@ -239,7 +239,7 @@ app.UseRequestLocalization(options =>
 
 ## Set the culture programmatically
 
-This [`Localization` sample app](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/fundamentals/localization/samples) contains UI to set the `Culture`. The `Views/Shared/_SelectLanguagePartial.cshtml` file allows you to select the culture from the list of supported cultures:
+This [`Localization` sample app](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/globalization-and-localization/samples) contains UI to set the `Culture`. The `Views/Shared/_SelectLanguagePartial.cshtml` file allows you to select the culture from the list of supported cultures:
 
 :::code language="cshtml" source="samples/10.x/Localization/Views/Shared/_SelectLanguagePartial.cshtml":::
 

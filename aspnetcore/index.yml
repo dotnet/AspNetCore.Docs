@@ -258,13 +258,13 @@ additionalContent:
       # Card
       - title: Globalization and localization
         links:
-          - url: fundamentals/localization/overview.md
+          - url: globalization-and-localization/overview.md
             text: "Overview"
-          - url: fundamentals/localization/portable-object-localization.md
+          - url: globalization-and-localization/portable-object-localization.md
             text: "Portable object localization"
-          - url: fundamentals/localization/extensibility.md
+          - url: globalization-and-localization/extensibility.md
             text: "Localization extensibility"
-          - url: fundamentals/localization/troubleshoot.md
+          - url: globalization-and-localization/troubleshoot.md
             text: "Troubleshoot"
       # Card
       - title: Test, debug and troubleshoot
