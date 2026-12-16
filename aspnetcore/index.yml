@@ -260,7 +260,7 @@ additionalContent:
         links:
           - url: fundamentals/localization/overview.md
             text: "Overview"
-          - url: fundamentals/portable-object-localization.md
+          - url: fundamentals/localization/portable-object-localization.md
             text: "Portable object localization"
           - url: fundamentals/localization/extensibility.md
             text: "Localization extensibility"

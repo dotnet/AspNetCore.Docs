@@ -70,7 +70,6 @@
         "fundamentals/http-requests.{md,yml}": "stevejgordon",
         "fundamentals/minimal-apis/responses.{md,yml}": "brunolins16",
         "fundamentals/openapi/openapi-tools.{md,yml}": "ryanbrandenburg",
-        "fundamentals/portable-object-localization.{md,yml}": "sebastienros",
         "fundamentals/servers/kestrel/http3.{md,yml}": "wtgodbe",
         "fundamentals/servers/kestrel/security-considerations.{md,yml}": "BrennanConroy",
         "fundamentals/localization/**/*.{md,yml}": "hishamco",
