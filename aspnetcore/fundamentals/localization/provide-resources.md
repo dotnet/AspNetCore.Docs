@@ -36,8 +36,7 @@ A resource file is a useful mechanism for separating localizable strings from co
 
    ![Solution Explorer showing the Welcome Spanish (es) resource file](~/fundamentals/localization/_static/se.png)
 
-> [!NOTE]
-> [Tim Heuer's ResX Viewer and Editor](https://marketplace.visualstudio.com/items?itemName=TimHeuer.resx-editor) provides an alternate mechanism to work with resource files when using Visual Studio Code.
+Visual Studio Code users can also use [Tim Heuer's ResX Viewer and Editor](https://marketplace.visualstudio.com/items?itemName=TimHeuer.resx-editor) to work with resource files.
 
 ## Resource file names
 
