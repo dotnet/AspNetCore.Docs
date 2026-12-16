@@ -67,9 +67,11 @@ Add a reference to the [`OrchardCore.Localization.Core` NuGet package](https://w
 
 [!INCLUDE[](~/includes/package-reference.md)]
 
-The `.csproj` file now contains a line similar to the following (version number may vary):
+The `.csproj` file now contains the following package reference, where the `<version>` placeholder represents the version of the package:
 
-:::code language="xml" source="samples/10.x/POLocalization/POLocalization.csproj" range="9":::
+```xml
+<PackageReference Include="OrchardCore.Localization.Core" Version="<version>" />
+```
 
 ### Register the service
 

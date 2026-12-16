@@ -17,7 +17,7 @@ This article explains how to implement a strategy for selecting the appropriate 
 
 The current culture on a request is set in the localization [middleware](../middleware/index.md). The localization middleware is enabled in `Program.cs`. Localization middleware must be configured before any middleware that might check the request culture, such as <xref:Microsoft.AspNetCore.Builder.MvcApplicationBuilderExtensions.UseMvcWithDefaultRoute*> (`app.UseMvcWithDefaultRoute()`).
 
-[!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Program.cs?name=snippet_RequestLocalizationOptionsConfiguration)]
+:::code language="csharp" source="samples/10.x/Localization/Program.cs" id="snippet_RequestLocalizationOptionsConfiguration":::
 
 <xref:Microsoft.AspNetCore.Builder.ApplicationBuilderExtensions.UseRequestLocalization*> initializes a <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions> object. On every request the list of <xref:Microsoft.AspNetCore.Localization.RequestCultureProvider> in the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions> is enumerated and the first provider that can successfully determine the request culture is used. The default providers come from the `RequestLocalizationOptions` class:
 
@@ -241,15 +241,15 @@ app.UseRequestLocalization(options =>
 
 This [`Localization` sample app](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/fundamentals/localization/samples) contains UI to set the `Culture`. The `Views/Shared/_SelectLanguagePartial.cshtml` file allows you to select the culture from the list of supported cultures:
 
-[!code-cshtml[](~/fundamentals/localization/samples/10.x/Localization/Views/Shared/_SelectLanguagePartial.cshtml)]
+:::code language="cshtml" source="samples/10.x/Localization/Views/Shared/_SelectLanguagePartial.cshtml":::
 
 The `Views/Shared/_SelectLanguagePartial.cshtml` file is added to the `footer` section of the layout file so it will be available to all views:
 
-[!code-cshtml[](~/fundamentals/localization/samples/10.x/Localization/Views/Shared/_Layout.cshtml?range=43-56&highlight=10)]
+:::code language="cshtml" source="samples/10.x/Localization/Views/Shared/_Layout.cshtml" id="snippet_body" highlight="10":::
 
 The `SetLanguage` method sets the culture cookie.
 
-[!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Controllers/HomeController.cs?range=57-67)]
+:::code language="csharp" source="samples/10.x/Localization/Controllers/HomeController.cs" id="snippet_SetLanguage":::
 
 ## Model binding route data and query strings
 

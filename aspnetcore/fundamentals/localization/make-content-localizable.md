@@ -19,7 +19,7 @@ This article explains how to wrap localizable content with code that facilitates
 
 The following code example shows how to wrap the string ":::no-loc text="About Title":::" for localization.
 
-[!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Controllers/AboutController.cs)]
+:::code language="csharp" source="samples/10.x/Localization/Controllers/AboutController.cs":::
 
 In the preceding code, the `IStringLocalizer<T>` implementation comes from [dependency injection (DI)](~/fundamentals/dependency-injection.md). If the localized value of "About Title" isn't found, then the indexer key is returned, that is, the string ":::no-loc text="About Title":::."
 
@@ -31,9 +31,9 @@ Alternatively, you can use the traditional approach and provide a key to retriev
 
 <xref:Microsoft.AspNetCore.Mvc.Localization.IHtmlLocalizer> is the base non-generic interface that defines HTML-aware localization behavior, while <xref:Microsoft.AspNetCore.Mvc.Localization.IHtmlLocalizer`1> is a generic wrapper interface that inherits from `IHtmlLocalizer` and tells the DI container which `.resx` resource file to load.
 
-The framework HTML-encodes arguments that are formatted in the resource string but doesn't HTML-encode the resource string itself. In the following highlighted code, only the value of the `name` parameter is HTML-encoded:
+The framework HTML-encodes arguments that are formatted in the resource string but doesn't HTML-encode the resource string itself. In the following code, only the value of the `name` parameter is HTML-encoded:
 
-[!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Controllers/BookController.cs?highlight=3,5,20&start=1&end=24)]
+:::code language="csharp" source="samples/10.x/Localization/Controllers/BookController.cs" id="snippet_HelloAction":::
 
 Generally, we recommend only localizing text, not HTML.
 
@@ -41,17 +41,17 @@ Generally, we recommend only localizing text, not HTML.
 
 At the lowest level, <xref:Microsoft.Extensions.Localization.IStringLocalizerFactory> can be retrieved from of DI. The following code demonstrates both of the factory overload <xref:Microsoft.Extensions.Localization.IStringLocalizerFactory.Create*> methods:
 
-[!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Controllers/TestController.cs?highlight=6-12&name=snippet_1)]
+:::code language="csharp" source="samples/10.x/Localization/Controllers/TestController.cs" id="snippet_1" highlight="6-12":::
 
 ## Shared resources
 
 Partition localized strings by controller or area, or have just one container. In the sample app, a marker class named `SharedResource` is used for shared resources. The marker class is never called:
 
-[!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/SharedResource.cs)]
+:::code language="csharp" source="samples/10.x/Localization/SharedResource.cs":::
 
 In the following sample, the `InfoController` and the `SharedResource` localizers are used:
 
-[!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Controllers/InfoController.cs?name=snippet_1)]
+:::code language="csharp" source="samples/10.x/Localization/Controllers/InfoController.cs" id="snippet_1":::
 
 For Blazor guidance, see [ASP.NET Core Blazor globalization and localization: Shared resources](../../blazor/globalization-localization.md#shared-resources).
 
@@ -59,7 +59,7 @@ For Blazor guidance, see [ASP.NET Core Blazor globalization and localization: Sh
 
 The <xref:Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer> service provides localized strings for a [view](../../mvc/views/overview.md). The `ViewLocalizer` class implements this interface and finds the resource location from the view file path. The following code shows how to use the default implementation of `IViewLocalizer`:
 
-[!code-cshtml[](~/fundamentals/localization/samples/10.x/Localization/Views/Home/About.cshtml)]
+:::code language="cshtml" source="samples/10.x/Localization/Views/Home/About.cshtml":::
 
 The default implementation of `IViewLocalizer` finds the resource file based on the view's file name. There's no option to use a global shared resource file. `ViewLocalizer` implements the localizer using `IHtmlLocalizer`, so Razor doesn't HTML-encode the localized string. You can parameterize resource strings, and `IViewLocalizer` HTML-encodes the parameters but not the resource string. Consider the following Razor markup:
 
@@ -79,7 +79,7 @@ Generally, ***only localize text***, not HTML.
 
 To use a shared resource file in a view, inject <xref:Microsoft.AspNetCore.Mvc.Localization.IHtmlLocalizer`1>:
 
-[!code-cshtml[](~/fundamentals/localization/samples/10.x/Localization/Views/Test/About.cshtml?highlight=5,12)]
+:::code language="cshtml" source="samples/10.x/Localization/Views/Test/About.cshtml" highlight="5,12":::
 
 ## Data annotations localization
 
@@ -88,7 +88,7 @@ Data annotations error messages are localized with <xref:Microsoft.Extensions.Lo
 * `Resources/ViewModels.Account.RegisterViewModel.fr.resx`
 * `Resources/ViewModels/Account/RegisterViewModel.fr.resx`
 
-[!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/ViewModels/Account/RegisterViewModel.cs)]
+:::code language="csharp" source="samples/10.x/Localization/ViewModels/Account/RegisterViewModel.cs":::
 
 Non-validation attributes are localized.
 
@@ -129,7 +129,7 @@ The integration doesn't apply to MVC and Razor Pages apps. For those frameworks,
 
 Localization services are configured in `Program.cs`:
 
-[!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Program.cs?name=snippet_LocalizationConfigurationServices)]
+:::code language="csharp" source="samples/10.x/Localization/Program.cs" id="snippet_LocalizationConfigurationServices":::
 
 * <xref:Microsoft.Extensions.DependencyInjection.LocalizationServiceCollectionExtensions.AddLocalization*> adds the localization services to the services container, including implementations for <xref:Microsoft.Extensions.Localization.IStringLocalizer`1> and <xref:Microsoft.Extensions.Localization.IStringLocalizerFactory>. The preceding code also sets the resources path to "Resources".
 
