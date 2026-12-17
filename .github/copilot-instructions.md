@@ -144,6 +144,10 @@ When working on an issue:
   * [ ] When significantly updating, revise the introductory paragraph to match the new scope and content.
 * [ ] When using "such as" or "including" to introduce one or more non-restrictive/non-essential examples, set the phrase off with commas and avoid placing it in parentheses. If the "such as" or "including" phrase is providing restrictive/essential information, don't set it off with commas.
 * [ ] Make sure that any appearance of "like" is only used to compare nouns. If "like" is used to indicate one or more examples, suggest or use "such as" instead.
+* [ ] In reference articles, keep the content for a given release focused on that release and don't describe framework behavioral changes or prior release behaviors unless such remarks are placed using markdown versioning monikers. To describe framework behavioral changes to developers across releases, place guidance in the following nodes as appropriate. The purpose of using the following nodes and not placing such remarks in the main reference content is to provide version-specific guidance without cluttering the main reference content for a given release and to avoid inadvertently turning the documentation for a given release into a collection of historical notes. Generally, avoid cross-linking the reference content to the following nodes. It's acceptable to cross-link *among* the following nodes as appropriate.
+  * [ ] *Migration* node (`migration` folder): For guidance on migrating between framework versions.
+  * [ ] *What's New* node (`release-notes` folder): For guidance on what's new in a given release.
+  * [ ] *Breaking changes* (`breaking-changes` folder): For guidance on breaking changes in a given release.
 
 ### 6. PR Description Requirements
 

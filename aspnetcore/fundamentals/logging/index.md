@@ -1076,6 +1076,7 @@ Third-party logging frameworks that work with ASP.NET Core:
 * [JSNLog](https://jsnlog.com/) ([GitHub repository](https://github.com/mperdeck/jsnlog))
 * [KissLog.net](https://kisslog.net/) ([GitHub repository](https://github.com/catalingavan/KissLog-net))
 * [Log4Net](https://logging.apache.org/log4net/) ([GitHub repository](https://github.com/huorswords/Microsoft.Extensions.Logging.Log4Net.AspNetCore))
+* [LogBrew](https://logbrew.co/) ([GitHub repository](https://github.com/LogBrewCo/sdk/tree/main/dotnet/logbrew-dotnet/src/LogBrew.AspNetCore))
 * [NLog](https://nlog-project.org/) ([GitHub repository](https://github.com/NLog/NLog.Extensions.Logging))
 * [PLogger](https://www.nuget.org/packages/InvertedSoftware.PLogger.Core/) ([GitHub repository](https://github.com/invertedsoftware/InvertedSoftware.PLogger.Core))
 * [Sentry](https://sentry.io/welcome/) ([GitHub repository](https://github.com/getsentry/sentry-dotnet))
