@@ -76,7 +76,7 @@ Choose this approach when you're performing a complete migration and can rewrite
 
 ASP.NET Core provides a lightweight, high-performance session state implementation that stores data as `byte[]` and requires explicit serialization. This approach offers the best performance but requires more code changes during migration.
 
-For details on how to set this up and use it, see the [ASP.NET session documentation]((xref:fundamentals/app-state.md).
+For details on how to set this up and use it, see the [ASP.NET session documentation](../../../fundamentals/app-state.md).
 
 ### Pros and cons
 
