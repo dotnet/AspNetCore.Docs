@@ -4,7 +4,7 @@ ai-usage: ai-assisted
 content_well_notification: AI-contribution
 description: Discover how to prevent attacks against web apps where a malicious website can influence the interaction between a client browser and the app.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/26/2026
+ms.date: 12/17/2026
 ---
 # Prevent Cross-Site Request Forgery (XSRF/CSRF) attacks in ASP.NET Core
 
@@ -117,13 +117,15 @@ Modern browsers attach [Fetch Metadata](https://developer.mozilla.org/docs/Web/H
 
 ASP.NET Core ships an automatic CSRF protection middleware that's enabled by default in apps built with `WebApplication.CreateBuilder`. Unlike the [token-based antiforgery system](#antiforgery-in-aspnet-core), this middleware doesn't issue or validate tokens. Instead, it inspects the `Sec-Fetch-Site` and `Origin` [Fetch metadata headers](#fetch-metadata-headers) and records a validation verdict on the request. Components that process submitted form data enforce that verdict, rejecting cross-origin form posts that aren't explicitly trusted.
 
+Identical to the token-based `AntiforgeryMiddleware`, the automatic CSRF middleware only evaluates requests whose matched endpoint carries <xref:Microsoft.AspNetCore.Antiforgery.IAntiforgeryMetadata> with `RequiresValidation = true` (for example, Minimal API form-binding endpoints, Blazor SSR endpoints, and endpoints annotated with `[RequireAntiforgeryToken]`). Requests targeting endpoints without `IAntiforgeryMetadata` or with `RequiresValidation = false` pass through without validation or a recorded verdict. Throughout the rest of this section, references to evaluating requests apply to requests targeting endpoints with `IAntiforgeryMetadata` where `RequiresValidation = true`.
+
 For most apps, no code changes are required: same-origin browser requests, safe HTTP methods, and non-browser clients (`curl`, server-to-server, mobile apps) all pass through unaffected. The middleware primarily affects apps that accept cross-origin form posts from a browser, such as a site that posts a form to an API on a different origin. Those scenarios need to either configure [CORS](cors.md) to declare the trusted origin or opt the endpoint out.
 
 This middleware is *additive* to the token-based antiforgery system. The two protections coexist and can both be active on the same endpoint. For a comparison of when each one applies, see [Interaction with token-based antiforgery](#interaction-with-token-based-antiforgery).
 
 ### How it works
 
-For every request, the middleware evaluates a short chain of rules to reach a verdict—*allowed* or *denied*. The checks run in order, and the first match wins:
+For each request targeting an endpoint with `IAntiforgeryMetadata` where `RequiresValidation = true`, the middleware evaluates a short chain of rules to reach a verdict—*allowed* or *denied*. Requests to endpoints without that metadata, or with `RequiresValidation = false`, pass through without a recorded verdict. The checks run in order, and the first match wins:
 
 1. **Safe HTTP methods are always allowed.** `GET`, `HEAD`, `OPTIONS`, and `TRACE` requests pass through. This follows [RFC 9110 §9.2.1](https://datatracker.ietf.org/doc/html/rfc9110#section-9.2.1) and is consistent with the long-standing rule that endpoints shouldn't change state on `GET`.
 1. **`Sec-Fetch-Site: same-origin` or `Sec-Fetch-Site: none` is allowed.** Modern browsers send `Sec-Fetch-Site` on every request. `same-origin` covers normal in-app navigation and fetch, and `none` covers requests initiated directly by the user (typing a URL, using a bookmark). This is the most common code path—most legitimate browser traffic exits here.
@@ -147,11 +149,11 @@ The following components read <xref:Microsoft.AspNetCore.Antiforgery.IAntiforger
 
 Each consumer first confirms that an antiforgery or CSRF middleware actually ran before it trusts the verdict, so a pipeline without either middleware doesn't produce false rejections.
 
-A consequence of this model is that an endpoint that never reads form data runs even when the verdict is invalid. For example, a JSON API endpoint that binds its body from JSON, or a handler that ignores the request body, isn't rejected automatically on a cross-origin request. The verdict is still recorded on <xref:Microsoft.AspNetCore.Antiforgery.IAntiforgeryValidationFeature> for code that wants to inspect it, but nothing enforces it. CSRF is a form-and-cookie attack vector, so endpoints that don't consume a browser-submitted form generally don't need this rejection. Endpoints that do process forms—Razor Pages, MVC views, Blazor SSR, and Minimal API form binding—get the protection automatically.
+A consequence of this model is that an endpoint that never reads form data runs even when the verdict is invalid. For example, a JSON API endpoint that binds its body from JSON, or a handler that ignores the request body, isn't rejected automatically on a cross-origin request. When the endpoint carries `IAntiforgeryMetadata` with `RequiresValidation = true`, the verdict is still recorded on <xref:Microsoft.AspNetCore.Antiforgery.IAntiforgeryValidationFeature> for code that wants to inspect it, but nothing enforces it. CSRF is a form-and-cookie attack vector, so endpoints that don't consume a browser-submitted form generally don't need this rejection. Endpoints that do process forms—Razor Pages, MVC views, Blazor SSR, and Minimal API form binding—get the protection automatically.
 
 ### Default behavior
 
-The middleware is registered automatically by `WebApplication.CreateBuilder` and runs after authentication and authorization. It validates each request using the registered `ICsrfProtection` implementation, which by default applies the rules described in [How it works](#how-it-works). The default implementation can be replaced; see [Customizing: implement `ICsrfProtection`](#customizing-implement-icsrfprotection). To turn the middleware off entirely, see [Disabling globally](#disabling-globally).
+The middleware is registered automatically by `WebApplication.CreateBuilder` and runs after authentication and authorization. It validates requests to endpoints carrying `IAntiforgeryMetadata` with `RequiresValidation = true` using the registered `ICsrfProtection` implementation, which by default applies the rules described in [How it works](#how-it-works). The default implementation can be replaced; see [Customizing: implement `ICsrfProtection`](#customizing-implement-icsrfprotection). To turn the middleware off entirely, see [Disabling globally](#disabling-globally).
 
 The result is that a minimal app with a form-handling endpoint like the following is already protected:
 
@@ -167,7 +169,7 @@ app.Run();
 
 A browser making a same-origin `POST /widgets` request reaches the endpoint normally. A browser at `https://attacker.example.com` posting the same form is rejected with `400 - Bad Request` when the endpoint binds the form, before the handler body runs. A `curl` request without `Sec-Fetch-Site` or `Origin` is allowed.
 
-Because rejection is [deferred to form consumers](#deferred-validation), an endpoint that doesn't read form data—such as a JSON API that binds its body from JSON—isn't rejected automatically, even on a cross-origin request. The verdict is still recorded on the request for code that wants to inspect it.
+Because rejection is [deferred to form consumers](#deferred-validation) and validation only runs for endpoints with `IAntiforgeryMetadata`, an endpoint that doesn't read form data—such as a JSON API that binds its body from JSON—isn't rejected automatically, even on a cross-origin request. A verdict is only recorded on the request if the endpoint carries `IAntiforgeryMetadata` with `RequiresValidation = true`.
 
 The middleware integrates with the existing antiforgery model:
 
@@ -433,7 +435,7 @@ curl -i -X POST https://localhost:{PORT}/widgets \
      -d "name=test"
 ```
 
-Replace `{PORT}` with the app's local HTTPS port. The `400 - Bad Request` is observed because the endpoint binds the form, which enforces the recorded verdict. A non-form endpoint returns its normal response because nothing reads the verdict. Without the `Origin` header, the same request is allowed because `curl` doesn't send `Sec-Fetch-Site` either and a request with neither header is treated as a non-browser client.
+Replace `{PORT}` with the app's local HTTPS port. The `400 - Bad Request` is observed because the endpoint binds the form, which enforces the recorded verdict. A non-form endpoint without `IAntiforgeryMetadata` returns its normal response because the middleware skips validation for endpoints without antiforgery metadata. Without the `Origin` header, the same request is allowed because `curl` doesn't send `Sec-Fetch-Site` either and a request with neither header is treated as a non-browser client.
 
 The token-based antiforgery system described in the rest of this article predates this middleware and remains available. For most apps, the automatic protection is enough on its own. For guidance on when to keep the token-based system and how to migrate, see [Migrate from ASP.NET Core in .NET 10 to ASP.NET Core in .NET 11](../migration/100-to-110.md).
 
