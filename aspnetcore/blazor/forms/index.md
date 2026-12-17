@@ -3,7 +3,7 @@ title: ASP.NET Core Blazor forms overview
 ai-usage: ai-assisted
 description: Learn how to use forms in Blazor.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/20/2026
+ms.date: 12/08/2026
 ---
 # ASP.NET Core Blazor forms overview
 
@@ -15,13 +15,10 @@ This article explains how to use forms in Blazor.
 
 The Blazor framework supports forms and provides built-in input components:
 
-
 * Bound to an object or model that can use [data annotations](../../mvc/models/validation.md).
   * HTML forms with the `<form>` element.
   * <xref:Microsoft.AspNetCore.Components.Forms.EditForm> components.
 * [Built-in input components](input-components.md).
-
-
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -39,17 +36,11 @@ The <xref:Microsoft.AspNetCore.Components.Forms?displayProperty=fullName> namesp
 
 A project created from the Blazor project template includes the namespace in the app's imports file (`_Imports.razor`), which makes the namespace available to the app's Razor components.
 
-
 Standard HTML forms are supported. Create a form using the normal HTML `<form>` tag and specify an `@onsubmit` handler for handling the submitted form request.
 
 `StarshipPlainForm.razor`:
 
-
-
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/StarshipPlainForm.razor":::
-
-
-
 
 In the preceding `StarshipPlainForm` component:
 
@@ -75,15 +66,9 @@ To submit a form based on another element's DOM events, for example `oninput` or
 
 Instead of using plain forms in Blazor apps, a form is typically defined with Blazor's built-in form support using the framework's <xref:Microsoft.AspNetCore.Components.Forms.EditForm> component. The following Razor component demonstrates typical elements, components, and Razor code to render a webform using an <xref:Microsoft.AspNetCore.Components.Forms.EditForm> component.
 
-
-
 `Starship1.razor`:
 
-
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship1.razor":::
-
-
-
 
 In the preceding `Starship1` component:
 
@@ -103,8 +88,6 @@ Blazor enhances page navigation and form handling for <xref:Microsoft.AspNetCore
 
 [!INCLUDE[](~/includes/aspnetcore-repo-ref-source-links.md)]
 
-
-
 &dagger;For more information on property binding, see [ASP.NET Core Blazor data binding](../components/data-binding.md#binding-with-component-parameters).
 
 In the next example, the preceding component is modified to create the form in the `Starship2` component:
@@ -120,23 +103,29 @@ In the next example, the preceding component is modified to create the form in t
 
 `Starship2.razor`:
 
-
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/Starship2.razor":::
-
-
-
 
 ## Handle form submission
 
 The <xref:Microsoft.AspNetCore.Components.Forms.EditForm> provides the following callbacks for handling form submission:
 
+:::moniker range=">= aspnetcore-11.0"
+
+* Use <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnValidSubmit> to assign an event handler to run when a form with valid fields is submitted.
+* Use <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnInvalidSubmit> to assign an event handler to run when a form with invalid fields is submitted.
+* Use <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnSubmit> to assign an event handler to run regardless of the form fields' validation status. Validate the form by awaiting <xref:Microsoft.AspNetCore.Components.Forms.EditContext.ValidateAsync*?displayProperty=nameWithType> in an asynchronous event handler method. If the awaited result is `true`, the form is valid.
+
+:::moniker-end
+
+:::moniker range="< aspnetcore-11.0"
+
 * Use <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnValidSubmit> to assign an event handler to run when a form with valid fields is submitted.
 * Use <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnInvalidSubmit> to assign an event handler to run when a form with invalid fields is submitted.
 * Use <xref:Microsoft.AspNetCore.Components.Forms.EditForm.OnSubmit> to assign an event handler to run regardless of the form fields' validation status. The form is validated by calling <xref:Microsoft.AspNetCore.Components.Forms.EditContext.Validate*?displayProperty=nameWithType> in the event handler method. If <xref:Microsoft.AspNetCore.Components.Forms.EditContext.Validate*> returns `true`, the form is valid.
 
+:::moniker-end
 
 During static server-side rendering (static SSR), when a `<form>` or <xref:Microsoft.AspNetCore.Components.Forms.EditForm> doesn't specify an explicit `action` attribute, Blazor automatically renders an `action` attribute set to the current request's root-relative path and query string, which is derived from <xref:Microsoft.AspNetCore.Components.NavigationManager.Uri?displayProperty=nameWithType>.
-
 
 ## Clear a form or field
 
@@ -174,11 +163,9 @@ Alternatively, use an explicit Razor expression:
 
 There's no need to call <xref:Microsoft.AspNetCore.Components.ComponentBase.StateHasChanged*> in the preceding examples because <xref:Microsoft.AspNetCore.Components.ComponentBase.StateHasChanged*> is automatically called by the Blazor framework to rerender the component after an event handler is invoked. If an event handler isn't used to invoke the methods that clear a form or field, then developer code should call <xref:Microsoft.AspNetCore.Components.ComponentBase.StateHasChanged*> to rerender the component.
 
-
 ## Antiforgery support
 
 Antiforgery services are automatically added to Blazor apps when <xref:Microsoft.Extensions.DependencyInjection.RazorComponentsServiceCollectionExtensions.AddRazorComponents*> is called in the `Program` file.
-
 
 :::moniker range=">= aspnetcore-11.0"
 
@@ -221,7 +208,6 @@ The app uses antiforgery middleware by calling <xref:Microsoft.AspNetCore.Builde
 
 :::moniker-end
 
-
 The <xref:Microsoft.AspNetCore.Components.Forms.AntiforgeryToken> component renders an antiforgery token as a hidden field, and the `[RequireAntiforgeryToken]` attribute enables antiforgery protection. If an antiforgery check fails, a [`400 - Bad Request`](https://developer.mozilla.org/docs/Web/HTTP/Status/400) response is thrown and the form isn't processed.
 
 For forms based on <xref:Microsoft.AspNetCore.Components.Forms.EditForm>, the <xref:Microsoft.AspNetCore.Components.Forms.AntiforgeryToken> component and `[RequireAntiforgeryToken]` attribute are automatically added to provide antiforgery protection.
@@ -256,8 +242,6 @@ For forms based on the HTML `<form>` element, manually add the <xref:Microsoft.A
 
 For more information, see [ASP.NET Core Blazor authentication and authorization](../security/index.md#antiforgery-support).
 
-
-
 ## Mitigate overposting attacks
 
 Statically-rendered server-side forms, such as those typically used in components that create and edit records in a database with a form model, can be vulnerable to an *overposting* attack, also known as a *mass assignment* attack. An overposting attack occurs when a malicious user issues an HTML form POST to the server that processes data for properties that aren't part of the rendered form and that the developer doesn't wish to allow users to modify. The term "overposting" literally means that the malicious user has *over*-POSTed with the form.
@@ -265,8 +249,6 @@ Statically-rendered server-side forms, such as those typically used in component
 Overposting isn't a concern when the model doesn't include restricted properties for create and update operations. However, it's important to keep overposting in mind when working with static SSR-based Blazor forms that you maintain.
 
 To mitigate overposting, we recommend using a separate view model/data transfer object (DTO) for the form and database with create (insert) and update operations. When the form is submitted, only properties of the view model/DTO are used by the component and C# code to modify the database. Any extra data included by a malicious user is discarded, so the malicious user is prevented from conducting an overposting attack.
-
-
 
 ## Enhanced form handling
 
@@ -315,14 +297,9 @@ To disable enhanced navigation and form handling globally, see [ASP.NET Core Bla
 
 For guidance on using the `enhancedload` event to listen for enhanced page updates, see [ASP.NET Core Blazor navigation](../fundamentals/navigation.md#enhanced-navigation-and-form-handling).
 
-
 ## Examples
 
-
 Examples don't adopt enhanced form handling for form POST requests, but all of the examples can be updated to adopt the enhanced features by following the guidance in the [Enhanced form handling](#enhanced-form-handling) section.
-
-
-
 
 To demonstrate how forms work with [data annotations](../../mvc/models/validation.md) validation, example components rely on <xref:System.ComponentModel.DataAnnotations?displayProperty=nameWithType> API. If you wish to avoid an extra line of code in components that use data annotations, make the namespace available throughout the app's components with the imports file (`_Imports.razor`):
 
@@ -376,7 +353,6 @@ jQuery validation isn't supported in Razor components. We recommend any of the f
 :::moniker-end
 
 ## Related content
-
 
 * [ASP.NET Core Blazor file uploads](../file-uploads.md)
 * [Blazor samples GitHub repository (`dotnet/blazor-samples`)](https://github.com/dotnet/blazor-samples) ([how to download](../fundamentals/index.md#sample-apps))
