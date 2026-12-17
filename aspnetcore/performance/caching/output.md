@@ -3,7 +3,7 @@ title: Output caching middleware in ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to configure and use output caching middleware in ASP.NET Core.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/13/2026
+ms.date: 12/17/2026
 ---
 # Output caching middleware in ASP.NET Core
 
@@ -154,7 +154,18 @@ The following code does the same for a controller action:
 
 Here are some of the options for controlling the cache key:
 
+:::moniker range="<= aspnetcore-11.0"
+
 * The <xref:Microsoft.AspNetCore.OutputCaching.OutputCachePolicyBuilder.SetVaryByQuery*> method specifies one or more query string names to add to the cache key.
+
+:::moniker-end
+
+:::moniker range=">= aspnetcore-12.0"
+
+* The <xref:Microsoft.AspNetCore.OutputCaching.OutputCachePolicyBuilder.SetVaryByQuery*> method specifies one or more query string names to use in the cache key. Each call replaces the query string names set by earlier calls, including names set by a base policy. Include `"*"` in the names to vary the cache key by all query string keys.
+
+:::moniker-end
+
 * The <xref:Microsoft.AspNetCore.OutputCaching.OutputCachePolicyBuilder.SetVaryByHeader*> method specifies one or more HTTP headers to add to the cache key.
 * The <xref:Microsoft.AspNetCore.OutputCaching.OutputCachePolicyBuilder.VaryByValue*> method provides a value to add to the cache key. The following example uses a value that indicates whether the current server time in seconds is odd or even. A new response is generated only when the number of seconds changes from an odd to even value, or vice versa.
 

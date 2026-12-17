@@ -15,6 +15,8 @@ items:
                 href: breaking-changes/12/overview.md
               - name: Forwarded headers ignored when proxy has no IP address
                 href: breaking-changes/12/forwarded-headers-non-ip-transports.md
+              - name: Output caching query keys are replaced
+                href: breaking-changes/12/output-cache-query-keys-replaced.md
       - name: ASP.NET Core 11
         items:
           - name: What's new in 11
