@@ -1,11 +1,25 @@
 ---
 title: .NET OpenAPI tool command reference and installation
 ai-usage: ai-assisted
-description: Command reference for the `Microsoft.dotnet-openapi` tool, which adds and manages OpenAPI references that generate clients to consume OpenAPI documents.
+description: Command reference for the `Microsoft.dotnet-openapi` tool, which adds and manages OpenAPI references that generate clients to consume OpenAPI documents. The tool isn't supported in ASP.NET Core 12 and later.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 07/30/2026
+ms.date: 12/16/2026
 ---
 # .NET OpenAPI tool command reference and installation
+
+:::moniker range=">= aspnetcore-12.0"
+
+The `Microsoft.dotnet-openapi` tool isn't supported in ASP.NET Core 12 and later. The tool depended on the `Microsoft.Extensions.ApiDescription.Client` package, which .NET 10 deprecated and which has been removed. To generate clients from an OpenAPI document, use a generator-specific tool, such as NSwag, Kiota, or OpenAPI Generator.
+
+To update an existing project:
+
+* Remove any `<PackageReference Include="Microsoft.Extensions.ApiDescription.Client" />` and `<OpenApiReference />` items from the project file.
+* Run the generator's own command-line tool or configuration to generate client code. For example, install Kiota with `dotnet tool install -g Microsoft.OpenApi.Kiota` and run `kiota generate`.
+* Commit the generated client code, or run generation in a custom pre-build step that doesn't depend on the removed package.
+
+:::moniker-end
+
+:::moniker range="< aspnetcore-12.0"
 
 [Microsoft.dotnet-openapi](https://www.nuget.org/packages/Microsoft.dotnet-openapi) is a [.NET Global Tool](/dotnet/core/tools/global-tools) that adds and manages `<OpenApiReference />` entries in a project file. These references let a project generate a strongly typed client from an existing [OpenAPI](https://github.com/OAI/OpenAPI-Specification) document so the app can call the described API.
 
@@ -129,3 +143,5 @@ After adding an OpenAPI reference and generating a client, see the following res
 * [Tutorial: Create a Minimal API with ASP.NET Core](../../tutorials/min-web-api.md)
 
 When you generate an OpenAPI document, avoid exposing it in production, because it reveals details of the API that you might not want to make public. The preceding articles show how to make the OpenAPI document and related UI available only in the development environment.
+
+:::moniker-end
