@@ -2263,16 +2263,12 @@ items:
   - name: Globalization and localization
     items:
       - name: Overview
-        displayName: globalization, localization
         href: globalization-and-localization/overview.md
       - name: Make an app's content localizable
-        displayName: globalization, localization
         href: globalization-and-localization/make-content-localizable.md
       - name: Provide resources
-        displayName: globalization, localization
         href: globalization-and-localization/provide-resources.md
       - name: Select language/culture
-        displayName: globalization, localization
         href: globalization-and-localization/select-language-culture.md
       - name: Portable Object localization
         href: globalization-and-localization/portable-object-localization.md
