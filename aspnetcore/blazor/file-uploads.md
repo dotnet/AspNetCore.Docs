@@ -2,7 +2,7 @@
 title: ASP.NET Core Blazor file uploads
 description: Learn how to upload files in Blazor with the InputFile component.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 11/11/2025
+ms.date: 12/09/2026
 ---
 # ASP.NET Core Blazor file uploads
 
@@ -96,12 +96,9 @@ A component that receives an image file can call the <xref:Microsoft.AspNetCore.
 
 ## File size read and upload limits
 
-
 For Chromium-based browsers (for example, Google Chrome and Microsoft Edge) using the HTTP/2 protocol, HTTPS, and [CORS](../security/cors.md), client-side Blazor supports using the [Streams API](https://developer.mozilla.org/docs/Web/API/Streams_API) to permit uploading large files with [request streaming](call-web-api.md#client-side-request-streaming).
 
 Without a Chromium browser, HTTP/2 protocol, or HTTPS, client-side Blazor reads the file's bytes into a single JavaScript array buffer when marshaling the data from JavaScript to C#, which is limited to 2 GB or to the device's available memory. Large file uploads may fail for client-side uploads using the <xref:Microsoft.AspNetCore.Components.Forms.InputFile> component.
-
-
 
 ## Security considerations
 
@@ -168,12 +165,7 @@ Because the example uses the app's [environment](fundamentals/environments.md) a
 
 `FileUpload1.razor`:
 
-
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/FileUpload1.razor":::
-
-
-
-
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_BlazorWebApp/Components/Pages/FileUpload1.razor":::
 
 ### Client-side file upload example
 
@@ -184,12 +176,7 @@ The following example processes file bytes and doesn't send files to a destinati
 
 The component assumes that the Interactive WebAssembly render mode (`InteractiveWebAssembly`) is inherited from a parent component or applied globally to the app.
 
-
-:::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_WebAssembly/Pages/FileUpload1.razor":::
-
-
-
-
+:::code language="razor" source="~/../blazor-samples/11.0/BlazorSample_WebAssembly/Pages/FileUpload1.razor":::
 
 <xref:Microsoft.AspNetCore.Components.Forms.IBrowserFile> returns metadata [exposed by the browser](https://developer.mozilla.org/docs/Web/API/File#Instance_properties) as properties. Use this metadata for preliminary validation.
 
@@ -250,12 +237,7 @@ The following `LazyBrowserFileStream` class defines a custom stream type that la
 
 <!-- UPDATE 12.0 HOLD for next line: < aspnetcore-12.0 -->
 
-
 :::code language="csharp" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/LazyBrowserFileStream.cs":::
-
-
-
-
 
 The following `FileUpload2` component:
 
@@ -272,15 +254,9 @@ The following `FileUpload2` component:
 
 `FileUpload2.razor`:
 
-
 :::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/FileUpload2.razor":::
 
-
-
-
-
 <!-- UPDATE 12.0 HOLD for the next line: < aspnetcore-12.0 -->
-
 
 If the component limits file uploads to a single file at a time or if the component only adopts client-side rendering (CSR, `InteractiveWebAssembly`), the component can avoid the use of the `LazyBrowserFileStream` and use a <xref:System.IO.Stream>. The following demonstrates the changes for the `FileUpload2` component:
 
@@ -292,13 +268,10 @@ If the component limits file uploads to a single file at a time or if the compon
 
 Remove the `LazyBrowserFileStream` class (`LazyBrowserFileStream.cs`), as it isn't used.
 
-
-
 The following controller in the web API project saves uploaded files from the client.
 
 > [!IMPORTANT]
 > The controller in this section is intended for use in a separate web API project from the Blazor app. The web API should [mitigate Cross-Site Request Forgery (XSRF/CSRF) attacks](../security/anti-request-forgery.md) if file upload users are authenticated.
-
 
 **To use the following code, create a `Development/unsafe_uploads` folder at the root of the web API project for the app running in the `Development` environment.**
 
@@ -406,9 +379,7 @@ The server app must register controller services and map controller endpoints. F
 
 The following example demonstrates uploading files to a backend web API controller in a separate app, possibly on a separate server, from a component in a Blazor Web App that adopts CSR or a component in a Blazor WebAssembly app.
 
-
 The example adopts [request streaming](call-web-api.md#client-side-request-streaming) for a Chromium-based browser (for example, Google Chrome or Microsoft Edge) with HTTP/2 protocol and HTTPS. If request streaming can't be used, Blazor gracefully degrades to [Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API) without request streaming. For more information, see the [File size read and upload limits](#file-size-read-and-upload-limits) section.
-
 
 The following `UploadResult` class maintains the result of an uploaded file. When a file fails to upload on the server, an error code is returned in `ErrorCode` for display to the user. A safe file name is generated on the server for each file and returned to the client in `StoredFileName` for display. Files are keyed between the client and server using the unsafe/untrusted file name in `FileName`.
 
@@ -446,7 +417,6 @@ A security best practice for production apps is to avoid sending error messages 
 >
 > For more information on security considerations when uploading files to a server, see [Upload files in ASP.NET Core](../mvc/models/file-uploads.md#security-considerations).
 
-
 In the Blazor Web App server project, add <xref:System.Net.Http.IHttpClientFactory> and related services in the project's `Program` file:
 
 ```csharp
@@ -473,17 +443,13 @@ builder.Services.AddScoped(sp =>
     new HttpClient { BaseAddress = new Uri("https://localhost:5001") });
 ```
 
-
-
 In a Blazor Web App, add the <xref:Microsoft.AspNetCore.Components.WebAssembly.Http?displayProperty=fullName> namespace to the component's directives:
 
 ```razor
 @using Microsoft.AspNetCore.Components.WebAssembly.Http
 ```
 
-
 `FileUpload2.razor`:
-
 
 ```razor
 @page "/file-upload-2"
@@ -630,13 +596,7 @@ In a Blazor Web App, add the <xref:Microsoft.AspNetCore.Components.WebAssembly.H
 }
 ```
 
-
-
-
-
-
 The following controller in the server-side project saves uploaded files from the client.
-
 
 **To use the following code, create a `Development/unsafe_uploads` folder at the root of the server-side project for the app running in the `Development` environment.**
 
@@ -752,11 +712,7 @@ In the preceding code, <xref:System.IO.Path.GetRandomFileName*> is called to gen
 
 The server app must register controller services and map controller endpoints. For more information, see [Routing to controller actions in ASP.NET Core](../mvc/controllers/routing.md). We recommend adding controller services with <xref:Microsoft.Extensions.DependencyInjection.MvcServiceCollectionExtensions.AddControllersWithViews*> in order to automatically [mitigate Cross-Site Request Forgery (XSRF/CSRF) attacks](../security/anti-request-forgery.md) for authenticated users. If you merely use <xref:Microsoft.Extensions.DependencyInjection.MvcServiceCollectionExtensions.AddControllers*>, antiforgery isn't enabled automatically. For more information, see [Routing to controller actions in ASP.NET Core](../mvc/controllers/routing.md).
 
-
 Cross-Origin Requests (CORS) configuration on the server is required for [request streaming](https://developer.chrome.com/docs/capabilities/web-apis/fetch-streaming-requests) when the server is hosted at a different origin, and a preflight request is always made by the client. In the service configuration of the server's `Program` file (the server project of a Blazor Web App or the backend server web API of a Blazor WebAssembly app), the following default CORS policy is suitable for testing with the examples in this article. The client makes the local request from port 5003. Change the port number to match the client app port that you're using:
-
-
-
 
 ```csharp
 builder.Services.AddCors(options =>
@@ -779,7 +735,6 @@ app.UseCors();
 
 For more information, see [Enable Cross-Origin Requests (CORS) in ASP.NET Core](../security/cors.md).
 
-
 Configure the server's maximum request body size and multipart body length limits if the limits constrain the upload size.
 
 For the Kestrel server, set <xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits.MaxRequestBodySize> (default: 30,000,000 bytes) and <xref:Microsoft.AspNetCore.Http.Features.FormOptions.MultipartBodyLengthLimit?displayProperty=nameWithType> (default: 134,217,728 bytes). Set the `maxFileSize` variable in the component and the controller to the same value.
@@ -801,7 +756,6 @@ builder.Services.Configure<FormOptions>(options =>
     options.MultipartBodyLengthLimit = {LIMIT};
 });
 ```
-
 
 ## Cancel a file upload
 
@@ -829,12 +783,7 @@ To use the following example in a test app:
 
 `FileUpload3.razor`:
 
-
 :::code language="razor" source="~/../blazor-samples/8.0/BlazorSample_BlazorWebApp/Components/Pages/FileUpload3.razor":::
-
-
-
-
 
 For more information, see the following API resources:
 
@@ -845,9 +794,7 @@ For more information, see the following API resources:
 
 With server interactivity, file data is streamed over the SignalR connection into .NET code on the server as the file is read.
 
-
 For a WebAssembly-rendered component, file data is streamed directly into the .NET code within the browser.
-
 
 ## Upload image preview
 
@@ -908,8 +855,6 @@ The following `FileUpload4` component shows the complete example.
 
 `FileUpload4.razor`:
 
-
-
 ```razor
 @page "/file-upload-4"
 @inject IJSRuntime JS
@@ -928,8 +873,6 @@ The following `FileUpload4` component shows the complete example.
         "previewImage", inputFile!.Element, previewImageElem);
 }
 ```
-
-
 
 ## Save small files directly to a database with EF Core
 
@@ -1097,7 +1040,6 @@ Possible causes:
 * Using server-side rendering and calling <xref:Microsoft.AspNetCore.Components.Forms.IBrowserFile.OpenReadStream*> on multiple files before reading them to completion. To resolve the issue, use the `LazyBrowserFileStream` class and approach described in the [Upload files to a server with server-side rendering](#upload-files-to-a-server-with-server-side-rendering) section of this article.
 
 ## Related content
-
 
 * [ASP.NET Core Blazor file downloads](file-downloads.md)
 * [Upload files in ASP.NET Core](../mvc/models/file-uploads.md#security-considerations)
