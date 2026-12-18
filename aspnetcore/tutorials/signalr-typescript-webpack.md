@@ -58,7 +58,7 @@ To create a new ASP.NET Core web app:
 Add the [Microsoft.TypeScript.MSBuild](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild/) NuGet package to the project:
 
 1. In **Solution Explorer**, right-click the project node and select **Manage NuGet Packages...**.
-1. In the **Browse** tab, search for `Microsoft.TypeScript.MSBuild` and then select **Install** on the right to install the package.
+1. In the **Browse** tab, search for `Microsoft.TypeScript.MSBuild` and select the package. On the right, select **5.9.3** from the **Version** list, and then select **Install**.
 1. In the **Preview Changes** dialog, select **Apply**.
 1. In the **License Acceptance** dialog, select **I Accept**.
 
@@ -81,7 +81,7 @@ code -r SignalRWebpack
 Run the following .NET CLI command in the **Terminal**:
 
 ```dotnetcli
-dotnet add package Microsoft.TypeScript.MSBuild
+dotnet add package Microsoft.TypeScript.MSBuild --version 5.9.3
 ```
 
 The preceding command adds the [Microsoft.TypeScript.MSBuild](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild/) package, enabling TypeScript compilation in the project.
@@ -144,8 +144,10 @@ In this section, you create a [Node.js](https://nodejs.org/) project to convert 
 1. Install the required npm packages. Run the following command from the project root:
 
     ```console
-    npm i -D -E clean-webpack-plugin css-loader html-webpack-plugin mini-css-extract-plugin ts-loader typescript webpack webpack-cli
+    npm i -D -E clean-webpack-plugin css-loader html-webpack-plugin mini-css-extract-plugin ts-loader typescript@5.9.3 webpack webpack-cli
     ```
+
+    This tutorial uses TypeScript 5.9.3 for both the npm package and the `Microsoft.TypeScript.MSBuild` NuGet package. The sample code and `ts-loader` don't work with TypeScript 7.
 
     The `-E` option disables npm's default behavior of writing [semantic versioning](https://semver.org/) range operators to `package.json`. For example, `"webpack": "5.76.1"` is used instead of `"webpack": "^5.76.1"`. This option prevents unintended upgrades to newer package versions.
 
@@ -244,7 +246,7 @@ Confirm that the app works with the following steps:
 
    The web server starts the app and makes it available on localhost.
 
-1. Open a browser to `https://localhost:<port>`. The `wwwroot/index.html` file is served. Copy the URL from the address bar.
+1. Open a browser to `http://localhost:<port>`. The `wwwroot/index.html` file is served. Copy the URL from the address bar.
 
 1. Open another browser instance (any browser). Paste the URL in the address bar.
 
