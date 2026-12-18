@@ -3,7 +3,7 @@ title: Use the generated OpenAPI documents
 ai-usage: ai-assisted
 description: Learn how to use OpenAPI documents in an ASP.NET Core app.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 12/02/2026
+ms.date: 12/18/2026
 ---
 # Use openAPI documents
 
@@ -19,7 +19,7 @@ The `Swashbuckle.AspNetCore.SwaggerUi` package provides a bundle of Swagger UI's
 
 [!code-csharp[](~/fundamentals/openapi/samples/9.x/WebMinOpenApi/Program.cs?name=snippet_swaggerui)]
 
-As a security best practice on limiting information disclosure, ***OpenAPI user interfaces (Swagger UI, ReDoc, Scalar) should only be enabled in development environments.*** For example, see [Swagger OAuth 2.0 configuration](https://swagger.io/docs/open-source-tools/swagger-ui/usage/oauth2/).
+As a security best practice on limiting information disclosure, ***OpenAPI user interfaces (Swagger UI, ReDoc, Scalar, RapiDoc) should only be enabled in development environments.*** For example, see [Swagger OAuth 2.0 configuration](https://swagger.io/docs/open-source-tools/swagger-ui/usage/oauth2/).
 
 Launch the app and navigate to `https://localhost:<port>/swagger` to view the Swagger UI.
 
@@ -77,6 +77,40 @@ To automatically launch the app at the Scalar UI URL using the `https` profile o
 ```json
 "launchBrowser": true,
 "launchUrl": "scalar",
+```
+
+## Use RapiDoc for interactive API documentation
+
+[RapiDoc](https://rapidocui.com/) is an open-source interactive document UI for OpenAPI, with a console to try requests. RapiDoc can integrate with the OpenAPI endpoint provided by ASP.NET Core. To configure RapiDoc, install the `RapiDoc.AspNetCore` package.
+
+```csharp
+using RapiDoc.AspNetCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddOpenApi();
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapRapiDoc();
+}
+
+app.Run();
+```
+
+Launch the app and navigate to `https://localhost:<port>/docs` to view the RapiDoc UI. The package serves the RapiDoc assets from the app, so the page doesn't load scripts from another site.
+
+To automatically launch the app at the RapiDoc UI URL using the `https` profile of `Properties/launchSettings.json`:
+
+* Confirm that `launchBrowser` is enabled (`true`).
+* Set the `launchUrl` to `docs`.
+
+```json
+"launchBrowser": true,
+"launchUrl": "docs",
 ```
 
 ## Lint generated OpenAPI documents with Spectral
