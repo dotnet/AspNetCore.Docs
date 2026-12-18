@@ -1462,6 +1462,9 @@ items:
           - name: Security considerations
             displayName: deploy, publish, server, Kestrel, security
             href: fundamentals/servers/kestrel/security-considerations.md
+          - name: Request path normalization
+            displayName: Kestrel, path, normalization, security, traversal
+            href: fundamentals/servers/kestrel/request-path-normalization.md
       - name: IIS
         items:
           - name: Overview
