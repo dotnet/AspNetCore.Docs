@@ -90,25 +90,6 @@ app.MapGet("/process-image/{strImage}", (string strImage, HttpContext http, Canc
     return Results.Stream(stream => ResizeImageAsync(strImage, stream, token), "image/jpeg");
 });
 
-// Upload an image to blob storage from local wwwroot/img folder
-// The following code requires an Azure storage account with the access key connection
-// string stored in configuration.
-// POST stream-video/videos/earth.mp4
-app.MapPost("/up/{containerName}/{blobName}", async (string blobName, string containerName) =>
-{
-    var conStr = builder.Configuration["blogConStr"];
-    BlobContainerClient blobContainerClient = new BlobContainerClient(conStr, containerName);
-
-    if (!blobContainerClient.Exists())
-    {
-        blobContainerClient.Create();
-    }
-
-    BlobClient blob = blobContainerClient.GetBlobClient(blobName);
-
-    await blob.UploadAsync($"wwwroot/img/{blobName}");
-});
-
 app.MapGet("/list/{containerName}", async ( string containerName) =>
 {
     var conStr = builder.Configuration["blogConStr"];
