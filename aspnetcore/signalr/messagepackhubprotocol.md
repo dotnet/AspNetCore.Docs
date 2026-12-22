@@ -27,14 +27,38 @@ services.AddSignalR()
 > [!NOTE]
 > JSON is enabled by default. Adding MessagePack enables support for both JSON and MessagePack clients.
 
-To customize how MessagePack formats data, `AddMessagePackProtocol` takes a delegate for configuring options. In that delegate, the `SerializerOptions` property is used to configure MessagePack serialization options. For more information on how the resolvers work, visit the MessagePack library at [MessagePack-CSharp](https://github.com/neuecc/MessagePack-CSharp). Attributes can be used on the objects you want to serialize to define how they should be handled.
+To customize how MessagePack formats data, `AddMessagePackProtocol` takes a delegate for configuring options. In that delegate, the `SerializerOptions` property is used to configure MessagePack serialization options. Resolvers (`IFormatterResolver` implementations from [MessagePack-CSharp](https://github.com/neuecc/MessagePack-CSharp)) control how types are serialized; you can use a built-in resolver from `MessagePack.Resolvers` (such as `StandardResolver` or `ContractlessStandardResolver`) or compose a custom resolver if you need custom type handling. Attributes can also be used on the objects you want to serialize to define how they should be handled.
 
 ```csharp
+using MessagePack;
+using MessagePack.Resolvers;
+
 services.AddSignalR()
     .AddMessagePackProtocol(options =>
     {
         options.SerializerOptions = MessagePackSerializerOptions.Standard
-            .WithResolver(new CustomResolver())
+            .WithResolver(ContractlessStandardResolver.Instance) // or StandardResolver.Instance
+            .WithSecurity(MessagePackSecurity.UntrustedData);
+    });
+```
+
+### Example: creating a custom resolver
+
+If you need custom formatters or want to combine multiple resolvers, compose one with `CompositeResolver.Create`:
+
+```csharp
+using MessagePack;
+using MessagePack.Resolvers;
+
+var customResolver = CompositeResolver.Create(
+    // Add any custom formatters or resolvers here before the fallback resolver.
+    StandardResolver.Instance);
+
+services.AddSignalR()
+    .AddMessagePackProtocol(options =>
+    {
+        options.SerializerOptions = MessagePackSerializerOptions.Standard
+            .WithResolver(customResolver)
             .WithSecurity(MessagePackSecurity.UntrustedData);
     });
 ```
