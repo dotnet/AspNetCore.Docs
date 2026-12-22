@@ -3,7 +3,7 @@ title: Use cookie authentication without ASP.NET Core Identity
 ai-usage: ai-assisted
 description: Learn how to use cookie authentication without ASP.NET Core Identity.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 11/30/2026
+ms.date: 12/22/2026
 ---
 # Use cookie authentication without ASP.NET Core Identity
 
@@ -152,7 +152,9 @@ await HttpContext.SignInAsync(
 
 An absolute expiration time can be set with <xref:Microsoft.AspNetCore.Authentication.AuthenticationProperties.ExpiresUtc>. To create a persistent cookie, `IsPersistent` must also be set. Otherwise, the cookie is created with a session-based lifetime and could expire either before or after the authentication ticket that it holds. When `ExpiresUtc` is set, it overrides the value of the <xref:Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationOptions.ExpireTimeSpan> option of <xref:Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationOptions>, if set.
 
-The following code snippet creates an identity and corresponding cookie that lasts for 20 minutes. This ignores any sliding expiration settings previously configured.
+`ExpiresUtc` doesn't disable sliding expiration, which is enabled by default. With <xref:Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationOptions.SlidingExpiration> enabled, an active user's cookie is reissued with a new expiration time and the user can stay signed in indefinitely. To prevent this, set <xref:Microsoft.AspNetCore.Authentication.AuthenticationProperties.AllowRefresh> to `false`.
+
+The following code snippet creates an identity and corresponding cookie that expires after 20 minutes, regardless of user activity:
 
 ```csharp
 // using Microsoft.AspNetCore.Authentication;
@@ -163,6 +165,12 @@ await HttpContext.SignInAsync(
     new AuthenticationProperties
     {
         IsPersistent = true,
-        ExpiresUtc = DateTime.UtcNow.AddMinutes(20)
+        ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(20),
+        AllowRefresh = false
     });
 ```
+
+To disable sliding expiration for all cookies, set `SlidingExpiration` to `false` in <xref:Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationOptions>.
+
+> [!IMPORTANT]
+> `AllowRefresh` doesn't prevent renewal when a <xref:Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationEvents.ValidatePrincipal*> handler sets `context.ShouldRenew` to `true` (see [React to back-end changes](#react-to-back-end-changes)). To enforce a maximum session lifetime in that case, store the original sign-in time in a claim and, in `ValidatePrincipal`, call `context.RejectPrincipal` and `SignOutAsync` once the limit is exceeded or the claim is missing.
