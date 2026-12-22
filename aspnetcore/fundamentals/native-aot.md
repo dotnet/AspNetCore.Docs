@@ -45,6 +45,7 @@ The following table summarizes ASP.NET Core feature compatibility with Native AO
 | Feature | Supported | Partial support | Not supported |
 |---|:---:|:---:|:---:|
 | Blazor Server        |  |  | ❌ |
+| Cookie & OpenID Connect Authentication |  | ✔️ |  |
 | CORS                 | ✔️ |  |  |
 | gRPC                 | ✔️ |  |  |
 | HealthChecks         | ✔️ |  |  |
