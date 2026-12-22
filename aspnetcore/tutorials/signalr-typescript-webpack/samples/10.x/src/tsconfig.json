@@ -1,5 +1,10 @@
 {
   "compilerOptions": {
-    "target": "es5"
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["DOM", "ES2020"],
+    "sourceMap": true,
+    "skipLibCheck": true
   }
 }

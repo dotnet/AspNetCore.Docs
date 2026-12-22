@@ -182,9 +182,12 @@ In this section, you create a [Node.js](https://nodejs.org/) project to convert 
 
       [!code-css[](~/tutorials/signalr-typescript-webpack/samples/10.x/src/css/main.css)]
 
-   * `tsconfig.json`, which configures the TypeScript compiler to produce [ECMAScript](https://wikipedia.org/wiki/ECMAScript) 5-compatible JavaScript:
+   * `tsconfig.json`, which configures the TypeScript compiler to produce [ECMAScript](https://wikipedia.org/wiki/ECMAScript) 2020-compatible JavaScript:
 
       [!code-json[](~/tutorials/signalr-typescript-webpack/samples/10.x/src/tsconfig.json)]
+
+      > [!NOTE]
+      > Targeting `ES5` is no longer recommended in modern TypeScript and Webpack setups. If you must support legacy browsers, use a dedicated transpilation and polyfill strategy (such as Babel with `core-js`).
 
    * `index.ts`:
 
