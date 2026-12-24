@@ -10,7 +10,7 @@ builder.Services.AddRazorComponents()
 var app = builder.Build();
 
 // Use exception-handling middleware and HSTS middleware
-// when in the Development environment
+// when not in the Development environment
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
