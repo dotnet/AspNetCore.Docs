@@ -29,7 +29,7 @@ The following app startup code supports two app types:
 * [Blazor Web Apps](../blazor/index.md)
 * [Minimal APIs](../tutorials/min-web-api.md)
 
-:::code language="csharp" source="index/snapshot/Program11.cs" id="snippet":::
+:::code language="csharp" source="index/snapshot/11.x/Program.cs" id="snippet":::
 
 > [!NOTE]
 > With additional configuration in the `Program` file, ASP.NET Core apps can support [Razor Pages](../tutorials/razor-pages/razor-pages-start.md), [MVC](../tutorials/first-mvc-app/start-mvc.md), and [web API with controllers](../tutorials/first-web-api.md).
@@ -43,7 +43,7 @@ The following app startup code supports two app types:
 * [Blazor Web Apps](../blazor/index.md)
 * [Minimal APIs](../tutorials/min-web-api.md)
 
-:::code language="csharp" source="index/snapshot/Program10.cs" id="snippet":::
+:::code language="csharp" source="index/snapshot/10.x/Program.cs" id="snippet":::
 
 > [!NOTE]
 > With additional configuration in the `Program` file, ASP.NET Core apps can support [Razor Pages](../tutorials/razor-pages/razor-pages-start.md), [MVC](../tutorials/first-mvc-app/start-mvc.md), and [web API with controllers](../tutorials/first-web-api.md).
