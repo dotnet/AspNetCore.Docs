@@ -69,7 +69,7 @@ Build the app with the `wasm-tools` workload.
 
 Open the app in a browser and navigate to problematic pages or components.
 
-Start colllecting CPU samples for 60 seconds by calling the `collectCpuSamples` JavaScript API:
+Start collecting CPU samples for 60 seconds by calling the `collectCpuSamples` JavaScript API:
 
 ```javascript
 globalThis.getDotnetRuntime(0).collectCpuSamples({durationSeconds: 60});
@@ -104,7 +104,7 @@ Build the app with the `wasm-tools` workload.
 
 Open the app in a browser and navigate to problematic pages or components.
 
-Start colllecting metrics for 60 seconds by calling the `collectMetrics` JavaScript API:
+Start collecting metrics for 60 seconds by calling the `collectMetrics` JavaScript API:
 
 ```javascript
 globalThis.getDotnetRuntime(0).collectMetrics({durationSeconds: 60});
@@ -125,7 +125,7 @@ Property | Default | Set value to&hellip; | Description
 `<MetricsSupport>` | `false` | `true` | Enables `System.Diagnostics.Metrics` support. For more information, see the [`System.Diagnostics.Metrics` namespace](/dotnet/api/system.diagnostics.metrics).
 `<EventSourceSupport>` | `false`| `true` | Enables `EventPipe` support. For more information, see [Diagnostics and instrumentation: Observability and telemetry](/dotnet/core/deploying/native-aot/diagnostics#observability-and-telemetry).
 
-The following table describes permissable `<WasmPerformanceInstrumentation>` values.
+The following table describes permissible `<WasmPerformanceInstrumentation>` values.
 
 `<WasmPerformanceInstrumentation>` value | Description
 --- | ---
