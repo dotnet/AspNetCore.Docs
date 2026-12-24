@@ -26,7 +26,13 @@ connection.on("messageReceived", (username: string, message: string) => {
   divMessages.scrollTop = divMessages.scrollHeight;
 });
 
-connection.start().catch((err) => document.write(err));
+connection.start().catch((err) => {
+  console.error("SignalR connection error:", err);
+  const errorElement = document.querySelector("#errors");
+  if (errorElement) {
+    errorElement.textContent = String(err);
+  }
+});
 
 tbMessage.addEventListener("keyup", (e: KeyboardEvent) => {
   if (e.key === "Enter") {
