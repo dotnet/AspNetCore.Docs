@@ -136,6 +136,8 @@ There's no limit on the number of connections per user for an app. If the app re
 * <xref:Microsoft.AspNetCore.Components.Server.CircuitOptions.MaxBufferedUnacknowledgedRenderBatches?displayProperty=nameWithType>
 * <xref:Microsoft.AspNetCore.SignalR.HubConnectionContextOptions.MaximumReceiveMessageSize?displayProperty=nameWithType>
 
+These limits apply to each circuit. To limit the number of connections from clients, use host limits such as <xref:Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerLimits.MaxConcurrentUpgradedConnections?displayProperty=nameWithType> and [rate limiting middleware](../../performance/rate-limit.md).
+
 For more information and configuration coding examples, see the following articles:
 
 * [ASP.NET Core Blazor SignalR guidance](../fundamentals/signalr.md)

@@ -3,7 +3,7 @@ title: ASP.NET Core Blazor additional server-side security scenarios
 ai-usage: ai-assisted
 description: Learn how to configure server-side Blazor and Blazor Web Apps for additional security scenarios.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 09/18/2026
+ms.date: 12/21/2026
 ---
 # ASP.NET Core Blazor additional server-side security scenarios
 
@@ -476,28 +476,25 @@ public class ApplicationScopeHandler(IServiceProvider serviceProvider)
 
 public class AuthenticationStateHandler : DelegatingHandler
 {
-    private ClaimsPrincipal? user;
-
     protected override async Task<HttpResponseMessage> SendAsync(
         HttpRequestMessage request,
         CancellationToken cancellationToken)
     {
-        if (user is null)
-        {
-            if (request.Options.TryGetValue(
-                ApplicationScopeHttpClientExtensions.ScopeKey, out var sp))
-            {
-                var authStateProvider = sp.GetService<AuthenticationStateProvider>();
+        ClaimsPrincipal? user = null;
 
-                if (authStateProvider is not null)
-                {
-                    user = (await authStateProvider.GetAuthenticationStateAsync())
-                        .User;
-                }
+        if (request.Options.TryGetValue(
+            ApplicationScopeHttpClientExtensions.ScopeKey, out var sp))
+        {
+            var authStateProvider = sp.GetService<AuthenticationStateProvider>();
+
+            if (authStateProvider is not null)
+            {
+                user = (await authStateProvider.GetAuthenticationStateAsync())
+                    .User;
             }
         }
 
-        if (user?.Identity?.IsAuthenticated)
+        if (user?.Identity?.IsAuthenticated == true)
         {
             request.Headers.TryAddWithoutValidation("X-USER-IDENTITY-NAME",
                 user.Identity.Name);
@@ -508,7 +505,7 @@ public class AuthenticationStateHandler : DelegatingHandler
 }
 ```
 
-The `AuthenticationStateHandler` in the preceding example caches the user for the lifetime of the <xref:System.Net.Http.DelegatingHandler>. To fetch the user's current authentication state for each request, remove the `null` conditional check on the user.
+The `AuthenticationStateHandler` in the preceding example reads the user's authentication state for each request. Don't store the user in a field of the handler. <xref:System.Net.Http.IHttpClientFactory> pools and reuses <xref:System.Net.Http.DelegatingHandler> instances, so a field value can apply to requests from a different user.
 
 Register the named client in the `Program` file, calling `AddApplicationScopeHandler` to add the application scope handler:
 
