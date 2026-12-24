@@ -3,7 +3,7 @@ title: ASP.NET Core fundamentals overview
 ai-usage: ai-assisted
 description: Learn the fundamental concepts for building ASP.NET Core apps, including dependency injection (DI), configuration, middleware, and more.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 09/04/2026
+ms.date: 12/24/2026
 ---
 # ASP.NET Core fundamentals overview
 
@@ -29,7 +29,7 @@ The following app startup code supports two app types:
 * [Blazor Web Apps](../blazor/index.md)
 * [Minimal APIs](../tutorials/min-web-api.md)
 
-[!code-csharp[](~/fundamentals/index/snapshot/Program11.cs)]
+:::code language="csharp" source="index/snapshot/Program11.cs" id="snippet":::
 
 > [!NOTE]
 > With additional configuration in the `Program` file, ASP.NET Core apps can support [Razor Pages](../tutorials/razor-pages/razor-pages-start.md), [MVC](../tutorials/first-mvc-app/start-mvc.md), and [web API with controllers](../tutorials/first-web-api.md).
@@ -43,7 +43,7 @@ The following app startup code supports two app types:
 * [Blazor Web Apps](../blazor/index.md)
 * [Minimal APIs](../tutorials/min-web-api.md)
 
-[!code-csharp[](~/fundamentals/index/snapshot/Program10.cs)]
+:::code language="csharp" source="index/snapshot/Program10.cs" id="snippet":::
 
 > [!NOTE]
 > With additional configuration in the `Program` file, ASP.NET Core apps can support [Razor Pages](../tutorials/razor-pages/razor-pages-start.md), [MVC](../tutorials/first-mvc-app/start-mvc.md), and [web API with controllers](../tutorials/first-web-api.md).

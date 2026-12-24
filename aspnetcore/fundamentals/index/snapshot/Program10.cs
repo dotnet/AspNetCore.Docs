@@ -1,3 +1,8 @@
+#!/usr/bin/env -S dotnet --
+#:sdk Microsoft.NET.Sdk.Web
+#:property PublishAot=false
+
+// <snippet>
 // Initialize a new instance of the WebApplicationBuilder class 
 // with preconfigured defaults
 var builder = WebApplication.CreateBuilder(args);
@@ -38,3 +43,6 @@ app.MapRazorComponents<App>()
 
 // Run the app
 app.Run();
+// </snippet>
+
+class App : Microsoft.AspNetCore.Components.ComponentBase { }
