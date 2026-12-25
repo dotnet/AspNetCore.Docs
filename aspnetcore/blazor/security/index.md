@@ -946,8 +946,14 @@ You can also supply different content for display if the user isn't authorized w
 }
 ```
 
-Although the <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeView> component controls the visibility of elements based on the user's authorization status, it doesn't enforce security on the event handler itself. In the preceding example, the `HandleClick` method is only associated with a button visible to authorized users, but nothing prevents invoking this method from other places. To ensure method-level security, implement additional authorization logic within the handler itself or in the relevant API.
+In the preceding example, the <xref:Microsoft.AspNetCore.Components.Authorization.AuthorizeView> component checks authorization before rendering the button. Blazor doesn't repeat this authorization check when it invokes `HandleClick`.
 
+In Interactive Server, a malicious client can send a click event without the user clicking the button. However, Blazor can dispatch the event only to a handler registered in the user's circuit.
+
+* If the button has never rendered in that circuit, Blazor hasn't registered its `@onclick` handler, so a malicious client can't invoke `HandleClick` by sending a click event for it.
+* If the user loses authorization after the button has rendered, its `@onclick` handler can remain registered while the server waits for the client to acknowledge the update that removes the button. During this time, a malicious client can still trigger `HandleClick`.
+
+Application code can also call `HandleClick` directly. To protect sensitive operations, enforce authorization in the server-side event handler or in the service or API that performs the operation.
 
 Razor components of Blazor Web Apps never display `<NotAuthorized>` content when authorization fails server-side during static server-side rendering (static SSR). The server-side ASP.NET Core pipeline processes authorization on the server. Use server-side techniques, such as configuring <xref:Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationOptions.LoginPath> to handle unauthorized requests. For more information, see [ASP.NET Core Blazor render modes](../components/render-modes.md#static-server-side-rendering-static-ssr).
 
