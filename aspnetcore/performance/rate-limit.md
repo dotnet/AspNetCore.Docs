@@ -3,7 +3,7 @@ title: Rate limiting middleware in ASP.NET Core
 ai-usage: ai-assisted
 description: Rate limiting middleware in ASP.NET Core protects APIs from abuse and overload. Learn to configure fixed window, sliding window, token bucket, and concurrency limiters.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/27/2026
+ms.date: 12/26/2026
 ---
 
 # Rate limiting middleware in ASP.NET Core
@@ -501,7 +501,7 @@ Another option is to queue the request:
 
 ### Request queuing
 
-When you enable queuing, if a request exceeds the rate limit, the system places it in a queue. The request waits in the queue until a permit becomes available or a timeout occurs. The system processes requests according to a configurable queue order.
+When you enable queuing, if a request exceeds the rate limit, the system places it in a queue. The request waits in the queue for a permit to become available. The system processes requests according to a configurable queue order.
 
 ```csharp
 builder.Services.AddRateLimiter(options =>
@@ -516,6 +516,30 @@ builder.Services.AddRateLimiter(options =>
     });
 });
 ```
+
+The rate limiter doesn't have its own queue timeout. A queued request can wait for several windows if `QueueLimit` is greater than `PermitLimit`. The wait ends early if <xref:Microsoft.AspNetCore.Http.HttpContext.RequestAborted?displayProperty=nameWithType> is canceled, for example, when the client disconnects. `OnRejected` isn't called in that case.
+
+To limit the wait, set a timeout on the endpoint with the [request timeouts middleware](timeouts.md) and call <xref:Microsoft.AspNetCore.Builder.RequestTimeoutsIApplicationBuilderExtensions.UseRequestTimeouts*> before `UseRateLimiter`. When the timeout expires, the request timeouts middleware cancels `HttpContext.RequestAborted`, which ends the wait. The timeout covers the time in the queue and the time in the endpoint. If `UseRateLimiter` is called first, the timeout doesn't start until the request leaves the queue. If the app calls `UseRouting`, call it before both.
+
+The following example uses the `"api"` policy from the preceding example:
+
+```csharp
+builder.Services.AddRequestTimeouts();
+
+var app = builder.Build();
+
+app.UseRequestTimeouts();
+app.UseRateLimiter();
+
+app.MapGet("/api/resource", () => "This endpoint is rate limited")
+   .RequireRateLimiting("api")
+   .WithRequestTimeout(TimeSpan.FromSeconds(4));
+```
+
+The request timeouts middleware doesn't trigger when a debugger is attached, so test the timeout without the debugger.
+
+> [!NOTE]
+> If the timeout expires while the request is in the queue, the client receives an empty response with a 200 (OK) status code instead of the timeout response. For more information, see [RateLimitingMiddleware: let the request timeout response apply when a queued request's timeout expires (`dotnet/aspnetcore` #71289)](https://github.com/dotnet/aspnetcore/issues/71289).
 
 ## `EnableRateLimiting` and `DisableRateLimiting` attributes
 
