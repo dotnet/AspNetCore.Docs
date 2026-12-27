@@ -18,7 +18,7 @@ This article covers the following areas:
 * Examples of OpenID Connect client with code snippets
 * Using third party OpenID Connect provider clients
 * Backend for frontend (BFF) security architecture
-* Advanced features, standards, extending the an OpenID Connect client
+* Advanced features, standards, extending an OpenID Connect client
 
 For an alternative experience using [Microsoft Authentication Library for .NET](/entra/msal/dotnet/), [Microsoft Identity Web](/entra/msal/dotnet/microsoft-identity-web/), and [Microsoft Entra ID](https://www.microsoft.com/security/business/identity-access/microsoft-entra-id), see [Quickstart: Sign in users and call the Microsoft Graph API from an ASP.NET Core web app (Azure documentation)](/entra/identity-platform/quickstart-web-app-dotnet-core-sign-in).
 
