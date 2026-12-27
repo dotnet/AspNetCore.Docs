@@ -21,4 +21,5 @@ If you're migrating an app to ASP.NET Core 10, the breaking changes listed here 
 | [IPNetwork and ForwardedHeadersOptions.KnownNetworks are obsolete](ipnetwork-knownnetworks-obsolete.md) | Source incompatible |
 | [Microsoft.Extensions.ApiDescription.Client package deprecated](apidescription-client-deprecated.md) | Source incompatible |
 | [Razor runtime compilation is obsolete](razor-runtime-compilation-obsolete.md) | Source incompatible |
+| [`UpperInvariantLookupNormalizer` rejects long non-ASCII inputs](../11/identity-normalization-length-limit.md) | Behavioral change |
 | [WebHostBuilder, IWebHost, and WebHost are obsolete](webhostbuilder-deprecated.md) | Source incompatible |

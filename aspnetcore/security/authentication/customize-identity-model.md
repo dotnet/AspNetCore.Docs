@@ -893,6 +893,8 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 }
 ```
 
+The default Identity lookup normalizer, `UpperInvariantLookupNormalizer`, rejects inputs longer than 256 UTF-16 code units if they contain any non-ASCII characters, starting with the December 2026 servicing releases of ASP.NET Core 2.3, 10, and 11. An increase to the database column lengths doesn't bypass this limit. For details and compatibility guidance, see [`UpperInvariantLookupNormalizer` rejects long non-ASCII inputs](../../breaking-changes/11/identity-normalization-length-limit.md).
+
 ### Map to a different schema
 
 Schemas can behave differently across database providers. For SQL Server, the default is to create all tables in the *dbo* schema. The tables can be created in a different schema. For example:
