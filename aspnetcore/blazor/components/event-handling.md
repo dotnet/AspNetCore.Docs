@@ -504,6 +504,9 @@ When a key is selected on an input device and the element focus is on a text box
 
 :::code language="razor" source="~/../blazor-samples/9.0/BlazorSample_BlazorWebApp/Components/Pages/EventHandler6.razor":::
 
+> [!NOTE]
+> The preceding example is only for demonstrating how to prevent default actions: The unconditional modifier prevents the default action for every key, including <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd>. Once this input receives focus, keyboard users can't tab to another control. In a production app, restrict default prevention to the <kbd>+</kbd> key, for example with a JavaScript `keydown` handler that leaves focus-navigation keys untouched.
+
 
 
 
