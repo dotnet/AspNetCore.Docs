@@ -16,6 +16,7 @@ If you're migrating an app to ASP.NET Core 10, the breaking changes listed here 
 | [Cookie login redirects disabled for known API endpoints](cookie-authentication-api-endpoints.md) | Behavioral change   |
 | [Deprecation of WithOpenApi extension method](withopenapi-deprecated.md)                          | Source incompatible |
 | [Exception diagnostics suppressed when TryHandleAsync returns true](exception-handler-diagnostics-suppressed.md) | Behavioral change |
+| [GetPasskeysAsync omits attestation data](getpasskeys-omits-attestation-data.md) | Behavioral change |
 | [IActionContextAccessor and ActionContextAccessor are obsolete](iactioncontextaccessor-obsolete.md) | Source incompatible/behavioral change |
 | [IncludeOpenAPIAnalyzers property and MVC API analyzers are deprecated](openapi-analyzers-deprecated.md) | Source incompatible |
 | [IPNetwork and ForwardedHeadersOptions.KnownNetworks are obsolete](ipnetwork-knownnetworks-obsolete.md) | Source incompatible |

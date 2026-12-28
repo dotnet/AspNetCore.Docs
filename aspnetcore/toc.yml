@@ -31,6 +31,8 @@ items:
                 href: breaking-changes/11/blazor-server-side-rendering-deferred-cross-site-request-forgery-protection.md
               - name: ConcurrencyLimiter middleware removed
                 href: breaking-changes/11/concurrencylimiter-removed.md
+              - name: GetPasskeysAsync omits attestation data
+                href: breaking-changes/10/getpasskeys-omits-attestation-data.md
               - name: Hosting emits OpenTelemetry HTTP semantic-convention tags by default
                 href: breaking-changes/11/http-activity-otel-semconv.md
               - name: Identity external login keys use ordinal equality
@@ -79,6 +81,8 @@ items:
                 href: breaking-changes/10/withopenapi-deprecated.md
               - name: Exception diagnostics suppressed when TryHandleAsync returns true
                 href: breaking-changes/10/exception-handler-diagnostics-suppressed.md
+              - name: GetPasskeysAsync omits attestation data
+                href: breaking-changes/10/getpasskeys-omits-attestation-data.md
               - name: IActionContextAccessor and ActionContextAccessor are obsolete
                 href: breaking-changes/10/iactioncontextaccessor-obsolete.md
               - name: IncludeOpenAPIAnalyzers property and MVC API analyzers are deprecated

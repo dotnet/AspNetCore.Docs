@@ -126,6 +126,8 @@ When an authenticator model is discovered to have security vulnerabilities, you 
 > [!WARNING]
 > &dagger;Third-party libraries, including `passwordless-lib/fido2-net-lib`, aren't owned or maintained by Microsoft and aren't covered by any Microsoft Support Agreement or license. Use caution when adopting a third-party library, especially for security features. Confirm that the library follows official specifications and adopts security best practices. Keep the library's version current to obtain the latest bug fixes.
 
+Starting with the December 2026 servicing updates, the Entity Framework Core store omits attestation data when it lists passkeys. For details and options to retrieve the data, see [`GetPasskeysAsync` omits attestation data](../../../breaking-changes/10/getpasskeys-omits-attestation-data.md).
+
 ### Resource limits
 
 To prevent database exhaustion attacks, apps should enforce limits on passkey registration, such as:
