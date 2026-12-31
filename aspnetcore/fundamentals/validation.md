@@ -3,7 +3,7 @@ title: Validation in ASP.NET Core
 ai-usage: ai-assisted
 description: Use Microsoft.Extensions.Validation in ASP.NET Core to validate models.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 10/20/2026
+ms.date: 12/13/2026
 ---
 # Validation in ASP.NET Core
 
@@ -262,6 +262,8 @@ For rules that require I/O, such as a database or web API call, see the [Asynchr
 
 Asynchronous validation operations can run in parallel, and their execution and completion order isn't guaranteed. Validation rules must not depend on a particular order.
 
+Because asynchronous validators can run at the same time, any service that they share must be thread-safe. Minimal API validation runs asynchronous attributes on different properties, multiple asynchronous attributes on the same property, and the items of a collection concurrently. If two validators use the same scoped <xref:Microsoft.EntityFrameworkCore.DbContext>, directly or through a scoped service, EF Core throws an <xref:System.InvalidOperationException> because a second operation starts on the context before the previous one completes, and the request fails with an HTTP 500 response. To query a database from an asynchronous validator, create a short-lived context for each call with <xref:Microsoft.EntityFrameworkCore.IDbContextFactory`1>, as shown later in this section. For more information, see [Avoiding DbContext threading issues](/ef/core/dbcontext-configuration/#avoiding-dbcontext-threading-issues).
+
 `IAsyncValidatableObject` and `AsyncValidationAttribute` require synchronous **and** asynchronous validation logic. For example, the `Validate` and `ValidateAsync` methods of `IAsyncValidatableObject` must be implemented for objects that use the interface. However, validation never calls both methods. If validation is called through an asynchronous code path, only `ValidateAsync` is called. If validation is called through a synchronous code path, only `Validate` is called.
 
 For Minimal API validation, <xref:Microsoft.Extensions.Validation?displayProperty=fullName> always calls the asynchronous path and never the synchronous path.
@@ -318,6 +320,34 @@ public class RegistrationModel
     public string Email { get; set; } = string.Empty;
 }
 ```
+
+If `IUserService` queries a database with EF Core, implement it with an <xref:Microsoft.EntityFrameworkCore.IDbContextFactory`1> rather than the scoped <xref:Microsoft.EntityFrameworkCore.DbContext>, so that concurrent validators don't share a context. For example, when a Minimal API request body is a collection of `RegistrationModel` items, the `UniqueEmail` attribute runs for each item at the same time. The following example uses SQL Server as the example database provider and a connection string from configuration:
+
+```csharp
+var connectionString =
+    builder.Configuration.GetConnectionString("DefaultConnection");
+
+builder.Services.AddDbContextFactory<ApplicationDbContext>(options =>
+    options.UseSqlServer(connectionString));
+builder.Services.AddScoped<IUserService, UserService>();
+
+public sealed class UserService(
+    IDbContextFactory<ApplicationDbContext> contextFactory)
+    : IUserService
+{
+    public async Task<bool> IsEmailExistsAsync(
+        string email, CancellationToken cancellationToken)
+    {
+        await using var db =
+            await contextFactory.CreateDbContextAsync(cancellationToken);
+
+        return await db.Users.AnyAsync(
+            u => u.Email == email, cancellationToken);
+    }
+}
+```
+
+For more information, see [Use a DbContext factory](/ef/core/dbcontext-configuration/#use-a-dbcontext-factory).
 
 The following example shows object-level asynchronous validation with `IAsyncValidatableObject`. It uses a hypothetical `IUserService` to check a database for an existing email address. Because the rule requires asynchronous I/O, the required synchronous `Validate` implementation throws <xref:System.InvalidOperationException>.
 
