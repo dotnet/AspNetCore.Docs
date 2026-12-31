@@ -57,7 +57,10 @@ The following steps show how to use the rate limiting middleware in an ASP.NET C
 1. Configure rate limiting services.
 
   In the `Program.cs` file, configure the rate limiting services by adding the appropriate rate limiting policies. Define policies as either global or named policies. The following example permits 10 requests per minute by user (identity) or globally:
-  
+
+  > [!CAUTION]
+  > The following sample is for demonstration purposes only. In production, you must evaluate the partition key carefully to prevent potential DoS attacks if multiple unrelated users can share the same partition key. Additionally, be aware that the `Host` header is client-controlled, so clients can both bypass rate limiting and cause DoS attacks.
+
   ```csharp
   builder.Services.AddRateLimiter(options =>
   {
@@ -315,6 +318,10 @@ options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpC
 ```
 
 ### By user identity
+
+> [!CAUTION]
+> The following sample is for demonstration purposes only. In production, you must evaluate the partition key carefully to prevent potential DoS attacks if multiple unrelated users can share the same partition key.
+
 ```csharp
 options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpContext =>
     RateLimitPartition.GetFixedWindowLimiter(
@@ -398,6 +405,9 @@ For more information, see the [CreateChained source code](https://github.com/dot
 <xref:System.Threading.RateLimiting.PartitionedRateLimiter.CreateChained*> chains *global* limiters that apply to every endpoint. To combine multiple limiter types and scope them to specific endpoints, chain the limiters inside a named policy with <xref:System.Threading.RateLimiting.RateLimiter.CreateChained*>. This overload returns a single <xref:System.Threading.RateLimiting.RateLimiter> that runs each limiter in sequence, which is the return type a named policy's partition factory requires.
 
 The following `"combined"` policy chains a token bucket limiter and a concurrency limiter with `RateLimiter.CreateChained`, then applies the policy to a single endpoint with <xref:Microsoft.AspNetCore.Builder.RateLimiterEndpointConventionBuilderExtensions.RequireRateLimiting*>:
+
+> [!CAUTION]
+> The following sample is for demonstration purposes only. In production, you must evaluate the partition key carefully to prevent potential DoS attacks if multiple unrelated users can share the same partition key.
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
