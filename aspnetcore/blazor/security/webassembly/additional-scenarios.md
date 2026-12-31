@@ -259,7 +259,7 @@ public class CustomAuthorizationMessageHandler : AuthorizationMessageHandler
         : base(provider, navigation)
     {
         ConfigureHandler(
-            authorizedUrls: [ "https://api.contoso.com/v1.0" ],
+            authorizedUrls: [ "https://api.contoso.com/v1.0/" ],
             scopes: [ "example.read", "example.write" ]);
     }
 }
@@ -286,7 +286,7 @@ In the following example, <xref:Microsoft.Extensions.DependencyInjection.HttpCli
 builder.Services.AddTransient<CustomAuthorizationMessageHandler>();
 
 builder.Services.AddHttpClient("WebAPI",
-        client => client.BaseAddress = new Uri("https://api.contoso.com/v1.0"))
+        client => client.BaseAddress = new Uri("https://api.contoso.com/v1.0/"))
     .AddHttpMessageHandler<CustomAuthorizationMessageHandler>();
 ```
 
@@ -326,7 +326,7 @@ The configured <xref:System.Net.Http.HttpClient> is used to make authorized requ
 
 ### Configure `AuthorizationMessageHandler`
 
-<xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.AuthorizationMessageHandler> can be configured with authorized URLs, scopes, and a return URL using the <xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.AuthorizationMessageHandler.ConfigureHandler*> method. <xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.AuthorizationMessageHandler.ConfigureHandler*> configures the handler to authorize outbound HTTP requests using an access token. The access token is only attached if at least one of the authorized URLs is a base of the request URI (<xref:System.Net.Http.HttpRequestMessage.RequestUri?displayProperty=nameWithType>). If the request URI is a relative URI, it's combined with the <xref:System.Net.Http.HttpClient.BaseAddress>.
+<xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.AuthorizationMessageHandler> can be configured with authorized URLs, scopes, and a return URL using the <xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.AuthorizationMessageHandler.ConfigureHandler*> method. <xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.AuthorizationMessageHandler.ConfigureHandler*> configures the handler to authorize outbound HTTP requests using an access token. The access token is only attached if at least one of the authorized URLs is a base of the request URI (<xref:System.Net.Http.HttpRequestMessage.RequestUri?displayProperty=nameWithType>). If the request URI is a relative URI, it's combined with the <xref:System.Net.Http.HttpClient.BaseAddress>. End authorized URLs and base addresses that have a path with a trailing slash (`/`). Otherwise, the last path segment isn't part of the base.
 
 In the following example, <xref:Microsoft.AspNetCore.Components.WebAssembly.Authentication.AuthorizationMessageHandler> configures an <xref:System.Net.Http.HttpClient> in the `Program` file:
 
@@ -339,11 +339,11 @@ using Microsoft.AspNetCore.Components.WebAssembly.Authentication;
 builder.Services.AddScoped(sp => new HttpClient(
     sp.GetRequiredService<AuthorizationMessageHandler>()
     .ConfigureHandler(
-        authorizedUrls: [ "https://api.contoso.com/v1.0" ],
+        authorizedUrls: [ "https://api.contoso.com/v1.0/" ],
         scopes: [ "example.read", "example.write" ])
     .InnerHandler = new HttpClientHandler())
 {
-    BaseAddress = new Uri("https://api.contoso.com/v1.0")
+    BaseAddress = new Uri("https://api.contoso.com/v1.0/")
 });
 ```
 
@@ -431,10 +431,10 @@ In the `Program` file:
 
 ```csharp
 builder.Services.AddHttpClient<WeatherForecastClient>(
-        client => client.BaseAddress = new Uri("https://api.contoso.com/v1.0"))
+        client => client.BaseAddress = new Uri("https://api.contoso.com/v1.0/"))
     .AddHttpMessageHandler(sp => sp.GetRequiredService<AuthorizationMessageHandler>()
     .ConfigureHandler(
-        authorizedUrls: [ "https://api.contoso.com/v1.0" ],
+        authorizedUrls: [ "https://api.contoso.com/v1.0/" ],
         scopes: [ "example.read", "example.write" ]));
 ```
 

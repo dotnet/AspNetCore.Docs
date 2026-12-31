@@ -508,7 +508,7 @@ In the following example, both `SharedMessage` components are prerendered and ap
 
 ### Child component with a serializable parameter
 
-The following example demonstrates an interactive child component that takes a parameter. Parameters must be serializable.
+The following example demonstrates an interactive child component that takes a parameter. Parameters must be serializable. For the Interactive WebAssembly and Interactive Auto render modes, parameters are visible in the browser, so pass only the values that the component uses.
 
 `RenderMode8.razor`:
 

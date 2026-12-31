@@ -218,7 +218,7 @@ For more information:
 
 Blazor supports generating a full Blazor-based Identity UI when you choose the authentication option for *Individual Accounts*.
 
-The Blazor Web App template scaffolds Identity code for a SQL Server database. The command line version uses SQLite and includes a SQLite database for Identity.
+The Blazor Web App template scaffolds Identity code for a SQL Server database. The command line version uses SQLite and includes a SQLite database for Identity. The SQLite database file, `Data/app.db`, is copied to the publish output, so use a database outside the publish output for a deployed app.
 
 The template:
 
