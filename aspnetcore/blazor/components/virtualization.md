@@ -436,7 +436,11 @@ The spacer elements internally use an [Intersection Observer](https://developer.
 
 `Virtualize` works under the following conditions:
 
+:::moniker range="< aspnetcore-11.0"
+
 * **All rendered content items, including [placeholder content](#placeholder), are of identical height.** This makes it possible to calculate which content corresponds to a given scroll position without first fetching every data item and rendering the data into a DOM element.
+
+:::moniker-end
 
 * **Both the spacers and the content rows are rendered in a single vertical stack with every item filling the entire horizontal width.** In typical use cases, `Virtualize` works with `div` elements. If you're using CSS to create a more advanced layout, bear in mind the following requirements:
 
@@ -449,7 +453,7 @@ The spacer elements internally use an [Intersection Observer](https://developer.
     * `table-row` (the default for a `tr`).
   * Don't use CSS to interfere with the layout for the spacer elements. The spacer elements have a `display` value of `block`, except if the parent is a table row group, in which case they default to `table-row`. Don't try to influence spacer element width or height, including by causing them to have a border or `content` pseudo-elements.
 
-Any approach that stops the spacers and content elements from rendering as a single vertical stack, or causes the content items to vary in height, prevents correct functioning of the <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1> component.
+Any approach that stops the spacers and content elements from rendering as a single vertical stack prevents correct functioning of the <xref:Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize`1> component.
 
 
 ## Root-level virtualization
