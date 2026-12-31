@@ -177,11 +177,11 @@ Here's how these new activities look in the [Aspire dashboard](/dotnet/aspire/fu
 
 If you encounter an issue, a network trace can sometimes provide a valuable information. This is especially helpful when filing an issue on our issue tracker.
 
-## Collect a network trace with Fiddler (preferred option)
+## Collect a network trace with Fiddler Classic
 
 This method works for all apps.
 
-Fiddler is a powerful tool for collecting HTTP traces. Install it from [telerik.com/fiddler](https://www.telerik.com/fiddler), launch it, and then run your app and reproduce the issue. Fiddler is available for Windows, and there are beta versions for macOS and Linux.
+[Fiddler Classic](https://www.telerik.com/fiddler/fiddler-classic) is a tool for collecting HTTP traces on Windows. It's for non-commercial use only; see [Fiddler Classic commercial use](https://www.telerik.com/fiddler/fiddler-classic/commercial-use) for licensing information. Install and launch it, then run your app and reproduce the issue.
 
 If you connect using HTTPS, there are some extra steps to ensure Fiddler can decrypt the HTTPS traffic. For more information, see the [Fiddler documentation](https://docs.telerik.com/fiddler/Configure-Fiddler/Tasks/DecryptHTTPS).
 
