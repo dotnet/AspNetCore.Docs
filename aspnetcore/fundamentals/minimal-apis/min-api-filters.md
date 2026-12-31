@@ -177,6 +177,8 @@ In some scenarios, it might be necessary to apply the same filter logic for both
 
 [!code-csharp[](~/fundamentals/minimal-apis/min-api-filters/samples/Filters/Program.cs?name=snippet_action_endpoint_filters)]
 
+In ASP.NET Core 10, the result observed by a shared endpoint filter can differ between Minimal APIs and controller actions. With default MVC result mapping, an HTTP `IResult` returned by a controller action is adapted to an `IActionResult` before `next` returns it to the filter. A type check against a Minimal API `TypedResults` type might therefore not match on a controller action.
+
 ## Related content
 
 * [View or download sample code](https://github.com/aspnet/Docs/tree/main/aspnetcore/fundamentals/minimal-apis/min-api-filters/samples) ([How to download](../index.md#how-to-download-a-sample))
