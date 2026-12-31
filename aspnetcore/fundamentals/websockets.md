@@ -72,7 +72,7 @@ Add the WebSockets middleware in `Program.cs`:
 
 The following settings can be configured:
 
-* <xref:Microsoft.AspNetCore.Builder.WebSocketOptions.KeepAliveInterval> - How frequently to send "ping" frames to the client to ensure proxies keep the connection open. The default is two minutes.
+* <xref:Microsoft.AspNetCore.Builder.WebSocketOptions.KeepAliveInterval> - How frequently to send keep-alive frames to the client to ensure proxies keep the connection open. By default (when <xref:Microsoft.AspNetCore.Builder.WebSocketOptions.KeepAliveTimeout> is `Timeout.InfiniteTimeSpan`), unsolicited "pong" frames are sent. When <xref:Microsoft.AspNetCore.Builder.WebSocketOptions.KeepAliveTimeout> is configured, "ping" frames are sent instead. The default is two minutes.
 * <xref:Microsoft.AspNetCore.Builder.WebSocketOptions.KeepAliveTimeout> - How long to wait for a "pong" frame from the client after sending a "ping" frame. If the timeout is exceeded, the WebSocket connection is aborted and `WebSocket.ReceiveAsync` throws an exception. The default is `Timeout.InfiniteTimeSpan` (disabled). For more information, see [Handle client disconnects](#handle-client-disconnects) in this article.
 * <xref:Microsoft.AspNetCore.Builder.WebSocketOptions.AllowedOrigins> - A list of allowed Origin header values for WebSocket requests. By default, all origins are allowed. For more information, see [WebSocket origin restriction](#websocket-origin-restriction) in this article.
 
@@ -160,7 +160,7 @@ The WebSockets middleware can be configured with a keep-alive timeout. The keep-
 * The server sends a ping frame using the WebSocket protocol.
 * The client doesn't reply with a pong frame within the specified timeout.
 
-The server automatically sends the ping frame and configures its frequency with <xref:Microsoft.AspNetCore.Builder.WebSocketOptions.KeepAliveInterval>.
+When a keep-alive timeout is configured, the server automatically sends ping frames and configures its frequency with <xref:Microsoft.AspNetCore.Builder.WebSocketOptions.KeepAliveInterval>. (When the keep-alive timeout is disabled, the server sends unsolicited pong frames instead.)
 
 The keep-alive timeout setting is useful for detecting connections that might be slow or ungracefully disconnected. The default is `Timeout.InfiniteTimeSpan`, which disables the timeout.
 
