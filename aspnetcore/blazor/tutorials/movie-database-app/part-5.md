@@ -193,7 +193,7 @@ Required | <span aria-hidden="true">✔️</span><span class="visually-hidden">Y
 ## Related content
 
 * [Tag Helpers in forms in ASP.NET Core](../../../mvc/views/working-with-forms.md)
-* [Globalization and localization in ASP.NET Core](../../../fundamentals/localization.md)
+* [Globalization and localization in ASP.NET Core](../../../globalization-and-localization/overview.md)
 * [Tag Helpers in ASP.NET Core](../../../mvc/views/tag-helpers/intro.md)
 * [Author Tag Helpers in ASP.NET Core](../../../mvc/views/tag-helpers/authoring.md)
 * [Migrations overview (EF Core documentation)](/ef/core/managing-schemas/migrations/)

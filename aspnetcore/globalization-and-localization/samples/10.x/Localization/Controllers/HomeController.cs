@@ -54,6 +54,7 @@ namespace Localization.Controllers
             return View();
         }
 
+        // <snippet_SetLanguage>
         [HttpPost]
         public IActionResult SetLanguage(string culture, string returnUrl)
         {
@@ -65,6 +66,7 @@ namespace Localization.Controllers
 
             return LocalRedirect(returnUrl);
         }
+        // </snippet_SetLanguage>
 
         public IActionResult Error()
         {

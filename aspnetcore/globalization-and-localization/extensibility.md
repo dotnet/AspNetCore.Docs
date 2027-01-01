@@ -2,7 +2,7 @@
 title: Localization Extensibility
 description: Learn how to extend the localization APIs in ASP.NET Core apps.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 08/03/2019
+ms.date: 12/16/2026
 ---
 # Localization Extensibility
 
@@ -33,12 +33,11 @@ ASP.NET Core localization APIs have four default providers that can determine th
 * <xref:Microsoft.AspNetCore.Localization.AcceptLanguageHeaderRequestCultureProvider>
 * <xref:Microsoft.AspNetCore.Localization.CustomRequestCultureProvider>
 
-The preceding providers are described in detail in the [localization middleware](localization.md) documentation. If the default providers don't meet your needs, build a custom provider using one of the following approaches:
+The preceding providers are described in detail in [Strategies for selecting language and culture in a localized ASP.NET Core app](select-language-culture.md). If the default providers don't meet your needs, build a custom provider using an approach in one of the following subsections.
 
-### Use CustomRequestCultureProvider
+### Use `CustomRequestCultureProvider`
 
 <xref:Microsoft.AspNetCore.Localization.CustomRequestCultureProvider> provides a custom <xref:Microsoft.AspNetCore.Localization.RequestCultureProvider> that uses a simple delegate to determine the current localization culture:
-
 
 ```csharp
 options.AddInitialRequestCultureProvider(new CustomRequestCultureProvider(async context =>
@@ -58,9 +57,7 @@ options.AddInitialRequestCultureProvider(new CustomRequestCultureProvider(async 
 }));
 ```
 
-
-
-### Use a new implementation of RequestCultureProvider
+### Use a new implementation of `RequestCultureProvider`
 
 A new implementation of <xref:Microsoft.AspNetCore.Localization.RequestCultureProvider> can be created that determines the request culture information from a custom source. For example, the custom source can be a configuration file or database.
 
@@ -108,12 +105,12 @@ public class AppSettingsRequestCultureProvider : RequestCultureProvider
 
 ## Localization resources
 
-ASP.NET Core localization provides <xref:Microsoft.Extensions.Localization.ResourceManagerStringLocalizer>. <xref:Microsoft.Extensions.Localization.ResourceManagerStringLocalizer> is an implementation of <xref:Microsoft.Extensions.Localization.IStringLocalizer> that uses `resx` to store localization resources.
+ASP.NET Core localization provides <xref:Microsoft.Extensions.Localization.ResourceManagerStringLocalizer>. <xref:Microsoft.Extensions.Localization.ResourceManagerStringLocalizer> is an implementation of <xref:Microsoft.Extensions.Localization.IStringLocalizer> that uses `.resx` files to store localization resources.
 
-You aren't limited to using `resx` files. By implementing `IStringLocalizer`, any data source can be used.
+You aren't limited to using `.resx` files. By implementing `IStringLocalizer`, any data source can be used.
 
 The following example projects implement <xref:Microsoft.Extensions.Localization.IStringLocalizer>:
 
-* [EFStringLocalizer](https://github.com/aspnet/Entropy/tree/master/samples/Localization.EntityFramework)
-* [JsonStringLocalizer](https://github.com/hishamco/My.Extensions.Localization.Json)
-* [SqlLocalizer](https://github.com/damienbod/AspNetCoreLocalization)
+* [`EFStringLocalizer`](https://github.com/aspnet/Entropy/tree/master/samples/Localization.EntityFramework)
+* [`JsonStringLocalizer`](https://github.com/hishamco/My.Extensions.Localization.Json)
+* [`SqlLocalizer`](https://github.com/damienbod/AspNetCoreLocalization)

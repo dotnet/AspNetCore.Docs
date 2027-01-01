@@ -3,22 +3,21 @@ title: Strategies for selecting language and culture in a localized ASP.NET Core
 ai-usage: ai-assisted
 description: Learn how to select a language and culture when localizing content into different languages and cultures in an ASP.NET Core app.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 11/17/2026
+ms.date: 12/16/2026
 ---
 # Implement a strategy to select the language/culture for each request in a localized ASP.NET Core app
 
 [!INCLUDE[](~/includes/not-latest-version-without-not-supported-content.md)]
 
-
 [Hisham Bin Ateya](https://twitter.com/hishambinateya), [Damien Bowden](https://github.com/damienbod), [Bart Calixto](https://twitter.com/bartmax), [Nadeem Afana](https://afana.me/), and [Rick Anderson](https://twitter.com/RickAndMSFT)
 
-One task for localizing an app is to implement a strategy for selecting the appropriate culture for each response the app returns.
+This article explains how to implement a strategy for selecting the appropriate culture for each response the app returns.
 
-## Configure Localization middleware
+## Configure localization middleware
 
-The current culture on a request is set in the localization [Middleware](../middleware/index.md). The localization middleware is enabled in `Program.cs`. The localization middleware must be configured before any middleware that might check the request culture (for example, `app.UseMvcWithDefaultRoute()`).
+The current culture on a request is set in the localization [middleware](../fundamentals/middleware/index.md). The localization middleware is enabled in `Program.cs`. Localization middleware must be configured before any middleware that might check the request culture, such as <xref:Microsoft.AspNetCore.Builder.MvcApplicationBuilderExtensions.UseMvcWithDefaultRoute*> (`app.UseMvcWithDefaultRoute()`).
 
-[!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Program.cs?name=snippet_RequestLocalizationOptionsConfiguration)]
+:::code language="csharp" source="samples/10.x/Localization/Program.cs" id="snippet_RequestLocalizationOptionsConfiguration":::
 
 <xref:Microsoft.AspNetCore.Builder.ApplicationBuilderExtensions.UseRequestLocalization*> initializes a <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions> object. On every request the list of <xref:Microsoft.AspNetCore.Localization.RequestCultureProvider> in the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions> is enumerated and the first provider that can successfully determine the request culture is used. The default providers come from the `RequestLocalizationOptions` class:
 
@@ -26,25 +25,25 @@ The current culture on a request is set in the localization [Middleware](../midd
 1. <xref:Microsoft.AspNetCore.Localization.CookieRequestCultureProvider>
 1. <xref:Microsoft.AspNetCore.Localization.AcceptLanguageHeaderRequestCultureProvider>
 
-The default list goes from most specific to least specific. Later in the article you'll see how you can change the order and even add a custom culture provider. If none of the providers can determine the request culture, the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.DefaultRequestCulture> is used.
+The default list goes from most specific to least specific. Later in the article, you'll see how you can change the order and even add a custom culture provider. If none of the providers can determine the request culture, the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.DefaultRequestCulture> is used.
 
-## QueryStringRequestCultureProvider
+## `QueryStringRequestCultureProvider`
 
-Some apps will use a query string to set the <xref:System.Globalization.CultureInfo>. For apps that use the cookie or Accept-Language header approach, adding a query string to the URL is useful for debugging and testing code. By default, the <xref:Microsoft.AspNetCore.Localization.QueryStringRequestCultureProvider> is registered as the first localization provider in the `RequestCultureProvider` list. You pass the query string parameters `culture` and `ui-culture`. The following example sets the specific culture (language and region) to Spanish/Mexico:
+Some apps use a query string to set the <xref:System.Globalization.CultureInfo>. For apps that use the cookie or Accept-Language header approach, adding a query string to the URL is useful for debugging and testing code. By default, the <xref:Microsoft.AspNetCore.Localization.QueryStringRequestCultureProvider> is registered as the first localization provider in the <xref:Microsoft.AspNetCore.Localization.RequestCultureProvider> list. Pass the query string parameters `culture` and `ui-culture`. The following example sets the specific culture (language and region) to Spanish/Mexico:
 
 ```
 http://localhost:5000/?culture=es-MX&ui-culture=es-MX
 ```
 
-If only `culture` or `ui-culture` is passed in, the query string provider sets both values using the one passed in. For example, setting just the culture will set both the `Culture` and the `UICulture`:
+If only `culture` or `ui-culture` is passed in, the query string provider sets both values using the one passed in. For example, setting just the culture sets both the `Culture` and the `UICulture`:
 
 ```
 http://localhost:5000/?culture=es-MX
 ```
 
-## CookieRequestCultureProvider
+## `CookieRequestCultureProvider`
 
-Production apps will often provide a mechanism to set the culture with the ASP.NET Core culture cookie. Use the <xref:Microsoft.AspNetCore.Localization.CookieRequestCultureProvider.MakeCookieValue*> method to create a cookie.
+Production apps often provide a mechanism to set the culture with the ASP.NET Core culture cookie. Use the <xref:Microsoft.AspNetCore.Localization.CookieRequestCultureProvider.MakeCookieValue*> method to create a cookie.
 
 The <xref:Microsoft.AspNetCore.Localization.CookieRequestCultureProvider> <xref:Microsoft.AspNetCore.Localization.CookieRequestCultureProvider.DefaultCookieName> returns the default cookie name used to track the user's preferred culture information. The default cookie name is `.AspNetCore.Culture`.
 
@@ -93,7 +92,7 @@ app.UseRequestLocalization(new RequestLocalizationOptions
 });
 ```
 
-## Apply the RouteDataRequest CultureProvider
+## Apply the `RouteDataRequestCultureProvider`
 
 The <xref:Microsoft.AspNetCore.Localization.Routing.RouteDataRequestCultureProvider> sets the culture based on the value of the `culture` and `ui-culture` route values in the request URL.
 
@@ -108,7 +107,8 @@ var localizationOptions = new RequestLocalizationOptions()
     .AddSupportedUICultures(supportedCultures);
 
 // Insert RouteDataRequestCultureProvider at the beginning so route data takes precedence
-localizationOptions.RequestCultureProviders.Insert(0, new RouteDataRequestCultureProvider());
+localizationOptions.RequestCultureProviders.Insert(
+    0, new RouteDataRequestCultureProvider());
 
 app.UseRouting();
 
@@ -120,7 +120,7 @@ app.UseRequestLocalization(localizationOptions);
 
 ### Localized route templates and fallback
 
-To support both culture-prefixed URLs, such as `/ru/Home/Index` or `/ru/Index`, and culture-less URLs, such as `/Home/Index` or `/Index`, while allowing fallback to other culture providers—for example, cookies or `Accept-Language` headers, configure a route with a `{culture}` segment alongside a default route.
+To support both culture-prefixed URLs, such as `/ru/Home/Index` or `/ru/Index`, and culture-less URLs, such as `/Home/Index` or `/Index`, while allowing fallback to other culture providers—for example, cookies or `Accept-Language` headers—configure a route with a `{culture}` segment alongside a default route.
 
 **Controllers:**
 
@@ -136,7 +136,7 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 ```
 
-With this configuration:
+With the preceding configuration:
 
 * Requests with a culture prefix, such as `/ru/Home/Index`, match the `localized` route. <xref:Microsoft.AspNetCore.Localization.Routing.RouteDataRequestCultureProvider> determines the request culture from route data.
 * If the culture value is absent or unsupported, culture resolution falls back to the next registered provider, such as a cookie or an `Accept-Language` header, or to <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.DefaultRequestCulture>.
@@ -211,7 +211,7 @@ Use `RequestLocalizationOptions` to add or remove localization providers.
 
 ## Change request culture providers order
 
-<xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions> has three default request culture providers: <xref:Microsoft.AspNetCore.Localization.QueryStringRequestCultureProvider>, <xref:Microsoft.AspNetCore.Localization.CookieRequestCultureProvider>, and <xref:Microsoft.AspNetCore.Localization.AcceptLanguageHeaderRequestCultureProvider>. Use [`RequestLocalizationOptions.RequestCultureProviders`](xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.RequestCultureProviders) property to change the order of these providers as shown in the following below:
+<xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions> has three default request culture providers: <xref:Microsoft.AspNetCore.Localization.QueryStringRequestCultureProvider>, <xref:Microsoft.AspNetCore.Localization.CookieRequestCultureProvider>, and <xref:Microsoft.AspNetCore.Localization.AcceptLanguageHeaderRequestCultureProvider>. Use the <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.RequestCultureProviders?displayProperty=nameWithType> property to change the order of these providers as shown in the following below:
 
 ```csharp
     app.UseRequestLocalization(options =>
@@ -228,51 +228,35 @@ As previously mentioned, add a custom provider via <xref:Microsoft.AspNetCore.Bu
 
 ## User override culture
 
-The [RequestLocalizationOptions.CultureInfoUseUserOverride](xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.CultureInfoUseUserOverride) property allows the app to decide whether or not to use non-default Windows settings for the <xref:System.Globalization.CultureInfo> <xref:System.Globalization.CultureInfo.DateTimeFormat> and <xref:System.Globalization.CultureInfo.NumberFormat> properties. This has ***no*** impact on Linux. This directly corresponds to <xref:System.Globalization.CultureInfo.UseUserOverride>.
+The <xref:Microsoft.AspNetCore.Builder.RequestLocalizationOptions.CultureInfoUseUserOverride?displayProperty=nameWithType> property allows the app to decide whether or not to use non-default Windows settings for a <xref:System.Globalization.CultureInfo> object's <xref:System.Globalization.CultureInfo.DateTimeFormat> and <xref:System.Globalization.CultureInfo.NumberFormat> properties. This has ***no*** impact on Linux. This directly corresponds to <xref:System.Globalization.CultureInfo.UseUserOverride>.
 
 ```csharp
-    app.UseRequestLocalization(options =>
-    {
-        options.CultureInfoUseUserOverride = false;
-    });
+app.UseRequestLocalization(options =>
+{
+    options.CultureInfoUseUserOverride = false;
+});
 ```
 
 ## Set the culture programmatically
 
-This sample **Localization.StarterWeb** project on [GitHub](https://github.com/aspnet/entropy) contains UI to set the `Culture`. The `Views/Shared/_SelectLanguagePartial.cshtml` file allows you to select the culture from the list of supported cultures:
+This [`Localization` sample app](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/globalization-and-localization/samples) contains UI to set the `Culture`. The `Views/Shared/_SelectLanguagePartial.cshtml` file allows you to select the culture from the list of supported cultures:
 
-[!code-cshtml[](~/fundamentals/localization/samples/10.x/Localization/Views/Shared/_SelectLanguagePartial.cshtml)]
+:::code language="cshtml" source="samples/10.x/Localization/Views/Shared/_SelectLanguagePartial.cshtml":::
 
 The `Views/Shared/_SelectLanguagePartial.cshtml` file is added to the `footer` section of the layout file so it will be available to all views:
 
-[!code-cshtml[](~/fundamentals/localization/samples/10.x/Localization/Views/Shared/_Layout.cshtml?range=43-56&highlight=10)]
+:::code language="cshtml" source="samples/10.x/Localization/Views/Shared/_Layout.cshtml" id="snippet_body" highlight="10":::
 
 The `SetLanguage` method sets the culture cookie.
 
-[!code-csharp[](~/fundamentals/localization/samples/10.x/Localization/Controllers/HomeController.cs?range=57-67)]
-
-You can't plug in the `_SelectLanguagePartial.cshtml` to sample code for this project. The **Localization.StarterWeb** project on [GitHub](https://github.com/aspnet/entropy) has code to flow the `RequestLocalizationOptions` to a Razor partial through the [Dependency Injection](~/fundamentals/dependency-injection.md) container.
+:::code language="csharp" source="samples/10.x/Localization/Controllers/HomeController.cs" id="snippet_SetLanguage":::
 
 ## Model binding route data and query strings
 
-See [Globalization behavior of model binding route data and query strings](../../mvc/models/model-binding.md#globalization-behavior-of-model-binding-route-data-and-query-strings).
-
-## Next steps
-
-Localizing an app also involves the following tasks:
-
-* [Make the app's content localizable](make-content-localizable.md).
-* [Provide localized resources for the languages and cultures the app supports](provide-resources.md)
+For more information, see [Globalization behavior of model binding route data and query strings](../mvc/models/model-binding.md#globalization-behavior-of-model-binding-route-data-and-query-strings).
 
 ## Related content
 
-* [Url culture provider using middleware as filters in ASP.NET Core](https://andrewlock.net/url-culture-provider-using-middleware-as-mvc-filter-in-asp-net-core-1-1-0/)
-* [Applying the RouteDataRequest CultureProvider globally with middleware as filters](https://andrewlock.net/applying-the-routedatarequest-cultureprovider-globally-with-middleware-as-filters/)
-* [Globalization and localization in ASP.NET Core](../localization.md)
-* [Make an ASP.NET Core app's content localizable](make-content-localizable.md)
-* [Provide localized resources for languages and cultures in an ASP.NET Core app](provide-resources.md)
-* [Troubleshoot ASP.NET Core localization](../troubleshoot-aspnet-core-localization.md)
-* [Globalizing and localizing .NET applications](/dotnet/standard/globalization-localization/index)
-* [Localization.StarterWeb project](https://github.com/aspnet/Entropy/tree/master/samples/Localization.StarterWeb) used in the article.
-* [Resources in .resx Files](/dotnet/framework/resources/working-with-resx-files-programmatically)
-* [Localization & Generics](http://hishambinateya.com/localization-and-generics)
+* [Make the app's content localizable](make-content-localizable.md)
+* [Provide localized resources for the languages and cultures the app supports](provide-resources.md)
+* [Globalization and localization in ASP.NET Core: Related content](overview.md#related-content)

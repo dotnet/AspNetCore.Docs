@@ -2,7 +2,7 @@
 title: Globalization and localization in ASP.NET Core
 description: Learn how ASP.NET Core provides services and middleware for localizing content into different languages and cultures.
 monikerRange: '>= aspnetcore-10.0'
-ms.date: 11/18/2026
+ms.date: 12/16/2026
 ---
 # Globalization and localization in ASP.NET Core
 
@@ -12,7 +12,7 @@ By [Rick Anderson](https://twitter.com/RickAndMSFT), [Damien Bowden](https://git
 
 A multilingual website allows a website to reach a wider audience. ASP.NET Core provides services and middleware for localizing into different languages and cultures.
 
-For Blazor localization guidance, which adds to or supersedes the guidance in this article, see [ASP.NET Core Blazor globalization and localization](../blazor/globalization-localization.md).
+For Blazor guidance, which adds to or supersedes the guidance in the *Globalization and localization* articles, see [ASP.NET Core Blazor globalization and localization](../blazor/globalization-localization.md).
 
 ## Terms
 
@@ -20,9 +20,9 @@ For Blazor localization guidance, which adds to or supersedes the guidance in th
 * Localization (L10N): The process of customizing a globalized app for specific languages and regions.
 * Internationalization (I18N): Both globalization and localization.
 * Culture: A language and, optionally, a region.
-* Neutral culture: A culture that has a specified language, but not a region (for example "en", "es").
-* Specific culture: A culture that has a specified language and region (for example, "en-US", "en-GB", "es-CL").
-* Parent culture: The neutral culture that contains a specific culture (for example, "en" is the parent culture of "en-US" and "en-GB").
+* Neutral culture: A culture that has a specified language, but not a region (for example `en`, `es`).
+* Specific culture: A culture that has a specified language and region (for example, `en-US`, `en-GB`, `es-CL`).
+* Parent culture: The neutral culture that contains a specific culture (for example, `en` is the parent culture of `en-US` and `en-GB`).
 * Locale: A locale is the same as a culture.
 
 ## Language and country/region codes
@@ -33,21 +33,18 @@ The [RFC 4646](https://www.ietf.org/rfc/rfc4646.txt) format for the culture name
 
 Globalizing and localizing an app involves the following tasks:
 
-* [Make an ASP.NET Core app's content localizable](localization/make-content-localizable.md).
-* [Provide localized resources for the cultures the app supports](localization/provide-resources.md)
-* [Implement a strategy to select the culture for each request](localization/select-language-culture.md)
+* [Make an ASP.NET Core app's content localizable](make-content-localizable.md)
+* [Provide localized resources for the cultures the app supports](provide-resources.md)
+* [Implement a strategy to select the culture for each request](select-language-culture.md)
 
-[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/fundamentals/localization/samples/10.x/Localization) ([how to download](index.md#how-to-download-a-sample))
+[View or download sample code](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/globalization-and-localization/samples) ([how to download](../fundamentals/index.md#how-to-download-a-sample))
 
 ## Related content
 
+* [ASP.NET Core Blazor globalization and localization](../blazor/globalization-localization.md)
 * [Url culture provider using middleware as filters in ASP.NET Core](https://andrewlock.net/url-culture-provider-using-middleware-as-mvc-filter-in-asp-net-core-1-1-0/)
 * [Applying the RouteDataRequest CultureProvider globally with middleware as filters](https://andrewlock.net/applying-the-routedatarequest-cultureprovider-globally-with-middleware-as-filters/)
-* [Make an ASP.NET Core app's content localizable](localization/make-content-localizable.md)
-* [Provide localized resources for the cultures the app supports](localization/provide-resources.md)
-* [Implement a strategy to select the culture for each request](localization/select-language-culture.md)
-* [Troubleshoot ASP.NET Core localization](troubleshoot-aspnet-core-localization.md)
 * [Globalizing and localizing .NET applications](/dotnet/standard/globalization-localization/index)
 * [Resources in .resx Files](/dotnet/framework/resources/working-with-resx-files-programmatically)
-* [Localization & Generics](https://hishambinateya.com/localization-and-generics)
+* [Localization and Generics](https://hishambinateya.com/localization-and-generics)
 * [Tim Heuer's ResX Viewer and Editor (Visual Studio Code)](https://marketplace.visualstudio.com/items?itemName=TimHeuer.resx-editor)

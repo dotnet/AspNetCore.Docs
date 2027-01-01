@@ -15,12 +15,14 @@ public class BookController : Controller
         _localizer = localizer;
     }
 
+    // <snippet_HelloAction>
     public IActionResult Hello(string name)
     {
         ViewData["Message"] = _localizer["<b>Hello</b><i> {0}</i>", name];
 
         return View();
     }
+    // </snippet_HelloAction>
 
     public IActionResult Index()
     {

@@ -465,6 +465,26 @@
             "redirect_url": "/aspnet/core/fundamentals/apis"
         },
         {
+            "source_path": "aspnetcore/fundamentals/localization-extensibility.md",
+            "redirect_url": "/aspnet/core/globalization-and-localization/extensibility"
+        },
+        {
+            "source_path": "aspnetcore/fundamentals/localization.md",
+            "redirect_url": "/aspnet/core/globalization-and-localization/overview"
+        },
+        {
+            "source_path": "aspnetcore/fundamentals/localization/make-content-localizable.md",
+            "redirect_url": "/aspnet/core/globalization-and-localization/make-content-localizable"
+        },
+        {
+            "source_path": "aspnetcore/fundamentals/localization/provide-resources.md",
+            "redirect_url": "/aspnet/core/globalization-and-localization/provide-resources"
+        },
+        {
+            "source_path": "aspnetcore/fundamentals/localization/select-language-culture.md",
+            "redirect_url": "/aspnet/core/globalization-and-localization/select-language-culture"
+        },
+        {
             "source_path": "aspnetcore/fundamentals/logging.md",
             "redirect_url": "/aspnet/core/fundamentals/logging/"
         },
@@ -513,6 +533,10 @@
             "redirect_url": "/aspnet/core/fundamentals/openapi/aspnetcore-openapi#generate-openapi-documents-at- build-time"
         },
         {
+            "source_path": "aspnetcore/fundamentals/portable-object-localization.md",
+            "redirect_url": "/aspnet/core/globalization-and-localization/portable-object-localization"
+        },
+        {
             "source_path": "aspnetcore/fundamentals/primitives/change-tokens.md",
             "redirect_url": "/aspnet/core/fundamentals/change-tokens"
         },
@@ -535,6 +559,10 @@
         {
             "source_path": "aspnetcore/fundamentals/servers/yarp/lets-encrypt.md",
             "redirect_url": "/previous-versions/aspnet/core/fundamentals/servers/yarp/lets-encrypt"
+        },
+        {
+            "source_path": "aspnetcore/fundamentals/troubleshoot-aspnet-core-localization.md",
+            "redirect_url": "/aspnet/core/globalization-and-localization/troubleshoot"
         },
         {
             "source_path": "aspnetcore/getting-started-1.1.md",
